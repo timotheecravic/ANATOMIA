@@ -1,0 +1,114 @@
+# articulations, ligaments, vaisseaux, nerfs, encéphale : id(s) | en simple | description | fonction
+medial-meniscus | Le coussin en C à l'intérieur du genou. | Fibrocartilage fixé au ligament collatéral tibial, donc peu mobile et plus souvent lésé. | Répartit les charges et améliore l'emboîtement du genou.
+lateral-meniscus | Le coussin presque circulaire à l'extérieur du genou. | Fibrocartilage plus mobile que le ménisque médial. | Répartit les charges et amortit.
+anterior-cruciate-ligament | Le ligament au centre du genou, souvent touché au ski ou au football. | Tendu de l'aire intercondylaire antérieure du tibia au condyle latéral du fémur, en haut et en arrière. | Empêche le tibia d'avancer sous le fémur et contrôle la rotation.
+posterior-cruciate-ligament | Le ligament croisé le plus épais du genou. | Tendu de l'aire intercondylaire postérieure du tibia au condyle médial du fémur. | Empêche le tibia de reculer sous le fémur.
+superficial-part-of-tibial-collateral-ligament, deep-part-of-tibial-collateral-ligament | Le ligament du côté intérieur du genou. | Large bande allant de l'épicondyle médial du fémur au tibia ; sa partie profonde adhère au ménisque médial. | Empêche le genou de bâiller vers l'intérieur.
+fibular-collateral-ligament | Le cordon du côté extérieur du genou. | Va de l'épicondyle latéral du fémur à la tête de la fibula, sans contact avec le ménisque. | Empêche le genou de bâiller vers l'extérieur.
+patellar-ligament | Le large tendon sous la rotule. | Prolonge le tendon du quadriceps, de la pointe de la patella à la tubérosité du tibia. | Transmet la force du quadriceps au tibia ; c'est lui que frappe le marteau à réflexes.
+quadriceps-tendon | Le tendon au-dessus de la rotule. | Réunit les quatre chefs du quadriceps sur la base de la patella. | Transmet la force du quadriceps à la patella.
+articular-capsule-of-knee-joint | L'enveloppe du genou. | Manchon fibreux doublé d'une membrane synoviale, renforcé par les ligaments. | Ferme l'articulation et contient le liquide synovial.
+infrapatellar-fat-pad | Un coussinet de graisse sous la rotule. | Aussi appelé corps adipeux de Hoffa, situé derrière le ligament patellaire. | Amortit et comble l'espace à l'avant du genou.
+transverse-ligament-of-knee | Un petit lien entre les deux ménisques. | Relie leurs bords antérieurs ; il est absent chez certaines personnes. | Limite l'écartement des ménisques.
+articular-capsule-of-*, articular-capsules-of-* | L'enveloppe d'une articulation. | Manchon fibreux doublé d'une membrane synoviale qui produit le liquide articulaire. | Maintient les os en contact et contient le liquide synovial.
+acetabular-labrum, glenoid-labrum | Un anneau de cartilage qui approfondit l'articulation. | Bourrelet fibrocartilagineux fixé au bord de la cavité articulaire. | Augmente la stabilité et l'étanchéité de l'articulation.
+articular-disc-of-* | Un petit coussin entre deux os. | Disque fibrocartilagineux séparant l'articulation en deux chambres. | Améliore le contact et amortit.
+intervertebral-disc-* | Le coussin entre deux vertèbres. | Anneau fibreux entourant un noyau gélatineux ; il perd un peu de hauteur dans la journée et la regagne la nuit. | Amortit les charges et permet la mobilité de la colonne.
+nucleus-pulposus-* | Le cœur gélatineux du disque. | Riche en eau, il se comporte comme une bille déformable. | Répartit la pression entre les vertèbres.
+pubic-symphysis, interpubic-disc | La jonction avant du bassin. | Les deux pubis sont unis par un disque de fibrocartilage. | Absorbe les contraintes de la marche.
+*bursa*, *bursae* | Un petit sac de liquide qui évite les frottements. | Bourse séreuse contenant un mince film de liquide synovial. | Facilite le glissement d'un tendon ou de la peau sur l'os.
+calcaneal-tendon | Le tendon d'Achille, le plus épais et le plus résistant du corps. | Réunit les gastrocnémiens et le soléaire sur le calcanéus. | Transmet la force du mollet pour marcher, courir et sauter.
+plantar-aponeurosis | La semelle fibreuse sous la peau du pied. | Tendue du calcanéus aux orteils. | Soutient la voûte plantaire et restitue de l'énergie à chaque pas.
+palmar-aponeurosis | Une nappe fibreuse sous la peau de la paume. | Prolonge le tendon du long palmaire vers les doigts. | Protège les tendons et fixe la peau de la paume.
+iliotibial-tract | Une longue bande sur le côté de la cuisse. | Épaississement du fascia lata, de la crête iliaque au tibia latéral. | Stabilise la hanche et le genou en appui.
+fascia-lata, crural-fascia, *-fascia, *fascia* | Une enveloppe fibreuse autour des muscles. | Lame de tissu conjonctif qui délimite des loges musculaires. | Contient les muscles, transmet des tensions et aide au retour veineux.
+*intermuscular-septum* | Une cloison entre deux groupes de muscles. | Lame fibreuse tendue du fascia à l'os. | Sépare les loges et donne attache aux muscles.
+annular-ligament-of-radius | L'anneau qui retient la tête du radius. | Entoure la tête du radius et se fixe sur l'ulna. | Permet au radius de tourner sans se déboîter.
+ulnar-collateral-ligament | Le ligament du côté intérieur du coude. | Tendu de l'épicondyle médial à l'ulna. | Stabilise le coude, surtout pendant un lancer.
+radial-collateral-ligament | Le ligament du côté extérieur du coude. | Tendu de l'épicondyle latéral au ligament annulaire. | Stabilise le côté latéral du coude.
+anterior-talofibular-ligament | Le ligament le plus souvent touché dans l'entorse de cheville. | Tendu de la malléole latérale au talus. | Empêche le talus de glisser vers l'avant.
+inguinal-ligament | La bande tendue au pli de l'aine. | De l'épine iliaque antérosupérieure au tubercule du pubis. | Forme un pont sous lequel passent les vaisseaux fémoraux.
+flexor-retinaculum-of-wrist | Le toit du canal carpien. | Bande fibreuse tendue entre les bords du carpe ; le nerf médian et neuf tendons passent dessous. | Maintient les tendons fléchisseurs contre le poignet.
+*retinaculum* | Une bande qui maintient les tendons. | Épaississement du fascia près d'une articulation. | Plaque les tendons contre l'os.
+*tendon-sheath*, *synovial-sheath*, *fibrous-sheath* | Un étui lubrifié autour d'un tendon. | Gaine synoviale à deux feuillets séparés par un film de liquide. | Permet au tendon de coulisser sans frotter.
+interosseous-membrane-* | Une fine toile tendue entre deux os parallèles. | Membrane fibreuse unissant les deux os sur leur longueur. | Répartit les forces et agrandit la surface d'attache des muscles.
+nuchal-ligament | Une lame fibreuse à l'arrière du cou. | De la protubérance occipitale externe à C7. | Soutient la tête et donne attache aux muscles.
+linea-alba | La ligne au milieu du ventre. | Raphé fibreux entre les deux muscles droits de l'abdomen. | Réunit les muscles larges de l'abdomen.
+descending-part-of-iliofemoral-ligament, transverse-part-of-iliofemoral-ligament | Le ligament le plus solide du corps, à l'avant de la hanche. | En forme de Y renversé, de l'os coxal à la ligne intertrochantérique. | Limite l'extension de la hanche et permet de rester debout sans effort.
+*ligament* | Un ligament : une bande solide qui relie deux os. | Tissu fibreux riche en collagène, peu extensible. | Guide et limite les mouvements de l'articulation.
+*membrane* | Une membrane fibreuse. | Lame de tissu conjonctif tendue entre des structures voisines. | Relie et sépare.
+*tendon* | Un tendon : un cordon qui relie un muscle à un os. | Fibres de collagène parallèles, très résistantes à la traction. | Transmet la force du muscle à l'os.
+# vaisseaux
+ascending-aorta, aortic-arch, thoracic-aorta, abdominal-aorta | Une partie de l'aorte, la plus grosse artère du corps. | L'aorte naît du ventricule gauche, forme un arc puis descend devant la colonne jusqu'à L4. | Distribue le sang oxygéné à tout le corps et amortit les battements du cœur.
+pulmonary-trunk, bifurcation-of-pulmonary-trunk, left-pulmonary-artery, right-pulmonary-artery | L'artère qui mène du cœur aux poumons. | Exception importante : cette artère transporte du sang pauvre en oxygène. | Conduit le sang du ventricule droit aux poumons.
+*pulmonary-vein, *vein-of-*lung | Une veine qui ramène le sang des poumons au cœur. | Exception importante : cette veine transporte du sang riche en oxygène. | Ramène le sang oxygéné à l'atrium gauche.
+*artery-of-*lung | Une branche de l'artère pulmonaire. | Accompagne une bronche ; transporte du sang pauvre en oxygène. | Amène le sang aux alvéoles.
+left-coronary-artery, right-coronary-artery, circumflex-artery-of-heart, anterior-interventricular-artery, marginal-artery | Une artère qui nourrit le muscle du cœur. | Naît de l'aorte, juste au-dessus de la valve aortique, ou d'une autre artère coronaire. | Apporte l'oxygène au myocarde, surtout pendant la diastole.
+*common-carotid-artery | La grande artère du cou, dont on sent le pouls. | Se divise en carotides interne et externe vers le bord supérieur du cartilage thyroïde. | Irrigue la tête et le cou.
+internal-carotid-artery | L'artère principale du cerveau. | Entre dans le crâne par le canal carotidien. | Irrigue les yeux et une grande partie du cerveau.
+external-carotid-artery | L'artère du visage. | Donne les artères faciale, linguale, maxillaire et temporale superficielle. | Irrigue le visage, la langue et le cuir chevelu.
+vertebral-artery | L'artère qui monte à travers les vertèbres du cou. | Traverse les foramens transversaires de C6 à C1, puis rejoint l'artère basilaire. | Irrigue l'arrière du cerveau et le cervelet.
+brachial-artery | L'artère du bras, celle de la prise de tension. | Prolonge l'artère axillaire et se divise au coude en artères radiale et ulnaire. | Irrigue le bras.
+radial-artery | L'artère du pouls, au poignet. | Longe le radius et rejoint l'arcade palmaire profonde. | Irrigue l'avant-bras et la main.
+ulnar-artery | L'artère du bord interne de l'avant-bras. | Forme l'essentiel de l'arcade palmaire superficielle. | Irrigue l'avant-bras et la main.
+femoral-artery | La grande artère de la cuisse. | Prolonge l'artère iliaque externe sous le ligament inguinal ; devient poplitée derrière le genou. | Irrigue le membre inférieur.
+popliteal-artery | L'artère située derrière le genou. | Se divise en artères tibiales antérieure et postérieure. | Irrigue le genou et la jambe.
+coeliac-trunk | L'artère de l'estomac, du foie et de la rate. | Première grande branche de l'aorte abdominale. | Irrigue le haut de l'abdomen.
+superior-mesenteric-artery | L'artère de l'intestin grêle. | Naît de l'aorte vers L1. | Irrigue l'intestin grêle et la moitié droite du côlon.
+inferior-mesenteric-artery | L'artère de la fin du côlon. | Naît de l'aorte vers L3. | Irrigue la partie gauche du côlon et le haut du rectum.
+*renal-artery | L'artère du rein. | Naît de l'aorte vers L1-L2. | Apporte au rein environ un cinquième du débit cardiaque.
+*renal-vein | La veine du rein. | La gauche, plus longue, passe devant l'aorte. | Ramène le sang filtré à la veine cave.
+superior-vena-cava | La grande veine du haut du corps. | Réunit les deux veines brachiocéphaliques. | Ramène au cœur le sang de la tête, des bras et du thorax.
+inferior-vena-cava-* | La grande veine du bas du corps. | Monte à droite de l'aorte et traverse le diaphragme vers T8. | Ramène au cœur le sang de l'abdomen et des jambes.
+hepatic-portal-vein | La veine qui mène de l'intestin au foie. | Réunit les veines splénique et mésentérique supérieure. | Apporte au foie les nutriments absorbés par l'intestin.
+great-saphenous-vein | La plus longue veine du corps, sous la peau de la jambe. | De la cheville médiale à la veine fémorale. | Ramène le sang superficiel du membre inférieur.
+internal-jugular-vein | La grande veine du cou. | Naît à la base du crâne et rejoint la veine subclavière. | Draine le sang du cerveau et du visage.
+median-cubital-vein | La veine de la prise de sang, au pli du coude. | Relie les veines céphalique et basilique ; son trajet varie beaucoup. | Relie deux veines superficielles du bras.
+*sinus* | Une veine du cerveau, entre les feuillets de la dure-mère. | Canal veineux sans valve ni muscle dans sa paroi. | Draine le sang du cerveau vers la veine jugulaire.
+# nerfs
+olfactory-nerve-i | Le nerf de l'odorat. | Premier nerf crânien ; ses filets traversent la lame criblée de l'ethmoïde. | Transmet les odeurs au cerveau.
+optic-nerve-ii | Le nerf de la vue. | Deuxième nerf crânien ; environ un million de fibres venues de la rétine. | Transmet les images au cerveau.
+oculomotor-nerve-iii, trochlear-nerve-iv, abducens-nerve-vi | Un nerf qui fait bouger l'œil. | Nerfs crâniens III, IV et VI ; le III ouvre aussi la paupière et resserre la pupille. | Commande les muscles de l'œil.
+trigeminal-nerve-v, ophthalmic-nerve, maxillary-nerve, *division-of-mandibular-nerve, sensory-root-of-trigeminal-nerve, motor-root-of-trigeminal-nerve | Le nerf de la sensibilité du visage. | Cinquième nerf crânien, à trois branches : ophtalmique, maxillaire et mandibulaire. | Sensibilité du visage et commande des muscles de la mastication.
+facial-nerve-vii | Le nerf des expressions du visage. | Septième nerf crânien ; traverse l'os temporal puis la glande parotide. | Commande la mimique, une partie du goût, des larmes et de la salive.
+vestibulocochlear-nerve-viii, cochlear-nerve, vestibular-nerve | Le nerf de l'audition et de l'équilibre. | Huitième nerf crânien, issu de l'oreille interne. | Transmet les sons et les mouvements de la tête.
+glossopharyngeal-nerve-ix | Un nerf de la gorge et du goût. | Neuvième nerf crânien. | Sensibilité du pharynx, goût à l'arrière de la langue, salive de la parotide.
+vagus-nerve-x | Le long nerf qui relie le cerveau aux organes. | Dixième nerf crânien ; descend jusqu'à l'abdomen. | Ralentit le cœur, stimule la digestion et commande la voix.
+accessory-nerve-xi | Le nerf du trapèze et du sternocléidomastoïdien. | Onzième nerf crânien, issu surtout de la moelle cervicale. | Tourne la tête et hausse les épaules.
+hypoglossal-nerve-xii | Le nerf qui fait bouger la langue. | Douzième nerf crânien. | Commande les muscles de la langue.
+sciatic-nerve | Le plus gros nerf du corps, à l'arrière de la cuisse. | Issu des racines L4 à S3 ; se divise en nerfs tibial et fibulaire commun. | Commande les ischio-jambiers, la jambe et le pied, et assure une grande partie de leur sensibilité.
+femoral-nerve | Le nerf de l'avant de la cuisse. | Issu des racines L2 à L4. | Commande le quadriceps, donc l'extension du genou.
+tibial-nerve | Le nerf de l'arrière de la jambe. | Branche du nerf sciatique (L4 à S3). | Commande le mollet et la plante du pied.
+common-fibular-nerve | Le nerf qui contourne le côté du genou. | Branche du nerf sciatique (L4 à S2) ; très superficiel au col de la fibula. | Relève le pied et assure la sensibilité du dessus du pied.
+obturator-nerve | Le nerf des adducteurs. | Issu des racines L2 à L4 ; traverse le foramen obturé. | Rapproche les cuisses.
+median-nerve | Le nerf du canal carpien. | Issu des racines C5 à T1 ; passe au milieu du poignet. | Commande la pronation, la flexion des doigts et l'opposition du pouce.
+ulnar-nerve | Le nerf du « petit juif », au coude. | Issu des racines C8 et T1 ; passe derrière l'épicondyle médial. | Commande la plupart des petits muscles de la main.
+radial-nerve | Le nerf qui étend le bras, le poignet et les doigts. | Issu des racines C5 à T1 ; contourne l'humérus. | Commande le triceps et tous les extenseurs de l'avant-bras.
+musculocutaneous-nerve | Le nerf du biceps. | Issu des racines C5 à C7 ; traverse le muscle coracobrachial. | Fléchit le coude.
+axillary-nerve | Le nerf du deltoïde. | Issu des racines C5 et C6 ; contourne le col de l'humérus. | Écarte le bras.
+*brachial-plexus | Une partie du réseau de nerfs du bras. | Le plexus brachial réunit les racines C5 à T1 en troncs, divisions et faisceaux. | Distribue les nerfs du membre supérieur.
+cauda-equina | La « queue de cheval » : les nerfs au bas de la colonne. | Racines nerveuses descendant sous la fin de la moelle, vers L1-L2. | Innerve les jambes, la vessie et le périnée.
+sympathetic-trunk, sympathetic-nerves, ganglia-of-sympathetic-trunk | La chaîne du système nerveux sympathique. | Deux cordons parallèles à la colonne. | Prépare le corps à l'action : accélère le cœur, dilate les bronches.
+# encéphale
+thalamus | Le grand relais au centre du cerveau. | Masse grise paire de part et d'autre du troisième ventricule. | Trie et relaie presque toutes les informations sensorielles vers le cortex.
+hypothalamus | Le régulateur de l'équilibre du corps. | Petite région sous le thalamus, reliée à l'hypophyse. | Règle la faim, la soif, la température, le sommeil et les hormones.
+hippocampus | Une région en forme d'hippocampe, essentielle à la mémoire. | Située dans la profondeur du lobe temporal. | Fabrique les nouveaux souvenirs et aide à se repérer.
+amygdaloid-body | Une petite amande liée aux émotions. | Noyau gris en avant de l'hippocampe. | Participe à la peur et à la mémoire émotionnelle.
+caudate-nucleus, putamen, globus-pallidus, lentiform-nucleus | Un noyau gris profond du cerveau. | Fait partie des noyaux de la base. | Aide à choisir et à régler les mouvements.
+corpus-callosum | Le pont entre les deux moitiés du cerveau. | Environ 200 millions de fibres nerveuses. | Fait communiquer les deux hémisphères.
+midbrain | Le haut du tronc cérébral. | Contient les noyaux de l'oculomotricité et la substance noire. | Coordonne les mouvements des yeux et participe à la motricité.
+pons | Le milieu du tronc cérébral. | Relie le cerveau au cervelet. | Relais des mouvements, participe à la respiration et au sommeil.
+medulla-oblongata | Le bas du tronc cérébral. | Prolonge la moelle épinière ; les voies motrices y croisent. | Commande la respiration, le rythme cardiaque et la déglutition.
+precentral-gyrus | La commande des mouvements volontaires. | Cortex moteur primaire, en avant du sillon central ; chaque zone correspond à une partie du corps. | Envoie les ordres aux muscles du côté opposé.
+postcentral-gyrus | La carte du toucher. | Cortex somatosensoriel primaire, en arrière du sillon central. | Reçoit le toucher, la douleur et la position du corps.
+opercular-part-of-inferior-frontal-gyrus, triangular-part-of-inferior-frontal-gyrus | Une partie de l'aire de Broca. | Située le plus souvent dans l'hémisphère gauche. | Participe à la production du langage.
+transverse-temporal-gyri, superior-temporal-gyrus-lateral-part | Une région de l'audition. | Le cortex auditif primaire occupe les gyri temporaux transverses. | Analyse les sons et participe à la compréhension du langage.
+cuneus, lingual-gyrus, calcarine-sulcus, occipital-pole | Une région de la vision. | Le cortex visuel primaire borde le sillon calcarin. | Analyse les images venues des yeux.
+*gyr* | Un repli de la surface du cerveau. | Un gyrus est une bosse du cortex, délimitée par des sillons ; le dessin exact varie d'une personne à l'autre. | Augmente la surface du cortex.
+*sulc* | Un sillon de la surface du cerveau. | Un sillon sépare deux gyri ; le dessin exact varie d'une personne à l'autre. | Repère qui délimite les régions du cortex.
+lateral-ventricle, third-ventricle, fourth-ventricle, aqueduct-of-midbrain, central-canal, central-canal-lower-part | Une cavité remplie de liquide cérébrospinal. | Les ventricules communiquent entre eux et avec l'espace qui entoure le cerveau. | Fait circuler le liquide cérébrospinal.
+choroid-plexus | La source du liquide cérébrospinal. | Franges vasculaires à l'intérieur des ventricules. | Produit environ un demi-litre de liquide par jour.
+culmen, declive, folium-of-vermis, tuber-of-vermis, pyramis-of-vermis, uvula-of-vermis, nodule-of-vermis, flocculus, tonsil-of-cerebellum, *-lobule, lingula-of-cerebellum, wing-of-central-lobule | Une partie du cervelet. | Le cervelet compte deux hémisphères et une partie centrale, le vermis. | Coordonne les gestes, l'équilibre et le tonus.
+*-tract, *fasciculus* | Un faisceau de fibres de la moelle ou du cerveau. | Regroupe des fibres nerveuses de même origine et de même destination. | Transporte des informations motrices ou sensitives.
+anterior-horn-of-spinal-cord, posterior-horn-of-spinal-cord, white-matter-of-spinal-cord | Une partie de la moelle épinière. | La substance grise en forme de papillon est entourée de substance blanche. | La corne antérieure commande les muscles, la postérieure reçoit la sensibilité.
+falx-cerebri, tentorium-cerebelli, spinal-dura | Une cloison ou une enveloppe résistante du système nerveux. | Fait partie de la dure-mère, la méninge externe. | Protège et maintient le cerveau ou la moelle.

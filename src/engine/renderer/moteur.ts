@@ -93,7 +93,7 @@ export class Moteur {
   private rendreContour() {
     const S = this.sel; if (!S.sids.size) return
     const sig = [...S.sids].join() + this.blocs.map((b) => b.niveau).join(''); if (sig !== S.sig) {
-      for (const x of S.mesh) { x.m.geometry.dispose() } S.mesh = []; const par = new Map<Bloc, number[]>(); let nt = 0
+      for (const x of S.mesh) { /* Les attributs appartiennent au bloc : on ne libère que l'index. */ for (const k of Object.keys(x.m.geometry.attributes)) x.m.geometry.deleteAttribute(k); x.m.geometry.dispose() } S.mesh = []; const par = new Map<Bloc, number[]>(); let nt = 0
       for (const s of S.sids) { if (!this.classe[s]) continue; const b = this.blocs[this.atlas.structures[s].bloc]; if (b.niveau && nt < 6e5) { nt += this.atlas.structures[s][b.niveau === 2 ? 'h' : 'l'][1] / 3; if (!par.has(b)) par.set(b, []); par.get(b)!.push(s) } }
       for (const [b, l] of par) { const src = b.opaque.geometry, g = new THREE.BufferGeometry(); for (const k of Object.keys(src.attributes)) g.setAttribute(k, src.attributes[k]); const B = b.maille!.index, parts = l.map((s) => { const p = this.atlas.structures[s][b.niveau === 2 ? 'h' : 'l']; return B.subarray(p[0], p[0] + p[1]) }), I = new (B.constructor as any)(parts.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of parts) { I.set(p, o); o += p.length } g.setIndex(new THREE.BufferAttribute(I, 1)); const m = new THREE.Mesh(g, this.mats.masque); m.frustumCulled = false; m.matrixAutoUpdate = false; m.onBeforeRender = b.opaque.onBeforeRender; S.mesh.push({ b, m }) }
       S.sig = sig

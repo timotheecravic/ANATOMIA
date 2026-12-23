@@ -1,0 +1,71 @@
+# id(s) ou motif avec * | en simple | description | fonction
+femur | L'os de la cuisse, le plus long et le plus solide du corps. | Os long formé d'une tête sphérique, d'un col, de deux trochanters, d'un corps légèrement arqué et de deux condyles séparés par la fosse intercondylaire. | Transmet le poids du bassin au genou et sert de levier aux muscles de la hanche et de la cuisse.
+tibia | Le grand os de la jambe, celui que l'on sent sous la peau à l'avant. | Os long médial de la jambe : deux condyles formant le plateau tibial, une tubérosité antérieure, un bord antérieur tranchant et la malléole médiale. | Porte l'essentiel du poids entre le genou et la cheville.
+fibula | L'os fin placé à l'extérieur de la jambe, autrefois appelé péroné. | Os long latéral de la jambe : une tête articulée avec le tibia, un corps grêle et la malléole latérale. | Porte très peu de poids, mais stabilise la cheville et donne attache à de nombreux muscles.
+patella | L'os mobile à l'avant du genou, autrefois appelé rotule. | Plus grand os sésamoïde du corps, inclus dans le tendon du quadriceps ; sa face postérieure, cartilagineuse, glisse sur la trochlée du fémur. | Éloigne le tendon de l'axe du genou et augmente la force d'extension du quadriceps.
+hip-bone | L'os large du bassin, un de chaque côté. | Résulte de la fusion de l'ilium, de l'ischium et du pubis, réunis dans l'acétabulum qui reçoit la tête du fémur. | Transmet les forces entre le tronc et les membres inférieurs, protège les organes pelviens.
+sacrum | L'os triangulaire à la base de la colonne, entre les deux os du bassin. | Cinq vertèbres soudées à l'âge adulte, articulées avec L5, le coccyx et les deux os coxaux ; quatre paires de foramens laissent passer les nerfs sacraux. | Clé de voûte du bassin : transmet le poids de la colonne aux hanches.
+coccyx | Le petit os tout en bas de la colonne. | Trois à cinq vertèbres rudimentaires, souvent soudées. | Point d'attache du plancher pelvien et de ligaments.
+atlas-c1 | La première vertèbre, qui porte la tête. | Vertèbre en anneau, sans corps ni processus épineux, formée de deux arcs et de deux masses latérales articulées avec l'os occipital. | Permet le mouvement de « oui » avec le crâne.
+axis-c2 | La deuxième vertèbre, avec sa dent pointée vers le haut. | Son corps se prolonge par le processus odontoïde (dent), autour duquel tourne l'atlas. | Permet environ la moitié de la rotation de la tête, le mouvement de « non ».
+vertebra-c7 | La vertèbre que l'on sent à la base de la nuque. | Dernière vertèbre cervicale, au long processus épineux saillant. | Point de repère de la jonction entre le cou et le thorax.
+vertebra-c* | Une vertèbre du cou, petite et mobile. | Corps petit, processus épineux souvent bifide et foramen transversaire qui, de C1 à C6 le plus souvent, laisse passer l'artère vertébrale. | Oriente la tête et protège la moelle épinière.
+vertebra-t* | Une vertèbre du haut du dos, reliée aux côtes. | Corps en forme de cœur, facettes pour les côtes et long processus épineux incliné vers le bas. | Forme avec les côtes et le sternum la cage thoracique.
+vertebra-l* | Une vertèbre du bas du dos, large et solide. | Corps massif en forme de rein, processus épineux court et quadrilatère, sans facette costale. | Supporte le poids du haut du corps et permet surtout la flexion et l'extension.
+manubrium-of-sternum | Le haut du sternum, où s'attachent les clavicules. | Articulé avec les clavicules, les premières côtes et le corps du sternum au niveau de l'angle sternal. | Relie la ceinture scapulaire au thorax.
+body-of-sternum | La partie centrale du sternum, au milieu de la poitrine. | Os plat articulé avec les cartilages des côtes 2 à 7. | Protège le cœur et ferme la cage thoracique en avant.
+xiphoid-process | La petite pointe en bas du sternum. | Cartilagineux chez le jeune, il s'ossifie lentement au cours de la vie. | Point d'attache du diaphragme et de la ligne blanche.
+eleventh-rib, twelfth-rib | Une des deux dernières côtes, dites flottantes. | Côte courte sans cartilage rejoignant le sternum ; son extrémité antérieure est libre dans la paroi abdominale. | Protège les reins et donne attache aux muscles du dos et de l'abdomen.
+first-rib | La première côte, courte et très courbée. | Large et plate, elle porte le tubercule du scalène antérieur entre les sillons de la veine et de l'artère subclavières. | Ferme le sommet du thorax.
+*-rib | Une des douze paires de côtes. | Os plat et courbe : tête et tubercule articulés avec les vertèbres thoraciques, corps creusé d'un sillon pour les vaisseaux et le nerf intercostaux. | Protège le cœur et les poumons, et se soulève à chaque inspiration.
+costal-cartilage-of-* | La partie souple qui prolonge la côte vers le sternum. | Cartilage hyalin ; ceux des côtes 1 à 7 rejoignent directement le sternum, ceux des côtes 8 à 10 le cartilage voisin. | Donne son élasticité à la cage thoracique.
+clavicle | L'os fin en forme de S, en haut de la poitrine. | Tendue entre le manubrium sternal et l'acromion ; sa zone la plus fragile se situe à l'union des tiers moyen et latéral. | Maintient l'épaule à distance du thorax.
+scapula | L'omoplate : l'os plat et triangulaire à l'arrière de l'épaule. | Porte l'épine, l'acromion, le processus coracoïde et la cavité glénoïde qui reçoit la tête de l'humérus. | Glisse sur le thorax pour orienter l'épaule ; dix-sept muscles environ s'y attachent.
+humerus | L'os du bras, entre l'épaule et le coude. | Tête hémisphérique, tubercules majeur et mineur, corps creusé du sillon du nerf radial, puis trochlée et capitulum au coude. | Levier principal du membre supérieur.
+radius | L'os de l'avant-bras situé côté pouce. | Tête cylindrique au coude et large extrémité distale portant l'essentiel de l'articulation du poignet. | Tourne autour de l'ulna pour orienter la paume.
+ulna | L'os de l'avant-bras situé côté petit doigt, autrefois appelé cubitus. | L'olécrane forme la pointe du coude ; l'incisure trochléaire emboîte l'humérus. | Assure la charnière du coude et sert d'axe à la pronation et à la supination.
+scaphoid-bone | L'os du poignet le plus souvent fracturé, à la base du pouce. | Os de la première rangée du carpe, palpable dans la tabatière anatomique ; sa vascularisation arrive par l'extrémité distale. | Relie les deux rangées du carpe.
+lunate-bone | L'os en croissant de lune du poignet. | Os central de la première rangée du carpe, articulé avec le radius. | Transmet les pressions du capitatum vers le radius.
+triquetrum-bone | L'os pyramidal du poignet, côté petit doigt. | Troisième os de la première rangée du carpe ; il porte l'os pisiforme. | Stabilise le bord ulnaire du poignet.
+pisiform-bone | Le petit os rond que l'on sent à la base de la paume, côté petit doigt. | Os sésamoïde inclus dans le tendon du fléchisseur ulnaire du carpe. | Augmente l'efficacité de ce muscle.
+trapezium-bone | L'os du poignet à la base du pouce. | Forme avec le premier métacarpien une articulation en selle. | Permet l'opposition du pouce.
+trapezoid-bone | Un petit os du poignet, sous l'index. | Os de la seconde rangée, très solidement fixé au deuxième métacarpien. | Stabilise l'axe de l'index.
+capitate-bone | Le plus grand os du poignet, au centre. | Sa tête s'emboîte dans le scaphoïde et le lunatum. | Axe des mouvements du poignet.
+hamate-bone | L'os crochu du poignet. | Porte un hamulus palpable dans la paume, bord du canal carpien. | Soutient les quatrième et cinquième métacarpiens.
+*-metacarpal-bone | Un des cinq os de la paume. | Os long avec base, corps et tête ; la tête forme la saillie du poing. | Relie le poignet aux doigts.
+*phalanx*-of-hand | Un os de doigt. | Chaque doigt compte trois phalanges, le pouce deux. | Permet la préhension et les gestes fins.
+*phalanx*-of-foot | Un os d'orteil. | Petit os long ; trois par orteil, deux pour l'hallux. | Participe à l'appui et à la poussée du pas.
+talus | L'os de la cheville, posé sur le talon. | Emboîté entre le tibia et la fibula, il n'a aucune insertion musculaire. | Répartit le poids du corps vers l'arrière et l'avant du pied.
+calcaneus | L'os du talon. | Plus grand os du pied, il reçoit le tendon calcanéen et l'aponévrose plantaire. | Encaisse le premier choc du pas et sert de levier au mollet.
+navicular-bone | L'os en forme de barque, à l'intérieur du pied. | Situé entre le talus et les trois cunéiformes. | Clé de voûte de l'arche médiale du pied.
+cuboid-bone | L'os cubique à l'extérieur du pied. | Articulé avec le calcanéus et les deux derniers métatarsiens ; creusé d'un sillon pour le tendon du long fibulaire. | Soutient l'arche latérale du pied.
+*-cuneiform-bone | Un des trois os en coin du milieu du pied. | Placés entre l'os naviculaire et les trois premiers métatarsiens. | Forment l'arche transversale du pied.
+*-metatarsal-bone | Un des cinq os de l'avant du pied. | Os long dont la tête prend appui au sol. | Répartit la charge à l'avant du pied et propulse la marche.
+sesamoid-bones-of-foot | Deux petits os ronds sous le gros orteil. | Inclus dans les tendons du court fléchisseur de l'hallux. | Protègent les tendons et améliorent leur bras de levier.
+frontal-bone | L'os du front. | Forme le front, le toit des orbites et contient les sinus frontaux. | Protège les lobes frontaux du cerveau.
+parietal-bone | L'os qui forme le dessus et le côté du crâne. | Os plat quadrilatère uni à son opposé par la suture sagittale. | Protège les lobes pariétaux.
+occipital-bone | L'os à l'arrière et à la base du crâne. | Percé du foramen magnum ; ses condyles reposent sur l'atlas. | Protège le cervelet et relie la tête au cou.
+temporal-bone | L'os du côté du crâne, qui abrite l'oreille. | Sa partie pétreuse contient les oreilles moyenne et interne ; il porte le processus mastoïde. | Protège l'audition et l'équilibre ; reçoit l'articulation de la mâchoire.
+sphenoid-bone | L'os en forme de papillon au centre du crâne. | Articulé avec tous les autres os du crâne ; la selle turcique loge l'hypophyse. | Unit la base du crâne à la face.
+ethmoid-bone | Un os léger et très fin, entre les deux yeux. | Lame criblée traversée par les nerfs olfactifs, cornets supérieur et moyen, cellules ethmoïdales. | Forme le toit du nez et la paroi des orbites.
+*-cells-of-ethmoid-bone, sinus-of-* | Une cavité remplie d'air dans un os du crâne. | Fait partie des sinus paranasaux, tapissés d'une muqueuse et ouverts dans les fosses nasales. | Allège le crâne et participe à la résonance de la voix.
+maxilla | L'os de la mâchoire supérieure. | Porte les dents du haut, forme une grande partie du palais et contient le sinus maxillaire. | Soutient le centre du visage.
+mandible | L'os de la mâchoire inférieure, le seul os mobile du visage. | Corps portant les dents et deux rami terminés par les processus coronoïde et condylaire. | Permet de mâcher et de parler.
+zygomatic-bone | L'os de la pommette. | Relie le maxillaire, l'os frontal et l'os temporal. | Protège l'orbite et donne attache au masséter.
+nasal-bone | Le petit os du haut du nez. | Une paire d'os forme l'arête osseuse du nez. | Soutient le nez.
+lacrimal-bone | Un tout petit os à l'angle interne de l'œil. | Creusé d'un sillon qui loge le sac lacrymal. | Guide les larmes vers le nez.
+palatine-bone | L'os qui forme l'arrière du palais. | Os en forme de L, entre maxillaire et sphénoïde. | Complète le palais dur et les fosses nasales.
+vomer | La lame osseuse qui sépare les deux narines à l'arrière. | Os impair du septum nasal. | Sépare les deux cavités nasales.
+inferior-nasal-concha-bone | Une fine lame enroulée dans le nez. | Os indépendant de la paroi latérale du nez. | Réchauffe, humidifie et filtre l'air.
+hyoid-bone | L'os du cou en forme de fer à cheval. | Seul os qui ne s'articule avec aucun autre ; suspendu par des muscles et des ligaments. | Soutient la langue et le larynx.
+thyroid-cartilage | La « pomme d'Adam ». | Plus grand cartilage du larynx, formé de deux lames unies en avant. | Protège les cordes vocales.
+cricoid-cartilage | L'anneau situé sous la pomme d'Adam. | Seul anneau cartilagineux complet des voies respiratoires. | Maintient le larynx ouvert.
+arytenoid-cartilage, corniculate-cartilage | Un petit cartilage qui bouge les cordes vocales. | Posé sur le bord supérieur du cartilage cricoïde. | Écarte et rapproche les cordes vocales.
+nasal-septal-cartilage, lateral-process-of-nasal-septal-cartilage, major-alar-cartilage | Un cartilage qui donne sa forme au nez. | Cartilage souple prolongeant l'arête osseuse du nez. | Garde les narines ouvertes.
+malleus | Le marteau : le premier osselet de l'oreille. | Son manche adhère au tympan, sa tête s'articule avec l'enclume. Forme reconstruite pour cet atlas. | Transmet les vibrations du tympan.
+incus | L'enclume : l'osselet du milieu. | Relie le marteau à l'étrier. Forme reconstruite pour cet atlas. | Transmet et amplifie les vibrations.
+stapes | L'étrier : le plus petit os du corps. | Sa base ferme la fenêtre du vestibule de l'oreille interne. Forme reconstruite pour cet atlas. | Transmet les vibrations au liquide de l'oreille interne.
+*incisor* | Une dent de devant, plate et tranchante. | Dent à une seule racine et à bord coupant. | Coupe les aliments.
+*canine | La dent pointue. | Dent à une longue racine, la plus longue de toutes. | Déchire les aliments.
+*premolar* | Une dent intermédiaire à deux pointes. | Dent à deux cuspides, à une ou deux racines. | Écrase les aliments.
+*molar* | Une grosse dent du fond. | Dent à plusieurs cuspides et à deux ou trois racines. | Broie les aliments.

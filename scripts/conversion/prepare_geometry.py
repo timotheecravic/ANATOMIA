@@ -128,6 +128,19 @@ for n, (v, t) in ear.items():
     for s, sg in (("l", 1), ("r", -1)):
         ch = ["Auditory ossicles.g", "Skeletal system.g"] if os_ else (["Middle ear.g"] if "Tymp" in n else ["Internal ear.g"]) + ["Ear.g", "Sense organs.g", "Nervous system & Sense organs.g"]
         add(f"{n}.{s}", v * [sg, 1, 1], t if sg > 0 else t[:, ::-1], np.zeros(len(t)), kind="s", chain=ch, cols=[], prim="Bone" if os_ else ("Ligament" if "Tymp" in n else "Oreille interne"), sec=None, lines=None, src="anatomia")
+# --- fragments égarés : îlots minuscules très loin du reste de la pièce, et sommets inutilisés
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
+def epurer(p):
+    v, t = p["v"], p["t"]; n, lab = connected_components(coo_matrix((np.ones(len(t) * 2), (np.r_[t[:, 0], t[:, 1]], np.r_[t[:, 1], t[:, 2]])), shape=(len(v), len(v))), directed=False); k = lab[t[:, 0]]
+    ar = np.linalg.norm(np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]), axis=1); A = np.bincount(k, ar, n); gros = A > A.sum() * .003; ref = v[t[gros[k]].ravel()]; lo, hi = ref.min(0), ref.max(0); seuil = max(.012, .25 * float((hi - lo).max())); jeter = np.zeros(len(t), bool)
+    for c in np.nonzero(~gros & (A >= 0))[0]:
+        q = v[t[k == c].ravel()]
+        if len(q) and float(np.maximum(lo - q.max(0), q.min(0) - hi).max()) > seuil: jeter |= k == c
+    if jeter.any(): print("fragment égaré retiré :", p["name"], int(jeter.sum()), "triangles")
+    if jeter.any() or len(np.unique(t)) < len(v): p["v"], p["t"], p["m"] = garde(p, ~jeter)
+for p in P:
+    if p["kind"] == "s": epurer(p)
 # --- orientation, normales, mesures, export
 def finish(p):
     v, t = p["v"], p["t"]

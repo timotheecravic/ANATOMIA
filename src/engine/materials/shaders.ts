@@ -26,7 +26,6 @@ void main() {
   #ifdef RIG
   if (uRig > 0.5) { mat4 M = osM(aBi.x) * aBw.x; if (aBw.y > 0.) M += osM(aBi.y) * aBw.y; if (aBw.z > 0.) M += osM(aBi.z) * aBw.z; if (aBw.w > 0.) M += osM(aBi.w) * aBw.w; p = (M * vec4(p, 1.)).xyz; n = mat3(M) * n; }
   #endif
-  if (fx.w != 0.) p += n * fx.w * 0.0;
   p = tourner(q, p - piv.xyz) + piv.xyz + off.xyz; n = tourner(q, n);
   vCol = c; vCol2 = c2; vF = vec4(off.w, piv.w, fx.w, 0.); vAxe = fx.xyz; vN = n; vW = p; float m = floor(aEtat.y / 256.); vA = vec2((aEtat.y - m * 256.) / 255., m / 255.);
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
@@ -72,14 +71,13 @@ void main() {
   else if (mat == 3) { rug = .42; sp = .3; if (uDetail > .5 && !tranche) { vec3 a = vAxe, e = normalize(abs(a.y) < .9 ? cross(a, vec3(0, 1, 0)) : cross(a, vec3(1, 0, 0))), g = cross(a, e); float s = bruit(vec3(dot(vL, e) * 1300., dot(vL, g) * 1300., dot(vL, a) * 30.)) - .5; base *= 1. + s * .2 * (1. - smoothstep(.0003, .0012, px)); } }
   else if (mat == 4) { rug = .32; sp = .42; } else if (mat == 5) { rug = .3; sp = .4; } else if (mat == 6) { rug = .62; sp = .16; } else if (mat == 7) { rug = .12; sp = .7; } else if (mat == 8) { rug = .45; sp = .25; } else if (mat == 9) { rug = .4; sp = .3; ao *= ao; }
   if (tranche) { sp = .05; float r = bruit(vL * 900.) - .5; base *= 1. + r * .08; }
-  float nv = max(dot(N, V), 0.), w = .28, d = clamp((dot(N, uLum) + w) / (1. + w), 0., 1.), hs = dot(N, uHaut) * .5 + .5;
+  float nv = clamp(dot(N, V), 0., 1.), w = .28, d = clamp((dot(N, uLum) + w) / (1. + w), 0., 1.), hs = dot(N, uHaut) * .5 + .5;
   float a2 = mix(ao, 1., .12); vec3 hemi = mix(uSol, uCiel, hs) * a2 * a2;
   vec3 col = base * (hemi + vec3(1.02, .985, .95) * d * mix(a2, 1., .55) * .78);
   col += base * base * (1. - ao) * vec3(.22, .07, .05) * step(1.5, float(mat));
-  vec3 H = normalize(uLum + V); float nh = max(dot(N, H), 0.), al = rug * rug, dd = nh * nh * (al * al - 1.) + 1.; float D = al * al / (3.1416 * dd * dd), F = .04 + .96 * pow(1. - max(dot(V, H), 0.), 5.);
+  vec3 H = normalize(uLum + V); float nh = max(dot(N, H), 0.), al = rug * rug, dd = nh * nh * (al * al - 1.) + 1.; float D = al * al / (3.1416 * dd * dd), F = .04 + .96 * pow(1. - clamp(dot(V, H), 0., 1.), 5.);
   col += min(D * F * sp * 1.6, 1.4) * d * a2;
-  float bord = pow(1. - nv, 3.5); col = mix(col, col * .62, bord * .55 * uContraste); col += vec3(.75, .82, 1.) * pow(1. - nv, 5.) * .10 * a2;
-  if (vF.x > 0.) { vec3 t = vec3(0.); }
+  float bord = tranche ? 0. : pow(1. - nv, 3.5); col = mix(col, col * .62, bord * .55 * uContraste); col += vec3(.75, .82, 1.) * pow(1. - nv, 5.) * .10 * a2;
   if (survol) col = mix(col, col * 1.22 + .035, .85);
   if (choisi) { col = mix(col, uSelCol * (.35 + .75 * (d * .7 + .3)), .30 + .4 * bord); }
   if (uRayonX > 0.) { float e = pow(1. - nv, 1.6); col = mix(col, vec3(.72, .84, .95) * (e * .9 + .06), uRayonX); op = mix(op, (mat == 1 ? .22 : .05) + e * (mat == 1 ? .75 : .22), uRayonX); }

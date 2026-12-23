@@ -1,0 +1,2 @@
+/** Logo original : un A formé de deux os qui se rejoignent autour d'une articulation. */
+export const Logo = ({ t = 26 }: { t?: number }) => <svg width={t} height={t} viewBox="0 0 32 32" aria-hidden><rect width="32" height="32" rx="9" fill="#5D60EE" /><path d="M9 24.5 15 9.2M23 24.5 17 9.2" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" /><circle cx="16" cy="8.6" r="3" fill="#fff" /><path d="M12.6 19.4h6.8" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" opacity=".75" /></svg>

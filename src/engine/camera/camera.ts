@@ -7,6 +7,8 @@ export const VUES: Record<Vue, [number, number]> = { face: [0, Math.PI / 2], dos
 const TAU = Math.PI * 2
 export class Camera {
   cam = new THREE.PerspectiveCamera(26, 1, 0.005, 60); pose: PoseCamera = { c: [0, 0.87, 0], d: 4.4, t: 0, p: Math.PI / 2 }; marges = { g: 0, d: 0, h: 0, b: 0 }
+  /** Marges en fin de transition des panneaux : le cadrage les anticipe. */
+  margesVers: { g: number; d: number; h: number; b: number } | null = null
   sensRot = 1; sensZoom = 1; inverse = false; vitesse = 1; reduit = false; w = 1; h = 1
   private va = { t: 0, p: 0 }; private vers: { a: PoseCamera; b: PoseCamera; t0: number; ms: number; fin?: () => void } | null = null
   constructor(private demander: () => void) {}
@@ -32,7 +34,7 @@ export class Camera {
   cadrer(min: V3, max: V3, o: { angle?: [number, number]; ms?: number; marge?: number } = {}) {
     const [t, p] = o.angle ?? [this.pose.t, this.pose.p], sv = this.pose; this.pose = { ...sv, t, p }; const { x, y, z } = this.axes(); this.pose = sv
     const c = min.map((v, i) => (v + max[i]) / 2) as V3, e = max.map((v, i) => (v - min[i]) / 2) as V3, ext = (u: V3) => Math.abs(u[0]) * e[0] + Math.abs(u[1]) * e[1] + Math.abs(u[2]) * e[2]
-    const L = Math.max(80, this.w - this.marges.g - this.marges.d), H = Math.max(80, this.h - this.marges.h - this.marges.b), th = Math.tan((this.cam.fov * Math.PI) / 360), mg = o.marge ?? 1.12
+    const M = this.margesVers ?? this.marges, L = Math.max(80, this.w - M.g - M.d), H = Math.max(80, this.h - M.h - M.b), th = Math.tan((this.cam.fov * Math.PI) / 360), mg = o.marge ?? 1.12
     const d = Math.max((ext(y) * mg * this.h) / H / th, (ext(x) * mg * this.h) / L / th) + ext(z) * 0.9; this.aller({ c, d: Math.max(0.03, d), t, p }, o.ms)
   }
   copie(): PoseCamera { return { ...this.pose, c: [...this.pose.c] as V3 } }

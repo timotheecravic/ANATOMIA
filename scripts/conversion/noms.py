@@ -1,7 +1,7 @@
 """Nomenclature française : corrections de la table source, compléments, genre, synonymes."""
 import re, ta2
 T = ta2.load()
-REMPL = [("ARtères", "Artères"), ("métacrapien", "métacarpien"), ("fibullaire", "fibulaire"), ("calcaneofibulaire", "calcanéofibulaire"), ("cinquème", "cinquième"), ("troisème", "troisième"), ("Troisème", "Troisième"), ("plaxus", "plexus"),
+REMPL = [("ristalin", "ristallin"), ("ARtères", "Artères"), ("métacrapien", "métacarpien"), ("fibullaire", "fibulaire"), ("calcaneofibulaire", "calcanéofibulaire"), ("cinquème", "cinquième"), ("troisème", "troisième"), ("Troisème", "Troisième"), ("plaxus", "plexus"),
     ("moëlle", "moelle"), ("Moëlle", "Moelle"), ("occulaire", "oculaire"), ("scaphoîde", "scaphoïde"), ("lateral)", "latéral)"), ("inféfieure", "inférieure"), ("tendineurse", "tendineuse"), ("Musclé", "Muscle"), ("Facia ", "Fascia "),
     ("Retinaculum", "Rétinaculum"), ("porotidien", "parotidien"), ("Tigone", "Trigone"), ("cléïdo", "cléido"), ("cunéïforme", "cunéiforme"), ("trapèzoïde", "trapézoïde"), ("trapezoïd", "trapézoïd"), ("trapeziotrap", "trapéziotrap"),
     ("iliolombale", "iliolombaire"), ("artérosum", "artériel"), ("oritofrontales", "orbitofrontales"), ("Branche mylohyoïdien ", "Branche mylohyoïdienne "), ("Artere ", "Artère "), ("Artère digitales", "Artères digitales"), ("Artères lobaire ", "Artère lobaire "),
