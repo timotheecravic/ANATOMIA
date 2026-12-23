@@ -20,7 +20,7 @@ export function obtenir(): Promise<Contexte> {
   return (attente ??= Promise.all([chargerAtlas(), chargerSavoir()]).then(([atlas, savoir]) => {
     const racine = document.createElement('div'); racine.className = 'scene-hote'; racine.setAttribute('role', 'application'); racine.setAttribute('aria-label', 'Modèle 3D du corps humain. Une liste des structures est disponible dans le panneau Couches.'); const canvas = document.createElement('canvas'); canvas.dataset.scene = '1'; canvas.tabIndex = 0; canvas.setAttribute('aria-label', 'Scène 3D : flèches pour tourner, plus et moins pour zoomer'); const etq = document.createElement('div'); etq.className = 'etq-calque'; racine.append(canvas, etq)
     document.body.append(racine); const m = new Moteur(canvas, atlas, racine), ctl = new Controleur(m, atlas, etq); racine.remove(); m.pause = true; ctx = { m, ctl, atlas, savoir, racine }; appliquerPrefs(ctx); usePrefs.subscribe(() => requestAnimationFrame(() => ctx && appliquerPrefs(ctx)))
-    if (import.meta.env.DEV || new URLSearchParams(location.search).has('test')) (window as any).ANATOMIA = { ...ctx, useScene, usePrefs }
+    if (import.meta.env.DEV || new URLSearchParams(location.search).has('test')) (window as any).ANATOMIA = { ...ctx, useScene, usePrefs, rig: () => import('./skeleton/rig').then((x) => x.obtenirRig(m, ctl)) }
     return ctx
   }).catch((e) => { attente = null; throw e }))
 }

@@ -3,7 +3,8 @@ import * as THREE from 'three'
 import type { Plage } from '@/data/atlas'
 import type { MailleBloc } from '@/services/assets/glb'
 export type Niveau = 0 | 1 | 2
-export interface Rig { bi: Uint16Array; bw: Uint8Array }
+/** Poids de déformation : 4 segments puis 4 poids par sommet. */
+export type Rig = Uint8Array
 interface Jeu { m: MailleBloc; attrs: Record<string, THREE.BufferAttribute>; base: THREE.BufferAttribute }
 export interface Materiaux { opaque: THREE.RawShaderMaterial; pre: THREE.RawShaderMaterial; trans: THREE.RawShaderMaterial; pick: THREE.RawShaderMaterial; masque: THREE.RawShaderMaterial }
 export class Bloc {
@@ -19,9 +20,10 @@ export class Bloc {
     this.jeu = { m, attrs, base: new THREE.BufferAttribute(m.index, 1) }; this.niveau = niveau; this.signature = ''
     for (const x of this.meshes) { const g = new THREE.BufferGeometry(); for (const [k, a] of Object.entries(attrs)) g.setAttribute(k, a); x.geometry = g }
   }
+  donneesRig: Rig | null = null
   poserRig(r: Rig | null) {
-    this.rig = !!r; if (!this.jeu) return
-    const n = this.jeu.m.pos.length / 4, bi = new THREE.BufferAttribute(r?.bi ?? new Uint16Array(n * 4), 4, false), bw = new THREE.BufferAttribute(r?.bw ?? new Uint8Array(n * 4), 4, true)
+    this.rig = !!r; this.donneesRig = r; if (!this.jeu || !r) return
+    const b = new THREE.InterleavedBuffer(r, 8), bi = new THREE.InterleavedBufferAttribute(b, 4, 0, false), bw = new THREE.InterleavedBufferAttribute(b, 4, 4, true)
     for (const x of this.meshes) { x.geometry.setAttribute('aBi', bi); x.geometry.setAttribute('aBw', bw) }
   }
   get sommets() { return this.jeu ? this.jeu.m.pos.length / 4 : 0 }
@@ -49,5 +51,5 @@ export class Bloc {
     faire(0, 1, no, [this.opaque]); faire(1, 2, nt, [this.pre, this.trans]); return true
   }
   get actif() { return this.opaque.visible || this.trans.visible }
-  liberer() { for (const x of this.meshes) x.geometry.dispose(); this.jeu = null; this.dyn = [null, null]; this.niveau = 0; this.signature = ''; this.rig = false }
+  liberer() { for (const x of this.meshes) x.geometry.dispose(); this.jeu = null; this.dyn = [null, null]; this.niveau = 0; this.signature = ''; this.rig = false; this.donneesRig = null }
 }

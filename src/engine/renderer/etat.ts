@@ -19,6 +19,8 @@ export class Etat {
   drapeaux(s: number, choisi: boolean, survol: boolean) { const f = (choisi ? 1 : 0) | (survol ? 2 : 0) | (this.atlas.structures[s].ferme ? 4 : 0) | (this.mat[s] << 3); this.drap[s] = f; this.data[this.o(s) + 7] = f; this.sale() }
   deplacer(s: number, x: number, y: number, z: number) { const o = this.o(s) + 8; this.data[o] = x; this.data[o + 1] = y; this.data[o + 2] = z }
   tourner(s: number, q: [number, number, number, number]) { this.data.set(q, this.o(s) + 12) }
+  /** Gonflement d'un muscle le long de sa surface, en mètres. */
+  gonfler(s: number, v: number) { this.data[this.o(s) + 23] = v }
   decalage(s: number): V3 { const o = this.o(s) + 8; return [this.data[o], this.data[o + 1], this.data[o + 2]] }
   sale() { this.tex && (this.tex.needsUpdate = true) }
   dispose() { this.tex.dispose() }
