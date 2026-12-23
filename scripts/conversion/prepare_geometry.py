@@ -1,0 +1,154 @@
+"""Nettoie, corrige et complète les géométries brutes -> sources/work/geo (tableaux) + pieces.json.
+Relançable : python scripts/conversion/prepare_geometry.py"""
+import sys, collections
+from common import *
+import formes
+R = json.load(open(WORK / "raw/raw.json"))
+pos = np.fromfile(WORK / "raw/pos.f32", np.float32).reshape(-1, 3); idx = np.fromfile(WORK / "raw/idx.u32", np.uint32).reshape(-1, 3); mat = np.fromfile(WORK / "raw/mat.u8", np.uint8)
+SECOND = {"Tendon": "tendon", "Cartilage": "cartilage", "Teeth-roots": "racine", "Dentine": "racine", "Ligament": "ligament", "Skin-in": "derme"}
+# --- pièces : nom, v, t, m (0/1 matière secondaire), métadonnées
+P = []
+def add(name, v, t, m, **k): P.append(dict(name=name, v=np.asarray(v, float), t=np.asarray(t, np.int64), m=np.asarray(m, np.uint8), **k))
+# sous licence non commerciale -> remplacés
+EXCLUS = re.compile(r"^(Cochlea|Vestibule|Stapes|Incus|Malleus|Tympanic membrane|Renal pelvis)(\.[lr])?$")
+for kind, L in (("s", R["structures"]), ("a", R["attachments"])):
+    for s in L:
+        if EXCLUS.match(s["name"]): continue
+        v = pos[s["v0"]:s["v0"] + s["vn"]].astype(float); t = idx[s["t0"]:s["t0"] + s["tn"]].astype(np.int64); k = mat[s["t0"]:s["t0"] + s["tn"]]
+        v, t, ok = weld(v, t); k = k[ok]
+        if len(t) < 2: continue
+        names = s["mats"] or ["?"]
+        area = np.linalg.norm(np.cross(v[t[:, 1]] - v[t[:, 0]], v[t[:, 2]] - v[t[:, 0]]), axis=1)
+        w = collections.Counter()
+        for i in np.unique(k): w[names[i] if i < len(names) else "?"] += float(area[k == i].sum())
+        prim = w.most_common(1)[0][0]
+        second = [x for x in w if x in SECOND and SECOND[x] != SECOND.get(prim)]
+        if prim in SECOND and len(w) > 1 and prim in ("Tendon", "Cartilage", "Teeth-roots", "Skin-in", "Ligament"):
+            others = [x for x in w if x not in SECOND]
+            if others: second = [prim] + [x for x in second if x != prim]; prim = max(others, key=lambda x: w[x])
+        sec = second[0] if second else None
+        m = np.isin(k, [i for i, n in enumerate(names) if n in second]) if second else np.zeros(len(t), bool)
+        add(s["name"], v, t, m, kind=kind, chain=s["chain"], cols=s["cols"], prim=prim, sec=sec, lines=s.get("lines"), src="za", **({k: s[k] for k in ("muscle", "end", "n", "side", "bone")} if kind == "a" else {}))
+by = {p["name"]: p for p in P}
+def rm(n): P.remove(by.pop(n))
+def like(ref, name, v, t, m=None, **k):
+    r = by[ref]; q = dict(kind="s", chain=r["chain"], cols=r["cols"], prim=r["prim"], sec=r["sec"], lines=None, src=r["src"]); q.update(k)
+    add(name, v, t, np.zeros(len(t)) if m is None else m, **q); by[name] = P[-1]
+def coupe(p, n, d):
+    """Sépare un maillage par le plan n·x = d : (côté négatif, côté positif), triangles redécoupés."""
+    v, t, m = p["v"], p["t"], p["m"]; s = v @ np.asarray(n, float) - d; out = []
+    for sg in (-1, 1):
+        f = s * sg; I = f[t] >= 0; V = [v]; T = [t[I.all(1)]]; M = [m[I.all(1)]]; nv = len(v); cache = {}; extra = []; tri = []; tm = []
+        for q in np.nonzero(I.any(1) & ~I.all(1))[0]:
+            poly = []
+            for a, b in ((0, 1), (1, 2), (2, 0)):
+                i, j = int(t[q, a]), int(t[q, b])
+                if f[i] >= 0: poly.append(i)
+                if (f[i] >= 0) != (f[j] >= 0):
+                    e = (min(i, j), max(i, j))
+                    if e not in cache: x = f[e[0]] / (f[e[0]] - f[e[1]]); cache[e] = nv + len(extra); extra.append(v[e[0]] * (1 - x) + v[e[1]] * x)
+                    poly.append(cache[e])
+            for x in range(1, len(poly) - 1): tri.append([poly[0], poly[x], poly[x + 1]]); tm.append(m[q])
+        if extra: V.append(np.array(extra))
+        if tri: T.append(np.array(tri)); M.append(np.array(tm))
+        V, T, M = np.concatenate(V), np.concatenate(T).astype(np.int64), np.concatenate(M)
+        u, inv = np.unique(T, return_inverse=True); out.append((V[u], inv.reshape(-1, 3), M))
+    return out
+def garde(p, mask):
+    t = p["t"][mask]; u, inv = np.unique(t, return_inverse=True); return p["v"][u], inv.reshape(-1, 3), p["m"][mask]
+def poly_cut(pts, frac):
+    a = np.array(pts); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]; i = int(np.searchsorted(s, s[-1] * frac)); return i
+# --- tube digestif : corrections d'étiquetage et découpes conventionnelles
+p = by["Sigmoid colon"]; like("Sigmoid colon", "Rectum", p["v"], p["t"], p["m"], derive="étiquette corrigée"); rm("Sigmoid colon")
+p = by["Descending colon"]; (a, b, c), (d, e, f) = coupe(p, (0, 1, 0), .957)
+like("Descending colon", "Sigmoid colon", a, b, c, derive="découpe"); like("Descending colon", "tmp", d, e, f, derive="découpe"); rm("Descending colon"); by["tmp"]["name"] = "Descending colon"; by["Descending colon"] = by.pop("tmp")
+p = by["Ascending colon"]; (a, b, c), (d, e, f) = coupe(p, (0, 1, 0), .963)
+like("Ascending colon", "Caecum", a, b, c, derive="découpe"); like("Ascending colon", "tmp", d, e, f, derive="découpe"); rm("Ascending colon"); by["tmp"]["name"] = "Ascending colon"; by["Ascending colon"] = by.pop("tmp")
+p = by["Jejunum"]; L = np.array(p["lines"][0]["p"]); i = poly_cut(L, .6)  # la ligne part de l'iléon : 3/5 iléon, 2/5 jéjunum
+from scipy.spatial import cKDTree
+near = cKDTree(L).query(p["v"][p["t"]].mean(1))[1]
+for n, mk, seg in (("Ileum", near < i, L[:i + 1]), ("Jejunum2", near >= i, L[i:])):
+    a, b, c = garde(p, mk); like("Jejunum", n, a, b, c, derive="découpe", lines=[dict(p=seg.tolist(), r=p["lines"][0]["r"][:len(seg)])])
+rm("Jejunum"); by["Jejunum2"]["name"] = "Jejunum"; by["Jejunum"] = by.pop("Jejunum2")
+# --- appareil extenseur du genou : tendon quadricipital et ligament patellaire séparés du droit fémoral
+kj = by["Articular capsule of knee joint.r"]["chain"]
+for s in "rl":
+    p = by[f"Rectus femoris muscle.{s}"]; pat = by[f"Patella.{s}"]["v"]; ymid = (pat[:, 1].min() + pat[:, 1].max()) / 2
+    (la, lb, lm), (ha, hb, hm) = coupe(p, (0, 1, 0), ymid)
+    q = dict(v=ha, t=hb, m=hm); cy = ha[hb].mean(1)[:, 1]; tend = (hm == 1) & (cy < .6)
+    ch = [c.replace(".r", "." + s) if c.endswith(".r") else c for c in kj]
+    like(f"Patella.{s}", f"Patellar ligament.{s}", la, lb, prim="Ligament", sec=None, chain=ch, derive="découpe")
+    a, b, c = garde(q, tend); like(f"Rectus femoris muscle.{s}", f"Quadriceps tendon.{s}", a, b, prim="Tendon", sec=None, derive="découpe")
+    a, b, c = garde(q, ~tend); p.update(v=a, t=b, m=c, derive="découpe")
+# --- BodyParts3D : semi-épineux de la tête, absent de Z-Anatomy
+el = {}
+for l in open(ROOT / "sources/bodyparts3d/isa_element_parts.txt", encoding="utf-8"):
+    f = l.rstrip("\n").split("\t"); el.setdefault(f[1], []).append(f[2])
+def obj(n):
+    V, T, k = [], [], 0
+    for fj in el[n]:
+        v, t = [], []
+        for l in open(ROOT / f"sources/bodyparts3d/isa/{fj}.obj"):
+            if l.startswith("v "): v.append([float(x) for x in l.split()[1:4]])
+            elif l.startswith("f "): t.append([int(x.split("/")[0]) - 1 for x in l.split()[1:4]])
+        V.append(np.array(v) / 1000); T.append(np.array(t) + k); k += len(v)
+    v = np.concatenate(V); return np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1), np.concatenate(T)
+def bornes(dst, src, v):
+    s = (dst.max(0) - dst.min(0)) / (src.max(0) - src.min(0)); return (v - src.min(0)) * s + dst.min(0)
+for s, c in (("r", "right"), ("l", "left")):
+    v, t = obj(f"{c} semispinalis capitis"); v = bornes(by[f"Splenius capitis muscle.{s}"]["v"], obj(f"{c} splenius capitis")[0], v); v, t, _ = weld(v, t)
+    like(f"Semispinalis colli muscle.{s}", f"Semispinalis capitis muscle.{s}", v, t, sec=None, src="bp3d")
+# --- HuBMAP : intérieur du rein, calices et bassinet recalés sur le rein de l'atlas
+hk = {s: read_glb(ROOT / f"sources/hra/VH_M_Kidney_{s.upper()}.glb") for s in "lr"}; hu = read_glb(ROOT / "sources/hra/VH_M_Ureter_L.glb")
+def rigide(A, B):  # A -> B, similitude par axes + ICP
+    s = np.sqrt((np.var(B, 0).sum()) / (np.var(A, 0).sum())); X = (A - A.mean(0)) * s + B.mean(0); M = np.eye(3) * s; T = B.mean(0) - A.mean(0) * s; tree = cKDTree(B)
+    for _ in range(60):
+        j = tree.query(X)[1]; Y = B[j]; ma, mb = X.mean(0), Y.mean(0); U, S, Vt = np.linalg.svd((X - ma).T @ (Y - mb)); D = np.diag([1, 1, np.sign(np.linalg.det(Vt.T @ U.T))]); Ro = Vt.T @ D @ U.T
+        X = (X - ma) @ Ro.T + mb; M = Ro @ M; T = Ro @ (T - ma) + mb
+    a = np.linalg.lstsq(np.c_[A, np.ones(len(A))], np.c_[B[tree.query(X)[1]]], rcond=None)[0]  # affine finale : le contenu reste dans la capsule
+    return lambda v: np.c_[v, np.ones(len(v))] @ a
+uri = by["Kidney.l"]["chain"]; ucol = by["Kidney.l"]["cols"]
+for s in "lr":
+    cap = [k for k in hk[s] if "kidney_capsule" in k][0]; A = hk[s][cap][0]; f = rigide(A[::3], by[f"Kidney.{s}"]["v"]); c0 = by[f"Kidney.{s}"]["v"].mean(0)
+    grp = collections.defaultdict(list)
+    for n, (v, t) in hk[s].items():
+        for key, lab in (("renal_column", "Renal columns"), ("renal_pyramid", "Renal pyramids"), ("renal_papilla", "Renal papillae")):
+            if key in n: grp[lab].append((c0 + (f(v) - c0) * .965, t))
+    for lab, L in grp.items():
+        v, t = formes.merge(*L); v, t, _ = weld(v, t); like(f"Kidney.{s}", f"{lab}.{s}", v, t, prim=lab, sec=None, src="hra")
+    if s == "l":
+        cal = {n: f(v) for n, (v, t) in hu.items() if "ureter" not in n}
+        for lab, key in (("Renal pelvis", "renal_pelvis"), ("Major renal calices", "major_calyx"), ("Minor renal calices", "minor_calyx")):
+            v, t = formes.merge(*[(cal[n], hu[n][1]) for n in cal if key in n]); v, t, _ = weld(v, t); like("Kidney.l", f"{lab}.l", v, t, prim="Ductus", sec=None, src="hra")
+            kl, kr = by["Kidney.l"]["v"], by["Kidney.r"]["v"]; w = bornes(kr, kl * [-1, 1, 1], v * [-1, 1, 1]); like("Kidney.r", f"{lab}.r", w, t[:, ::-1], prim="Ductus", sec=None, src="hra", derive="symétrie")
+# --- oreille : formes originales
+ear = formes.oreille_gauche(); eg = next(p for p in P if p["name"] == "Auditory tube.l")
+for n, (v, t) in ear.items():
+    os_ = n in ("Stapes", "Incus", "Malleus")
+    for s, sg in (("l", 1), ("r", -1)):
+        ch = ["Auditory ossicles.g", "Skeletal system.g"] if os_ else (["Middle ear.g"] if "Tymp" in n else ["Internal ear.g"]) + ["Ear.g", "Sense organs.g", "Nervous system & Sense organs.g"]
+        add(f"{n}.{s}", v * [sg, 1, 1], t if sg > 0 else t[:, ::-1], np.zeros(len(t)), kind="s", chain=ch, cols=[], prim="Bone" if os_ else ("Ligament" if "Tymp" in n else "Oreille interne"), sec=None, lines=None, src="anatomia")
+# --- orientation, normales, mesures, export
+def finish(p):
+    v, t = p["v"], p["t"]
+    e = np.sort(np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]), 1); _, c = np.unique(e, axis=0, return_counts=True)
+    p["open"] = int((c == 1).sum()); a, b, d = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; c0 = v.mean(0)
+    vol = float(np.einsum("ij,ij->i", a - c0, np.cross(b - c0, d - c0)).sum() / 6)
+    if vol < 0 and p["open"] < len(c) * .02: t = p["t"] = t[:, ::-1]; b, d = d, b; vol = -vol
+    n = np.cross(b - a, d - a); ar = np.linalg.norm(n, axis=1); p["area"] = float(ar.sum() / 2); p["vol"] = vol; n /= ar[:, None] + 1e-20
+    N = np.zeros_like(v); W = np.zeros(len(v)); X = np.zeros(len(v))
+    for i in range(3):
+        q, r, s = v[t[:, i]], v[t[:, (i + 1) % 3]], v[t[:, (i + 2) % 3]]; g, h = r - q, s - q
+        w = np.arccos(np.clip((g * h).sum(1) / (np.linalg.norm(g, axis=1) * np.linalg.norm(h, axis=1) + 1e-20), -1, 1))
+        for x in range(3): N[:, x] += np.bincount(t[:, i], w * n[:, x], len(v))
+        W += np.bincount(t[:, i], ar, len(v)); X += np.bincount(t[:, i], ar * p["m"], len(v))
+    N /= np.linalg.norm(N, axis=1)[:, None] + 1e-20; p["n"] = N; p["x"] = X / (W + 1e-20)
+out = WORK / "geo"; out.mkdir(exist_ok=True); V, N, X, T, meta = [], [], [], [], []; nv = nt = 0
+for p in P:
+    finish(p); v = p["v"]
+    meta.append(dict(name=p["name"], kind=p["kind"], chain=p["chain"], cols=p["cols"], prim=p["prim"], sec=p["sec"], src=p["src"], derive=p.get("derive"), v0=nv, vn=len(v), t0=nt, tn=len(p["t"]), open=p["open"], area=p["area"], vol=p["vol"], c=v.mean(0).round(5).tolist(), min=v.min(0).round(5).tolist(), max=v.max(0).round(5).tolist(), lines=p["lines"], **({k: p[k] for k in ("muscle", "end", "n", "side", "bone")} if p["kind"] == "a" and "bone" in p else {})))
+    if p["kind"] == "a": meta[-1]["n"] = ""
+    V.append(v.astype(np.float32)); N.append(p["n"].astype(np.float32)); X.append(p["x"].astype(np.float32)); T.append(p["t"].astype(np.uint32)); nv += len(v); nt += len(p["t"])
+np.concatenate(V).tofile(out / "pos.f32"); np.concatenate(N).tofile(out / "nor.f32"); np.concatenate(X).tofile(out / "mix.f32"); np.concatenate(T).tofile(out / "idx.u32")
+json.dump(dict(pieces=meta, nv=nv, nt=nt), open(out / "pieces.json", "w"))
+print(len(meta), "pièces", nv, "sommets", nt, "triangles ; fermées :", sum(m["open"] == 0 for m in meta))

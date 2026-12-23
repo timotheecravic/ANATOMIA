@@ -1,0 +1,100 @@
+/** Shaders du corps : un seul programme pour toutes les structures, état lu dans une texture. */
+export const COLS = 256
+export const TEXELS = 6
+const ETAT = /* glsl */ `
+uniform highp sampler2D uEtat;
+vec4 lire(int s, int k) { return texelFetch(uEtat, ivec2((s % ${COLS}) * ${TEXELS} + k, s / ${COLS}), 0); }
+vec3 tourner(vec4 q, vec3 v) { return v + 2.0 * cross(q.xyz, cross(q.xyz, v) + q.w * v); }
+`
+export const VS = /* glsl */ `
+precision highp float; precision highp int;
+uniform mat4 projectionMatrix, viewMatrix; uniform vec4 uQ; uniform vec3 cameraPosition;
+in vec3 aPos; in vec3 aNor; in vec2 aEtat;
+#ifdef RIG
+in vec4 aBi; in vec4 aBw; uniform highp sampler2D uOs; uniform float uRig;
+mat4 osM(float i) { int k = int(i + 0.5) * 3; ivec2 c = ivec2(k % 768, k / 768); vec4 a = texelFetch(uOs, c, 0), b = texelFetch(uOs, c + ivec2(1, 0), 0), d = texelFetch(uOs, c + ivec2(2, 0), 0); return transpose(mat4(a, b, d, vec4(0., 0., 0., 1.))); }
+#endif
+${ETAT}
+flat out vec4 vCol; flat out vec4 vCol2; flat out vec4 vF; flat out vec3 vAxe; out vec3 vN; out vec3 vW; out vec3 vL; out vec2 vA;
+#ifdef PICK
+flat out int vSid; uniform int uExclus[12]; uniform int uNbExclus; uniform float uSeuil;
+#endif
+void main() {
+  int s = int(aEtat.x + 0.5);
+  vec4 c = lire(s, 0), c2 = lire(s, 1), off = lire(s, 2), q = lire(s, 3), piv = lire(s, 4), fx = lire(s, 5);
+  vec3 p = uQ.xyz + aPos * uQ.w, n = aNor; vL = p;
+  #ifdef RIG
+  if (uRig > 0.5) { mat4 M = osM(aBi.x) * aBw.x; if (aBw.y > 0.) M += osM(aBi.y) * aBw.y; if (aBw.z > 0.) M += osM(aBi.z) * aBw.z; if (aBw.w > 0.) M += osM(aBi.w) * aBw.w; p = (M * vec4(p, 1.)).xyz; n = mat3(M) * n; }
+  #endif
+  if (fx.w != 0.) p += n * fx.w * 0.0;
+  p = tourner(q, p - piv.xyz) + piv.xyz + off.xyz; n = tourner(q, n);
+  vCol = c; vCol2 = c2; vF = vec4(off.w, piv.w, fx.w, 0.); vAxe = fx.xyz; vN = n; vW = p; float m = floor(aEtat.y / 256.); vA = vec2((aEtat.y - m * 256.) / 255., m / 255.);
+  gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
+  #ifdef PICK
+  vSid = s; for (int i = 0; i < uNbExclus; i++) if (uExclus[i] == s) gl_Position = vec4(2., 2., 2., 1.);
+  if (max(c.a, piv.w) < uSeuil) gl_Position = vec4(2., 2., 2., 1.);
+  #endif
+}`
+const DECOUPE = /* glsl */ `
+uniform vec4 uPlan[2]; uniform int uNbPlan; uniform vec4 uMasqueA, uMasqueB; uniform vec4 uPlanInvisible;
+float dansMasque(vec3 p) { vec3 ab = uMasqueB.xyz - uMasqueA.xyz; float t = clamp(dot(p - uMasqueA.xyz, ab) / max(dot(ab, ab), 1e-9), 0., 1.); float d = length(p - uMasqueA.xyz - ab * t); return 1. - smoothstep(uMasqueA.w * (1. - uMasqueB.w), uMasqueA.w, d); }
+bool coupe(vec3 p) { for (int i = 0; i < uNbPlan; i++) if (dot(uPlan[i].xyz, p) + uPlan[i].w > 0.) return true; return false; }
+`
+export const FS = /* glsl */ `
+precision highp float; precision highp int;
+uniform vec3 cameraPosition; uniform vec3 uLum, uHaut, uSelCol, uCiel, uSol; uniform float uPasse, uTemps, uDetail, uContraste, uRayonX;
+${DECOUPE}
+flat in vec4 vCol; flat in vec4 vCol2; flat in vec4 vF; flat in vec3 vAxe; in vec3 vN; in vec3 vW; in vec3 vL; in vec2 vA;
+out vec4 sortie;
+float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float bruit(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
+void main() {
+  if (coupe(vW)) discard;
+  float op = vCol.a; if (uMasqueA.w > 0.) op = mix(vCol.a, vF.y, dansMasque(vL));
+  if (uPasse < .5 ? op < .5 : op < .004) discard;
+  #ifdef PREPASSE
+  sortie = vec4(0.); return;
+  #endif
+  int f = int(vCol2.a + .5), mat = f / 8; bool choisi = (f & 1) == 1, survol = (f & 2) == 2, ferme = (f & 4) == 4;
+  vec3 V = normalize(cameraPosition - vW), N = normalize(vN), base = mix(vCol.rgb, vCol2.rgb, vA.y); float ao = vA.x; bool tranche = false;
+  if (!gl_FrontFacing) {
+    if (ferme && (uNbPlan > 0 || (uMasqueA.w > 0. && uPasse < .5))) { tranche = true; N = uNbPlan > 0 ? uPlan[0].xyz : V; base = mix(vCol.rgb, vec3(.93, .87, .8), mat == 1 ? .1 : .16) * (mat == 1 ? .92 : 1.); ao = .95; }
+    else N = -N;
+  }
+  float px = length(fwidth(vL)), rug = .55, sp = .22, dl = 0.;
+  if (!tranche && mat == 2 && uDetail > .5) {
+    vec3 a = vAxe, e = normalize(abs(a.y) < .9 ? cross(a, vec3(0, 1, 0)) : cross(a, vec3(1, 0, 0))), g = cross(a, e); vec3 q = vec3(dot(vL, e), dot(vL, g), dot(vL, a));
+    float k1 = 1. - smoothstep(.00025, .0009, px), k2 = 1. - smoothstep(.0009, .0035, px);
+    float s1 = bruit(q * vec3(1500., 1500., 45.)) - .5, s2 = bruit(q * vec3(420., 420., 16.)) - .5; float m = 1. - vA.y * .7;
+    dl = (s1 * .30 * k1 + s2 * .26 * k2) * m; base *= 1. + dl; base = mix(base, base * vec3(1.12, .86, .84), clamp(s2 * k2, 0., 1.) * m);
+    N = normalize(N + (e * s1 + g * s2) * .35 * k1 * m); rug = .5; sp = .26;
+  } else if (!tranche && mat == 1) { if (uDetail > .5) { float k = 1. - smoothstep(.0012, .004, px); float s = bruit(vL * 260.) - .5, s2 = bruit(vL * 1300.) - .5; base *= 1. + (s * .10 + s2 * .10 * (1. - smoothstep(.0003, .001, px))) * k; } rug = .7; sp = .14; }
+  else if (mat == 3) { rug = .42; sp = .3; if (uDetail > .5 && !tranche) { vec3 a = vAxe, e = normalize(abs(a.y) < .9 ? cross(a, vec3(0, 1, 0)) : cross(a, vec3(1, 0, 0))), g = cross(a, e); float s = bruit(vec3(dot(vL, e) * 1300., dot(vL, g) * 1300., dot(vL, a) * 30.)) - .5; base *= 1. + s * .2 * (1. - smoothstep(.0003, .0012, px)); } }
+  else if (mat == 4) { rug = .32; sp = .42; } else if (mat == 5) { rug = .3; sp = .4; } else if (mat == 6) { rug = .62; sp = .16; } else if (mat == 7) { rug = .12; sp = .7; } else if (mat == 8) { rug = .45; sp = .25; } else if (mat == 9) { rug = .4; sp = .3; ao *= ao; }
+  if (tranche) { sp = .05; float r = bruit(vL * 900.) - .5; base *= 1. + r * .08; }
+  float nv = max(dot(N, V), 0.), w = .28, d = clamp((dot(N, uLum) + w) / (1. + w), 0., 1.), hs = dot(N, uHaut) * .5 + .5;
+  float a2 = mix(ao, 1., .12); vec3 hemi = mix(uSol, uCiel, hs) * a2 * a2;
+  vec3 col = base * (hemi + vec3(1.02, .985, .95) * d * mix(a2, 1., .55) * .78);
+  col += base * base * (1. - ao) * vec3(.22, .07, .05) * step(1.5, float(mat));
+  vec3 H = normalize(uLum + V); float nh = max(dot(N, H), 0.), al = rug * rug, dd = nh * nh * (al * al - 1.) + 1.; float D = al * al / (3.1416 * dd * dd), F = .04 + .96 * pow(1. - max(dot(V, H), 0.), 5.);
+  col += min(D * F * sp * 1.6, 1.4) * d * a2;
+  float bord = pow(1. - nv, 3.5); col = mix(col, col * .62, bord * .55 * uContraste); col += vec3(.75, .82, 1.) * pow(1. - nv, 5.) * .10 * a2;
+  if (vF.x > 0.) { vec3 t = vec3(0.); }
+  if (survol) col = mix(col, col * 1.22 + .035, .85);
+  if (choisi) { col = mix(col, uSelCol * (.35 + .75 * (d * .7 + .3)), .30 + .4 * bord); }
+  if (uRayonX > 0.) { float e = pow(1. - nv, 1.6); col = mix(col, vec3(.72, .84, .95) * (e * .9 + .06), uRayonX); op = mix(op, (mat == 1 ? .22 : .05) + e * (mat == 1 ? .75 : .22), uRayonX); }
+  else if (uPasse > .5) op = clamp(op + bord * .35 * op * (1. - op) * 2., 0., 1.);
+  col = col * (1. + col * .10) / (1. + col * .22);
+  col = mix(col * 12.92, 1.055 * pow(max(col, 0.), vec3(1. / 2.4)) - .055, step(.0031308, col));
+  sortie = vec4(col, uPasse < .5 ? 1. : op);
+}`
+export const FS_PICK = /* glsl */ `
+precision highp float; precision highp int;
+${DECOUPE}
+flat in vec4 vCol; flat in vec4 vF; flat in int vSid; in vec3 vW; in vec3 vL; out uvec4 sortie; uniform float uSeuil;
+void main() { if (coupe(vW)) discard; float op = vCol.a; if (uMasqueA.w > 0.) op = mix(vCol.a, vF.y, dansMasque(vL)); if (op < uSeuil) discard; sortie = uvec4(uint(vSid + 1), floatBitsToUint(vW.x), floatBitsToUint(vW.y), floatBitsToUint(vW.z)); }`
+export const FS_MASQUE = /* glsl */ `
+precision highp float; precision highp int;
+${DECOUPE}
+flat in vec4 vCol; flat in vec4 vCol2; flat in vec4 vF; in vec3 vW; in vec3 vL; out vec4 sortie;
+void main() { int f = int(vCol2.a + .5); if ((f & 3) == 0) discard; if (coupe(vW)) discard; float op = vCol.a; if (uMasqueA.w > 0.) op = mix(vCol.a, vF.y, dansMasque(vL)); if (op < .02) discard; sortie = vec4((f & 1) == 1 ? 1. : 0., (f & 2) == 2 ? 1. : 0., 0., 1.); }`

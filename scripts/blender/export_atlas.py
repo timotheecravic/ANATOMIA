@@ -8,7 +8,7 @@ import bpy, json, os, re, sys, collections
 import numpy as np
 out = sys.argv[sys.argv.index("--") + 1]
 os.makedirs(out, exist_ok=True)
-AT = re.compile(r"^(.*)\.([oe])(\d?)([lr])$")
+AT = re.compile(r"^(.*)\.([oe])(\d{0,2})([lr])$")
 main = set()
 for c in bpy.data.collections:
     if re.match(r"^\d: ", c.name):
