@@ -20,7 +20,7 @@ function useReseau() {
   const { enLigne, maj } = useHorsLigne(), avant = useRef(enLigne)
   useEffect(() => { if (avant.current === enLigne) return; avant.current = enLigne; dire(enLigne ? 'Connexion rétablie.' : 'Hors connexion. Les contenus déjà chargés restent disponibles.') }, [enLigne])
   const echec = useStockage((s) => s.echec); useEffect(() => { if (echec) dire('Ce navigateur refuse d’enregistrer : favoris, notes et réglages seront perdus à la fermeture.') }, [echec])
-  useEffect(() => { if (maj) dire('Une nouvelle version est prête.', { nom: 'Mettre à jour', faire: appliquerMaj }) }, [maj])
+  useEffect(() => { if (maj) dire('Une nouvelle version est prête.', { nom: 'Mettre à jour', faire: () => void appliquerMaj() }, true) }, [maj])
 }
 export function Page({ children, large }: { children: ReactNode; large?: boolean }) { return <main id="contenu" className={cx('mx-auto w-full px-4 pt-6 pb-28 md:px-8 md:pt-10 md:pb-16', large ? 'max-w-7xl' : 'max-w-5xl')}>{children}</main> }
 function Entete() {

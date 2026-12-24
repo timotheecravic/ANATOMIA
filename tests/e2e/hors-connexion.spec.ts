@@ -36,3 +36,10 @@ test('une nouvelle version est proposée, puis appliquée', async ({ page }) => 
     await Promise.all([page.waitForEvent('load'), page.locator('[data-test=maj]').click()]); await expect(page.getByRole('heading', { name: 'Paramètres' })).toBeVisible(); expect(await page.evaluate(() => caches.keys())).toContain('anatomia-app-essai'); expect((await page.evaluate(() => caches.keys())).filter((x: string) => x.startsWith('anatomia-app-')).length).toBe(1)
   } finally { fs.writeFileSync(f, origine); await s.fermer() }
 })
+test('une version prête s’applique toute seule à la visite suivante', async ({ page }) => {
+  test.setTimeout(60_000); const s = await serveur(), f = 'dist/sw.js', origine = fs.readFileSync(f, 'utf8'); try {
+    await page.goto(`${s.url}/parametres`); await pris(page); await page.waitForTimeout(500); fs.writeFileSync(f, origine.replace(/VERSION = '[^']+'/, "VERSION = 'essai2'")); await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration())!.update() })
+    const m = page.getByText('Une nouvelle version est prête.').first(); await expect(m).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(7500); await expect(m).toBeVisible()
+    await page.goto(`${s.url}/aide`); await expect.poll(() => page.evaluate(async () => (await caches.keys()).filter((x) => x.startsWith('anatomia-app-'))).catch(() => []), { timeout: 15_000 }).toEqual(['anatomia-app-essai2']); await expect(page.getByRole('heading', { name: 'Aide' }).first()).toBeVisible(); await page.waitForTimeout(800); await expect(page.getByText('Une nouvelle version est prête.')).toHaveCount(0)
+  } finally { fs.writeFileSync(f, origine); await s.fermer() }
+})

@@ -8,7 +8,7 @@ Derniers lancements : 24 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 |---|---|---|
 | Types et compilation | `npm run build` | Aucune erreur |
 | Tests unitaires et d'intégration | `npx vitest run` | 215 réussis sur 215 |
-| Chrome (ordinateur) | `npx playwright test --project=chrome` | 78 réussis sur 78 |
+| Chrome (ordinateur) | `npx playwright test --project=chrome` | 79 réussis sur 79 |
 | WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 29 réussis sur 29 |
 | Android simulé (Pixel 7) | `npx playwright test --project=mobile` | 6 réussis sur 6 |
 | iPhone 15 simulé | `npx playwright test --project=iphone` | 3 réussis, 3 ignorés (gestes à plusieurs doigts simulables dans Chrome seulement) |
@@ -17,7 +17,7 @@ Derniers lancements : 24 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 | Dimensions | `.venv/bin/python scripts/validation/mesures.py` | 14 sur 15 dans les valeurs publiées |
 | Firefox | `npx playwright test --project=firefox` | **Non testé** : la version fournie par Playwright ne démarre pas sur macOS 27.2 |
 
-Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de sécurité de l'hébergeur (`node scripts/servir.mjs`), sauf les quatre tests hors connexion, qui lancent leur propre serveur pour pouvoir le couper.
+Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de sécurité de l'hébergeur (`node scripts/servir.mjs`), sauf les cinq tests hors connexion, qui lancent leur propre serveur pour pouvoir le couper.
 
 ## Ce que couvrent les tests
 
@@ -38,6 +38,7 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 | Reliefs osseux placés à côté de l'os, parfois de plusieurs centimètres | Points relus depuis les accroches du fichier d'origine |
 | Bouton « Montrer en 3D » sans état annoncé aux lecteurs d'écran | État transmis |
 | Écran vide si le navigateur interdit le stockage | L'application continue et prévient |
+| Après une nouvelle mise en ligne, le bouton « Mettre à jour » pouvait rester sans effet et le message disparaissait vite | La nouvelle version s'applique seule à la visite suivante, avec une solution de secours |
 | Bouton de vitesse qui dépassait de 3 pixels sur un écran de 360 pixels | Bouton resserré |
 | Longueur des muscles faussée quand le corps se déplace | Poids ramenés à une somme exacte |
 | Limite de l'épaule contournable en tirant longtemps | Le bras est ramené au bord de la zone permise |

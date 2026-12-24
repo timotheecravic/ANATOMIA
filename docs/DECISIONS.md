@@ -17,7 +17,7 @@
 | Animations | Calculées dans l'application à partir d'angles articulaires | Réglables à la main, combinables, et bien plus légères que des animations enregistrées |
 | Muscles en mouvement | Poids par contact avec les os, volume conservé dans le shader | Le muscle s'épaissit quand il se raccourcit, sans fichier par mouvement |
 | Structures trop petites | Schémas 3D agrandis, annoncés comme tels | Capillaire, alvéole, néphron et cellules de la peau n'existent pas dans les modèles libres |
-| Hors connexion | Service worker maison, empreinte par fichier | Une mise à jour ne retélécharge que ce qui a changé |
+| Hors connexion | Service worker maison, empreinte par fichier | Une mise à jour ne retélécharge que ce qui a changé, et s'applique seule à la visite suivante |
 | En-têtes de sécurité | Tout vient du site, aucun service extérieur autorisé | Garantit qu'aucune donnée ne part ailleurs |
 | Structures absentes des modèles libres | Construites par le calcul à partir de leurs voisines | Un derme, un cartilage ou une cavité suit alors exactement le corps affiché, sans raccord avec un autre modèle |
 | Peau en régions | Éclairage calculé sur l'enveloppe entière, bords communs verrouillés pendant la simplification | Aucune couture entre régions, et chacune reste sélectionnable |
