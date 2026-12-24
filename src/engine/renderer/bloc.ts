@@ -26,6 +26,9 @@ export class Bloc {
     const b = new THREE.InterleavedBuffer(r, 8), bi = new THREE.InterleavedBufferAttribute(b, 4, 0, false), bw = new THREE.InterleavedBufferAttribute(b, 4, 4, true)
     for (const x of this.meshes) { x.geometry.setAttribute('aBi', bi); x.geometry.setAttribute('aBw', bw) }
   }
+  /** Position de chaque sommet le long d'un organe creux (ondes de contraction). */
+  arc = false
+  poserArc(a: Float32Array | null) { this.arc = true; if (!this.jeu || !a) return; const b = new THREE.BufferAttribute(a, 1); for (const x of this.meshes) x.geometry.setAttribute('aArc', b) }
   get sommets() { return this.jeu ? this.jeu.m.pos.length / 4 : 0 }
   get maille() { return this.jeu?.m ?? null }
   /** classe[sid] : 0 masquée, 1 opaque, 2 transparente */
@@ -51,5 +54,5 @@ export class Bloc {
     faire(0, 1, no, [this.opaque]); faire(1, 2, nt, [this.pre, this.trans]); return true
   }
   get actif() { return this.opaque.visible || this.trans.visible }
-  liberer() { for (const x of this.meshes) x.geometry.dispose(); this.jeu = null; this.dyn = [null, null]; this.niveau = 0; this.signature = ''; this.rig = false; this.donneesRig = null }
+  liberer() { for (const x of this.meshes) x.geometry.dispose(); this.jeu = null; this.dyn = [null, null]; this.niveau = 0; this.signature = ''; this.rig = false; this.arc = false; this.donneesRig = null }
 }

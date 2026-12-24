@@ -87,3 +87,48 @@ def oreille_gauche():
     O["Posterior semicircular canal"] = canal([.0398, 1.5836, -.0098], (-.62, .1, .75), (.1, 1, -.1), 3.1 * mm, 60 * d2r, 330 * d2r, 1)
     O["Lateral semicircular canal"] = canal([.0420, 1.5828, -.0074], (.5, .1, .86), (.86, -.18, -.5), 2.5 * mm, -45 * d2r, 205 * d2r, 0)
     return O
+
+def bord_libre(v, t):
+    """Contours ouverts d'un maillage soudé : listes ordonnées de points."""
+    e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); q, i, c = np.unique(np.sort(e, 1), axis=0, return_index=True, return_counts=True); b = e[i[c == 1]]; suiv = {}
+    for a, d in b: suiv.setdefault(int(a), []).append(int(d)); suiv.setdefault(int(d), []).append(int(a))
+    vus, out = set(), []
+    for a in list(suiv):
+        if a in vus: continue
+        l = [a]; vus.add(a)
+        while True:
+            n = [x for x in suiv[l[-1]] if x not in vus]
+            if not n: break
+            l.append(n[0]); vus.add(n[0])
+        if len(l) > 20: out.append(v[l])
+    return out
+def cuspide(anneau, voisins, cibles, longueur):
+    """Feuillet de valve atrioventriculaire absent du modèle : il occupe la part de l'anneau laissée libre par les feuillets existants,
+    descend dans le ventricule et s'attache par des cordages aux sommets des muscles papillaires."""
+    from scipy.spatial import cKDTree
+    c = anneau.mean(0); _, V = np.linalg.eigh(np.cov((anneau - c).T)); n = V[:, 0]; n = n * np.sign((cibles.mean(0) - c) @ n); r = np.linalg.norm(anneau - c, axis=1).mean(); u = V[:, 2]; w = np.cross(n, u); th = np.arctan2((anneau - c) @ w, (anneau - c) @ u); libre = cKDTree(voisins).query(anneau)[0] > .0042
+    o = np.argsort(th); th, libre, A = th[o], libre[o], anneau[o]; g = np.linspace(-np.pi, np.pi, 181)[:-1]; L = np.array([libre[np.argmin(np.abs((th - x + np.pi) % (2 * np.pi) - np.pi))] for x in g]); L2 = np.r_[L, L]; best, k = (0, 0), 0
+    while k < 180:
+        if L2[k]:
+            j = k
+            while j < k + 180 and L2[j]: j += 1
+            best = max(best, (j - k, k)); k = j
+        k += 1
+    N, k0 = best; a0, a1 = -np.pi + 2 * np.pi * (k0 - 2) / 180, -np.pi + 2 * np.pi * (k0 + N + 1) / 180; print("cuspide reconstruite : arc", round(np.degrees(a1 - a0)), "° rayon", round(r * 1000, 1), "mm"); nu, ns = 46, 15; P = np.zeros((nu, ns, 3))
+    for i, f in enumerate(np.linspace(0, 1, nu)):
+        a = a0 + (a1 - a0) * f; d = (th - a + np.pi) % (2 * np.pi) - np.pi; m = np.argsort(np.abs(d))[:3]; b = A[m].mean(0); dedans = c - b; dedans -= n * (dedans @ n); dedans /= np.linalg.norm(dedans); h = longueur * (.32 + .68 * np.sin(np.pi * f) ** .7) * (1 + .05 * np.sin(f * np.pi * 7))
+        for j, s in enumerate(np.linspace(0, 1, ns)): P[i, j] = b + n * h * (s * .86 + .06 * np.sin(np.pi * s)) + dedans * h * (.10 + .52 * s - .24 * s * s)
+    N3 = np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1)); N3 /= np.linalg.norm(N3, axis=2, keepdims=True) + 1e-12; e = .0005 * (1 - .35 * np.linspace(0, 1, ns))[None, :, None]; S = np.concatenate([(P + N3 * e).reshape(-1, 3), (P - N3 * e).reshape(-1, 3)]); T = []; q = nu * ns; id_ = lambda i, j: i * ns + j
+    for i in range(nu - 1):
+        for j in range(ns - 1): a, b, d, f = id_(i, j), id_(i + 1, j), id_(i + 1, j + 1), id_(i, j + 1); T += [[a, b, d], [a, d, f], [a + q, d + q, b + q], [a + q, f + q, d + q]]
+    B = [id_(i, 0) for i in range(nu)] + [id_(nu - 1, j) for j in range(1, ns)] + [id_(i, ns - 1) for i in range(nu - 2, -1, -1)] + [id_(0, j) for j in range(ns - 2, 0, -1)]
+    for a, b in zip(B, B[1:] + B[:1]): T += [[b, a, a + q], [b, a + q, b + q]]
+    corps = [(S, np.array(T))]
+    for i in range(3, nu - 2, 4):
+        p = P[i, -2]; z = cibles[int(np.argmin(np.linalg.norm(cibles - p, axis=1) + (0 if len(cibles) < 2 else 0)))]; m = (p + z) / 2 + n * .001; corps.append(tube(spline(np.array([p, m, z + (p - z) * .04]), 12), .00034, 7))
+    return merge(*corps)
+
+def composantes(v, t):
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    return connected_components(coo_matrix((np.ones(len(t) * 2), (np.r_[t[:, 0], t[:, 1]], np.r_[t[:, 1], t[:, 2]])), shape=(len(v), len(v))), directed=False)[1]

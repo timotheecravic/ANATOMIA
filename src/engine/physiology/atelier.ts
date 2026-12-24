@@ -1,0 +1,71 @@
+/** Atelier d'un processus : couches, trajets, corps vivant, schémas et repères, tous libérés à la fermeture. */
+import * as THREE from 'three'
+import type { V3 } from '@/data/atlas'
+import type { PoseCamera } from '../camera/camera'
+import { Flux } from '../fluids/flux'
+import { chargerTrajets, type Trajets } from '../fluids/trajets'
+import type { Lecture, Partie } from '../lecture'
+import type { Contexte } from '../partage'
+import type { Rig } from '../skeleton/rig'
+import { couches, scene0, type Scene } from '@/state/scene'
+import { sidsRegion } from '../layers/visibilite'
+import { Vie } from './vie'
+export type Cadre = Partial<PoseCamera>
+export interface Repere { t: string; p?: V3; sid?: number; /** étiquette secondaire, plus discrète */ doux?: boolean; /** point déjà placé à l'écran : aucune déformation du corps à lui appliquer */ fixe?: boolean }
+export type Valeurs = Record<string, number | string | boolean>
+export type Option = { id: string; nom: string; aide?: string; type: 'oui'; v: boolean } | { id: string; nom: string; type: 'choix'; v: string; options: { id: string; nom: string }[]; liste?: boolean } | { id: string; nom: string; type: 'curseur'; v: number; min: number; max: number; pas: number; unite?: string }
+export interface Etape extends Partie { texte: string; cam?: Cadre }
+export type Precision = 'modele' | 'reconstruit' | 'schema'
+export interface Legende { col: string; nom: string }
+/** Ce que fait un processus une fois construit. */
+export interface Film { image(u: number, dt: number): void; options?(v: Valeurs): void | Promise<void>; reperes?(u: number): Repere[]; mesures?(u: number): [string, string][]; suivre?(u: number): Cadre | null; choisir?(sid: number): void; fermer?(): void }
+export interface Processus { id: string; nom: string; cat: string; syn?: string[]; resume: string; approfondi: string; duree: number; etapes: Etape[]; precision: Precision; limites: string; sources: string[]; vue: Cadre; options?: Option[]; legende?: Legende[]; /** l'étape choisie déplace la caméra */ visite?: boolean; /** vitesse de départ */ vitesse?: number; mouvement?: string; structures?: string[]; creer(a: Atelier): Film | Promise<Film> }
+export interface Montre { sys?: Record<string, number>; ids?: [string[], number][]; col?: [string[], string][]; etiquettes?: Scene['etiquettes'] }
+export class Atelier {
+  vie: Vie; flux!: Flux; trajets!: Trajets; schema = new THREE.Group(); m; ctl; atlas; private rig: Rig | null = null; private plan: [V3, number] | null = null; private jeter = new Set<{ dispose(): void }>(); sombre = false; selection: number[] = []; O = new Map<number, number>(); C = new Map<number, string>(); private scene: Scene = scene0()
+  constructor(public c: Contexte) { this.m = c.m; this.ctl = c.ctl; this.atlas = c.atlas; this.vie = new Vie(c.m); this.ctl.vie = this.vie; this.m.aides.add(this.schema); this.sombre = document.documentElement.dataset.theme === 'sombre' }
+  async preparer() { this.trajets = await chargerTrajets(); this.flux = new Flux(this.m, this.trajets) }
+  /** Identifiants de structures : concept seul (les deux côtés) ou avec -r / -l. */
+  sids(...ids: string[]): number[] { const o: number[] = []; for (const i of ids) { const s = this.atlas.sidParId.get(i); if (s !== undefined) o.push(s); else { const c = this.atlas.parId.get(i); if (c) o.push(...this.atlas.structures.filter((x) => x.c === c.i && this.atlas.systemes[x.sys].id !== 'attaches').map((x) => x.sid)); else if (import.meta.env.DEV) console.warn('structure inconnue', i) } } return o }
+  systeme(...ids: string[]) { const s = new Set(ids.map((x) => this.atlas.sys(x))); return this.atlas.structures.filter((x) => s.has(x.sys)).map((x) => x.sid) }
+  centre(...ids: string[]): V3 { const l = this.sids(...ids), c: V3 = [0, 0, 0]; for (const s of l) for (let i = 0; i < 3; i++) c[i] += this.atlas.structures[s].ctr[i] / l.length; return c }
+  /** Affiche des systèmes et des structures avec leur opacité. */
+  montrer(x: Montre) {
+    const sys = x.sys ?? {}; this.O = new Map(); this.C = new Map(); for (const [ids, o] of x.ids ?? []) for (const s of this.sids(...ids)) this.O.set(s, o); for (const [ids, c] of x.col ?? []) for (const s of this.sids(...ids)) this.C.set(s, c)
+    this.scene = { ...scene0(), couches: couches(Object.keys(sys).filter((k) => sys[k] > 0), sys), etiquettes: x.etiquettes ?? 'aucune', selection: this.selection }; return this.appliquer()
+  }
+  /** Limite l'affichage à une région : tout le reste devient très discret. */
+  isoler(region: string | null, systemes: string[]) { this.scene = { ...this.scene, region: null }; if (region) { const s = new Set(sidsRegion(this.atlas, region)); for (const k of this.systeme(...systemes)) if (!s.has(k) && !this.O.has(k)) this.O.set(k, 0) } return this.appliquer() }
+  appliquer() { this.ctl.extraO = this.O; this.ctl.extraC = this.C; this.ctl.scene = null; this.scene = { ...this.scene, selection: this.selection }; const p = this.ctl.appliquer(this.scene); this.couper(this.plan); return p }
+  choisir(sids: number[]) { this.selection = sids; this.scene = { ...this.scene, selection: sids }; this.ctl.appliquer(this.scene); this.couper(this.plan) }
+  /** Coupe libre : tout ce qui est du côté de la normale est retiré. */
+  couper(p: [V3, number] | null) { this.plan = p; const u = this.m.u; this.ctl.plansActifs = p ? [p] : []; u.uNbPlan.value = p ? 1 : 0; if (p) (u.uPlan.value[0] as THREE.Vector4).set(...p[0], p[1]); this.m.demander() }
+  /** Active le squelette articulé (respiration, réflexes, commande motrice). */
+  async articuler(): Promise<Rig> { if (!this.rig) { const { obtenirRig } = await import('../skeleton/rig'); this.rig = await obtenirRig(this.m, this.ctl); await this.rig.activer(); const { chargerPoids } = await import('../fluids/trajets'); await chargerPoids(this.trajets).catch(() => {}); this.flux.suivreRig(true) } return this.rig }
+  /** Position affichée d'un point du corps au repos, déformations comprises. */
+  point(p: V3, sid = -1, bits = 3): V3 { return sid >= 0 ? this.ctl.versCourant(sid, p) : this.vie.point(bits, p) }
+  garder<T extends { dispose(): void }>(x: T): T { this.jeter.add(x); return x }
+  /** Objet de schéma, retiré et libéré avec le processus. */
+  ajouter<T extends THREE.Object3D>(o: T): T { this.schema.add(o); return o }
+  fermer(repos: boolean) {
+    this.flux?.fermer(); this.vie.fermer(); if (this.ctl.vie === this.vie) this.ctl.vie = null; this.couper(null); this.m.aides.remove(this.schema); this.schema.traverse((o) => { const x = o as THREE.Mesh; x.geometry?.dispose(); const mt = x.material as THREE.Material | THREE.Material[] | undefined; if (Array.isArray(mt)) mt.forEach((y) => y.dispose()); else mt?.dispose() }); for (const x of this.jeter) x.dispose(); this.m.arcs = null
+    for (const s of this.atlas.structures) { this.m.etat.tourner(s.sid, [0, 0, 0, 1]); this.m.etat.deplacer(s.sid, 0, 0, 0) } this.m.etat.sale(); if (this.rig && repos) this.rig.desactiver()
+  }
+}
+/** Horloge d'un processus. */
+export class Projecteur implements Lecture {
+  u = 0; vitesse = 1; sens: 1 | -1 = 1; boucle = true; lecture = false; private ecoute = new Set<() => void>()
+  constructor(public a: Atelier, public p: Processus, public film: Film) { this.vitesse = p.vitesse ?? 1; a.m.surImage.add(this.avancer) }
+  on(f: () => void) { this.ecoute.add(f); return () => { this.ecoute.delete(f) } }
+  dire() { this.ecoute.forEach((f) => f()) }
+  montrer(dt = 0) { this.film.image(this.u, dt); this.a.m.demander(); this.a.ctl.etiquettes?.placer(); this.dire() }
+  aller(u: number) { const v = Math.min(1, Math.max(0, u)), d = v - this.u; this.u = v; this.film.image(this.u, d * this.p.duree); this.a.m.demander(); this.dire() }
+  image_(pas: 1 | -1) { this.lecture = false; const n = Math.max(12, Math.round(this.p.duree * 30)); let u = Math.round(this.u * n + pas) / n; if (u > 1) u = this.boucle ? 0 : 1; if (u < 0) u = this.boucle ? 1 : 0; const d = pas / 30; this.u = u; this.montrer(d) }
+  jouer() { if (!this.boucle && ((this.sens > 0 && this.u >= 1) || (this.sens < 0 && this.u <= 0))) this.u = this.sens > 0 ? 0 : 1; this.lecture = true; this.a.m.demander(); this.dire() }
+  pause() { this.lecture = false; this.dire() }
+  arreter() { this.lecture = false; this.u = 0; this.montrer() }
+  basculer() { if (this.lecture) this.pause(); else this.jouer() }
+  get phase() { const e = this.p.etapes; for (let i = e.length - 1; i >= 0; i--) if (this.u >= e[i].de - 1e-6) return i; return 0 }
+  private avancer = (dt: number) => { if (!this.lecture) return false; const d = dt * this.vitesse * this.sens; let u = this.u + d / this.p.duree; if (u > 1 || u < 0) { if (this.boucle) u = ((u % 1) + 1) % 1; else { u = u > 1 ? 1 : 0; this.lecture = false } } this.u = u; this.montrer(d); return true }
+  fermer() { this.lecture = false; this.a.m.surImage.delete(this.avancer); this.ecoute.clear(); this.film.fermer?.() }
+}

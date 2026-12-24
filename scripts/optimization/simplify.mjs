@@ -11,7 +11,7 @@ if (isMainThread) {
   const order = pieces.map((p, i) => [p.tn, i]).sort((a, b) => b[0] - a[0]).map((x) => x[1]), n = 6
   const out = new Array(pieces.length)
   await Promise.all(Array.from({ length: n }, (_, k) => new Promise((ok, no) => {
-    const jobs = order.filter((_, i) => i % n === k).map((i) => { const p = pieces[i]; const L = p.lines; let r = 0; if (L) { const a = L.flatMap((l) => l.r).sort((x, y) => x - y); r = a[a.length >> 1] || 0 } return { i, v0: p.v0, vn: p.vn, t0: p.t0, tn: p.tn, r, d: Math.hypot(...p.max.map((x, j) => x - p.min[j])), kind: p.kind, sec: !!p.sec, prim: p.prim } })
+    const jobs = order.filter((_, i) => i % n === k).map((i) => { const p = pieces[i]; const L = p.lines; let r = 0; if (L) { const a = L.flatMap((l) => l.r).sort((x, y) => x - y); r = a[a.length >> 1] || 0 } return { i, fin: p.chain.includes('Heart.g'), v0: p.v0, vn: p.vn, t0: p.t0, tn: p.tn, r, d: Math.hypot(...p.max.map((x, j) => x - p.min[j])), kind: p.kind, sec: !!p.sec, prim: p.prim } })
     new Worker(new URL(import.meta.url), { workerData: { jobs, data } }).on('message', (m) => { out[m.i] = m }).on('error', no).on('exit', ok)
   })))
   fs.mkdirSync(O, { recursive: true })
@@ -33,7 +33,7 @@ if (isMainThread) {
     const at = new Float32Array(j.vn * 4); for (let i = 0; i < j.vn; i++) { at[i * 4] = nor[i * 3]; at[i * 4 + 1] = nor[i * 3 + 1]; at[i * 4 + 2] = nor[i * 3 + 2]; at[i * 4 + 3] = mix[i] }
     const lim = (e, k) => { let x = Math.min(e, j.d * k); if (j.r) x = Math.min(x, j.r * (k > .008 ? .55 : .28)); return Math.max(x, 1e-6) }
     const run = (I, e, w) => S.simplifyWithAttributes(I, pos, 3, at, 4, [w, w, w, j.sec ? w * 1.5 : 0], null, 0, e, ['ErrorAbsolute', ...(j.kind === 'a' ? ['LockBorder'] : [])])[0]
-    const ed = lim(.00022, .003), el = lim(.0011, .014)
+    const ed = lim(.00022, .003), el = j.fin ? lim(.00035, .006) : lim(.0011, .014) // cœur : parois fines, le niveau léger reste précis
     let d = run(idx, ed, ed * .9), l = run(d, el, el * .55)
     if (!d.length) d = idx; if (!l.length) l = d
     const map = new Int32Array(j.vn).fill(-1), use = []; const re = (I) => I.map((v) => (map[v] < 0 ? ((map[v] = use.length), use.push(v), map[v]) : map[v]))

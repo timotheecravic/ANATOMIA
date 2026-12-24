@@ -1,6 +1,7 @@
 /** Shaders du corps : un seul programme pour toutes les structures, état lu dans une texture. */
+import { GLSL_VIE, GLSL_VIVRE } from '../physiology/vie'
 export const COLS = 256
-export const TEXELS = 6
+export const TEXELS = 7
 const ETAT = /* glsl */ `
 uniform highp sampler2D uEtat;
 vec4 lire(int s, int k) { return texelFetch(uEtat, ivec2((s % ${COLS}) * ${TEXELS} + k, s / ${COLS}), 0); }
@@ -10,10 +11,10 @@ export const VS = /* glsl */ `
 precision highp float; precision highp int;
 uniform mat4 projectionMatrix, viewMatrix; uniform vec4 uQ; uniform vec3 cameraPosition;
 in vec3 aPos; in vec3 aNor; in vec2 aEtat;
-in vec4 aBi; in vec4 aBw; uniform highp sampler2D uOs; uniform float uRig;
+in vec4 aBi; in vec4 aBw; in float aArc; uniform highp sampler2D uOs; uniform float uRig;
 /* Quaternions duaux : les membres se plient sans s'écraser. */
 void ajouter(inout vec4 r, inout vec4 d, vec4 ref, float i, float w) { int k = int(i + .5) * 2; vec4 a = texelFetch(uOs, ivec2(k, 0), 0), b = texelFetch(uOs, ivec2(k + 1, 0), 0); float s = dot(a, ref) < 0. ? -w : w; r += a * s; d += b * s; }
-${ETAT}
+${ETAT}${GLSL_VIE}${GLSL_VIVRE}
 vec3 segm(float i, vec3 p) { int k = int(i + .5) * 2; vec4 a = texelFetch(uOs, ivec2(k, 0), 0), b = texelFetch(uOs, ivec2(k + 1, 0), 0); return tourner(a, p) + 2. * (a.w * b.xyz - b.w * a.xyz + cross(a.xyz, b.xyz)); }
 flat out vec4 vCol; flat out vec4 vCol2; flat out vec4 vF; flat out vec3 vAxe; out vec3 vN; out vec3 vW; out vec3 vL; out vec2 vA;
 #ifdef PICK
@@ -22,7 +23,7 @@ flat out int vSid; uniform int uExclus[12]; uniform int uNbExclus; uniform float
 void main() {
   int s = int(aEtat.x + 0.5);
   vec4 c = lire(s, 0), c2 = lire(s, 1), off = lire(s, 2), q = lire(s, 3), piv = lire(s, 4), fx = lire(s, 5);
-  vec3 p = uQ.xyz + aPos * uQ.w, n = aNor; vL = p;
+  vec3 p = uQ.xyz + aPos * uQ.w, n = aNor; vL = p; if (uVie > .5) vivre(p, n, lire(s, 6), piv.xyz, aArc);
   if (uRig > .5) {
     vec4 w = vec4(aBw.xyz, max(0., 1. - aBw.x - aBw.y - aBw.z)); if (w.w < .002) w.w = 0.; vec4 ref = texelFetch(uOs, ivec2(int(aBi.x + .5) * 2, 0), 0), r = vec4(0.), d = vec4(0.); ajouter(r, d, ref, aBi.x, w.x); if (w.y > 0.) ajouter(r, d, ref, aBi.y, w.y); if (w.z > 0.) ajouter(r, d, ref, aBi.z, w.z); if (w.w > 0.) ajouter(r, d, ref, aBi.w, w.w); float l = length(r); r /= l; d /= l;
     if (aBw.w > .998 || w.y == 0. && fx.w == 0.) p = tourner(r, p) + 2. * (r.w * d.xyz - d.w * r.xyz + cross(r.xyz, d.xyz));

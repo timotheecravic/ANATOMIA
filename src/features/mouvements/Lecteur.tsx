@@ -1,6 +1,6 @@
 /** Lecteur de mouvement : scène animée, commandes de lecture, travail des muscles, explications et sources. */
-import { ArrowLeft, Camera, ChevronDown, ChevronLeft, ChevronRight, Equal, Eye, EyeOff, FoldHorizontal, Info, Maximize, Minimize, PanelRight, Pause, Play, Repeat, Rewind, RotateCcw, SkipBack, SkipForward, SlidersHorizontal, Square, UnfoldHorizontal, type LucideIcon } from 'lucide-react'
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { ArrowLeft, Camera, ChevronDown, Equal, Eye, EyeOff, FoldHorizontal, Info, Maximize, Minimize, PanelRight, RotateCcw, SlidersHorizontal, UnfoldHorizontal, type LucideIcon } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Attente, Bouton, BoutonIcone, Curseur, cx, dire, espaceLibre, Interrupteur, Panneau, Section, Segments, useMobile } from '@/components/ui'
 import { CATEGORIES, coteDe, mouvement, MUSCLES, ROLES, sidsMuscle } from '@/data/mouvements'
@@ -9,6 +9,7 @@ import type { Mouvement, Role, RoleMuscle } from '@/data/mouvements/types'
 import { CONTRACTION, creerJoueur, N, type Contraction, type Joueur } from '@/engine/biomechanics/joueur'
 import { Traction } from '@/engine/biomechanics/traction'
 import { VUES } from '@/engine/camera/camera'
+import { Transport, useLecture } from '@/components/Transport'
 import { useScene3D, type Contexte } from '@/engine/partage'
 import { brancher } from '@/engine/selection/interactions'
 import { capturer, telecharger } from '@/features/explorer/actions'
@@ -16,12 +17,10 @@ import { Repere3D } from '@/features/explorer/Repere3D'
 import { mouvementReduit, usePrefs } from '@/state/prefs'
 import { AFF0, couleursRoles, ORDRE, peindre, type Affichage, type VueMvt } from './scene'
 const ICONE: Record<Contraction, LucideIcon> = { raccourcit: FoldHorizontal, allonge: UnfoldHorizontal, stable: Equal }
-const VITESSES = [0.1, 0.25, 0.5, 1, 2]
 const nb = (x: number, d = 0) => x.toFixed(d).replace('.', ',')
 /** Articulation où s'affiche chaque angle mesuré. */
 const LIEU: [RegExp, (s: string) => string][] = [[/^genou/, (s) => `tibia-${s}`], [/^coude/, (s) => `ulna-${s}`], [/^hanche/, (s) => `femur-${s}`], [/^cheville/, (s) => `talus-${s}`], [/^sousTalaire/, (s) => `pied-${s}`], [/^orteils/, (s) => `ort11-${s}`], [/^epaule/, (s) => `humerus-${s}`], [/^(poignet|prono)/, (s) => `carpe-${s}`], [/^(doigts|pouce)/, (s) => `mc3-${s}`], [/^scapula/, (s) => `scapula-${s}`], [/^machoire/, () => 'mandibule'], [/^(cou|tete)/, () => 'c4'], [/^dos/, () => 't8'], [/^(lombaire|racine)/, () => 'l3']]
-/** Se redessine à chaque image du lecteur, ou seulement quand la clé change. */
-function useJoueur<T>(j: Joueur, f: () => T): T { const [, maj] = useReducer((x: number) => x + 1, 0), v = f(), r = useRef(v), g = useRef(f); r.current = v; g.current = f; useEffect(() => j.on(() => { if (g.current() !== r.current) maj() }), [j]); return v }
+const useJoueur = useLecture<any> as <T>(j: Joueur, f: () => T) => T
 let ouverts = 0
 export default function Lecteur() {
   const { id = '' } = useParams(), mv = mouvement(id), hote = useRef<HTMLDivElement>(null), { c, erreur } = useScene3D(hote), [j, setJ] = useState<Joueur | null>(null), [panne, setPanne] = useState<string | null>(null)
@@ -64,20 +63,9 @@ function Scene({ c, j, mv }: { c: Contexte; j: Joueur; mv: Mouvement }) {
     <Panneau mobile={mobile} cote="droite" largeur={356} titre={mv.nom} ouvert={droite} onFermer={() => setD(false)} entete={<h2 className="pt-1.5 text-lg leading-snug font-semibold">{mv.nom}</h2>}>
       <div className="sticky top-0 z-10 -mx-4 bg-carte/95 px-4 pt-1 pb-2"><Segments nom="Contenu" petit v={onglet} onChange={setO} options={[{ id: 'muscles', nom: 'Muscles' }, { id: 'comprendre', nom: 'Comprendre' }, { id: 'sources', nom: 'Sources' }]} /></div>
       {onglet === 'muscles' ? <><PhaseTexte j={j} mv={mv} /><Curseurs j={j} mv={mv} /><Muscles c={c} j={j} mv={mv} col={col} choisi={choisi} choisir={choisir} aff={aff} regler={regler} /></> : onglet === 'comprendre' ? <Comprendre mv={mv} /> : <Sources mv={mv} />}</Panneau>
-    <Transport j={j} mv={mv} mobile={mobile} bas={mobile && (droite || gauche)} gauche={gauche && !mobile} droite={droite && !mobile} />
+    <Transport j={j} parties={mv.phases} mobile={mobile} bas={mobile && (droite || gauche)} gauche={gauche && !mobile} droite={droite && !mobile} />
     {!pret && <div className="verre absolute top-[72px] left-1/2 z-20 -translate-x-1/2 rounded-full px-4 py-2 shadow-flotte"><Attente texte="Chargement des modèles…" /></div>}
   </>
-}
-const B = ({ i, nom, f, test, actif, t }: { i: LucideIcon; nom: string; f: () => void; test: string; actif?: boolean; t: number }) => <BoutonIcone i={i} nom={nom} test={test} onClick={f} actif={actif} cote="haut" taille={t} />
-function Transport({ j, mv, mobile, bas, gauche, droite }: { j: Joueur; mv: Mouvement; mobile: boolean; bas: boolean; gauche: boolean; droite: boolean }) {
-  const u = useJoueur(j, () => j.u), lit = useJoueur(j, () => j.lecture), [vit, setV] = useState(j.vitesse), [inv, setI] = useState(j.sens < 0), [bou, setB] = useState(j.boucle), ph = j.phase
-  return <div className="pointer-events-none absolute z-20 flex justify-center transition-all duration-300" style={mobile ? { left: 8, right: 8, bottom: bas ? 'calc(min(46dvh, 420px) + 6px)' : 'calc(8px + env(safe-area-inset-bottom))' } : { left: gauche ? 338 : 12, right: droite ? 380 : 12, bottom: 12 }}><div data-test="transport" className="verre pointer-events-auto w-full max-w-[720px] rounded-2xl p-2.5 shadow-flotte">
-     {!bas && mobile && <p className="px-1 text-[13px] font-semibold" aria-live="polite">{mv.phases[ph].nom}</p>}
-    {!bas && <div className="relative mb-0.5 flex gap-1 overflow-hidden" role="group" aria-label="Phases du mouvement">{mv.phases.map((p, i) => <button key={p.nom} type="button" data-test="phase" aria-pressed={i === ph} title={p.nom} onClick={() => { j.pause(); j.aller(p.de + 1e-4) }} style={{ flexGrow: Math.max(0.12, p.a - p.de), flexBasis: 0 }} aria-label={p.nom} className={cx('min-w-0 text-xs font-medium transition', mobile ? 'grid h-7 items-center' : 'min-h-7 truncate rounded-lg px-1', !mobile && (i === ph ? 'bg-accent-doux text-accent-texte' : 'text-doux hover:bg-creux'))}>{mobile ? <span className={cx('h-1.5 w-full rounded-full', i === ph ? 'bg-plein' : 'bg-bord')} /> : p.nom}</button>)}</div>}
-    <Curseur nom="Position dans le mouvement" test="progression" v={u} pas={0.001} onChange={(x) => { j.lecture = false; j.aller(x) }} />
-    <div className="flex items-center justify-between gap-1">{!bas && <div className="flex items-center"><B t={mobile ? 38 : 40} i={SkipBack} nom="Revenir au début" test="debut" f={() => j.aller(0)} /><B t={mobile ? 38 : 40} i={ChevronLeft} nom="Image précédente" test="precedente" f={() => j.image_(-1)} /></div>}<div className="flex items-center gap-1"><button type="button" data-test="lecture" aria-label={lit ? 'Pause' : 'Lire'} onClick={() => j.basculer()} className="grid size-11 place-items-center rounded-full bg-plein text-white transition hover:brightness-110 active:scale-95">{lit ? <Pause size={20} fill="currentColor" strokeWidth={0} /> : <Play size={20} fill="currentColor" strokeWidth={0} className="translate-x-0.5" />}</button>{!mobile && <B t={mobile ? 38 : 40} i={Square} nom="Arrêter" test="stop" f={() => j.arreter()} />}</div>{!bas && <div className="flex items-center"><B t={mobile ? 38 : 40} i={ChevronRight} nom="Image suivante" test="suivante" f={() => j.image_(1)} /><B t={mobile ? 38 : 40} i={SkipForward} nom="Aller à la fin" test="fin" f={() => { j.pause(); j.aller(1) }} /></div>}
-      <div className="flex items-center"><B t={mobile ? 38 : 40} i={Rewind} nom={inv ? 'Lecture inversée activée' : 'Lire à l’envers'} test="inverse" actif={inv} f={() => { j.sens = inv ? 1 : -1; setI(!inv); if (!j.lecture) j.jouer() }} /><B t={mobile ? 38 : 40} i={Repeat} nom={bou ? 'Boucle activée' : 'Lire en boucle'} test="boucle" actif={bou} f={() => { j.boucle = !bou; setB(!bou) }} /></div>
-      {mobile ? <button type="button" data-test="vitesse" aria-label={`Vitesse : ${vit}`} onClick={() => { const n = VITESSES[(VITESSES.indexOf(vit) + 1) % VITESSES.length]; j.vitesse = n; setV(n) }} className="min-h-10 min-w-14 rounded-xl bg-creux px-2 text-[13px] font-semibold tabular-nums">x{String(vit).replace('.', ',')}</button> : <div className="w-56"><Segments nom="Vitesse" petit v={String(vit)} onChange={(x) => { j.vitesse = +x; setV(+x) }} options={VITESSES.map((x) => ({ id: String(x), nom: `x${String(x).replace('.', ',')}` }))} /></div>}</div></div></div>
 }
 function PhaseTexte({ j, mv }: { j: Joueur; mv: Mouvement }) { const i = useJoueur(j, () => j.phase), p = mv.phases[i]; return <div className="min-h-[76px] pt-1 pb-2"><p data-test="phase-nom" className="text-[15px] font-semibold">{p.nom}</p><p className="mt-0.5 text-sm text-doux">{p.texte}</p></div> }
 /** Curseurs d'angle : exact pour un mouvement articulaire, recherche dans le déroulé pour un exercice. */

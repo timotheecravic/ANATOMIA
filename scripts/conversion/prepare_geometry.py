@@ -128,6 +128,18 @@ for n, (v, t) in ear.items():
     for s, sg in (("l", 1), ("r", -1)):
         ch = ["Auditory ossicles.g", "Skeletal system.g"] if os_ else (["Middle ear.g"] if "Tymp" in n else ["Internal ear.g"]) + ["Ear.g", "Sense organs.g", "Nervous system & Sense organs.g"]
         add(f"{n}.{s}", v * [sg, 1, 1], t if sg > 0 else t[:, ::-1], np.zeros(len(t)), kind="s", chain=ch, cols=[], prim="Bone" if os_ else ("Ligament" if "Tymp" in n else "Oreille interne"), sec=None, lines=None, src="anatomia")
+# --- cœur : cuspides absentes du modèle, reconstruites sur l'anneau de chaque ventricule
+def sommets_papillaires(*noms_):
+    out = []
+    for n in noms_:
+        v, t = by[n]["v"], by[n]["t"]; k = formes.composantes(v, t)
+        for i in np.unique(k):
+            q = v[k == i]
+            if len(q) > 60: out.append(q[np.argmin(q @ [.52144, -.58493, .62126])])
+    return np.array(out)
+for ven, centre, nom_, vois, pap, lon in (("Left ventricle", (.0235, 1.2857, -.0042), "Anterior leaflet of left atrioventricular valve", ["Posterior leaflet of left atrioventricular valve"], ["Inferior papillary muscle of left ventricle"], .023),
+        ("Right ventricle", (-.0105, 1.2843, .0298), "Superior leaflet of right atrioventricular valve", ["Septal leaflet of right atrioventricular valve", "Inferior leaflet of right atrioventricular valve"], ["Anterior papillary muscle of right ventricle", "Septal papillary muscle of right ventricle"], .021)):
+    an = min(formes.bord_libre(by[ven]["v"], by[ven]["t"]), key=lambda q: np.linalg.norm(q.mean(0) - centre)); v, t = formes.cuspide(an, np.vstack([by[x]["v"] for x in vois]), sommets_papillaires(*pap), lon); like(vois[0], nom_, v, t, src="anatomia", derive="reconstruction")
 # --- fragments égarés : îlots minuscules très loin du reste de la pièce, et sommets inutilisés
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components

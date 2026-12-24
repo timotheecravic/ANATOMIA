@@ -21,6 +21,8 @@ export class Etat {
   tourner(s: number, q: [number, number, number, number]) { this.data.set(q, this.o(s) + 12) }
   /** Gonflement d'un muscle le long de sa surface, en mètres. */
   gonfler(s: number, v: number) { this.data[this.o(s) + 23] = v }
+  /** Effets du corps vivant sur une structure (voir physiology/vie.ts). */
+  vivre(s: number, bits: number, x: number, y: number, z: number) { const o = this.o(s) + 24; this.data[o] = bits; this.data[o + 1] = x; this.data[o + 2] = y; this.data[o + 3] = z }
   decalage(s: number): V3 { const o = this.o(s) + 8; return [this.data[o], this.data[o + 1], this.data[o + 2]] }
   sale() { this.tex && (this.tex.needsUpdate = true) }
   dispose() { this.tex.dispose() }
