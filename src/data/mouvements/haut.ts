@@ -3,12 +3,12 @@ import { add, ar, banc, barreMains, deux, dossier, entreDeux as ed, halteres, ma
 import type { Mouvement } from './types'
 import type { V3 } from '@/data/atlas'
 const FACE = { t: -0.55, p: 1.45 }
-const debout = (sq: Squelette) => ({ pied: pieds(sq, { x: 0.11, z: 0.0, ouv: 10 }) })
-const DEBOUT: Pose = { ...POING, 'racine.y': -0.004 }
+export const debout = (sq: Squelette) => ({ pied: pieds(sq, { x: 0.11, z: 0.0, ouv: 10 }) })
+export const DEBOUT: Pose = { ...POING, 'racine.y': -0.004 }
 /** Assis : le bassin repose à la hauteur h. */
-const assis = (h: number, dos = 0): Pose => ({ ...POING, 'racine.y': h - 0.785, 'racine.tangage': -dos, 'hanche.flex': 90 - dos, genou: 88 })
-const piedsAssis = (sq: Squelette, z = 0.42, x = 0.16) => pieds(sq, { x, z, ouv: 8, pole: [0, 1, 0.6] })
-const lat = (k: number, x: number, y = 0, z = 0): V3 => [k * x, y, z]
+export const assis = (h: number, dos = 0): Pose => ({ ...POING, 'racine.y': h - 0.785, 'racine.tangage': -dos, 'hanche.flex': 90 - dos, genou: 88 })
+export const piedsAssis = (sq: Squelette, z = 0.42, x = 0.16) => pieds(sq, { x, z, ouv: 8, pole: [0, 1, 0.6] })
+export const lat = (k: number, x: number, y = 0, z = 0): V3 => [k * x, y, z]
 export const HAUT: Mouvement[] = [
   { id: 'curl-biceps', nom: 'Curl biceps', cat: 'haut', syn: ['flexion du coude haltères', 'biceps curl'], zone: 'Bras', duree: 3.2, conditions: 'Debout, un haltère dans chaque main, paumes vers l’avant.', vue: { ...FACE, d: 3.4, c: [0, 1.12, 0.05] }, sources: ['oliveira', 'chenCoude'],
     resume: 'L’exercice le plus connu pour l’avant du bras : on plie le coude en gardant le bras immobile.', approfondi: 'Le bras de levier de l’haltère est maximal quand l’avant-bras est horizontal, vers 90° : c’est là que l’effort est le plus grand. La paume tournée vers le haut met le biceps dans sa meilleure position. Le brachial travaille autant, caché dessous.',

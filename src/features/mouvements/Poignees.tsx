@@ -9,7 +9,7 @@ import type { Bilan, Etirement, Joueur } from '@/engine/biomechanics/joueur'
 import { lieu, PARTIES, type Partie } from '@/engine/biomechanics/poignees'
 import type { Contexte } from '@/engine/partage'
 /** Couleurs de la pose : distinctes de celles des rôles, lisibles par les personnes daltoniennes. */
-export const COL_POSE: Record<Role, string> = { moteur: '#E07B1F', antagoniste: '#2F6FDE', synergiste: '#C6C9D1', stabilisateur: '#C6C9D1' }
+export const COL_POSE: Record<Role, string> = { moteur: '#E07B1F', antagoniste: '#2F6FDE', synergiste: '#C6C9D1', stabilisateur: '#C6C9D1', etire: '#2F6FDE' }
 export const cartePose = (b: Bilan) => new Map<number, Role>([...b.courts.flatMap((e) => e.sids.map((s) => [s, 'moteur'] as [number, Role])), ...b.longs.flatMap((e) => e.sids.map((s) => [s, 'antagoniste'] as [number, Role]))])
 export function Poignees({ c, j, fermer, surBilan, mobile, couche, gauche }: { c: Contexte; j: Joueur; fermer: () => void; surBilan: (b: Bilan) => void; mobile: boolean; couche: boolean; gauche: boolean }) {
   const h = useRef<HTMLDivElement>(null), prise = useRef<{ p: Partie; dx: number; dy: number; de: V3 } | null>(null), attente = useRef(0), [tenu, setT] = useState<Partie | null>(null), [lim, setL] = useState<string[]>([]), cam = c.m.camera

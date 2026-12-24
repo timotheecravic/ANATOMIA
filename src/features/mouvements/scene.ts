@@ -9,7 +9,7 @@ import { SANS, type Avec, type Corps } from './corps'
 export type VueMvt = 'muscles' | 'combinee' | 'squelette'
 export interface Affichage { vue: VueMvt; autres: number; opacite: number; ligaments: boolean; tendons: boolean; traction: boolean; attaches: boolean; angles: boolean; noms: boolean; couleurs: boolean; masques: number[]; avec: Avec }
 export const AFF0: Affichage = { vue: 'muscles', autres: 1, opacite: 1, ligaments: true, tendons: true, traction: false, attaches: false, angles: true, noms: false, couleurs: true, masques: [], avec: SANS }
-export const ORDRE: Role[] = ['moteur', 'synergiste', 'stabilisateur', 'antagoniste']
+export const ORDRE: Role[] = ['moteur', 'synergiste', 'stabilisateur', 'antagoniste', 'etire']
 export function couleursRoles(p: Pick<Prefs, 'roles' | 'daltonien'>): Record<Role, string> { const b = p.daltonien ? PALETTE_DALTO : PALETTE, r = p.roles; return Object.fromEntries(ORDRE.map((k, i) => [k, r && /^#[0-9a-f]{6}$/i.test(r[i] ?? '') ? r[i] : b[k]])) as Record<Role, string> }
 export const sceneMvt = (a: Affichage, selection: number[]): Scene => ({ ...scene0(), couches: couches([...(a.vue === 'squelette' ? [] : ['muscles', 'sens']), ...(a.tendons && a.vue !== 'squelette' ? ['tendons'] : []), ...(a.ligaments ? ['articulations'] : []), 'squelette']), etiquettes: a.noms ? (a.vue === 'squelette' ? 'os' : 'muscles') : 'aucune', selection, masquees: a.masques })
 let musc: { a: Atlas; l: number[] } | null = null

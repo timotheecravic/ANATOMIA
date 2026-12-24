@@ -5,17 +5,17 @@ import type { V3 } from '@/data/atlas'
 import { ID } from '@/engine/skeleton/quat'
 const COTE = { t: -1.15, p: 1.45 }, lat = (k: number, x: number, y = 0, z = 0): V3 => [k * x, y, z]
 /** Barre posée sur les trapèzes, mains de part et d'autre. */
-const dosBarre: V3 = [0, 1.425, -0.118]
-const barreDos = (sq: Squelette): Accessoire => ({ t: 'barre', p: sq.point('t2', dosBarre), q: entre(X, sq.dir('t2', X)), d: [1.9, 0.2, 0.05] })
-const mainsDos = (sq: Squelette) => deux((s, g) => main(sq, s, () => sq.point('t2', add(dosBarre, [g * 0.4, 0, 0])), [g * 0.3, 1, -0.1], [0, 0.05, 1], () => sq.dir('t2', [g * 0.35, -1, -0.45])))
-const charge = (sq: Squelette, m: number) => ({ p: () => sq.point('t2', dosBarre), m })
+export const dosBarre: V3 = [0, 1.425, -0.118]
+export const barreDos = (sq: Squelette): Accessoire => ({ t: 'barre', p: sq.point('t2', dosBarre), q: entre(X, sq.dir('t2', X)), d: [1.9, 0.2, 0.05] })
+export const mainsDos = (sq: Squelette) => deux((s, g) => main(sq, s, () => sq.point('t2', add(dosBarre, [g * 0.4, 0, 0])), [g * 0.3, 1, -0.1], [0, 0.05, 1], () => sq.dir('t2', [g * 0.35, -1, -0.45])))
+export const charge = (sq: Squelette, m: number) => ({ p: () => sq.point('t2', dosBarre), m })
 /** Bras le long du corps, poings fermés sur des haltères. */
-const tenir: Pose = { ...POING, prono: 80, 'epaule.elev': 11 }
-const halt = (sq: Squelette): Accessoire[] => (['d', 'g'] as const).map((s) => { const t = tenu(sq, s); return { t: 'haltere', p: t.p, q: entre(X, mul(t.axe, t.axe[0] < 0 ? -1 : 1)), d: [0.13, 0.055] } })
+export const tenir: Pose = { ...POING, prono: 80, 'epaule.elev': 11 }
+export const halt = (sq: Squelette): Accessoire[] => (['d', 'g'] as const).map((s) => { const t = tenu(sq, s); return { t: 'haltere', p: t.p, q: entre(X, mul(t.axe, t.axe[0] < 0 ? -1 : 1)), d: [0.13, 0.055] } })
 const assis = (h: number, dos = 0): Pose => ({ 'racine.y': h - 0.785, 'racine.tangage': -dos, 'hanche.flex': 90 - dos, genou: 88 })
 /** Mains posées de chaque côté du siège. */
 const poignees = (sq: Squelette, h: number, z = -0.04) => deux((s, g) => main(sq, s, lat(g, 0.29, h, z), [0, -1, 0.1], [-g, 0, 0], [g * 0.4, 0.2, -1]))
-const rouleau = (sq: Squelette, seg: string, p: V3, r = 0.05, l = 0.38): Accessoire => ({ t: 'coussin', p: mul(add(sq.point(`${seg}-r`, p), sq.point(`${seg}-l`, [-p[0], p[1], p[2]])), 0.5), d: [r, l] })
+export const rouleau = (sq: Squelette, seg: string, p: V3, r = 0.05, l = 0.38): Accessoire => ({ t: 'coussin', p: mul(add(sq.point(`${seg}-r`, p), sq.point(`${seg}-l`, [-p[0], p[1], p[2]])), 0.5), d: [r, l] })
 export const BAS: Mouvement[] = [
   { id: 'squat', nom: 'Squat', cat: 'bas', syn: ['flexion de jambes', 'back squat'], zone: 'Cuisses et fessiers', duree: 3.8, conditions: 'Debout, barre sur les trapèzes, pieds à la largeur des épaules.', vue: { ...COTE, d: 4.4, c: [0, 0.85, 0.02] }, sources: ['delgado', 'neto'],
     resume: 'On descend en pliant les hanches et les genoux, puis on remonte. Tout le bas du corps travaille.', approfondi: 'Le centre de gravité du corps et de la barre reste à l’aplomb du milieu du pied : c’est ce qui impose l’inclinaison du tronc. Le squat fait travailler ensemble les extenseurs de la hanche et du genou. Les ischio-jambiers changent peu de longueur, car ils s’allongent à la hanche et se raccourcissent au genou.',
@@ -84,7 +84,7 @@ export const BAS: Mouvement[] = [
     image: (u) => { const k = ar(u, 0.44, 0.54), a = ed(14, -36, k); return { P: { cheville: a, orteils: Math.min(0, a), 'racine.tangage': 0 }, O: () => ({ ancre: { seg: 'pied-r', p: [-0.08, 0.004, 0.085], monde: [0, 0.16, 0.09], axes: 'yz' } }), acc: () => [SOL, { t: 'marche', p: [0, 0.075, 0.2], d: [0.7, 0.15, 0.27] }] } } },
 ]
 /** Allongé sur le dos au sol. */
-const DOS_SOL: Pose = { 'racine.tangage': -90, 'racine.y': -0.833 }
+export const DOS_SOL: Pose = { 'racine.tangage': -90, 'racine.y': -0.833 }
 export const TRONC: Mouvement[] = [
   { id: 'crunch', nom: 'Crunch', cat: 'tronc', syn: ['abdominaux', 'relevé de buste'], zone: 'Abdominaux', duree: 3, conditions: 'Allongé sur le dos, genoux pliés, pieds au sol.', vue: { ...COTE, p: 1.35, d: 3.4, c: [0, 0.3, 0] }, sources: ['schoffstall'],
     resume: 'On enroule le haut du dos vers le bassin, sans décoller le bas du dos.', approfondi: 'Seule la colonne se plie : les hanches ne bougent presque pas. C’est pourquoi le droit fémoral, un fléchisseur de hanche, y est moins actif que dans les autres exercices abdominaux.',
