@@ -6,9 +6,11 @@ export default defineConfig({
   use: { baseURL: url, viewport: { width: 1440, height: 900 }, locale: 'fr-FR', trace: 'retain-on-failure', actionTimeout: 10_000 },
   webServer: process.env.ANATOMIA_URL ? undefined : { command: 'npm run preview', url, reuseExistingServer: true, timeout: 20_000 },
   projects: [
-    { name: 'chrome', use: { ...gpu }, testIgnore: /mobile/ },
+    { name: 'chrome', use: { ...gpu }, testIgnore: /(mobile|stabilite)/ },
+    { name: 'stabilite', use: { ...gpu }, testMatch: /stabilite/ },
     { name: 'mobile', use: { ...devices['Pixel 7'], ...gpu }, testMatch: /mobile/ },
-    { name: 'webkit', use: { browserName: 'webkit' }, testMatch: /(essentiel|mobile)\.spec/ },
+    { name: 'webkit', use: { browserName: 'webkit' }, testMatch: /(essentiel|mouvements|physiologie|apprendre|reglages)\.spec/ },
+    { name: 'iphone', use: { ...devices['iPhone 15'] }, testMatch: /mobile\.spec/ },
     { name: 'firefox', use: { browserName: 'firefox' }, testMatch: /essentiel\.spec/ },
   ],
 })

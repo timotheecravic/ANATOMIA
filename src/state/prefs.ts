@@ -13,7 +13,9 @@ export interface Reponse { q: string; ok: number; ko: number; date: number }
 export interface Local { favoris: string[]; recents: string[]; derniere: { scene: SceneExport; titre: string; date: number } | null; configs: Config[]; annotations: Annotation[]; mesures: Mesure[]; quiz: Record<string, Reponse>; parties: { date: number; theme: string; bon: number; total: number }[]; lecons: string[] }
 export const LOCAL0: Local = { favoris: [], recents: [], derniere: null, configs: [], annotations: [], mesures: [], quiz: {}, parties: [], lecons: [] }
 const CP = 'anatomia.prefs.v1', CL = 'anatomia.local.v1'
-export function lire<T extends object>(cle: string, defaut: T, st: Pick<Storage, 'getItem'> | null = typeof localStorage === 'undefined' ? null : localStorage): T {
+/** Certains navigateurs refusent jusqu'à la lecture de localStorage : on continue alors sans mémoire. */
+const memoire = (): Storage | null => { try { return typeof localStorage === 'undefined' ? null : localStorage } catch { return null } }
+export function lire<T extends object>(cle: string, defaut: T, st: Pick<Storage, 'getItem'> | null = memoire()): T {
   try { const b = JSON.parse(st?.getItem(cle) ?? 'null'); if (!b || typeof b !== 'object') return { ...defaut }; const o: any = { ...defaut }; for (const k of Object.keys(defaut)) { const d = (defaut as any)[k]; if (k in b && (d === null || b[k] === null ? true : Array.isArray(d) === Array.isArray(b[k]) && typeof d === typeof b[k])) o[k] = b[k] } return o } catch { return { ...defaut } }
 }
 let echec = false
