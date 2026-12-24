@@ -3105,3 +3105,50 @@ Si une limite réelle de l'environnement empêche définitivement une partie du 
 Tu disposes désormais de l'ensemble des instructions nécessaires.
 
 COMMENCE IMMÉDIATEMENT L'EXÉCUTION AUTONOME INTÉGRALE DU PROJET ANATOMIA.
+
+---
+
+# 49. CAP PÉDAGOGIQUE — MOUVEMENTS, PHYSIOLOGIE ET APPRENDRE
+
+Ajout demandé le 24 décembre 2026, après la première livraison. Il complète les sections 26 à 36 et les prolonge ; toutes les règles précédentes restent valables (local, gratuit, sans compte, sourcé, en français simple).
+
+## 49.1 À qui l'application doit servir
+
+- Professeurs de SVT et élèves, au collège et au lycée.
+- Étudiants en santé : médecine, kinésithérapie, soins infirmiers, STAPS.
+- Kinésithérapeutes, pour expliquer un geste ou une structure à un patient.
+- Coachs sportifs et pratiquants.
+- Médecins et enseignants, comme support visuel.
+- Toute personne curieuse.
+
+Chacun doit trouver un contenu à son niveau, du plus simple au plus poussé, sans que l'interface devienne compliquée.
+
+## 49.2 Apprendre : de vrais cours
+
+- Sur ordinateur, la visite ne tient plus dans une petite fenêtre : le texte s'écrit en grand sur la scène, et des flèches relient les noms aux structures. Sur mobile, la présentation actuelle reste.
+- Un cours raconte une histoire : découvrir les os un par un, les assembler petit à petit, voir le mouvement, ajouter ce qui est relié (ligaments, muscles, tendons, nerfs, vaisseaux), entrer dans la structure, puis vérifier ce qu'on a retenu.
+- Exemple de référence : la main. Chaque os est montré, la main se construit, elle se ferme, puis les muscles et les nerfs apparaissent.
+- Cours séparés pour la tête, le bras, la main, le thorax, la colonne, le bassin, la jambe, le pied, les grandes articulations, les grands muscles (jusqu'à l'intérieur de la fibre) et les organes.
+- Trois niveaux de texte : essentiel, lycée, études supérieures.
+- Un affichage adapté à la projection en classe.
+- Des parcours par public : collège, lycée, études de santé, kinésithérapie, sport.
+
+## 49.3 Mouvements : utile aux coachs et aux kinés
+
+- Beaucoup plus d'exercices : haut et bas du corps, tronc, étirements, rééducation et mobilité, gestes sportifs.
+- Pour chaque exercice : matériel, difficulté, points clés, erreurs fréquentes, version plus facile et plus difficile.
+- Filtres simples par muscle, matériel et objectif.
+- Les contenus de rééducation expliquent un geste. Ils ne prescrivent rien.
+
+## 49.4 Physiologie : couvrir les programmes
+
+- Nouveaux domaines : reproduction, défenses de l'organisme, hormones, os et muscles à l'effort, électricité du cœur, odorat, douleur.
+- Du schéma simple de collège au mécanisme détaillé d'études supérieures.
+- La reproduction est traitée comme dans un manuel de SVT : schémas anatomiques, sobres et neutres. Le modèle 3D étant masculin, l'appareil féminin est représenté par des schémas, et c'est dit clairement.
+
+## 49.5 Exigences
+
+- Le plus éducatif, le plus fiable, le plus beau et le plus simple possible, avec une finition professionnelle.
+- Chaque contenu cite ses sources, relues avant publication, et signale ce qui est simplifié.
+- Aucun chiffre inventé, aucun diagnostic, aucun conseil médical personnalisé.
+- Une notion par écran, des phrases courtes, un vocabulaire expliqué.
