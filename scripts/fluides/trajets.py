@@ -96,6 +96,8 @@ if __name__ == "__main__":
                     q, r = np.array(l["p"]), np.array(l["r"])
                     if np.linalg.norm(q[-1] - dep) < np.linalg.norm(q[0] - dep): q, r = q[::-1], r[::-1]
                     pose(cle, k, q, r, pas)
+            elif i == "stomach":  # du pylore vers le haut, puis retourné : l'axe suit le corps et l'antre au lieu de viser la grande courbure
+                duo = cKDTree(maille(par["duodenum"])[0]); v = maille(k)[0]; pyl = v[np.argsort(duo.query(v)[0])[:40]].mean(0); q, r = axe_creux(k, pyl, .006); q, r = q[::-1], r[::-1]; j = int(np.argmin(np.linalg.norm(q - dep, axis=1))) + 1; pose(cle, k, np.vstack([dep, q[j:], pyl]), np.r_[r[j], r[j:], r[-1]], pas)
             else: pose(cle, k, *axe_creux(k, dep, pas), pas)
         return X[-1]["p"][-1]
     D = []; fin = np.array([0, 1.52, .02])
