@@ -34,9 +34,9 @@ Relancés à chaque modification avec `npx vitest run`.
 
 | Mesure | Avant | Maintenant |
 |---|--:|--:|
-| Tissus à l'intérieur des os, profondeur cumulée | 2 380 m | 29,1 m |
-| Os à l'intérieur d'autres os, profondeur cumulée | 57 m | 5,4 m |
-| Couples de pièces qui se traversent de plus de 5 mm | 394 | 31 |
+| Tissus à l'intérieur des os, profondeur cumulée | 2 380 m | 29,3 m |
+| Os à l'intérieur d'autres os, profondeur cumulée | 57 m | 5,5 m |
+| Couples de pièces qui se traversent de plus de 5 mm | 394 | 29 |
 
 ## Contrôles visuels
 
@@ -49,6 +49,7 @@ Captures relues une à une pendant la construction : corps entier par système, 
 - le trapèze, dont les parties haute et basse étaient échangées dans la source ;
 - 52 attaches musculaires du mauvais côté, 118 origines et terminaisons inversées, 23 copies symétriques manquantes ;
 - les régions de la peau, séparées par des coutures visibles, et les lèvres retournées vers l'intérieur ;
+- des faces internes de la peau prises pour la surface (cuisse gauche, fesses, chevilles, avant-bras, oreilles), qui formaient des marches de 3 mm ;
 - la cornée opaque, qui cachait l'iris.
 
 ## Niveau de fiabilité affiché

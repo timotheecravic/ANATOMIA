@@ -21,7 +21,8 @@ Ces fichiers (environ 2 Go) ne sont pas dans le dépôt. `scripts/tout-reconvert
 - L'oreille interne, les osselets et le tympan sont des formes simplifiées originales.
 - Le trapèze avait ses parties haute et basse échangées ; 52 attaches étaient du mauvais côté et 118 origines et terminaisons inversées.
 - Testicules, thyroïde, vésicule biliaire et prostate étaient trop petits, les yeux trop grands : ramenés vers les valeurs publiées ([MESURES.md](MESURES.md)).
-- Quelques régions de la peau (lèvres, philtrum, sillon du menton) étaient retournées vers l'intérieur.
+- Quelques régions de la peau (lèvres, philtrum, sillon du menton) étaient retournées vers l'intérieur. Aux cuisses, aux fesses, aux chevilles, aux avant-bras et autour des oreilles, une partie de la face interne était rangée avec la surface.
+- 1 606 petits triangles retournés, dans 487 pièces, ont été redressés sans déplacer de point. Les bords des régions de la peau ont été recousus (1 mm au plus).
 
 ## Limites connues de la source
 

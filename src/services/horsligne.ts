@@ -41,7 +41,7 @@ async function calme(max: number) { const fin = performance.now() + max; while (
 /** Passe à la version téléchargée puis recharge. `seule` : à l'ouverture, sans action de l'utilisateur ; on renonce s'il a commencé quelque chose. */
 export async function appliquerMaj(seule = false): Promise<void> {
   if (!enreg?.waiting) return location.reload(); await calme(seule ? 6000 : 2500); if (seule && touche) return S({ maj: true })
-  const w = enreg.waiting; if (!w) return location.reload(); let fait = false; navigator.serviceWorker.addEventListener('controllerchange', () => { fait = true; location.reload() }, { once: true }); w.postMessage('passer'); await pause(4000); if (fait) return
+  const w = enreg.waiting; if (!w) return location.reload(); let fait = false; navigator.serviceWorker.addEventListener('controllerchange', () => { fait = true; if (seule && touche) S({ maj: true }); else location.reload() }, { once: true }); w.postMessage('passer'); await pause(4000); if (fait) return
   // le navigateur garde l'ancienne version : on la retire, la page suivante vient du réseau ; hors connexion, on ne risque rien
   if (seule && touche) return S({ maj: true }); const ok = navigator.onLine && (await fetch(BASE, { cache: 'no-store', method: 'HEAD' }).then((r) => r.ok, () => false)); if (ok) await enreg.unregister(); location.reload()
 }
@@ -56,7 +56,7 @@ export async function demarrerHorsLigne() {
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); const p = e as Event & { prompt(): Promise<void>; userChoice: Promise<unknown> }; S({ installer: async () => { await p.prompt(); await p.userChoice; S({ installer: null }) } }) }); addEventListener('appinstalled', () => S({ installer: null }))
   if (!G().pris) return
   try {
-    const r = (enreg = await navigator.serviceWorker.register(`${BASE}sw.js`, { scope: BASE, updateViaCache: 'none' })); 
+    const r = (enreg = await navigator.serviceWorker.register(`${BASE}sw.js`, { scope: BASE, updateViaCache: 'none' }))
     // version déjà téléchargée lors d'une visite précédente : elle s'applique dès l'ouverture, tant que rien n'est commencé
     if (r.waiting && navigator.serviceWorker.controller) { if (!touche && uneFois('anatomia.maj')) void appliquerMaj(true); else S({ maj: true }) }
     r.addEventListener('updatefound', () => { const w = r.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) S({ maj: true }) }) }); setInterval(() => void r.update().catch(() => {}), 60 * 60 * 1000)

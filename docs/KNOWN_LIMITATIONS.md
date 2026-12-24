@@ -26,9 +26,10 @@ Aucun modèle libre n'existait. Ces pièces sont calculées à partir de leurs v
 
 - Tailles corrigées par rapport à la source : testicules, thyroïde, vésicule biliaire, prostate (trop petits) et yeux (trop grands).
 - Lèvres : même couleur que la peau, le modèle ne sépare pas la partie rouge.
+- Devant l'oreille, un jour de quelques millimètres reste entre deux régions de la peau, visible seulement de très près.
 - Cheveux et sourcils : masses simplifiées.
 - Reliefs osseux : décrits sur un seul os par famille répétitive (une côte, une vertèbre par étage, une phalange).
-- En mouvement, les tissus traversent encore les os par endroits : 98,8 % des recouvrements mesurés au départ ont disparu, il en reste quelques-uns de quelques millimètres aux amplitudes extrêmes.
+- En mouvement, les tissus traversent encore les os par endroits : 98,8 % des recouvrements mesurés au départ ont disparu. Sur 883 poses, 29 couples de pièces se traversent encore de plus de 5 mm, avec un maximum de 14 mm sur quelques points, surtout à l'accroupissement complet et bras levé sur le côté.
 - La peau n'est pas prévue pour se toucher elle-même dans les flexions maximales.
 
 ## Techniques

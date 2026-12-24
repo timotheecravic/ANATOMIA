@@ -63,6 +63,20 @@ for kind, L in (("s", R["structures"]), ("a", R["attachments"])):
         m = np.isin(k, [i for i, n in enumerate(names) if n in second]) if second else np.zeros(len(t), bool)
         add(s["name"], v, t, m, kind=kind, chain=s["chain"], cols=s["cols"], prim=prim, sec=sec, lines=s.get("lines"), src="za", **({k: s[k] for k in ("muscle", "end", "n", "side", "bone")} if kind == "a" else {}))
 by = {p["name"]: p for p in P}
+# --- peau : face interne étiquetée « externe » d'un seul côté dans la source (cuisse gauche, avant et arrière), d'où une marche de 3 mm ; le côté opposé, identique en miroir, fait foi
+from scipy.spatial import cKDTree as _arbre
+for p in P:
+    q = by.get(p["name"][:-1] + "r") if p["kind"] == "s" and p["name"].endswith(".l") and p["sec"] == "Skin-in" else None
+    if q is None or len(q["t"]) != len(p["t"]): continue
+    d_, j_ = _arbre(q["v"][q["t"]].mean(1) * [-1, 1, 1]).query(p["v"][p["t"]].mean(1))
+    if d_.max() > 1e-5 or (p["m"] == q["m"][j_]).all(): continue
+    u_ = p["m"] | q["m"][j_]; w_ = q["m"].copy(); np.maximum.at(w_, j_, p["m"]); print("face interne de la peau rétablie :", p["name"][:-2], int((u_ != p["m"]).sum()), "à gauche,", int((w_ != q["m"]).sum()), "à droite"); p["m"], q["m"] = u_, w_
+_n = [0, 0]
+for p in P:
+    if p["kind"] == "s": p["t"], k_ = formes.deplier(p["v"], p["t"], p["m"]); _n[0] += k_; _n[1] += k_ > 0
+print("triangles retournés redressés :", _n[0], "dans", _n[1], "pièces")
+import complements
+complements.etiquettes(P); complements.coudre(P); complements.aplanir(P)
 def rm(n): P.remove(by.pop(n))
 def like(ref, name, v, t, m=None, **k):
     r = by[ref]; q = dict(kind="s", chain=r["chain"], cols=r["cols"], prim=r["prim"], sec=r["sec"], lines=None, src=r["src"]); q.update(k)
@@ -178,7 +192,6 @@ for cote in "lr":
     s_, n_ = by[f"Sclera.{cote}"]["v"], next(p for p in P if p["name"] == f"Optic nerve (II).{cote}"); arr = s_[s_[:, 2] < s_[:, 2].mean()]; c_ = np.linalg.lstsq(np.c_[2 * arr, np.ones(len(arr))], (arr ** 2).sum(1), rcond=None)[0]; r_ = np.sqrt(c_[3] + (c_[:3] ** 2).sum()); d_ = n_["v"] - c_[:3]; l_ = np.linalg.norm(d_, axis=1); k_ = l_ < r_
     n_["v"] = np.where(k_[:, None], c_[:3] + d_ / np.maximum(l_, 1e-6)[:, None] * r_, n_["v"]); print("nerf optique", cote, int(k_.sum()), "sommets ramenés, rayon", round(float(r_), 4))
 # --- compléments : ce que le modèle d'origine ne contient pas
-import complements
 if os.environ.get("ANATOMIA_ETAT"): import pickle; pickle.dump((P, by), open(os.environ["ANATOMIA_ETAT"], "wb"), -1) # mise au point des compléments sans refaire ce qui précède
 complements.completer(P, by, add, {s["name"]: s for s in R["structures"]})
 # --- fragments égarés : îlots minuscules très loin du reste de la pièce, et sommets inutilisés
@@ -203,11 +216,11 @@ def finish(p):
     vol = float(np.einsum("ij,ij->i", a - c0, np.cross(b - c0, d - c0)).sum() / 6)
     if vol < 0 and "open0" not in p and p["open"] < len(c) * .02: t = p["t"] = t[:, ::-1]; b, d = d, b; vol = -vol
     n = np.cross(b - a, d - a); ar = np.linalg.norm(n, axis=1); p["area"] = float(ar.sum() / 2); p["vol"] = vol; n /= ar[:, None] + 1e-20
-    N = np.zeros_like(v); W = np.zeros(len(v)); X = np.zeros(len(v))
+    N = np.zeros_like(v); W = np.zeros(len(v)); X = np.zeros(len(v)); fi = formes.finesse(v, t)
     for i in range(3):
         q, r, s = v[t[:, i]], v[t[:, (i + 1) % 3]], v[t[:, (i + 2) % 3]]; g, h = r - q, s - q
         w = np.arccos(np.clip((g * h).sum(1) / (np.linalg.norm(g, axis=1) * np.linalg.norm(h, axis=1) + 1e-20), -1, 1))
-        for x in range(3): N[:, x] += np.bincount(t[:, i], w * n[:, x], len(v))
+        for x in range(3): N[:, x] += np.bincount(t[:, i], w * fi * n[:, x], len(v))
         W += np.bincount(t[:, i], ar, len(v)); X += np.bincount(t[:, i], ar * p["m"], len(v))
     N /= np.linalg.norm(N, axis=1)[:, None] + 1e-20
     if "nf" in p: q = np.isfinite(p["nf"][:, 0]); N[q] = p["nf"][q]

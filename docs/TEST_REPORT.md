@@ -15,6 +15,7 @@ Derniers lancements : 24 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 | Stabilité | `npx playwright test --project=stabilite` | 2 réussis sur 2 |
 | Collisions | `./scripts/rig/controle.sh` | 883 poses mesurées, voir [ANATOMY_VALIDATION.md](ANATOMY_VALIDATION.md) |
 | Dimensions | `.venv/bin/python scripts/validation/mesures.py` | 14 sur 15 dans les valeurs publiées |
+| Peau | `.venv/bin/python scripts/validation/peau.py` | Symétrie, faces externes et triangles retournés : aucun défaut |
 | Firefox | `npx playwright test --project=firefox` | **Non testé** : la version fournie par Playwright ne démarre pas sur macOS 27.2 |
 
 Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de sécurité de l'hébergeur (`node scripts/servir.mjs`), sauf les cinq tests hors connexion, qui lancent leur propre serveur pour pouvoir le couper.
@@ -40,6 +41,7 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 | Écran vide si le navigateur interdit le stockage | L'application continue et prévient |
 | Après une nouvelle mise en ligne, le bouton « Mettre à jour » pouvait rester sans effet et le message disparaissait vite | La nouvelle version s'applique seule à la visite suivante, avec une solution de secours |
 | Bouton de vitesse qui dépassait de 3 pixels sur un écran de 360 pixels | Bouton resserré |
+| Marche au-dessus du genou gauche, trait à l'aine, creux sur les cuisses et le thorax, arête aux chevilles | Faces internes de la peau mal étiquetées dans la source, reclassées ; petits triangles retournés redressés dans 487 pièces |
 | Longueur des muscles faussée quand le corps se déplace | Poids ramenés à une somme exacte |
 | Limite de l'épaule contournable en tirant longtemps | Le bras est ramené au bord de la zone permise |
 | Tutoriel posé sur la tête du modèle, barres sous les panneaux | Marges recalculées |

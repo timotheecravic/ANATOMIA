@@ -4,6 +4,8 @@ import re, time
 import numpy as np
 from scipy.spatial import cKDTree
 from scipy import ndimage as nd
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 import formes, volumes as X
 mm = 1e-3
 
@@ -100,6 +102,65 @@ def enveloppe(P):
         fin = next((x for k, x in FINE.items() if re.search(k, nom)), None); c = " ".join(p["chain"]); z = next(i for i, z in enumerate(ZONES) if re.search(z[2], c, re.I) or z[2] == ""); cote = p["name"][-1] if "limb" in ZONES[z][0] else ""
         V.append(v); T.append((t if sens > 0 else t[:, ::-1]) + n); E.append(np.full(len(t), (fin if fin is not None else ZONES[z][1]) * mm)); Z += [(z, cote)] * len(t); n += len(v)
     v, t, e = np.concatenate(V), np.concatenate(T), np.concatenate(E); r = np.round(v / 4e-5).astype(np.int64); _, u, inv = np.unique(r, axis=0, return_index=True, return_inverse=True); v = v[u]; t = inv.ravel()[t]; ok = (t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2]); return v, t[ok], e[ok], [z for z, k in zip(Z, ok) if k]
+def etiquettes(P, plis=False):
+    """Faces externes de la peau : dans quelques régions (oreille, cheville, avant-bras…), la source range aussi la tranche ou la face interne avec l'extérieur, d'où des arêtes en relief.
+    Une vraie face externe prolonge celle de la région voisine le long de leur bord commun ; une tranche la coupe à angle droit. Chaque région est découpée le long de ces bords, puis chaque morceau est jugé.
+    `plis` : second passage, réservé aux régions où un bord commun porte encore deux de leurs faces ; elles sont aussi découpées à leurs arêtes vives."""
+    L = [p for p in P if p["kind"] == "s" and "Regions of human body.g" in p["chain"] and p["sec"] == "Skin-in" and not re.search("Nail|Hair|lashes", p["name"]) and (p["m"] == 0).sum() > 3]
+    F = [np.nonzero(p["m"] == 0)[0] for p in L]; X = np.concatenate([p["v"] for p in L]); o = np.cumsum([0] + [len(p["v"]) for p in L]); r = np.repeat(np.arange(len(L)), np.diff(o)); pa = cKDTree(X).query_pairs(.3 * mm, output_type="ndarray"); pa = pa[r[pa[:, 0]] != r[pa[:, 1]]]
+    g = connected_components(coo_matrix((np.ones(len(pa)), (pa[:, 0], pa[:, 1])), shape=(len(X),) * 2), directed=False)[1].astype(np.int64); T = np.concatenate([p["t"][f] + o[i] for i, (p, f) in enumerate(zip(L, F))]); R = np.repeat(np.arange(len(L)), [len(f) for f in F])
+    n = np.cross(X[T[:, 1]] - X[T[:, 0]], X[T[:, 2]] - X[T[:, 0]]); A = np.linalg.norm(n, axis=1); n /= A[:, None] + 1e-20; e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); ft = np.tile(np.arange(len(T)), 3); lo = np.linalg.norm(X[e[:, 0]] - X[e[:, 1]], axis=1); ge = np.sort(g[e], 1); k = ge[:, 0] * (len(X) + 1) + ge[:, 1]
+    q = np.argsort(k, kind="stable"); lim = np.r_[np.nonzero(np.diff(k[q], prepend=-1))[0], len(q)]; lien, note, trop = [], [], set()
+    if plis:
+        for a, b in zip(lim[:-1], lim[1:]):
+            h = R[ft[q[a:b]]]
+            if b - a > 2: trop |= {z for z in set(h) if (h == z).sum() > 1 and len(set(h)) > 1}
+    for a, b in zip(lim[:-1], lim[1:]):
+        h = ft[q[a:b]]; commun = len(set(R[h])) > 1
+        if not commun:
+            if b - a == 2 and not (R[h[0]] in trop and n[h[0]] @ n[h[1]] < .35): lien.append(h)
+            continue
+        for x, y in zip(h, q[a:b]): note.append((x, lo[y], max(n[x] @ n[z] for z in h if R[z] != R[x])))
+    lien = np.array(lien); c = connected_components(coo_matrix((np.ones(len(lien)), (lien[:, 0], lien[:, 1])), shape=(len(T),) * 2), directed=False)[1]; m = c.max() + 1; note = np.array(note); i = c[note[:, 0].astype(int)]; W = np.bincount(i, note[:, 1], m); score = np.bincount(i, note[:, 1] * note[:, 2], m) / np.maximum(W, 1e-12); aire = np.bincount(c, A, m); de = np.zeros(m, int); de[c] = R
+    C = X[T].mean(1); jeter = np.zeros(m, bool)
+    for z in np.unique(de):
+        K = np.nonzero(de == z)[0]; bons = K[(score[K] > .6) & (W[K] > 0)]
+        if len(K) < 2 or not len(bons) or (plis and z not in trop): continue
+        jeter[K[(W[K] > 0) & (score[K] < .35)]] = True; B = np.nonzero(np.isin(c, bons))[0]; arb = cKDTree(C[B])
+        for x in K[~jeter[K] & ~np.isin(K, bons)]: # morceau sans voisin : face interne s'il double une bonne face, dos à dos, à l'épaisseur de la peau
+            t = np.nonzero(c == x)[0]; dd = [any(n[u] @ n[B[w]] < -.7 and abs(abs((C[B[w]] - C[u]) @ n[u]) - 3 * mm) < .5 * mm for w in V) for u, V in zip(t, arb.query_ball_point(C[t], 8 * mm))]; jeter[x] = A[t][dd].sum() > .5 * aire[x]
+    f0 = np.cumsum([0] + [len(f) for f in F])
+    for z, (p, f) in enumerate(zip(L, F)):
+        w = jeter[c[f0[z]:f0[z + 1]]]
+        if w.any(): p["m"][f[w]] = 1; print("  peau, étiquettes corrigées :", p["name"], int(w.sum()), "triangles sur", len(f), " (%.0f %% de la surface)" % (100 * A[f0[z]:f0[z + 1]][w].sum() / A[f0[z]:f0[z + 1]].sum()))
+    if not plis: etiquettes(P, True)
+def coudre(P):
+    """Bords des régions de la peau : quelques sommets communs différaient de quelques centièmes à 0,3 mm d'une région à l'autre, d'où des points sombres. Ils sont réunis, puis ceux qui frôlent (moins de 1 mm) le bord d'une voisine y sont posés."""
+    L = [p for p in P if p["kind"] == "s" and "Regions of human body.g" in p["chain"] and p["sec"] == "Skin-in" and not re.search("Nail|Hair|lashes", p["name"]) and (p["m"] == 0).sum() > 3]
+    E = [bords(p["t"][p["m"] == 0]).reshape(-1, 2) for p in L]; U = [np.unique(e) for e in E]; r = np.concatenate([np.full(len(u), i) for i, u in enumerate(U)]); u = np.concatenate(U); X = np.concatenate([p["v"][q] for p, q in zip(L, U)]); X0 = X.copy()
+    pa = cKDTree(X).query_pairs(.3 * mm, output_type="ndarray"); pa = pa[r[pa[:, 0]] != r[pa[:, 1]]]; g = connected_components(coo_matrix((np.ones(len(pa)), (pa[:, 0], pa[:, 1])), shape=(len(X),) * 2), directed=False)[1]; nb = np.bincount(g)
+    X = np.stack([np.bincount(g, X[:, i]) for i in range(3)], 1)[g] / nb[g][:, None]
+    pos_ = {(int(a), int(b)): i for i, (a, b) in enumerate(zip(r, u))}; S = np.array([[pos_[k, int(a)], pos_[k, int(b)]] for k, e in enumerate(E) for a, b in e]); a, b = X[S[:, 0]], X[S[:, 1]]; ab = b - a
+    seuls = np.nonzero(nb[g] == 1)[0]; nn = cKDTree((a + b) / 2).query(X[seuls], k=40)[1]; mieux = np.full(len(seuls), 1 * mm); ou = X[seuls].copy()
+    for j in range(40):
+        q = nn[:, j]; s = np.clip(((X[seuls] - a[q]) * ab[q]).sum(1) / ((ab[q] ** 2).sum(1) + 1e-20), 0, 1); y = a[q] + s[:, None] * ab[q]; d = np.linalg.norm(X[seuls] - y, axis=1); z = (d < mieux) & (r[S[q, 0]] != r[seuls]); mieux[z] = d[z]; ou[z] = y[z]
+    X[seuls] = ou; d = np.linalg.norm(X - X0, axis=1)
+    for i, p in enumerate(L): p["v"][U[i]] = X[r == i]
+    print("peau recousue :", int((d > 1e-6).sum()), "sommets de bord déplacés, au plus %.2f mm" % (d.max() / mm))
+def aplanir(P):
+    """Éclats de la peau du tronc et des membres : un triangle très étroit planté en travers de la surface (moins de 1,5 mm de haut) forme un ressaut. Son sommet est posé sur le grand côté."""
+    L = [p for p in P if p["kind"] == "s" and "Regions of human body.g" in p["chain"] and p["sec"] == "Skin-in" and not re.search("Nail|Hair|lashes|digit|Umbilicus|Urogenital|Anal", p["name"]) and (p["m"] == 0).sum() > 3 and p["v"][:, 1].min() < 1.46]
+    X = np.concatenate([p["v"] for p in L]); o = np.cumsum([0] + [len(p["v"]) for p in L]); T = np.concatenate([p["t"][p["m"] == 0] + o[i] for i, p in enumerate(L)]); g = np.unique(np.round(X / 2e-5).astype(np.int64), axis=0, return_inverse=True)[1].ravel(); X1 = np.zeros((g.max() + 1, 3)); X1[g] = X; T = g[T]; T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]; X0 = X1.copy()
+    for _ in range(3):
+        n = np.cross(X1[T[:, 1]] - X1[T[:, 0]], X1[T[:, 2]] - X1[T[:, 0]]); A = np.linalg.norm(n, axis=1); n /= A[:, None] + 1e-20; e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]]); f = np.tile(np.arange(len(T)), 3); s = np.sort(e, 1); k = s[:, 0] * (len(X1) + 1) + s[:, 1]; q = np.argsort(k, kind="stable"); d = np.nonzero(k[q][:-1] == k[q][1:])[0]; i, j = f[q[d]], f[q[d + 1]]
+        M = np.zeros_like(n); np.add.at(M, i, n[j] * A[j, None]); np.add.at(M, j, n[i] * A[i, None]); M /= np.linalg.norm(M, axis=1)[:, None] + 1e-20; l = np.stack([np.linalg.norm(X1[T[:, (c + 1) % 3]] - X1[T[:, (c + 2) % 3]], axis=1) for c in range(3)], 1); c = l.argmax(1); r = np.arange(len(T)); h = A / (l[r, c] + 1e-20); z = np.nonzero((h < 1.5 * mm) & (h > 1e-6) & ((n * M).sum(1) < .75) & (l[r, c] > 4 * h))[0]
+        if not len(z): break
+        for x in z: S, a, b = T[x, c[x]], X1[T[x, (c[x] + 1) % 3]], X1[T[x, (c[x] + 2) % 3]]; X1[S] = a + np.clip((X1[S] - a) @ (b - a) / ((b - a) @ (b - a)), .02, .98) * (b - a)
+    D = X1 - X0; mv = np.linalg.norm(D, axis=1); bouge = mv[g] > 1e-7
+    for i, p in enumerate(L): # la face interne suit
+        w = bouge[o[i]:o[i + 1]]
+        if w.any(): v0 = p["v"].copy(); d, j = cKDTree(v0[w]).query(v0); G = D[g[o[i]:o[i + 1]]]; p["v"] = v0 + np.where(((d < 3.5 * mm) & ~w)[:, None], G[w][j], G)
+    print("éclats de peau aplanis :", int((mv > 1e-7).sum()), "sommets, au plus %.2f mm" % (mv.max() / mm))
 def raccorder(P):
     """Éclairage continu de la peau : les régions se touchent bord à bord, mais chacune arrondissait sa lumière au bord (écart mesuré : 42° en médiane), d'où des coutures.
     La face externe reçoit les normales de l'enveloppe soudée ; elle est séparée de la tranche, qui garde les siennes. Les formes et les limites ne changent pas."""
@@ -108,11 +169,12 @@ def raccorder(P):
         if p["kind"] != "s" or "Regions of human body.g" not in p["chain"] or p["sec"] != "Skin-in": continue
         f = p["m"] == 0
         if f.sum() < 4 or re.search("Nail|Hair|lashes", p["name"]): continue
+        p["t"] = formes.deplier(p["v"], p["t"], p["m"])[0] # les ajustements de volume ont pu retourner un éclat
         e = np.sort(np.concatenate([p["t"][:, [0, 1]], p["t"][:, [1, 2]], p["t"][:, [2, 0]]]), 1); nb = np.unique(e, axis=0, return_counts=True)[1]; p["open0"] = int((nb == 1).sum()); ferme = p["open0"] < len(nb) * .02 # à l'endroit d'abord : quelques petites régions (lèvres, menton) sont retournées dans la source
         c0 = p["v"].mean(0); a, b, d = (p["v"][p["t"][:, i]] - c0 for i in range(3)); p["t"] = p["t"][:, ::-1] if ferme and np.einsum("ij,ij->i", a, np.cross(b, d)).sum() < 0 else p["t"]
         u, t = np.unique(p["t"][f], return_inverse=True); t = t.reshape(-1, 3); v = p["v"][u]; q = p["v"][np.unique(p["t"][~f])] if (~f).any() else v; dd, jj = cKDTree(q).query(v); loin = dd > 1 * mm; sens = -np.sign(np.median((normales(v, t) * (q[jj] - v)).sum(1)[loin])) if loin.any() and not ferme else 1
         L.append((p, f, u, t, n)); V.append(v); T.append((t if sens >= 0 else t[:, ::-1]) + n); n += len(v)
-    v, t = np.concatenate(V), np.concatenate(T); r = np.round(v / 4e-5).astype(np.int64); inv = np.unique(r, axis=0, return_inverse=True)[1].ravel(); m = inv.max() + 1; N = np.zeros((m, 3)); a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; g = np.cross(b - a, c - a); g /= np.linalg.norm(g, axis=1)[:, None] + 1e-20
+    v, t = np.concatenate(V), np.concatenate(T); r = np.round(v / 4e-5).astype(np.int64); inv = np.unique(r, axis=0, return_inverse=True)[1].ravel(); m = inv.max() + 1; N = np.zeros((m, 3)); a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; g = np.cross(b - a, c - a); g /= np.linalg.norm(g, axis=1)[:, None] + 1e-20; g *= formes.finesse(v, t)[:, None]
     for i in range(3):
         o, x, y = v[t[:, i]], v[t[:, (i + 1) % 3]], v[t[:, (i + 2) % 3]]; k, l = x - o, y - o; w = np.arccos(np.clip((k * l).sum(1) / (np.linalg.norm(k, axis=1) * np.linalg.norm(l, axis=1) + 1e-20), -1, 1)); np.add.at(N, inv[t[:, i]], g * w[:, None])
     N = (N / (np.linalg.norm(N, axis=1)[:, None] + 1e-20))[inv]

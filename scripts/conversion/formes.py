@@ -132,3 +132,24 @@ def composantes(v, t):
     from scipy.sparse import coo_matrix
     from scipy.sparse.csgraph import connected_components
     return connected_components(coo_matrix((np.ones(len(t) * 2), (np.r_[t[:, 0], t[:, 1]], np.r_[t[:, 1], t[:, 2]])), shape=(len(v), len(v))), directed=False)[1]
+def finesse(v, t):
+    """Poids d'un triangle dans la lumière de ses sommets : 1, sauf pour les aiguilles presque sans surface, dont l'orientation n'a pas de sens."""
+    a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; return np.clip(np.linalg.norm(np.cross(b - a, c - a), axis=1) * 2 * 3 ** .5 / (((b - a) ** 2).sum(1) + ((c - b) ** 2).sum(1) + ((a - c) ** 2).sum(1) + 1e-30) / .15, 1e-3, 1)
+def deplier(v, t, m, seuil=-.5, tours=4):
+    """Diagonales mal choisies : dans un quadrilatère concave, l'une des deux retourne un petit triangle (creux noir à l'écran). Quand l'autre redresse les deux moitiés, elle la remplace. Aucun sommet ne bouge."""
+    t = t.copy(); total = 0; K = len(v) + 1
+    def unit(q): n = np.cross(v[q[:, 1]] - v[q[:, 0]], v[q[:, 2]] - v[q[:, 0]]); a = np.linalg.norm(n, axis=1); return n / (a[:, None] + 1e-30), a
+    for _ in range(tours):
+        n, a = unit(t); e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]); o = np.concatenate([t[:, 2], t[:, 0], t[:, 1]]); f = np.tile(np.arange(len(t)), 3)
+        k = e.min(1) * K + e.max(1); q = np.argsort(k, kind="stable"); k = k[q]; d = np.nonzero(k[:-1] == k[1:])[0]; i, j = q[d], q[d + 1]
+        ok = (m[f[i]] == m[f[j]]) & ((n[f[i]] * n[f[j]]).sum(1) < seuil) & (e[i, 0] == e[j, 1]) & (o[i] != o[j]) & (a[f[i]] > 0) & (a[f[j]] > 0); i, j = i[ok], j[ok]
+        if not len(i): break
+        A, B, C, D = e[i, 0], e[i, 1], o[i], o[j]; t1, t2 = np.stack([A, D, C], 1), np.stack([D, B, C], 1); (n1, a1), (n2, a2) = unit(t1), unit(t2); g = np.where((a[f[i]] > a[f[j]])[:, None], n[f[i]], n[f[j]])
+        bon = ((n1 * n2).sum(1) > .5) & ((n1 * g).sum(1) > .3) & ((n2 * g).sum(1) > .3) & (np.minimum(a1, a2) > 0) & ~np.isin(np.minimum(C, D) * K + np.maximum(C, D), k); pris = set(); nb = 0
+        for x in np.nonzero(bon)[0]:
+            fi, fj = f[i[x]], f[j[x]]
+            if fi in pris or fj in pris: continue
+            pris |= {fi, fj}; t[fi], t[fj] = t1[x], t2[x]; nb += 1
+        total += nb
+        if not nb: break
+    return t, total
