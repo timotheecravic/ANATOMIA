@@ -38,6 +38,6 @@ for sid, s in enumerate(A["s"]):
         for j in range(4): np.add.at(f, k[:, j], w * k[:, 4 + j] / 255)
         q = np.argsort(-f)[:4]; q = q[f[q] > .03]; pts.append([round(float(x_), 4) for x_ in p] + [[int(z), round(float(f[z] / f[q].sum()), 2)] for z in q])
     P = np.array([p[:3] for p in pts]); lg = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); vol = max(1e-7, s[17] * 1e-6); r = float(np.sqrt(vol / (np.pi * max(.01, lg)))); M[sid] = [round(r, 4), pts]
-ARR = {k: {a: ([round(x, 4) for x in b] if isinstance(b, list) else b) for a, b in J[k].items()} for k in ordre}
+ARR = {k: {a: (b if a in ("voie", "arc") else [round(x, 4) for x in b] if isinstance(b, list) else b) for a, b in J[k].items()} for k in ordre}
 json.dump(dict(ordre=ordre, j=[ARR[k] for k in ordre], m=M), open(ROOT / "public/data/squelette.json", "w"), separators=(",", ":"))
 import gzip; b = open(ROOT / "public/data/squelette.json", "rb").read(); print(len(M), "lignes d'action", len(b) // 1024, "Ko,", len(gzip.compress(b)) // 1024, "Ko compressé", round(time.time() - t0, 1), "s")

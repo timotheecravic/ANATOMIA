@@ -11,10 +11,42 @@ P = []
 def add(name, v, t, m, **k): P.append(dict(name=name, v=np.asarray(v, float), t=np.asarray(t, np.int64), m=np.asarray(m, np.uint8), **k))
 # sous licence non commerciale -> remplacés
 EXCLUS = re.compile(r"^(Cochlea|Vestibule|Stapes|Incus|Malleus|Tympanic membrane|Renal pelvis)(\.[lr])?$")
+# --- erreurs du fichier d'origine : noms des parties haute et basse du trapèze échangés, attaches du mauvais côté, origines et terminaisons inversées
+_TR = {"Ascending part of trapezius muscle": "Descending part of trapezius muscle", "Descending part of trapezius muscle": "Ascending part of trapezius muscle"}
+def _trapeze(x): return re.sub("|".join(_TR), lambda m: _TR[m[0]], x) if isinstance(x, str) else x
+# muscles dont origine (o) et terminaison (e) sont échangées ; quand une liste d'os suit, seules ces attaches le sont
+OE = {**dict.fromkeys(["Descending part of trapezius muscle", "Transverse part of trapezius muscle", "Ascending part of trapezius muscle", "Anterior belly of digastric muscle", "Longus capitis muscle", "Nasalis muscle", "Obliquus inferior capitis muscle", "Obliquus superior capitis muscle",
+    "Pectoralis minor muscle", "Procerus muscle", "Rectus anterior capitis muscle", "Rectus lateralis capitis muscle", "Rectus posterior major capitis muscle", "Rectus posterior minor capitis muscle", "Scalenus anterior muscle", "Scalenus medius muscle", "Scalenus posterior muscle", "Serratus anterior muscle",
+    "Short head of biceps femoris", "Sternocostal head of pectoralis major muscle", "Subclavius muscle", "Thyrohyoid muscle", "Transverse head of adductor hallucis"]), "Latissimus dorsi muscle": ["Scapula"], "Adductor pollicis": ["Capitate"], "External abdominal oblique muscle": ["Hip"], "Internal abdominal oblique muscle": ["rib"], "Rectus abdominis muscle": ["fifth rib"]}
+def corriger_attaches(L):
+    def cote(s, c):
+        o = {"l": "r", "r": "l"}[c]; s["side"] = c; s["name"] = re.sub(rf"{o}$", c, s["name"]); f = lambda x: x[:-2] + "." + c if isinstance(x, str) and x.endswith("." + o) else x; s["bone"] = f(s["bone"]); s["chain"] = [f(x) for x in s["chain"]]
+    n = [0, 0, 0]; out = []
+    for s in L:
+        s = dict(s, name=_trapeze(s["name"]), muscle=_trapeze(s["muscle"])); m = s["muscle"]
+        if m == "Lateral pterygoid muscle" and re.match("Maxilla|Palatine", s["bone"] or ""): s["muscle"] = "Medial pterygoid muscle"; s["name"] = s["name"].replace("Lateral", "Medial") # chef superficiel du ptérygoïdien médial
+        if m in OE and (OE[m] is None or any(x in s["bone"] for x in OE[m])): e = {"o": "e", "e": "o"}[s["end"]]; s["end"] = e; s["name"] = re.sub(r"\.[oe](\d*[lrm]?)$", lambda q: f".{e}{q[1]}", s["name"]); n[0] += 1
+        x = pos[s["v0"]:s["v0"] + s["vn"], 0].mean() if s["vn"] else 0
+        if s["side"] in ("l", "r") and abs(x) > .002 and (x > 0) != (s["side"] == "l"): cote(s, "l" if x > 0 else "r"); n[1] += 1
+        out.append(s)
+    ex = collections.Counter((s["muscle"], s["end"], re.sub(r"\.[lr]$", "", s["bone"] or ""), s["side"]) for s in out)
+    for s in list(out):
+        if s["side"] in ("l", "r") and s["vn"]:
+            o = {"l": "r", "r": "l"}[s["side"]]
+            if not ex[(s["muscle"], s["end"], re.sub(r"\.[lr]$", "", s["bone"] or ""), o)]: q = dict(s, chain=list(s["chain"]), miroir=True); cote(q, o); out.append(q); n[2] += 1
+    vus = set()
+    for s in out: # identifiants uniques
+        i = 10; q = s["name"]
+        while s["name"] in vus: s["name"] = re.sub(r"\.([oe])\d*([lrm]?)$", lambda m: f".{m[1]}{i}{m[2]}", q); i += 1
+        vus.add(s["name"])
+    print("attaches :", n[0], "origines/terminaisons rétablies,", n[1], "côtés corrigés,", n[2], "copies symétriques"); return out
+for s in R["structures"]: s["name"] = _trapeze(s["name"]); s["chain"] = [_trapeze(x) for x in s["chain"]]
+R["attachments"] = corriger_attaches(R["attachments"])
 for kind, L in (("s", R["structures"]), ("a", R["attachments"])):
     for s in L:
         if EXCLUS.match(s["name"]): continue
         v = pos[s["v0"]:s["v0"] + s["vn"]].astype(float); t = idx[s["t0"]:s["t0"] + s["tn"]].astype(np.int64); k = mat[s["t0"]:s["t0"] + s["tn"]]
+        if s.get("miroir"): v = v * [-1, 1, 1]; t = t[:, ::-1]
         v, t, ok = weld(v, t); k = k[ok]
         if len(t) < 2: continue
         names = s["mats"] or ["?"]

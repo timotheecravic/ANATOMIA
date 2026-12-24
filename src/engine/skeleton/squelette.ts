@@ -2,11 +2,11 @@
  *  Repère du modèle : x vers la gauche du sujet, y vers le haut, z vers l'avant ; mètres et degrés.
  *  Une pose est un simple dictionnaire d'angles : « genou » vaut pour les deux côtés, « genou.d » pour le droit. */
 import type { V3 } from '@/data/atlas'
-import { add, axe, borne, cross, dot, entre, ID, len, lisse, mul, perp, qi, qm, qr, RAD, repere, sub, torsion, unit, type Q } from './quat'
+import { add, axe, borne, cross, dot, entre, ID, len, lisse, mul, perp, qi, qm, qn, qr, RAD, repere, sub, torsion, unit, type Q } from './quat'
 export type Pose = Record<string, number>
 export type Cote = 'd' | 'g'
-interface Lien { p: string | null; c: V3; flex?: V3; axe?: V3; long?: V3; paume?: V3; apex?: V3; tuberosite?: V3; base?: V3; bout?: V3; r?: number }
-export interface Donnees { ordre: string[]; j: Lien[]; m: Record<string, [number, (number | [number, number])[][]]> }
+interface Lien { p: string | null; c: V3; flex?: V3; axe?: V3; long?: V3; paume?: V3; apex?: V3; tuberosite?: V3; base?: V3; bout?: V3; r?: number; /** flexion du genou, rotation, déplacement */ voie?: number[][]; arc?: number[]; /** relais du quadriceps : hauteur au-dessus de la rotule, part de sa course */ h?: number; f?: number; /** relais tendu entre deux os : os de départ et d'arrivée, points de repos */ ra?: string; rb?: string; pa?: V3; pb?: V3 }
+export interface Donnees { /** champs de distance des os (texture 3D) : dimensions, puis origine, taille et place de chaque bloc */ o?: { n: V3; s: Record<string, number[]> }; ordre: string[]; j: Lien[]; m: Record<string, [number, (number | [number, number])[][]]> }
 /** Objectif d'une main ou d'un pied : point tenu, orientation globale, direction du coude ou du genou. */
 type Vif<T> = T | (() => T)
 const lu = <T,>(x: Vif<T>): T => (typeof x === 'function' ? (x as () => T)() : x)
@@ -27,9 +27,20 @@ const MEMBRES: [string, number, number, string][] = [['humerus', 2.71, 0.58, 'ul
 export const RYTHME = (e: number) => (e < 30 ? e * 0.1 : 3 + (e - 30) * 0.38)
 export class Squelette {
   n: number; ix = new Map<string, number>(); par: Int16Array; centre: V3[]; q: Q[]; t: V3[]; P: Pose = {}; private L = new Map<string, Q>(); private dt = new Map<string, V3>()
-  private j: Record<string, Lien> = {}; bras0: { e: number; plan: number; s: Q }; coude0: number; rot: { seg: number; c: V3 }[] = []
+  /** Position au repos du point p de l'espace, porté par le segment dont l'articulation est la plus proche. */
+  versRepos(p: V3): V3 { let k = 0, m = 1e9; for (let i = 0; i < this.n; i++) { if (this.d.j[i].ra || this.d.j[i].h !== undefined) continue; const c = add(qr(this.q[i], this.d.j[i].c), this.t[i]), e = len(sub(p, c)); if (e < m) { m = e; k = i } } return qr(qi(this.q[k]), sub(p, this.t[k])) }
+  private epaules: [number, number[]][] | null = null
+  /** Ouverture de chaque segment (0 au repos, 1 articulation très pliée) : éclaire les plis et écarte les tissus des os. */
+  ouverture(o = new Float32Array(this.n)): Float32Array {
+    const { q, par } = this; o.fill(0); this.epaules ??= ['r', 'l'].map((s) => [this.ix.get(`humerus-${s}`)!, ['scapula', 'clavicule', ...[2, 3, 4, 5, 6, 7, 8].map((i) => `cote${i}`)].map((k) => this.ix.get(`${k}-${s}`)!)])
+    for (let i = 1; i < this.n; i++) { const a = q[i], b = q[par[i]], x = lisse((Math.acos(Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]))) * 2 - 0.15) / 1.1); if (x > o[i]) o[i] = x; if (x > o[par[i]]) o[par[i]] = x }
+    for (const [h, l] of this.epaules) for (const k of l) o[k] = Math.max(o[k], o[h])
+    return o
+  }
+  private cordes: { i: number; a: number; b: number; u: V3 }[] = []; private j: Record<string, Lien> = {}; bras0: { e: number; plan: number; s: Q }; coude0: number; rot: { seg: number; c: V3 }[] = []
   constructor(public d: Donnees) {
     this.n = d.ordre.length; d.ordre.forEach((k, i) => { this.ix.set(k, i); this.j[k] = d.j[i] }); this.par = new Int16Array(d.ordre.map((_, i) => (d.j[i].p ? this.ix.get(d.j[i].p!)! : -1))); this.centre = d.j.map((x) => x.c)
+    this.cordes = d.j.flatMap((l, i) => (l.ra ? [{ i, a: this.ix.get(l.ra)!, b: this.ix.get(l.rb!)!, u: unit(sub(l.pb!, l.pa!)) }] : []))
     this.q = d.ordre.map(() => ID); this.t = d.ordre.map(() => [0, 0, 0] as V3)
     const v = unit(sub(this.c('ulna-r'), this.c('humerus-r'))); this.bras0 = { e: Math.acos(-v[1]) / RAD, plan: Math.atan2(v[2], -v[0]) / RAD, s: entre(BAS, v) }; const w = unit(sub(this.c('carpe-r'), this.c('ulna-r'))); this.coude0 = Math.acos(dot(v, w)) / RAD
   }
@@ -52,11 +63,12 @@ export class Squelette {
   }
   private bras(s: Cote) {
     const S = s === 'd' ? 'r' : 'l', E = this.val('epaule.elev', s, this.bras0.e), plan = this.val('epaule.plan', s, this.bras0.plan), rot = this.val('epaule.rot', s), U = Math.max(0, RYTHME(E) - RYTHME(this.bras0.e)) + this.val('scapula.sonnette', s), pro = this.val('scapula.pro', s) + (plan > 90 ? (plan - 90) * 0.12 : 0) * lisse(E / 60), el = this.val('scapula.elev', s)
-    const cl = qm(axe(this.cotee(Y, s), pro * 0.7 - U * 0.18), qm(axe(this.cotee([0, 0, -1], s), el + U * 0.24), axe(this.cotee([-1, 0, 0], s), U * 0.4))), sc = qm(axe(this.cotee(Y, s), pro + U * 0.03), qm(axe(this.cotee([-0.5, 0, -0.866], s), U + el * 0.1), axe(this.cotee([-0.866, 0, 0.5], s), U * 0.3 - pro * 0.15)))
+    const ret = Math.max(0, -pro) // coefficients cherchés par scripts/rig/ajuster_epaule.py : la scapula glisse sur les côtes sans y entrer
+    const cl = qm(axe(this.cotee(Y, s), pro * 0.665 - U * 0.189), qm(axe(this.cotee([0, 0, -1], s), el + U * 0.275 + ret * 0.127 + Math.max(0, pro) * 0.017), axe(this.cotee([-1, 0, 0], s), U * 0.336))), sc = qm(axe(this.cotee(Y, s), pro * 0.69 + U * 0.114), qm(axe(this.cotee([-0.5, 0, -0.866], s), U + el * 0.106 - ret * 0.021), axe(this.cotee([-0.866, 0, 0.5], s), U * 0.173 - pro * 0.014)))
     if (U || pro || el) { this.loc(`clavicule-${S}`, cl); this.loc(`scapula-${S}`, qm(qi(cl), sc)) }
     const h = this.humerus(plan, E, rot, s); this.loc(`humerus-${S}`, qm(qi(sc), h))
     const co = this.val('coude', s, this.coude0) - this.coude0, pr = this.val('prono', s); if (co) this.loc(`ulna-${S}`, axe(this.ax('ulna', 'flex', s), co)); if (pr) this.loc(`radius-${S}`, axe(this.ax('radius', 'axe', s), -pr))
-    const pf = this.val('poignet.flex', s), pd = this.val('poignet.dev', s); if (pf || pd) this.loc(`carpe-${S}`, qm(axe(this.ax('carpe', 'paume', s), -pd), axe(this.ax('carpe', 'flex', s), pf)))
+    const pf = this.val('poignet.flex', s), pd = this.val('poignet.dev', s); if (pf || pd) this.poignet(qm(axe(this.ax('carpe', 'paume', s), -pd), axe(this.ax('carpe', 'flex', s), pf)), S)
     const f = this.val('doigts', s), ec = this.val('doigts.ecart', s), po = this.val('pouce', s), op = this.val('pouce.opp', s)
     for (let i = 2; i <= 5; i++) { const fi = this.val(`doigt${i}`, s, f) / 100, a = [0, 78, 95, 60]; if (fi || ec) for (let k = 1; k <= 3; k++) { let q = axe(this.ax(`ph${i}${k}`, 'flex', s), a[k] * fi); if (k === 1) q = qm(axe(this.ax('carpe', 'paume', s), (3 - i) * -8 * (ec / 100) * (1 - Math.max(0, fi))), q); this.loc(`ph${i}${k}-${S}`, q) } if (fi > 0.15 && i > 3) this.loc(`mc${i}-${S}`, axe(this.ax(`mc${i}`, 'flex', s), (i - 3) * 7 * fi)) }
     if (po || op) { const g = this.ax('carpe', 'long', s), pa = this.ax('carpe', 'paume', s), ab = unit(cross(pa, g)); void ab; this.loc(`mc1-${S}`, qm(axe(g, 38 * (op / 100) * -1), qm(axe(this.ax('carpe', 'flex', s), 22 * (op / 100)), axe(this.ax('mc1', 'flex', s), 12 * (po / 100))))); this.loc(`ph11-${S}`, axe(this.ax('ph11', 'flex', s), 38 * (Math.max(po, op * 0.6) / 100))); this.loc(`ph12-${S}`, axe(this.ax('ph12', 'flex', s), 55 * (Math.max(po, op * 0.35) / 100))) }
@@ -67,16 +79,22 @@ export class Squelette {
     const S = s === 'd' ? 'r' : 'l', f = this.val('hanche.flex', s), a = this.val('hanche.abd', s), r = this.val('hanche.rot', s), g = this.val('genou', s)
     if (f || a || r) this.loc(`femur-${S}`, qm(axe(X, -f), qm(axe(this.cotee([0, 0, -1], s), a), axe(this.cotee(Y, s), r))))
     if (g) { this.loc(`tibia-${S}`, this.rotGenou(g, s, this.val('genou.rot', s))); this.rotule(g, s) }
-    const c = this.val('cheville', s), i = this.val('sousTalaire', s), o = this.val('orteils', s); if (c) this.loc(`talus-${S}`, axe(this.ax('talus', 'flex', s), c)); if (i) this.loc(`pied-${S}`, axe(this.ax('pied', 'axe', s), i))
+    const c = this.val('cheville', s), i = this.val('sousTalaire', s), o = this.val('orteils', s); if (c || i) this.cheville(c, axe(this.ax('pied', 'axe', s), i), s)
     if (o) for (let n = 1; n <= 5; n++) { const p = o > 0 ? 0.55 : 1; this.loc(`ort${n}1-${S}`, axe(this.ax(`ort${n}1`, 'flex', s), o * p)); this.loc(`ort${n}2-${S}`, axe(this.ax(`ort${n}2`, 'flex', s), o > 0 ? o * 0.9 : o * 0.12)) }
   }
+  /** Les deux rangées du carpe se partagent le mouvement du poignet (environ 60 % et 40 %). */
+  private poignet(q: Q, S: string) { const k = 0.6, m = qn([q[0] * k, q[1] * k, q[2] * k, q[3] * k + (q[3] < 0 ? k - 1 : 1 - k)]); this.loc(`rangee-${S}`, m); this.loc(`carpe-${S}`, qm(qi(m), q)) }
+  /** La cheville fait la flexion ; au-delà de 24° vers le haut, le milieu du pied en prend une part. */
+  private cheville(c: number, reste: Q, s: Cote) { const S = s === 'd' ? 'r' : 'l', a = this.ax('talus', 'flex', s), t = c > 24 ? 24 + (c - 24) * 0.35 : c; this.loc(`talus-${S}`, axe(a, t)); this.loc(`pied-${S}`, t === c ? reste : qm(axe(a, c - t), reste)) }
   /** Flexion du genou accompagnée de la rotation interne du tibia (jusqu'à 14° environ dans les 40 premiers degrés). */
   private rotGenou(g: number, s: Cote, r = 0): Q { return qm(axe(this.ax('tibia', 'flex', s), g), axe(this.cotee(Y, s), r + 14 * lisse(g / 60))) }
-  /** Rotule : glisse sur la trochlée, le ligament patellaire gardant sa longueur. */
+  /** Rotule : trajectoire calculée d'avance (scripts/rig/ajuster_rotule.py), posée sur la trochlée, ligament patellaire de longueur constante. */
   private rotule(g: number, s: Cote) {
-    const l = this.j['patella-r'], K = this.c('tibia-r'), a = this.j['tibia-r'].flex!, tt = add(K, qr(this.rotGenou(g, 'd'), sub(l.tuberosite!, K))), L = len(sub(l.apex!, l.tuberosite!)), o: V3 = add(K, [0, 0.004, 0.012]); let x0 = 0, x1 = Math.max(g, 0) + 4
-    const p = (x: number) => add(o, qr(axe(a, x), sub(l.apex!, o))); if (g > 0) { for (let i = 0; i < 18; i++) { const m = (x0 + x1) / 2; if (len(sub(p(m), tt)) > L) x0 = m; else x1 = m } } const x = g > 0 ? (x0 + x1) / 2 : g * 0.6, q = axe(this.ax('tibia', 'flex', s), x), c = this.c(`patella-${s === 'd' ? 'r' : 'l'}`), O: V3 = s === 'd' ? o : [-o[0], o[1], o[2]]
-    const n = add(O, qr(q, sub(c, O))); this.loc(`patella-${s === 'd' ? 'r' : 'l'}`, q); this.dt.set(`patella-${s === 'd' ? 'r' : 'l'}`, sub(n, c))
+    const { voie: v, arc } = this.j['patella-r'], S = s === 'd' ? 'r' : 'l', flex = this.ax('tibia', 'flex', s), en = (x: number): [Q, V3] => { const i = Math.min(Math.floor(x), v!.length - 2), k = x - i, m = (n: number) => v![i][n] + (v![i + 1][n] - v![i][n]) * k; return [axe(flex, m(1)), [s === 'd' ? m(2) : -m(2), m(3), m(4)]] }
+    const x = borne(g, 0, 155.9) / 6, [q, d] = en(x); this.loc(`patella-${S}`, g < 0 ? axe(flex, g * 0.6) : q); this.dt.set(`patella-${S}`, d); if (!arc) return
+    // le tendon du quadriceps suit le même chemin que la rotule, en retard de sa hauteur au-dessus d'elle
+    const n = Math.floor(x), L = arc[n] + (arc[n + 1] - arc[n]) * (x - n), e0 = this.j['quad1-r'].axe!, e: V3 = s === 'd' ? e0 : [-e0[0], e0[1], e0[2]]
+    for (let r = 1; r <= 8; r++) { const { h, f } = this.j[`quad${r}-r`], c = f! * L; if (c <= h!) { this.loc(`quad${r}-${S}`, ID); this.dt.set(`quad${r}-${S}`, mul(e, -c)); continue } let i = 0; while (i < arc.length - 2 && arc[i + 1] < c - h!) i++; const [p, t] = en(i + (c - h! - arc[i]) / (arc[i + 1] - arc[i] || 1)); this.loc(`quad${r}-${S}`, p); this.dt.set(`quad${r}-${S}`, sub(t, mul(qr(p, e), h!))) }
   }
   /** Mouvement des côtes et du sternum ; r de 0 (expiration) à 100 (inspiration profonde). */
   private respirer(r: number) {
@@ -85,13 +103,16 @@ export class Squelette {
   }
   /** Rotations locales -> transformations globales (à appliquer aux positions de repos). */
   private global(depuis = 0) {
-    for (let i = depuis; i < this.n; i++) { const k = this.d.ordre[i], p = this.par[i], l = this.L.get(k), c = this.centre[i], d = this.dt.get(k)
+    for (let i = depuis; i < this.n; i++) { const k = this.d.ordre[i]; if (this.d.j[i].ra) continue; const p = this.par[i], l = this.L.get(k), c = this.centre[i], d = this.dt.get(k)
       if (p < 0) { this.q[i] = l ?? ID; const r = qr(this.q[i], c); this.t[i] = [c[0] - r[0] + (this.P['racine.x'] ?? 0), c[1] - r[1] + (this.P['racine.y'] ?? 0), c[2] - r[2] + (this.P['racine.z'] ?? 0)]; continue }
       const Q0 = this.q[p], T0 = this.t[p]; if (!l && !d) { this.q[i] = Q0; this.t[i] = T0; continue }
       const q = l ? qm(Q0, l) : Q0, w = add(qr(Q0, d ? add(c, d) : c), T0); this.q[i] = q; this.t[i] = sub(w, qr(q, c)) }
+    for (const { i, a, b, u } of this.cordes) { // relais tendus : sur la droite joignant leurs deux os, orientés comme elle
+      const l = this.d.j[i], A = this.q[a], B = this.q[b], pa = add(qr(A, l.pa!), this.t[a]), pb = add(qr(B, l.pb!), this.t[b]), v = unit(sub(pb, pa)), x = l.f!, qa = qm(entre(qr(A, u), v), A), qb = qm(entre(qr(B, u), v), B), s = qa[0] * qb[0] + qa[1] * qb[1] + qa[2] * qb[2] + qa[3] * qb[3] < 0 ? -x : x, q = qn([qa[0] * (1 - x) + qb[0] * s, qa[1] * (1 - x) + qb[1] * s, qa[2] * (1 - x) + qb[2] * s, qa[3] * (1 - x) + qb[3] * s]); this.q[i] = q; this.t[i] = sub(add(mul(pa, 1 - x), mul(pb, x)), qr(q, l.c)) }
   }
-  poser(P: Pose, o?: Objectifs) {
-    this.locales({ ...P }); this.global(); if (!o) return
+  /** Les objectifs (mains, pieds) se calculent une fois le corps placé : ils peuvent dépendre de la position du tronc. */
+  poser(P: Pose, cible?: Objectifs | ((sq: Squelette) => Objectifs)) {
+    this.locales({ ...P }); this.global(); const o = typeof cible === 'function' ? cible(this) : cible; if (!o) return
     const passe = () => { if (o.ancre) { const a = o.ancre, w = this.point(a.seg, a.p), ax = a.axes ?? 'xyz'; ['x', 'y', 'z'].forEach((n, i) => { if (ax.includes(n)) this.P[`racine.${n}`] = (this.P[`racine.${n}`] ?? 0) + a.monde[i] - w[i] }); this.global() } for (const s of ['d', 'g'] as Cote[]) { const c = o.pied?.[s]; if (c) this.ikJambe(s, c) } for (const s of ['d', 'g'] as Cote[]) { const c = o.main?.[s]; if (c) this.ikBras(s, c) } }
     passe(); if (o.equilibre) for (let i = 0; i < 5; i++) { const e = o.equilibre.z - this.gravite(o.equilibre.charge)[2]; if (Math.abs(e) < 0.0015) break; this.P['racine.z'] = (this.P['racine.z'] ?? 0) + e * 1.05; this.global(); passe() }
   }
@@ -109,12 +130,12 @@ export class Squelette {
   }
   private ikJambe(s: Cote, cible: Cible) {
     const o = lire(cible)
-    const S = s === 'd' ? 'r' : 'l', H = this.c(`femur-${S}`), K = this.c(`tibia-${S}`), C = this.c(`talus-${S}`), i0 = this.ix.get(`femur-${S}`)!, bas = this.ix.get('bassin')!, qf = o.q ?? ID, pt = o.point ?? C; let T = add(o.p, qr(qf, sub(C, pt)))
-    for (let n = 0; n < 3; n++) {
-      const A = this.point('bassin', H), a = this.ax('tibia', 'flex', s), [q, g] = this.deuxOs(H, K, (x) => add(K, qr(this.rotGenou(x, s), sub(C, K))), a, 0, 150, A, T, o.pole), qt = qm(q, this.rotGenou(g, s)), rel = qm(qi(qt), qf), [ch, reste] = torsion(rel, this.ax('talus', 'flex', s))
+    const S = s === 'd' ? 'r' : 'l', H = this.c(`femur-${S}`), K = this.c(`tibia-${S}`), C = this.c(`talus-${S}`), i0 = this.ix.get(`femur-${S}`)!, bas = this.ix.get('bassin')!, qf = o.q ?? ID, pt = o.point ?? C; let T = add(o.p, qr(qf, sub(C, pt))), rt = 0 // rt : rotation du tibia sous le genou fléchi, pour que le pied suive
+    for (let n = 0; n < 4; n++) {
+      const A = this.point('bassin', H), a = this.ax('tibia', 'flex', s), [q, g] = this.deuxOs(H, K, (x) => add(K, qr(this.rotGenou(x, s, rt), sub(C, K))), a, 0, 150, A, T, o.pole), qt = qm(q, this.rotGenou(g, s, rt)), rel = qm(qi(qt), qf), [ch, reste] = torsion(rel, this.ax('talus', 'flex', s))
       const lo = qm(qi(this.q[bas]), q); this.P[`genou.${s}`] = g; this.P[`cheville.${s}`] = ch; const e = this.hancheDe(lo, s); this.P[`hanche.flex.${s}`] = e[0]; this.P[`hanche.abd.${s}`] = e[1]; this.P[`hanche.rot.${s}`] = e[2]; this.P[`sousTalaire.${s}`] = torsion(reste, this.ax('pied', 'axe', s))[0]
-      this.loc(`femur-${S}`, lo); this.loc(`tibia-${S}`, this.rotGenou(g, s)); this.rotule(g, s); this.loc(`talus-${S}`, axe(this.ax('talus', 'flex', s), ch)); this.loc(`pied-${S}`, reste); this.global(i0)
-      const err = sub(o.p, this.point(`pied-${S}`, pt)); if (len(err) < 0.0008) break; T = add(T, err)
+      this.loc(`femur-${S}`, lo); this.loc(`tibia-${S}`, this.rotGenou(g, s, rt)); this.rotule(g, s); this.cheville(ch, reste, s); this.global(i0)
+      const r2 = torsion(reste, this.ax('pied', 'axe', s))[1], y = ((2 * Math.atan2(r2[1], r2[3])) / RAD) * (s === 'd' ? 1 : -1), rn = borne(rt + (y > 180 ? y - 360 : y < -180 ? y + 360 : y), -14, 14) * lisse(g / 35), err = sub(o.p, this.point(`pied-${S}`, pt)); if (len(err) < 0.0008 && Math.abs(rn - rt) < 0.7) break; T = add(T, err); rt = rn
     }
   }
   /** Rotation de hanche -> flexion, abduction, rotation interne. */
@@ -134,7 +155,7 @@ export class Squelette {
       const A = this.point(`scapula-${S}`, H), [q, x] = this.deuxOs(H, E, (g) => add(E, qr(axe(a, g), sub(W1, E))), a, -this.coude0, 150 - this.coude0, A, T, o.pole), qu = qm(q, axe(a, x))
       if (!qLibre) { const [tw] = torsion(qm(qi(qu), qh), ra); pr = borne(tw < -60 ? tw + 360 : tw, -5, 165) }
       const e = this.epauleDe(qm(qi(this.q[th]), q), s); this.P[`epaule.plan.${s}`] = e[0]; this.P[`epaule.elev.${s}`] = e[1]; this.P[`epaule.rot.${s}`] = e[2]; this.P[`coude.${s}`] = x + this.coude0; this.P[`prono.${s}`] = pr; this.bras(s)
-      if (!qLibre) { const l = qm(qi(qm(qu, axe(ra, pr))), qh); this.loc(`carpe-${S}`, l); const [f, r2] = torsion(l, this.ax('carpe', 'flex', s)); this.P[`poignet.flex.${s}`] = f; this.P[`poignet.dev.${s}`] = -torsion(r2, this.ax('carpe', 'paume', s))[0] }
+      if (!qLibre) { const l = qm(qi(qm(qu, axe(ra, pr))), qh); this.poignet(l, S); const [f, r2] = torsion(l, this.ax('carpe', 'flex', s)); this.P[`poignet.flex.${s}`] = f; this.P[`poignet.dev.${s}`] = -torsion(r2, this.ax('carpe', 'paume', s))[0] }
       this.global(i0); const err = sub(o.p, this.point(`carpe-${S}`, pt)); if (n > 2 && len(err) < 0.0008) break; if (n > 1) corr = add(corr, mul(err, 0.7))
     }
   }

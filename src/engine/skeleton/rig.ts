@@ -6,18 +6,44 @@ import type { V3 } from '@/data/atlas'
 import type { Bloc } from '../renderer/bloc'
 import type { Moteur } from '../renderer/moteur'
 import type { Controleur, RigCourant } from '../scene/controleur'
-import { add, qr } from './quat'
-import { Squelette, type Donnees, type Objectifs, type Pose } from './squelette'
+import { add, borne, dot, len, mul, qi, qr, sub, unit } from './quat'
+import { Squelette, type Donnees, type Pose } from './squelette'
 const BASE = import.meta.env.BASE_URL
 let donnees: Promise<Donnees> | null = null
 export const chargerSquelette = () => (donnees ??= fetch(`${BASE}data/squelette.json`).then((r) => { if (!r.ok) throw new Error(panne('le corps articulé')); return r.json() }).catch((e) => { donnees = null; throw e }))
 export interface Ligne { sid: number; r: number; repos: number; l: number; pts: { p: V3; w: [number, number][] }[] }
+type Cible = Parameters<Squelette['poser']>[1]
 export class Rig implements RigCourant {
   tex: THREE.DataTexture; private dq: Float32Array; actif = false; lignes = new Map<number, Ligne>(); private cache = new Map<string, number[]>(); private fichiers = new Map<string, Promise<Uint8Array>>()
   constructor(public sq: Squelette, private m: Moteur, private ctl: Controleur) {
-    this.dq = new Float32Array(sq.n * 8); this.tex = new THREE.DataTexture(this.dq, sq.n * 2, 1, THREE.RGBAFormat, THREE.FloatType); this.tex.internalFormat = 'RGBA32F'
+    this.dq = new Float32Array(sq.n * 24); this.obstacles(); this.ouv = new Float32Array(sq.n); this.tex = new THREE.DataTexture(this.dq, sq.n * 2, 3, THREE.RGBAFormat, THREE.FloatType); this.tex.internalFormat = 'RGBA32F'
     for (const [k, [r, pts]] of Object.entries(sq.d.m)) { const L: Ligne = { sid: +k, r, repos: 0, l: 0, pts: pts.map((x) => ({ p: x.slice(0, 3) as V3, w: x.slice(3) as [number, number][] })) }; L.repos = L.l = this.longueur(L); this.lignes.set(+k, L) }
     this.ecrire()
+  }
+  /** Lignes 2 et 3 de la texture des os : place du champ de distance de chaque os ; le côté gauche relit le droit en miroir. */
+  private champs: (number[] | null)[] = []; private dist: Uint8Array | null = null
+  private obstacles() {
+    const { ordre, o } = this.sq.d, L = ordre.length * 8; this.champs = ordre.map((k) => { const c = o?.s[k.replace(/-l$/, '-r')]; return c ? [...c, +k.endsWith('-l')] : null })
+    this.champs.forEach((c, i) => { if (c) { this.dq.set([c[0], c[1], c[2], c[9], c[6], c[7], c[8], 1], L + i * 8); this.dq.set([c[3], c[4], c[5]], 2 * L + i * 8) } })
+  }
+  private async chargerObstacles() {
+    const o = this.sq.d.o; if (!o || this.dist) return; const r = await fetch(`${BASE}models/rig/obstacles.bin`); if (!r.ok) return; const d = new Uint8Array(await r.arrayBuffer()); if (d.length !== o.n[0] * o.n[1] * o.n[2]) return
+    const t = new THREE.Data3DTexture(d, ...o.n); t.format = THREE.RedFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; this.dist = d; this.m.u.uDist.value = t; (this.m.u.uDistN.value as THREE.Vector3).set(1 / o.n[0], 1 / o.n[1], 1 / o.n[2]); this.m.u.uPousse.value = 1
+  }
+  private champ(c: number[], p: V3): number {
+    const n = this.sq.d.o!.n, x = ((c[9] ? -p[0] : p[0]) - c[0]) / 0.003, y = (p[1] - c[1]) / 0.003, z = (p[2] - c[2]) / 0.003; if (x < 0 || y < 0 || z < 0 || x >= c[3] - 1 || y >= c[4] - 1 || z >= c[5] - 1) return 0.012
+    const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), a = x - i, b = y - j, g = z - k, D = (u: number, v: number, w: number) => this.dist![((c[8] + j + v) * n[1] + c[7] + k + w) * n[0] + c[6] + i + u], m = (s: number, t: number, f: number) => s + (t - s) * f
+    return (m(m(m(D(0, 0, 0), D(1, 0, 0), a), m(D(0, 1, 0), D(1, 1, 0), a), b), m(m(D(0, 0, 1), D(1, 0, 1), a), m(D(0, 1, 1), D(1, 1, 1), a), b), g) / 255) * 0.032 - 0.02
+  }
+  private pente(c: number[], p: V3): V3 { const e = 0.003, d = ([0, 1, 2] as const).map((i) => { const a: V3 = [...p], b: V3 = [...p]; a[i] += e; b[i] -= e; return this.champ(c, a) - this.champ(c, b) }) as V3; return len(d) > 1e-6 ? unit(d) : [0, 0, 0] }
+  /** Même calcul que « repousser » du shader, pour les étiquettes et le pointage. */
+  private repousser(w: number[], x0: V3, y: V3): V3 {
+    if (!this.dist || w[8] > 0.0509) return y
+    for (let t = 0; t < 4; t++) { let fini = true
+      for (let i = 0; i < 4; i++) { const k = w[i], c = this.champs[k]; if ((i && k === w[0]) || !c) continue; const q = this.sq.q[k], l = qr(qi(q), sub(y, this.sq.t[k])), d = this.champ(c, l); if (d >= 0.005) continue; const d0 = this.champ(c, x0); let but = d0 > 0 ? Math.max(0.005 * (1 - Math.exp(-d0 / 0.005)), 0.0018 * this.ouv[k]) : d0; if (d >= but - 0.0001) continue; but = Math.max(but, Math.min(0.003, but - d)); fini = false
+        const a = this.pente(c, l), b = this.pente(c, x0), f = dot(a, b) < 0 ? 0.3 : 1, g = borne((-d - 0.002) / 0.01, 0, 1), v = f < 1 ? add(mul(a, 0.3), b) : add(mul(a, 1 - g), mul(b, g)); if (len(v) > 1e-4) y = add(y, qr(q, mul(unit(v), but - d))) }
+      if (fini) break }
+    return y
   }
   private lire(b: Bloc): Promise<Uint8Array> {
     const k = `${b.niveau === 2 ? 'd' : 'l'}-${b.id}`, n = b.sommets; let p = this.fichiers.get(k)
@@ -27,18 +53,22 @@ export class Rig implements RigCourant {
   private async armer(b: Bloc) { if (!b.niveau || b.rig) return; const n = b.niveau, w = await this.lire(b); if (b.niveau === n && w.length === b.sommets * 8) b.poserRig(w) }
   /** Active la déformation : les blocs visibles reçoivent leurs poids avant le premier mouvement. */
   async activer() {
-    this.actif = true; this.m.animation = true; this.m.rigUrl = (b) => this.armer(b).catch(() => {}); this.m.u.uOs.value = this.tex; this.ctl.rig = this
-    await Promise.all(this.m.blocs.map((b) => this.armer(b).catch(() => {}))); this.m.recomposer(); this.m.demander()
+    this.actif = true; this.m.animation = true; this.m.rigUrl = (b) => this.armer(b).catch(() => {}); this.m.versRepos = (p) => this.sq.versRepos(p); this.m.u.uOs.value = this.tex; this.ctl.rig = this
+    await Promise.all([this.chargerObstacles().catch(() => {}), ...this.m.blocs.map((b) => this.armer(b).catch(() => {}))]); this.m.recomposer(); this.m.demander()
   }
-  desactiver() { this.actif = false; this.m.animation = false; this.m.rigUrl = null; this.ctl.rig = null; for (const b of this.m.blocs) b.poserRig(null); for (const L of this.lignes.values()) this.m.etat.gonfler(L.sid, 0); this.m.etat.sale(); this.cache.clear(); this.sq.poser({}); this.ecrire(); this.m.demander() }
+  desactiver() { this.actif = false; this.m.animation = false; this.m.rigUrl = null; this.m.versRepos = null; this.ctl.rig = null; for (const b of this.m.blocs) b.poserRig(null); for (const L of this.lignes.values()) this.m.etat.gonfler(L.sid, 0); this.m.etat.sale(); this.cache.clear(); this.sq.poser({}); this.ecrire(); this.m.demander() }
   /** Longueurs relatives des muscles dans une pose, sans toucher à l'affichage. */
-  sonder(P: Pose, o: Objectifs | undefined, sids: number[]): Map<number, number> { this.sq.poser(P, o); const r = new Map<number, number>(); for (const s of sids) { const L = this.lignes.get(s)!; r.set(s, L.repos ? this.longueur(L) / L.repos : 1) } return r }
-  poser(P: Pose, o?: Objectifs) { this.sq.poser(P, o); this.ecrire(); this.muscles(); this.m.demander() }
+  sonder(P: Pose, o: Cible | undefined, sids: number[]): Map<number, number> { this.sq.poser(P, o); const r = new Map<number, number>(); for (const s of sids) { const L = this.lignes.get(s)!; r.set(s, L.repos ? this.longueur(L) / L.repos : 1) } return r }
+  poser(P: Pose, o?: Cible) { this.sq.poser(P, o); this.ecrire(); this.muscles(); this.m.demander() }
   private ecrire() {
     const { q, t, n } = this.sq, D = this.dq
     for (let i = 0; i < n; i++) { const a = q[i], b = t[i], o = i * 8; D[o] = a[0]; D[o + 1] = a[1]; D[o + 2] = a[2]; D[o + 3] = a[3]; D[o + 4] = 0.5 * (b[0] * a[3] + b[1] * a[2] - b[2] * a[1]); D[o + 5] = 0.5 * (b[1] * a[3] + b[2] * a[0] - b[0] * a[2]); D[o + 6] = 0.5 * (b[2] * a[3] + b[0] * a[1] - b[1] * a[0]); D[o + 7] = -0.5 * (b[0] * a[0] + b[1] * a[1] + b[2] * a[2]) }
+    // ouverture des plis : les creux sombres au repos (aisselle, aine, creux du genou) s'éclairent quand l'articulation s'ouvre
+    const L = n * 16, ouv = this.sq.ouverture(this.ouv)
+    for (let i = 0; i < n; i++) D[L + i * 8 + 3] = ouv[i]
     this.tex.needsUpdate = true
   }
+  private ouv = new Float32Array(0)
   private trait(x: { p: V3; w: [number, number][] }): V3 { let s: V3 = [0, 0, 0]; for (const [i, w] of x.w) { const r = add(qr(this.sq.q[i], x.p), this.sq.t[i]); s = [s[0] + r[0] * w, s[1] + r[1] * w, s[2] + r[2] * w] } return s }
   /** Points courants de la ligne d'action d'un muscle, de l'origine à la terminaison. */
   trajet(sid: number): V3[] { return this.lignes.get(sid)?.pts.map((x) => this.trait(x)) ?? [] }
@@ -63,7 +93,7 @@ export class Rig implements RigCourant {
     const { pos, decalage: d, echelle: e } = S.m, f = e / 65535; let best = Infinity, bv = S.v0; for (let v = S.v0; v < S.v0 + S.n; v++) { const x = pos[v * 4] * f + d[0] - p[0], y = pos[v * 4 + 1] * f + d[1] - p[1], z = pos[v * 4 + 2] * f + d[2] - p[2], q = x * x + y * y + z * z; if (q < best) { best = q; bv = v } }
     const w = this.poids(S, bv); if (this.cache.size > 4000) this.cache.clear(); this.cache.set(k, w); return w
   }
-  point(sid: number, p: V3): V3 { const w = this.poidsEn(sid, p); return w ? this.appliquer(w, p) : p }
+  point(sid: number, p: V3): V3 { const w = this.poidsEn(sid, p); return w ? this.repousser(w, p, this.appliquer(w, p)) : p }
   inverse(sid: number, p: V3): V3 {
     const S = this.sommets(sid); if (!S) return p; const { pos, decalage: d, echelle: e } = S.m, f = e / 65535, pas = Math.max(1, Math.floor(S.n / 3000)); let best = Infinity, bw: number[] | null = null
     for (let v = S.v0; v < S.v0 + S.n; v += pas) { const w = this.poids(S, v), q = this.appliquer(w, [pos[v * 4] * f + d[0], pos[v * 4 + 1] * f + d[1], pos[v * 4 + 2] * f + d[2]]), r = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 + (q[2] - p[2]) ** 2; if (r < best) { best = r; bw = w } }

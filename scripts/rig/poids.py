@@ -1,6 +1,7 @@
 """Poids de déformation de chaque sommet : jusqu'à 4 segments rigides.
 Les tissus restent attachés aux os qu'ils touchent ; entre deux os, le passage est progressif et lissé sur le maillage.
 -> public/models/rig/<l|d>-<bloc>.bin (4 indices u8 + 4 poids u8 par sommet, ordre des GLB) et public/data/squelette.json"""
+import sys
 from squelette import *
 from concurrent.futures import ProcessPoolExecutor
 from scipy.spatial import cKDTree
@@ -21,7 +22,7 @@ for g, v in V.items():
     ARB[ordre_ix[g]] = cKDTree(v if len(v) < 9000 else v[rng.choice(len(v), 9000, replace=False)])
 BOITE = {g: (t.data.min(0), t.data.max(0)) for g, t in ARB.items()}
 ix = lambda *l: {ordre_ix[x] for x in l if x in ordre_ix}
-def bras(s): return ix(f"clavicule-{s}", f"scapula-{s}", f"humerus-{s}", f"ulna-{s}", f"radius-{s}", f"carpe-{s}", "sternum", "t1", "t2", "t3", "c7", *(f"mc{i}-{s}" for i in range(1, 6)), *(f"ph{i}{k}-{s}" for i in range(1, 6) for k in (1, 2, 3)), *(f"cote{i}-{s}" for i in range(1, 6)))
+def bras(s): return ix(f"clavicule-{s}", f"scapula-{s}", f"humerus-{s}", f"ulna-{s}", f"radius-{s}", f"rangee-{s}", f"carpe-{s}", "sternum", "t1", "t2", "t3", "c7", *(f"mc{i}-{s}" for i in range(1, 6)), *(f"ph{i}{k}-{s}" for i in range(1, 6) for k in (1, 2, 3)), *(f"cote{i}-{s}" for i in range(1, 6)))
 def jambe(s): return ix("bassin", "l5", f"femur-{s}", f"tibia-{s}", f"patella-{s}", f"talus-{s}", f"pied-{s}", *(f"ort{i}{k}-{s}" for i in range(1, 6) for k in (1, 2)))
 COTES = [f"cote{i}-{s}" for i in range(1, 13) for s in "rl"]; VT = [f"t{i}" for i in range(1, 13)]; VL = [f"l{i}" for i in range(1, 6)]; VC = [f"c{i}" for i in range(1, 8)]
 TRONC = ix("bassin", "sternum", *VT, *VL, *COTES, "clavicule-r", "clavicule-l", "scapula-r", "scapula-l", "humerus-r", "humerus-l", "femur-r", "femur-l", "c7"); TETE = ix("tete", "mandibule", "larynx", *VC, "t1", "t2", "sternum", "clavicule-r", "clavicule-l", "scapula-r", "scapula-l", "cote1-r", "cote1-l"); AXIAL = [ordre_ix[x] for x in ["bassin", *VL, *VT, *VC, "tete"]]; AXC = np.array([corps[x][1] if x in corps else promontoire[1] - .03 if x == "bassin" else 1.62 for x in ["bassin", *VL, *VT, *VC, "tete"]])
@@ -39,7 +40,60 @@ def par_contact(v, t, D, seuil, muscle):
 def _mini(g, m):
     """Matrice creuse gardant la plus petite valeur des doublons."""
     k = g.row.astype(np.int64) * m + g.col; o = np.lexsort((g.data, k)); k = k[o]; pre = np.r_[True, k[1:] != k[:-1]]; q = o[pre]; return coo_matrix((g.data[q], (g.row[q], g.col[q])), shape=(m, m)).tocsr()
+# Petites pièces collées à un os : elles le suivent sans se déformer (bourrelets, ménisques, bourses, coulisses).
+SOLID = {"bassin": "acetabular-labrum transverse-acetabular-ligament triradiate-cartilage iliopectineal-bursa", "scapula": "glenoid-labrum subacromial-bursa coracobrachial-bursa", "clavicule": "articular-disc-of-acromioclavicular-joint", "humerus": "subdeltoid-bursa intertubercular-tendon-sheath", "ulna": "annular-ligament-of-radius subtendinous-bursa-of-triceps-brachii-muscle", "radius": "extensor-retinaculum-of-wrist articular-disc-of-distal-radio-ulnar-joint", "carpe": "flexor-retinaculum-of-wrist",
+    "tibia": "medial-meniscus lateral-meniscus transverse-ligament-of-knee anterior-meniscotibial-ligament-medial-meniscus deep-infrapatellar-bursa", "pied": "subtendinous-calcaneal-bursa"}
+SOLID = {x: k for k, l in SOLID.items() for x in l.split()}
+# Appareil extenseur du genou : quadriceps, capsule et ailerons suivent les relais « quad » (squelette.py) au lieu de couper à travers le fémur.
+QUAD = {"quadriceps-tendon": 1, "rectus-femoris-muscle": 1, "vastus-lateralis-muscle": 1, "vastus-medialis-muscle": 1, "vastus-intermedius-muscle": 1, "medial-patellar-retinaculum": 1, "lateral-patellar-retinaculum": 1, "articular-capsule-of-knee-joint": 1, "suprapatellar-bursa": .5}
+def glisser(cid, cote, v, W):
+    s = "-r" if cote == "r" else "-l"; x = v * [1 if cote == "r" else -1, 1, 1]; h = (x - np.array(J["patella-r"]["base"])) @ QE; F = V["femur-r"]; nv = np.linspace(.425, .84, 22); zc = np.interp(x[:, 1], nv, [F[np.abs(F[:, 1] - y) < .012][:, 2].mean() for y in nv]); li = lambda t: (lambda t: t * t * (3 - 2 * t))(np.clip(t, 0, 1))
+    part = li((h + .010) / .012) * (1 - li((h - .200) / .110)) * li((x[:, 2] - zc + .010) / .022) * QUAD[cid]; K = np.r_[0, QH]; noms = ["patella" + s] + [f"quad{i + 1}{s}" for i in range(len(QH))]; Wq = np.zeros_like(W); y = np.clip(h, 0, K[-1]); i = np.clip(np.searchsorted(K, y, side="right") - 1, 0, len(K) - 2); t = (y - K[i]) / (K[i + 1] - K[i]); lig = np.arange(len(v)); ids = np.array([ordre_ix[n] for n in noms]); Wq[lig, ids[i]] += 1 - t; Wq[lig, ids[i + 1]] += t
+    return (W * (1 - part[:, None]) + Wq * part[:, None]).astype(np.float32)
+# Muscles en éventail tendus entre le tronc et le bras : ils restent plaqués au tronc et ne suivent l'humérus que près de leur terminaison (distance en mètres).
+EVENTAIL = {"abdominal-part-of-pectoralis-major-muscle": .13, "sternocostal-head-of-pectoralis-major-muscle": .12, "clavicular-head-of-pectoralis-major-muscle": .09}
+def eventail(c, cote, v, W, port):
+    k = ordre_ix[f"humerus-{'rl'[cote - 1]}"]; P = [s for s in A["s"] if len(s) > 23 and s[23] and s[23][0] == "t" and s[0] == c and s[1] == cote]; ins = np.array([s[6:9] for s in P]) if P else v[np.argsort(ARB[k].query(v)[0])[:12]]; d = np.maximum(0, cKDTree(ins).query(v)[0] - .022); t = np.clip(1 - d / port, 0, 1); wh = t * t * (3 - 2 * t)
+    W = W.copy(); W[:, k] = 0
+    for g in range(N): # l'avant-bras et la main ne tiennent pas ces muscles
+        if ordre[g].split("-")[0] in ("ulna", "radius", "rangee", "carpe"): W[:, g] = 0
+    tot = W.sum(1); vide = tot < 1e-3
+    if vide.any(): # sommets que seul l'humérus tenait : segment du tronc le plus proche
+        G = [g for g in ARB if ordre[g].split("-")[0] in ("scapula", "clavicule", "sternum") or ordre[g].startswith("cote")]; D = np.stack([ARB[g].query(v[vide])[0] for g in G], 1); W[np.nonzero(vide)[0], np.array(G)[D.argmin(1)]] = 1; tot = W.sum(1)
+    W = W / tot[:, None] * (1 - wh[:, None]); W[:, k] = wh; return W.astype(np.float32)
+def corder(c, cote, v, W):
+    """Grand dorsal et grand rond : tendus en ligne droite entre l'omoplate ou les côtes et l'humérus, sans suivre la rotation du bras."""
+    s_ = "-" + "rl"[cote - 1]; W = eventail(c, cote, v, W, 1e-6); x = v * [1 if cote == 1 else -1, 1, 1]; (A1, I, n1), (A2, _, n2) = [(np.array(q[1]), np.array(q[3]), q[4]) for q in (CORDES["dorsA"], CORDES["dorsB"])]; d = x - I; r = np.linalg.norm(d, axis=1) + 1e-9; d /= r[:, None]; a, b = u(A1 - I), u(A2 - I); ang = np.arccos(a @ b); n = u(np.cross(a, b)); e = np.cross(n, a); th = np.arctan2(d @ e, d @ a); f = np.clip(th / ang, 0, 1)
+    s = 1 - np.maximum(0, r - .008) / (np.linalg.norm(A1 - I) * (1 - f) + np.linalg.norm(A2 - I) * f); s = np.where(np.abs(th) > 1.9, np.where(r < .03, 1, s), s); s = np.clip(s, 0, 1); f = np.clip((f - .2) / .6, 0, 1); R = np.zeros_like(W); lig = np.arange(len(v)); hum = ordre_ix["humerus" + s_]
+    for nom, k, part in (("dorsA", n1, 1 - f), ("dorsB", n2, f)):
+        y = s * (k + 1); i = np.minimum(np.floor(y).astype(int), k); t = y - i
+        for j, w in ((i, 1 - t), (i + 1, t)):
+            for q in range(1, k + 2): m = j == q; R[lig[m], hum if q == k + 1 else ordre_ix[f"{nom}{q}{s_}"]] += (w * part)[m]
+    return (W * (1 - R.sum(1))[:, None] + R).astype(np.float32)
+# Ceinture scapulaire : nappes tendues entre leur origine (colonne ou côtes) et leur terminaison (scapula, clavicule).
+# La part de l'os mobile croît régulièrement d'une attache à l'autre : la fibre reste droite quand l'os bouge.
+TENDUS = {"descending-part-of-trapezius-muscle": ("clavicule", "axe"), "transverse-part-of-trapezius-muscle": ("scapula", "axe"), "ascending-part-of-trapezius-muscle": ("scapula", "axe"), "rhomboid-major-muscle": ("scapula", "axe"), "rhomboid-minor-muscle": ("scapula", "axe"),
+    "levator-scapulae": ("scapula", "o"), "serratus-anterior-muscle": ("scapula", "cotes"), "pectoralis-minor-muscle": ("scapula", "cotes")}
+def tendre(c, cote, v):
+    s_ = "-" + "rl"[cote - 1]; mob, orig = TENDUS[C[c]]; k = ordre_ix[mob + s_]; P = [(i, s) for i, s in enumerate(A["s"]) if len(s) > 23 and s[23] and s[0] == c and s[1] == cote]
+    ins = [som(i) for i, s in P if s[23][0] == "e"]; ins = np.concatenate(ins) if ins else v[ARB[k].query(v)[0] < .004]; O = [(i, s) for i, s in P if s[23][0] == "o"]
+    ori = v[np.abs(v[:, 0]) < .014] if orig == "axe" else np.concatenate([som(i) for i, _ in O]); W = np.zeros((len(v), N), np.float32)
+    di, j = cKDTree(ins).query(v, k=min(24, len(ins))); I = ins[j].mean(1); di = np.maximum(0, di[:, 0] - .002); do = np.maximum(0, cKDTree(ori).query(v)[0] - .002); t = do / (do + di + 1e-6)
+    if orig == "cotes":
+        G = [ordre_ix[f"cote{i}{s_}"] for i in range(1, 10)]; D = np.stack([ARB[g].query(v)[0] for g in G], 1); w = 1 / (D + .004) ** 2; W[:, G] = w / w.sum(1, keepdims=True)
+    else:
+        q = v.copy(); q[:, 1] = np.clip(v[:, 1] + (v[:, 1] - I[:, 1]) * np.minimum(do / (di + 1e-4), 6), ori[:, 1].min(), ori[:, 1].max()); W = par_niveau(q); W /= W.sum(1, keepdims=True)
+    W = W * (1 - t)[:, None]; W[:, k] += t; return W.astype(np.float32)
 def une(sid):
+    sid, W = une_(sid); s = A["s"][sid]
+    if s[0] >= 0 and C[s[0]] in TENDUS and s[1] and not (len(s) > 23 and s[23]): W = tendre(s[0], s[1], som(sid))
+    if s[0] >= 0 and C[s[0]] in ("latissimus-dorsi-muscle", "teres-major-muscle") and s[1] and not (len(s) > 23 and s[23]): W = corder(s[0], s[1], som(sid), W)
+    if s[0] >= 0 and C[s[0]] in EVENTAIL and s[1] and not (len(s) > 23 and s[23]): W = eventail(s[0], s[1], som(sid), W, EVENTAIL[C[s[0]]])
+    if s[0] >= 0 and C[s[0]] in QUAD and s[1] and not (len(s) > 23 and s[23]): W = glisser(C[s[0]], "mrl"[s[1]], som(sid), W)
+    return sid, W
+def une_(sid):
+    s = A["s"][sid]; so = SOLID.get(C[s[0]]) if s[0] >= 0 and not (len(s) > 23 and s[23]) else None
+    if so: W = np.zeros((len(som(sid)), N), np.float32); W[:, ordre_ix[so if so in ordre_ix else f"{so}-{'rl'[s[1] - 1]}"]] = 1; return sid, W
     s = A["s"][sid]; sys_, cote, zone = SYS[CS[s[0]]] if s[0] >= 0 else "attaches", "mrl"[s[1]], PACK["b"][sid].split("-")[-1]; v = som(sid); n = len(v); cid = C[s[0]] if s[0] >= 0 else ""
     if sid in OS and OS[sid] != "?cartilage": W = np.zeros((n, N), np.float32); W[:, ordre_ix[OS[sid]]] = 1; return sid, W
     if len(s) > 23 and s[23]:
@@ -88,14 +142,36 @@ def epaisseur(sid):
         if fini: break
     return np.clip(np.round(r / .0002), 1, 254).astype(np.uint8)
 def quatre(W):
+    assert np.isfinite(W).all() and (W.sum(1) > 1e-9).all(), "poids invalides"
     k = np.argpartition(-W, 4, axis=1)[:, :4]; w = np.take_along_axis(W, k, 1); o = np.argsort(-w, 1); k = np.take_along_axis(k, o, 1); w = np.take_along_axis(w, o, 1); w[w < .012] = 0; w /= w.sum(1, keepdims=True); q = np.floor(w * 255 + .5).astype(int); q[:, 0] += 255 - q.sum(1); k = np.where(q > 0, k, k[:, :1]); return k.astype(np.uint8), q.astype(np.uint8)
 def travail(sids):
     out = []
-    for s in sids: sid, W = une(s); k, q = quatre(W); q[:, 3] = epaisseur(s); out.append((sid, k, q))
+    for s in sids:
+        sid, W = une(s); k, q = quatre(W); q[:, 3] = epaisseur(s); out.append((sid, k, q))
     return out
+def harmoniser(R, alpha=.8, rayon=.010, passes=2):
+    """Deux tissus qui se touchent glissent peu l'un sur l'autre : chaque sommet se rapproche du mouvement de ses voisins, d'autant moins qu'il est fixé à un os."""
+    from scipy.sparse import csr_matrix
+    L = []
+    for sid in R:
+        s = A["s"][sid]
+        if s[0] < 0 or (len(s) > 23 and s[23]) or SYS[CS[s[0]]] not in ("muscles", "tendons", "articulations", "fascias") or C[s[0]] in SOLID: continue
+        L.append(sid)
+    X = np.concatenate([som(s) for s in L]); K = np.concatenate([R[s][0] for s in L]).astype(int); q = np.concatenate([R[s][1] for s in L]).astype(float); q[:, 3] = np.maximum(0, 255 - q[:, :3].sum(1)); n = len(X); dernier = np.cumsum([len(R[s][0]) for s in L]); lig = np.repeat(np.arange(n), 4)
+    W = csr_matrix((q.ravel() / 255, (lig, K.ravel())), shape=(n, N)); prox = np.full(n, .05); G = np.zeros(n, int)
+    for g, t in ARB.items():  prox = np.minimum(prox, t.query(X, workers=9, distance_upper_bound=.01)[0])
+    libre = 1 - .75 * np.exp(-(prox / .0022) ** 2); prof = lambda k: 0 if PAR[k] < 0 else 1 + prof(PAR[k]); DA = np.array([[len(chemin(a, b)) - 1 for b in range(N)] for a in range(N)]); cot = np.array([1 if k.endswith("-r") else 2 if k.endswith("-l") else 0 for k in ordre]); OKK = (DA <= 2) & ((cot[:, None] == cot[None]) | (cot[:, None] == 0) | (cot[None] == 0))
+    ech = np.arange(0, n, 2); d, j = cKDTree(X[ech]).query(X, k=28, distance_upper_bound=rayon * 2.2, workers=9); bon = np.isfinite(d); d[~bon] = 0; j[~bon] = 0; j = ech[j]
+    for _ in range(passes):
+        G = K[np.arange(n), np.asarray(q.argmax(1))]; k = np.exp(-(d / rayon) ** 2) * bon * OKK[G[:, None], G[j]]; som_ = k.sum(1); P = csr_matrix((k.ravel(), j.ravel(), np.arange(0, n * k.shape[1] + 1, k.shape[1])), shape=(n, n)); M = P @ W; a = np.where(som_ > 1e-6, alpha * libre, 0); W = diags(1 - a) @ W + diags(a / np.maximum(som_, 1e-6)) @ M; W = W.tocsr()
+    b = 0
+    for s, e in zip(L, dernier):
+        k, q4 = quatre(np.asarray(W[b:e].todense())); q4[:, 3] = R[s][1][:, 3]
+        R[s] = (k, q4); b = e
 if __name__ == "__main__":
     import time; t0 = time.time(); S = list(range(len(A["s"]))); S.sort(key=lambda s: -LOD[CAT["structures"][s]["i"]]["vn"]); lots = [S[i::48] for i in range(48)]; R = {}
     with ProcessPoolExecutor(9) as ex:
         for r in ex.map(travail, lots):
             for sid, k, q in r: R[sid] = (k, q)
+    print("poids bruts", round(time.time() - t0, 1), "s"); harmoniser(R, *map(float, sys.argv[1:3]))
     print("poids", round(time.time() - t0, 1), "s"); np.savez(OUT / "poids.npz", **{str(s): np.concatenate(R[s], 1) for s in R})

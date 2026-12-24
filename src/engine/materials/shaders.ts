@@ -16,6 +16,20 @@ in vec4 aBi; in vec4 aBw; in float aArc; uniform highp sampler2D uOs; uniform fl
 void ajouter(inout vec4 r, inout vec4 d, vec4 ref, float i, float w) { int k = int(i + .5) * 2; vec4 a = texelFetch(uOs, ivec2(k, 0), 0), b = texelFetch(uOs, ivec2(k + 1, 0), 0); float s = dot(a, ref) < 0. ? -w : w; r += a * s; d += b * s; }
 ${ETAT}${GLSL_VIE}${GLSL_VIVRE}
 vec3 segm(float i, vec3 p) { int k = int(i + .5) * 2; vec4 a = texelFetch(uOs, ivec2(k, 0), 0), b = texelFetch(uOs, ivec2(k + 1, 0), 0); return tourner(a, p) + 2. * (a.w * b.xyz - b.w * a.xyz + cross(a.xyz, b.xyz)); }
+/* Os que les tissus ne doivent pas traverser : distance à chaque os rangée dans une texture 3D (scripts/rig/obstacles.py ; même calcul dans collisions.cpp et rig.ts). */
+uniform highp sampler3D uDist; uniform vec3 uDistN; uniform float uPousse;
+float champ(vec4 A, vec3 B, vec3 N, vec3 p) { if (A.w > .5) p.x = -p.x; vec3 l = (p - A.xyz) / .003; if (any(lessThan(l, vec3(0.))) || any(greaterThanEqual(l, N - 1.))) return .012; return textureLod(uDist, (l.xzy + B + .5) * uDistN, 0.).r * .032 - .02; }
+vec3 pente(vec4 A, vec3 B, vec3 N, vec3 p) { const vec2 e = vec2(.003, 0.); vec3 d = vec3(champ(A, B, N, p + e.xyy) - champ(A, B, N, p - e.xyy), champ(A, B, N, p + e.yxy) - champ(A, B, N, p - e.yxy), champ(A, B, N, p + e.yyx) - champ(A, B, N, p - e.yyx)); float l = length(d); return l > 1e-6 ? d / l : vec3(0.); }
+vec3 repousser(vec3 x0, vec3 y) {
+  ivec4 os = ivec4(aBi + .5);
+  for (int t = 0; t < 4; t++) { bool fini = true;
+    for (int i = 0; i < 4; i++) { int k = os[i] * 2; if (i > 0 && os[i] == os[0]) continue; vec4 B = texelFetch(uOs, ivec2(k + 1, 1), 0); if (B.w < .5) continue;
+      vec4 A = texelFetch(uOs, ivec2(k, 1), 0), q = texelFetch(uOs, ivec2(k, 0), 0), d2 = texelFetch(uOs, ivec2(k + 1, 0), 0); vec4 M = texelFetch(uOs, ivec2(k, 2), 0); vec3 N = M.xyz, tr = 2. * (q.w * d2.xyz - d2.w * q.xyz + cross(q.xyz, d2.xyz)), l = tourner(vec4(-q.xyz, q.w), y - tr);
+      float d = champ(A, B.xyz, N, l); if (d >= .005) continue; float d0 = champ(A, B.xyz, N, x0), but = d0 > 0. ? max(.005 * (1. - exp(-d0 / .005)), .0018 * M.w) : d0; if (d >= but - .0001) continue; but = max(but, min(.003, but - d)); fini = false;
+      vec3 a = pente(A, B.xyz, N, l), b = pente(A, B.xyz, N, x0), v = dot(a, b) < 0. ? a * .3 + b : mix(a, b, clamp((-d - .002) / .01, 0., 1.)); float m = length(v); if (m > 1e-4) y += tourner(q, v / m) * (but - d); }
+    if (fini) break; }
+  return y;
+}
 flat out vec4 vCol; flat out vec4 vCol2; flat out vec4 vF; flat out vec3 vAxe; out vec3 vN; out vec3 vW; out vec3 vL; out vec2 vA;
 #ifdef PICK
 flat out int vSid; uniform int uExclus[12]; uniform int uNbExclus; uniform float uSeuil;
@@ -23,15 +37,16 @@ flat out int vSid; uniform int uExclus[12]; uniform int uNbExclus; uniform float
 void main() {
   int s = int(aEtat.x + 0.5);
   vec4 c = lire(s, 0), c2 = lire(s, 1), off = lire(s, 2), q = lire(s, 3), piv = lire(s, 4), fx = lire(s, 5);
-  vec3 p = uQ.xyz + aPos * uQ.w, n = aNor; vL = p; if (uVie > .5) vivre(p, n, lire(s, 6), piv.xyz, aArc);
+  vec3 p = uQ.xyz + aPos * uQ.w, n = aNor, x0 = p; float clair = 0.; vL = p; if (uVie > .5) vivre(p, n, lire(s, 6), piv.xyz, aArc);
   if (uRig > .5) {
     vec4 w = vec4(aBw.xyz, max(0., 1. - aBw.x - aBw.y - aBw.z)); if (w.w < .002) w.w = 0.; vec4 ref = texelFetch(uOs, ivec2(int(aBi.x + .5) * 2, 0), 0), r = vec4(0.), d = vec4(0.); ajouter(r, d, ref, aBi.x, w.x); if (w.y > 0.) ajouter(r, d, ref, aBi.y, w.y); if (w.z > 0.) ajouter(r, d, ref, aBi.z, w.z); if (w.w > 0.) ajouter(r, d, ref, aBi.w, w.w); float l = length(r); r /= l; d /= l;
     if (aBw.w > .998 || w.y == 0. && fx.w == 0.) p = tourner(r, p) + 2. * (r.w * d.xyz - d.w * r.xyz + cross(r.xyz, d.xyz));
     else { /* Tissus allongés : l'axe suit la corde entre les os, l'épaisseur est conservée. */ float h = aBw.w * .051; vec3 c = p - n * h, s = segm(aBi.x, c) * w.x; if (w.y > 0.) s += segm(aBi.y, c) * w.y; if (w.z > 0.) s += segm(aBi.z, c) * w.z; if (w.w > 0.) s += segm(aBi.w, c) * w.w; p = s + tourner(r, n) * h * (1. + fx.w * (1. - floor(aEtat.y / 256.) / 255.)); }
-    n = tourner(r, n);
+    if (aBw.w < .998) for (int i = 0; i < 4; i++) clair += w[i] * texelFetch(uOs, ivec2(int(aBi[i] + .5) * 2, 2), 0).w;
+    n = tourner(r, n); if (uPousse > .5 && aBw.w < .998) p = repousser(x0, p);
   }
   p = tourner(q, p - piv.xyz) + piv.xyz + off.xyz; n = tourner(q, n);
-  vCol = c; vCol2 = c2; vF = vec4(off.w, piv.w, fx.w, 0.); vAxe = fx.xyz; vN = n; vW = p; float m = floor(aEtat.y / 256.); vA = vec2((aEtat.y - m * 256.) / 255., m / 255.);
+  vCol = c; vCol2 = c2; vF = vec4(off.w, piv.w, fx.w, 0.); vAxe = fx.xyz; vN = n; vW = p; float m = floor(aEtat.y / 256.); vA = vec2(mix((aEtat.y - m * 256.) / 255., 1., clair * .72), m / 255.);
   gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.);
   #ifdef PICK
   vSid = s; for (int i = 0; i < uNbExclus; i++) if (uExclus[i] == s) gl_Position = vec4(2., 2., 2., 1.);
@@ -62,7 +77,10 @@ void main() {
   vec3 V = normalize(cameraPosition - vW), N = normalize(vN), base = mix(vCol.rgb, vCol2.rgb, vA.y); float ao = vA.x; bool tranche = false;
   if (!gl_FrontFacing) {
     if (ferme && (uNbPlan > 0 || (uMasqueA.w > 0. && uPasse < .5))) { tranche = true; N = uNbPlan > 0 ? uPlan[0].xyz : V; base = mix(vCol.rgb, vec3(.93, .87, .8), mat == 1 ? .1 : .16) * (mat == 1 ? .92 : 1.); ao = .95; }
-    else N = -N;
+    else { N = -N; ao = max(ao, .55); }
+  }
+  if (!tranche) { // tissu replié par le mouvement : la normale lissée peut regarder du mauvais côté, celle du triangle prend le relais
+    vec3 G = normalize(cross(dFdx(vW), dFdy(vW))); if (dot(G, V) < 0.) G = -G; N = normalize(mix(N, G, gl_FrontFacing ? smoothstep(.02, -.25, dot(N, V)) : smoothstep(.5, .1, dot(N, V))));
   }
   float px = length(fwidth(vL)), rug = .55, sp = .22, dl = 0.;
   if (!tranche && mat == 2 && uDetail > .5) {

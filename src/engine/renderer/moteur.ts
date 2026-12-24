@@ -27,7 +27,7 @@ export class Moteur {
     if (!this.renderer.getContext().getExtension('EXT_color_buffer_float')) { /* sélection en entiers : non requis */ }
     this.camera = new Camera(() => this.demander()); this.etat = new Etat(atlas); this.classe = new Uint8Array(atlas.structures.length)
     const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
-    this.u = { uEtat: { value: this.etat.tex }, uOs: { value: null }, uRig: { value: 0 }, uTeinte: { value: 1 }, uVie: { value: 0 }, uTv: { value: 0 }, uCoeur: { value: new THREE.Vector4() }, uSouffle: { value: new THREE.Vector4() }, uBol: { value: new THREE.Vector4(-9, 0.03, 0, 0) }, uLum: { value: v3(0, 0, 1) }, uHaut: { value: v3(0, 1, 0) }, uSelCol: { value: v3(0.13, 0.13, 0.88) }, uCiel: { value: v3(0.62, 0.65, 0.7) }, uSol: { value: v3(0.2, 0.18, 0.17) }, uTemps: { value: 0 }, uDetail: { value: 1 }, uContraste: { value: 1 }, uRayonX: { value: 0 }, uPlan: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uNbPlan: { value: 0 }, uMasqueA: { value: new THREE.Vector4(0, 0, 0, 0) }, uMasqueB: { value: new THREE.Vector4(0, 0, 0, 0.12) } }
+    this.u = { uEtat: { value: this.etat.tex }, uOs: { value: null }, uRig: { value: 0 }, uDist: { value: null }, uDistN: { value: new THREE.Vector3(1, 1, 1) }, uPousse: { value: 0 }, uTeinte: { value: 1 }, uVie: { value: 0 }, uTv: { value: 0 }, uCoeur: { value: new THREE.Vector4() }, uSouffle: { value: new THREE.Vector4() }, uBol: { value: new THREE.Vector4(-9, 0.03, 0, 0) }, uLum: { value: v3(0, 0, 1) }, uHaut: { value: v3(0, 1, 0) }, uSelCol: { value: v3(0.13, 0.13, 0.88) }, uCiel: { value: v3(0.62, 0.65, 0.7) }, uSol: { value: v3(0.2, 0.18, 0.17) }, uTemps: { value: 0 }, uDetail: { value: 1 }, uContraste: { value: 1 }, uRayonX: { value: 0 }, uPlan: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uNbPlan: { value: 0 }, uMasqueA: { value: new THREE.Vector4(0, 0, 0, 0) }, uMasqueB: { value: new THREE.Vector4(0, 0, 0, 0.12) } }
     const mk = (fs: string, o: Partial<THREE.ShaderMaterialParameters> = {}, extra: Record<string, THREE.IUniform> = {}, defs: Record<string, any> = {}) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VS, fragmentShader: fs, uniforms: { ...this.u, uQ: { value: new THREE.Vector4() }, uPasse: { value: 0 }, ...extra }, side: THREE.DoubleSide, defines: defs, ...o })
     const mult = { transparent: true, blending: THREE.NormalBlending, premultipliedAlpha: false }
     this.mats = { opaque: mk(FS), pre: mk(FS, { ...mult, colorWrite: false, depthWrite: true }, { uPasse: { value: 1 } }, { PREPASSE: 1 }), trans: mk(FS, { ...mult, depthWrite: false, depthFunc: THREE.LessEqualDepth }, { uPasse: { value: 1 } }), pick: mk(FS_PICK, {}, { uSeuil: { value: 0.24 }, uExclus: { value: new Array(12).fill(-1) }, uNbExclus: { value: 0 } }, { PICK: 1 }), masque: mk(FS_MASQUE, { depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor }) }
@@ -62,11 +62,13 @@ export class Moteur {
     if (!sys.size) return; let en = 0; const total = sys.size; this.emettre('charge', { en, total })
     await Promise.all([...sys].map((s) => this.chargerLeger(s).catch(() => {}).then(() => this.emettre('charge', { en: ++en, total })))); this.recomposer(); this.demander()
   }
+  /** En mouvement : où se trouvait, au repos, le point regardé (les zones à détailler sont repérées au repos). */
+  versRepos: ((p: V3) => V3) | null = null
   /** Remplace les blocs proches par leur version détaillée dans la limite du budget de triangles. */
   private affiner() {
     const max = this.profil.tri; if (!max || this.enDetail.size >= 3) return
     let total = 0; for (const b of this.blocs) if (b.actif) total += b.triangles
-    const { c, d } = this.camera.pose; let best: Bloc | null = null, score = 0
+    const { d } = this.camera.pose, c = this.versRepos?.(this.camera.pose.c) ?? this.camera.pose.c; let best: Bloc | null = null, score = 0
     for (const b of this.blocs) { if (b.niveau !== 1 || !b.actif || this.enDetail.has(b.i) || this.echecs.has(b.i)) continue; let n = 0, s = 0; for (const sid of b.sids) if (this.classe[sid]) { const t = this.atlas.structures[sid]; n += t.h[1] / 3; const ds = Math.hypot(Math.max(t.min[0] - c[0], 0, c[0] - t.max[0]), Math.max(t.min[1] - c[1], 0, c[1] - t.max[1]), Math.max(t.min[2] - c[2], 0, c[2] - t.max[2])); s = Math.max(s, 1 / (0.12 + ds / Math.max(0.05, d * 0.3))) } if (total + n > max && total > max * 0.25 && s < 5) continue; if (s < 0.4 && d < 2) continue; if (s > score) { score = s; best = b } }
     if (!best) return
     const b = best, ab = new AbortController(); this.enDetail.set(b.i, ab)

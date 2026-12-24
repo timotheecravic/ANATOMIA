@@ -10,23 +10,23 @@ export interface CourbeMuscle { cle: string; sids: number[]; l: Float32Array; mi
 export const N = 60
 export const CONTRACTION: Record<Contraction, { nom: string; court: string; actif: string }> = { raccourcit: { nom: 'se raccourcit', court: 'se raccourcit', actif: 'contraction concentrique' }, allonge: { nom: 's’allonge', court: 's’allonge', actif: 'contraction excentrique : il freine' }, stable: { nom: 'garde sa longueur', court: 'stable', actif: 'contraction isométrique' } }
 export class Joueur {
-  mv: Mouvement | null = null; u = 0; vitesse = 1; sens: 1 | -1 = 1; boucle = true; lecture = false; courbes = new Map<string, CourbeMuscle>(); mesures = new Map<string, Float32Array>(); decor: Decor; ajout: Pose | null = null; private libre: Pose | null = null; private ecoute = new Set<() => void>();
+  mv: Mouvement | null = null; u = 0; vitesse = 1; sens: 1 | -1 = 1; boucle = true; lecture = false; courbes = new Map<string, CourbeMuscle>(); mesures = new Map<string, Float32Array>(); decor: Decor; ajout: Pose | null = null; /** Le dernier instant rejoint le premier ; sinon la boucle marque un temps d'arrêt avant de recommencer. */ private cyclique = true; private repos = 0; private libre: Pose | null = null; private ecoute = new Set<() => void>();
   constructor(public c: Contexte, public rig: Rig) { this.decor = new Decor(c.m); c.m.surImage.add(this.avancer) }
   on(f: () => void) { this.ecoute.add(f); return () => { this.ecoute.delete(f) } }
   private dire() { this.ecoute.forEach((f) => f()) }
-  charger(mv: Mouvement) { this.mv = mv; this.u = 0; this.libre = null; this.ajout = null; this.decor.vider(); this.analyser(); this.appliquer() }
+  charger(mv: Mouvement) { this.mv = mv; this.u = 0; this.libre = null; this.ajout = null; this.decor.vider(); this.repos = 0; const a = mv.image(0).P, b = mv.image(0.99999).P; this.cyclique = [...new Set([...Object.keys(a), ...Object.keys(b)])].every((k) => Math.abs((a[k] ?? 0) - (b[k] ?? 0)) < (k.startsWith('racine') ? 0.05 : 6)); this.analyser(); this.appliquer() }
   /** Parcourt un cycle complet pour connaître à l'avance longueurs musculaires et angles. */
   private analyser() {
     const mv = this.mv!, { rig, c } = this, tous0 = [...mv.muscles, ...mv.phases.flatMap((p) => p.roles ?? [])]; this.courbes.clear(); this.mesures.clear()
     for (const e of tous0) { const k = e[0]; if (this.courbes.has(k)) continue; const sids = sidsMuscle(c.atlas, k, coteDe(mv, e)).filter((s) => rig.lignes.has(s)); if (sids.length) this.courbes.set(k, { cle: k, sids, l: new Float32Array(N + 1), min: 9, max: 0 }) }
     const mes = this.clesMesure(); for (const k of mes) this.mesures.set(k, new Float32Array(N + 1)); const v = [...this.courbes.values()], tous = [...new Set(v.flatMap((x) => x.sids))]
-    for (let i = 0; i <= N; i++) { const im = mv.image(i === N ? 0.99999 : i / N), lon = rig.sonder(im.P, im.O?.(rig.sq), tous); for (const x of v) { const y = x.sids.reduce((a, s) => a + lon.get(s)!, 0) / x.sids.length; x.l[i] = y; x.min = Math.min(x.min, y); x.max = Math.max(x.max, y) } for (const k of mes) this.mesures.get(k)![i] = this.angle(k) }
+    for (let i = 0; i <= N; i++) { const im = mv.image(i === N ? 0.99999 : i / N), lon = rig.sonder(im.P, im.O, tous); for (const x of v) { const y = x.sids.reduce((a, s) => a + lon.get(s)!, 0) / x.sids.length; x.l[i] = y; x.min = Math.min(x.min, y); x.max = Math.max(x.max, y) } for (const k of mes) this.mesures.get(k)![i] = this.angle(k) }
   }
   clesMesure(): string[] { return this.mv?.mesures?.map((x) => x[1]) ?? [] }
   /** Valeur courante d'un angle de la pose. */
   angle(k: string): number { const P = this.rig.sq.P, m = /^(.*)\.([dg])$/.exec(k); return P[k] ?? (m ? P[m[1]] : P[`${k}.d`]) ?? 0 }
   private image(): Image { const mv = this.mv!; if (this.libre) return { P: this.libre, acc: () => [] }; return mv.image(Math.min(0.99999, this.u)) }
-  appliquer() { if (!this.mv) return; const im = this.image(), P = this.ajout ? { ...im.P, ...this.ajout } : im.P; this.rig.poser(P, im.O?.(this.rig.sq)); this.decor.poser(im.acc?.(this.rig.sq) ?? [], this.rig.sq); this.c.ctl.etiquettes?.placer(); this.dire() }
+  appliquer() { if (!this.mv) return; const im = this.image(), P = this.ajout ? { ...im.P, ...this.ajout } : im.P; this.rig.poser(P, im.O); this.decor.poser(im.acc?.(this.rig.sq) ?? [], this.rig.sq); this.c.ctl.etiquettes?.placer(); this.dire() }
   aller(u: number) { this.libre = null; this.u = u < 0 ? 0 : u > 1 ? 1 : u; this.appliquer() }
   /** Curseur d'angle d'un mouvement articulaire : pose exacte, hors du déroulé. */
   angleLibre(x: number) { const a = this.mv?.angle; if (!a) return; this.lecture = false; this.libre = a.pose(x); this.appliquer() }
@@ -40,7 +40,7 @@ export class Joueur {
   image_(pas: 1 | -1) { this.lecture = false; const n = Math.max(12, Math.round((this.mv?.duree ?? 3) * 30)); let u = Math.round(this.u * n + pas) / n; if (u > 1) u = this.boucle ? 0 : 1; if (u < 0) u = this.boucle ? 1 : 0; this.aller(u) }
   private avancer = (dt: number) => {
     if (!this.lecture || !this.mv) return false
-    let u = this.u + (this.sens * dt * this.vitesse) / this.mv.duree; if (u > 1 || u < 0) { if (this.boucle) u = ((u % 1) + 1) % 1; else { u = u > 1 ? 1 : 0; this.lecture = false } } this.u = u; this.appliquer(); return true
+    let u = this.u + (this.sens * dt * this.vitesse) / this.mv.duree; if (u > 1 || u < 0) { if (this.boucle && !this.cyclique && this.repos < 0.8) { this.repos += dt; this.c.m.demander(); return true } this.repos = 0; if (this.boucle) u = ((u % 1) + 1) % 1; else { u = u > 1 ? 1 : 0; this.lecture = false } } this.u = u; this.appliquer(); return true
   }
   phaseA(u: number) { const p = this.mv?.phases ?? []; for (let i = p.length - 1; i >= 0; i--) if (u >= p[i].de - 1e-6) return i; return 0 }
   get phase() { return this.phaseA(this.u) }

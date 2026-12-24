@@ -26,7 +26,8 @@ def segment(cid, cote):
     if cid in ("hyoid-bone", "thyroid-cartilage", "cricoid-cartilage", "arytenoid-cartilage", "corniculate-cartilage"): return "larynx"
     for k, v in dict(clavicle="clavicule", scapula="scapula", humerus="humerus", ulna="ulna", radius="radius", femur="femur", patella="patella", tibia="tibia", fibula="tibia", talus="talus").items():
         if cid == k: return v + s
-    if cid.split("-bone")[0] in ("scaphoid", "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "capitate", "hamate"): return "carpe" + s
+    if cid.split("-bone")[0] in ("scaphoid", "lunate", "triquetrum", "pisiform"): return "rangee" + s
+    if cid.split("-bone")[0] in ("trapezium", "trapezoid", "capitate", "hamate"): return "carpe" + s
     if cid in ("calcaneus", "navicular-bone", "cuboid-bone", "medial-cuneiform-bone", "intermediate-cuneiform-bone", "lateral-cuneiform-bone", "sesamoid-bones-of-foot") or "metatarsal" in cid: return "pied" + s
     m = re.match(r"(\w+)-metacarpal-bone", cid)
     if m: return f"mc{NOMBRE[m[1]]}{s}"
@@ -106,7 +107,7 @@ def bouts(p, d=None):
 def extremites(p, vers):
     c, d, s = bouts(p); d = d if d @ (np.asarray(vers) - c) < 0 else -d; s = (p - c) @ d; L = s.max() - s.min(); return p[s < s.min() + .12 * L].mean(0), p[s > s.max() - .12 * L].mean(0), d
 E3 = {i: extremites(mc[i], ct) for i in mc}; long = u(E3[3][1] - E3[3][0]); trav = u(E3[2][1] - E3[5][1]); normale = u(np.cross(long, trav)); normale = normale if normale[2] > 0 else -normale  # paume vers l'avant
-flexM = u(np.cross(long, normale)); lie("carpe-r", "radius-r", ct, flex=flexM, paume=normale, long=long)
+flexM = u(np.cross(long, normale)); lu = os_("lunate-bone").mean(0); lie("rangee-r", "radius-r", ct * .35 + lu * .65, flex=flexM, paume=normale); lie("carpe-r", "rangee-r", ct + long * .002, flex=flexM, paume=normale, long=long)  # deux rangées : chacune fait la moitié du mouvement
 for i in range(1, 6):
     b, t, d = E3[i]; fx = u(np.cross(d, normale)); lie(f"mc{i}-r", "carpe-r", b, flex=fx, long=d); par = f"mc{i}-r"; ref = b
     if i == 1: ph = V["ph11-r"]; q = bouts(V["ph12-r"]); n1 = u(np.cross(d, trav)); fx = u(normale * .62 + np.cross(d, normale) * .78); J["mc1-r"]["flex"] = [round(float(x), 5) for x in fx]
@@ -126,9 +127,28 @@ sub = u(dp * np.cos(np.radians(42)) * np.cos(np.radians(23)) + med * np.cos(np.r
 for i in range(1, 6):
     par, ref = "pied-r", ta
     for k in (1, 2): s = f"ort{i}{k}-r"; b, t, d = extremites(V[s], ref); fx = u(np.cross(d, [0, 1, 0])); fx = fx if fx[0] > 0 else -fx; lie(s, par, b, flex=fx, long=d); par = s; ref = b
+# --- centres et axes affinés pour que les os roulent sans se traverser (ajuster.py)
+import os
+AJ = pathlib.Path(__file__).parent / "ajustements.json"
+if AJ.exists() and not os.environ.get("SANS_AJUSTEMENT"):
+    for k, v in json.load(open(AJ)).items(): J[k].update(v)
+    for k, c in json.load(open(AJ.with_name("epaule.json"))).items(): J[k]["c"] = c  # ajuster_epaule.py
+# --- appareil extenseur du genou : relais sans os qui glissent sur le fémur à la suite de la rotule ; h = distance au-dessus d'elle, f = part de sa course
+QH = [.010, .022, .038, .058, .085, .120, .170, .240]; QF = lambda h: 1 - (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(h) - .060) / .270, 0, 1)); QE = u(np.array([-.088, .996, .03]))
+for i, h in enumerate(QH): J[f"quad{i + 1}-r"] = dict(p="femur-r", c=list(J["patella-r"]["c"]), h=h, f=round(float(QF(h)), 4), axe=QE.tolist())
+# --- relais tendus entre deux os (grand dorsal, grand rond) : chaque relais reste sur la droite qui joint un point de l'un à un point de l'autre
+CORDES = {"dorsA": ("scapula-r", [-.100, 1.262, -.097], "humerus-r", [-.178, 1.330, -.022], 3), "dorsB": ("cote10-r", [-.118, 1.105, -.045], "humerus-r", [-.178, 1.330, -.022], 4)}
+for nom, (ra, pa, rb, pb, nb) in CORDES.items():
+    for i in range(1, nb + 1): x = i / (nb + 1); J[f"{nom}{i}-r"] = dict(p=rb, c=(np.array(pa) * (1 - x) + np.array(pb) * x).tolist(), ra=ra, rb=rb, pa=pa, pb=pb, f=round(x, 4))
 # --- symétrie
 for k in [k for k in J if k.endswith("-r")]:
-    j = J[k]; J[k[:-1] + "l"] = {a: (b[:-1] + "l" if a == "p" and b.endswith("-r") else [-b[0], b[1], b[2]] if isinstance(b, list) else b) for a, b in j.items()}
+    j = J[k]; J[k[:-1] + "l"] = {a: (b[:-1] + "l" if a in ("p", "ra", "rb") and b.endswith("-r") else [-b[0], b[1], b[2]] if isinstance(b, list) else b) for a, b in j.items()}
+RO = pathlib.Path(__file__).parent / "rotule.json"
+if RO.exists(): J["patella-r"]["voie"] = json.load(open(RO))  # trajectoire de la rotule (ajuster_rotule.py)
+if RO.exists():
+    # longueur parcourue par le haut de la rotule, à chaque pas de la trajectoire
+    from scipy.spatial.transform import Rotation as Ro
+    pa = J["patella-r"]; b_ = np.array(pa["base"]) - pa["c"]; q_ = np.array([Ro.from_rotvec(np.radians(v[1]) * np.array(J["tibia-r"]["flex"])).apply(b_) + v[2:] for v in pa["voie"]]); pa["arc"] = np.round(np.r_[0, np.cumsum(np.linalg.norm(np.diff(q_, axis=0), axis=1))], 5).tolist()
 ordre = []; reste = list(J)
 while reste:
     for k in list(reste):
