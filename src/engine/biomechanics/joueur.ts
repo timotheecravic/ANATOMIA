@@ -1,4 +1,5 @@
 /** Lecteur de mouvements : temps, vitesse, sens, phases, état de contraction calculé depuis la longueur des muscles. */
+import { LARGEURS } from '@/data/mouvements/largeurs'
 import { coteDe, MUSCLES, sidsMuscle } from '@/data/mouvements'
 import type { Image, Mouvement, Role, RoleMuscle } from '@/data/mouvements/types'
 import type { V3 } from '@/data/atlas'
@@ -77,5 +78,5 @@ export class Joueur {
   fermer(repos = true) { this.lecture = false; this.c.m.surImage.delete(this.avancer); this.decor.dispose(); this.ecoute.clear(); if (repos) this.rig.desactiver() }
 }
 /** Vue d'ensemble d'un mouvement dans la place laissée libre par l'interface. */
-export function vueMouvement(cam: Camera, mv: Pick<Mouvement, 'id' | 'cat' | 'vue'>, v = mv.vue): PoseCamera { const L = cam.margesVers ?? cam.marges, H = Math.max(140, cam.h - L.h - L.b), W = Math.max(140, cam.w - L.g - L.d); return { t: v.t, p: v.p ?? 1.5, c: v.c ?? ([0, 0.88, 0] as V3), d: (v.d ?? 4) * Math.max(cam.h / H, (cam.h / W) * (mv.cat === 'tronc' || mv.id === 'pompes' || mv.id === 'leg-curl' ? 1.05 : 0.72)) * 0.9 } }
+export function vueMouvement(cam: Camera, mv: Pick<Mouvement, 'id' | 'vue'>, v = mv.vue): PoseCamera { const L = cam.margesVers ?? cam.marges, H = Math.max(140, cam.h - L.h - L.b), W = Math.max(140, cam.w - L.g - L.d); return { t: v.t, p: v.p ?? 1.5, c: v.c ?? ([0, 0.88, 0] as V3), d: (v.d ?? 4) * Math.max(cam.h / H, (cam.h / W) * (v === mv.vue ? (LARGEURS[mv.id] ?? 0.72) : 0.72)) * 0.9 } }
 export async function creerJoueur(c: Contexte): Promise<Joueur> { const rig = await obtenirRig(c.m, c.ctl); await rig.activer(); return new Joueur(c, rig) }

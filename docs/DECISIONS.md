@@ -27,4 +27,9 @@
 | Pose à la main | Cinématique inverse maison, par petits pas, bornée par les amplitudes publiées | Réponse immédiate, et aucune position impossible |
 | Premier affichage | Fichiers demandés dès la page d'accueil, catalogue compact, binaires compressés | Scène visible en 2,3 à 3,5 s en 4G simulée, cache vide |
 | Logo | Un A dont le vide dessine une personne ; une moitié peau, une moitié muscle | Dit « Anatomia » et « corps humain » d'un coup, lisible à 16 pixels, sur fond clair comme sombre |
+| Cours sur ordinateur | Texte en grand posé sur la scène, flèches vers les structures ; petite fenêtre gardée sur téléphone | Lisible au fond d'une classe, et le modèle reste visible |
+| Niveaux des cours et des processus | Essentiel, Lycée, Supérieur pour les textes ; Collège, Lycée, Supérieur pour les processus | Un seul contenu sert plusieurs publics ; le niveau est un repère, pas un programme officiel |
+| Parcours par public | Listes de liens vers les cours, films, mouvements et quiz existants | Aucun contenu en double, un lien à partager, progression gardée sur l'appareil |
+| Appareil féminin | Schémas 3D originaux, annoncés comme tels | Le modèle libre est masculin ; aucun modèle féminin libre n'a été intégré |
+| Rééducation | Le geste est expliqué, jamais prescrit : ni dose, ni durée | Ce choix revient au professionnel de santé |
 | Image de partage | Un même corps en trois couches, rendu depuis les vrais modèles | Montre ce que fait le site sans l'expliquer ; le script refuse une étiquette posée à côté de sa structure |

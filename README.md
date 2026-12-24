@@ -11,19 +11,20 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 - **Explorer** 1 876 structures, couche par couche : peau, graisse, muscles, os, cartilages, organes, vaisseaux, nerfs.
 - **Chercher** par nom courant ou savant, même avec une faute de frappe.
 - **Manipuler** : isoler, masquer, rendre transparent, couper, éclater, mesurer, annoter, comparer deux vues.
-- **Voir bouger** 88 mouvements et exercices, avec le rôle de chaque muscle.
+- **Voir bouger** 160 mouvements, dont 115 exercices, étirements et gestes, avec le rôle de chaque muscle. Conseils, erreurs fréquentes, matériel et difficulté pour 106 d'entre eux.
 - **Poser le corps à la main** : tirer une main ou un pied, les articulations suivent sans dépasser leurs limites.
-- **Comprendre** 33 processus : battement du cœur, respiration, digestion, influx nerveux...
-- **Apprendre** avec des visites guidées, des quiz sur le modèle et des reconstructions.
+- **Comprendre** 55 processus animés, du collège aux études supérieures : cœur, respiration, digestion, hormones, défenses, reproduction, effort, douleur...
+- **Apprendre** avec 47 cours en grand format, écrits à trois niveaux, où le corps se construit pièce par pièce ; puis des quiz et des reconstructions.
+- **Suivre un parcours** : collège, lycée, études de santé, kinés, sport. Chacun a un lien à partager avec une classe ou un patient.
 - **Emporter** : l'application s'installe et fonctionne hors connexion pour les parties téléchargées.
 
 | Vue éclatée du genou | Coupe | Mouvement | Physiologie |
 |---|---|---|---|
 | ![Genou éclaté](docs/captures/vue-eclatee.webp) | ![Coupe sagittale](docs/captures/coupe.webp) | ![Squat](docs/captures/animation-squat.webp) | ![Cœur](docs/captures/physiologie-coeur.webp) |
 
-| Peau et regard | Pose à la main |
-|---|---|
-| ![Œil de près](docs/captures/oeil.webp) | ![Pose à la main](docs/captures/pose.webp) |
+| Peau et regard | Pose à la main | Cours : construire la main | Fécondation |
+|---|---|---|---|
+| ![Œil de près](docs/captures/oeil.webp) | ![Pose à la main](docs/captures/pose.webp) | ![Cours de la main](docs/captures/cours-main.webp) | ![Fécondation](docs/captures/physiologie-fecondation.webp) |
 
 Toutes les captures : [docs/captures](docs/captures).
 
@@ -44,7 +45,7 @@ L'application s'ouvre sur http://localhost:5173.
 npm run build
 ```
 
-Le site complet se trouve dans `dist/` (41 Mo, 483 fichiers, aucun serveur nécessaire). Trois possibilités :
+Le site complet se trouve dans `dist/` (45 Mo, 628 fichiers, aucun serveur nécessaire). Trois possibilités :
 
 1. **Netlify relié à GitHub** : choisir ce dépôt. `netlify.toml` contient déjà les réglages.
 2. **Netlify sans GitHub** : déposer le dossier `dist/` sur la page de dépôt manuel.
@@ -93,7 +94,10 @@ Inutile pour lancer l'application. Pour refaire les modèles à partir des sourc
 |---|---|---|
 | Un nom, un synonyme | `scripts/conversion/noms.py` | `scripts/suite-conversion.sh` |
 | Une fiche | `scripts/conversion/contenu/` | `.venv/bin/python scripts/conversion/fiches.py` |
-| Un mouvement | `src/data/mouvements/` | rien, l'application se recharge |
+| Un mouvement | `src/data/mouvements/` | `node scripts/rig/largeurs.mjs`, puis `node scripts/optimization/vignettes-mouvements.mjs <id>` |
+| Un processus | `src/features/physiologie/films/` et `src/data/processus/liste.ts` | `node scripts/optimization/vignettes-processus.mjs <id>` |
+| Un cours, un parcours | `src/data/apprendre/` | `node scripts/optimization/vignettes-cours.mjs <id>` pour un nouveau cours |
+| Une source scientifique | `src/data/mouvements/sources.ts`, `src/data/processus/sources.ts` | `node scripts/validation/sources.mjs "Études sur les mouvements"` |
 | Le logo | `public/icone.svg` et `src/components/Logo.tsx` (même tracé) | `node scripts/optimization/icones.mjs` |
 | L'image de partage | `scripts/optimization/partage.mjs` | ce script, serveur de développement lancé |
 | L'adresse du site | `og:image` dans `index.html` | `npm run build` |

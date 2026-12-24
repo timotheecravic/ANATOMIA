@@ -1,7 +1,13 @@
+import { CONSEILS } from '../../src/data/mouvements/conseils'
+import { MOUVEMENTS } from '../../src/data/mouvements'
 import { expect, t, test } from './base'
 const u = (page: import('@playwright/test').Page) => page.locator('[data-test=progression]').evaluate((e) => +((e as HTMLInputElement).value ?? 0))
 test('bibliothèque : filtres, recherche et lien depuis un muscle', async ({ page }) => {
-  await page.goto('/mouvements'); await expect(t(page, 'carte-mouvement')).toHaveCount(88); await t(page, 'recherche-mouvement').fill('squat'); await expect(t(page, 'carte-mouvement').first()).toContainText(/squat/i); await page.goto('/mouvements?s=rectus-femoris-muscle-r'); await expect(page.getByText('Mouvements où intervient')).toContainText(/droit fémoral/i); expect(await t(page, 'carte-mouvement').count()).toBeGreaterThan(3)
+  await page.goto('/mouvements'); await expect(t(page, 'carte-mouvement')).toHaveCount(MOUVEMENTS.length); await t(page, 'recherche-mouvement').fill('squat'); await expect(t(page, 'carte-mouvement').first()).toContainText(/squat/i); await page.goto('/mouvements?s=rectus-femoris-muscle-r'); await expect(page.getByText('Mouvements où intervient')).toContainText(/droit fémoral/i); expect(await t(page, 'carte-mouvement').count()).toBeGreaterThan(3)
+})
+test('filtres : muscle, matériel et difficulté, gardés dans l’adresse', async ({ page }) => {
+  const nb = MOUVEMENTS.filter((m) => CONSEILS[m.id]?.mat === 'halteres').length; expect(nb).toBeGreaterThan(5); await page.goto('/mouvements?mat=halteres'); await expect(t(page, 'carte-mouvement')).toHaveCount(nb)
+  await page.goto('/mouvements?mu=fessiers&niv=1'); await expect(t(page, 'carte-mouvement').first()).toBeVisible(); const n = await t(page, 'carte-mouvement').count(); expect(n).toBeGreaterThan(1); expect(n).toBeLessThan(40); await t(page, 'effacer-filtres').click(); await expect(t(page, 'carte-mouvement')).toHaveCount(MOUVEMENTS.length); await expect(page).toHaveURL(/\/mouvements$/)
 })
 test('lecteur : toutes les commandes', async ({ page }) => {
   await page.goto('/mouvements/squat?test=1'); await expect(t(page, 'muscle').first()).toBeVisible({ timeout: 25_000 }); await expect.poll(() => u(page)).toBeGreaterThan(0.02); await t(page, 'lecture').click(); const a = await u(page); await page.waitForTimeout(250); expect(await u(page)).toBe(a)

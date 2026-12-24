@@ -25,7 +25,7 @@ Relancés à chaque modification avec `npx vitest run`.
 | Nomenclature | Terminologia Anatomica 2 | numéro d'entrée affiché dans la fiche quand il existe |
 | Amplitudes des articulations | études mesurées, citées dans chaque mouvement | valeurs et sources affichées |
 | Couplages du genou | MyoSim (modèle biomécanique publié) | rotule, glissement et rotation du tibia |
-| Physiologie | chapitres StatPearls | références affichées dans chaque processus |
+| Physiologie | chapitres StatPearls, revues scientifiques, OpenStax | références affichées dans chaque processus |
 | Dimensions du corps et des organes | 15 valeurs publiées (PubMed, StatPearls) | 14 dans la plage publiée, 1 au-dessus (œsophage), détail dans [MESURES.md](MESURES.md) |
 
 ## Collisions entre pièces
@@ -34,13 +34,16 @@ Relancés à chaque modification avec `npx vitest run`.
 
 | Mesure | Avant | Maintenant |
 |---|--:|--:|
-| Tissus à l'intérieur des os, profondeur cumulée | 2 380 m | 29,3 m |
-| Os à l'intérieur d'autres os, profondeur cumulée | 57 m | 5,5 m |
-| Couples de pièces qui se traversent de plus de 5 mm | 394 | 29 |
+| Mouvements mesurés | 88 (883 poses) | 160 (1 530 poses) |
+| Tissus à l'intérieur des os, profondeur cumulée par pose | 2,70 m | 0,06 m |
+| Os à l'intérieur d'autres os, profondeur cumulée par pose | 6,5 cm | 1,8 cm |
+| Couples de pièces qui se traversent de plus de 5 mm | 394 | 59 |
+
+Les 59 couples restants concernent quelques points de surface, surtout genou ou hanche très pliés et bras levés à la verticale. `SEULS=id,id ./scripts/rig/controle.sh` limite la mesure aux mouvements en cours de réglage.
 
 ## Contrôles visuels
 
-Captures relues une à une pendant la construction : corps entier par système, 88 mouvements à plusieurs instants, 33 processus, vues éclatées et coupes. Ils ont fait corriger, entre autres :
+Captures relues une à une pendant la construction : corps entier par système, 160 mouvements à plusieurs instants, 55 processus (ordinateur et téléphone), 47 cours étape par étape, vues éclatées et coupes. Ils ont fait corriger, entre autres :
 
 - « rectum » et « côlon sigmoïde » inversés ;
 - un fragment d'hypothalamus placé dans le thorax ;

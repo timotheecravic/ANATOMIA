@@ -4,7 +4,7 @@ Mis à jour le 24 décembre 2026.
 
 ## Phase actuelle
 
-Les phases du cahier des charges sont construites et contrôlées. Le propriétaire du projet met lui-même le site en ligne.
+Les phases du cahier des charges sont construites et contrôlées, y compris le cap pédagogique (section 49, ajoutée le 24 décembre 2026) : plus d'exercices, plus de physiologie, de vrais cours et des parcours par public. Le propriétaire du projet met lui-même le site en ligne.
 
 ## Réalisé
 
@@ -12,13 +12,13 @@ Les phases du cahier des charges sont construites et contrôlées. Le propriéta
 |---|---|
 | Ressources | Sources vérifiées, modèles convertis, compressés, renommés ; fiches ; miniatures |
 | Exploration | Accueil, cartes successives, recherche, explorateur, couches, vue éclatée, coupes, étiquettes, reliefs, mesures, annotations, comparaison, export |
-| Mouvements | Squelette articulé de 165 segments, 88 mouvements, rôles des muscles, vues combinées, pose à la main |
-| Physiologie | 33 processus, du battement du cœur à la coupe de la peau |
-| Apprentissage | Visites, quiz sur le modèle, fiches de révision, associations, reconstructions |
+| Mouvements | Squelette articulé de 165 segments, 160 mouvements, rôles des muscles, conseils et filtres, vues combinées, pose à la main |
+| Physiologie | 55 processus, classés par thème et par niveau |
+| Apprentissage | 47 cours grand format à trois niveaux, cinq parcours par public, quiz sur le modèle, fiches de révision, associations, reconstructions |
 | Confort | Mobile, hors connexion, réglages, aide, tutoriel, accessibilité |
 | Contrôle | Tests automatiques, mesures, audit du cahier exigence par exigence |
 
-État détaillé des 1 438 exigences : [ROADMAP.md](ROADMAP.md).
+État détaillé de chaque exigence : [ROADMAP.md](ROADMAP.md).
 
 ## Fichiers importants
 
@@ -28,6 +28,7 @@ Les phases du cahier des charges sont construites et contrôlées. Le propriéta
 | `src/state/scene.ts` | Tout ce qui décrit une vue, donc ce qui s'annule, s'exporte et se partage |
 | `src/engine/skeleton/squelette.ts` | Cinématique du corps |
 | `scripts/tout-reconvertir.sh` | Des fichiers sources aux données publiées |
+| `src/data/apprendre/` | Cours, parcours et quiz |
 | `docs/roadmap-status.json` | État de chaque exigence |
 
 ## Problèmes rencontrés et solutions
@@ -41,11 +42,13 @@ Les phases du cahier des charges sont construites et contrôlées. Le propriéta
 | Tissus et os qui se traversent en mouvement | Os repoussés par une carte de distances, attaches et fibres corrigées |
 | Pièces absentes des modèles libres | Construites à partir de leurs voisines, signalées dans la fiche |
 | Coutures entre les régions de la peau | Éclairage d'un seul tenant, bords verrouillés |
+| Nouveaux exercices où des tissus traversaient les os | Poses réglées une par une : 125 couples de plus de 5 mm, puis 59 |
+| Exercices allongés et films larges coupés sur téléphone | Largeur calculée pour chaque mouvement, contrôlée par un test |
 | Premier affichage lent en 4G | Fichiers demandés dès le départ, catalogue compact |
 | Firefox de test incompatible avec macOS 27.2 | Non résolu, signalé |
 
 ## Prochaines étapes possibles
 
 1. Mise en ligne.
-2. Relecture par un professionnel de santé.
+2. Relecture par un professionnel de santé et par un professeur de SVT.
 3. Essais sur téléphones réels et avec un lecteur d'écran.

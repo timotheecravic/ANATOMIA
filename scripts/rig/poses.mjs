@@ -1,4 +1,5 @@
 /** Rejoue les mouvements hors navigateur et écrit la position de chaque segment osseux et le gonflement de chaque muscle.
+ *  SEULS=id,id node scripts/rig/poses.mjs : seulement ces mouvements, pour régler une pose.
  *  node scripts/rig/poses.mjs [instants par mouvement = 9] -> sources/work/rig/poses.bin + poses.json (lus par collisions.cpp) */
 import fs from 'node:fs'
 import { createServer } from 'vite'
@@ -10,7 +11,9 @@ const lon = (pts) => { let l = 0, a = null; for (const x of pts) { let s = [0, 0
 sq.poser({}); const repos = L.map(([, [, p]]) => lon(p)), noms = [], os = [], go = [], ou = []
 const noter = (nom) => { noms.push(nom); ou.push(...sq.ouverture()); for (let i = 0; i < sq.n; i++) os.push(...sq.q[i], ...sq.t[i]); L.forEach(([, [, p]], i) => { const k = repos[i] ? lon(p) / repos[i] : 1; go.push(Math.abs(k - 1) < 0.004 ? 0 : 1 / Math.sqrt(Math.min(1.7, Math.max(0.5, k))) - 1) }) }
 noter('repos@0')
+const choix = process.env.SEULS?.split(',')
 for (const m of MOUVEMENTS) {
+  if (choix && !choix.includes(m.id)) continue
   // les mouvements symétriques dans le temps passent deux fois par la même pose : instants décalés
   for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, im = m.image(u); sq.poser(im.P, im.O); noter(`${m.id}@${u.toFixed(3)}`) }
   if (m.angle) for (const x of [m.angle.min, m.angle.max]) { sq.poser(m.angle.pose(x)); noter(`${m.id}@${x}°`) }

@@ -29,8 +29,17 @@ Aucun modèle libre n'existait. Ces pièces sont calculées à partir de leurs v
 - Devant l'oreille, un jour de quelques millimètres reste entre deux régions de la peau, visible seulement de très près.
 - Cheveux et sourcils : masses simplifiées.
 - Reliefs osseux : décrits sur un seul os par famille répétitive (une côte, une vertèbre par étage, une phalange).
-- En mouvement, les tissus traversent encore les os par endroits : 98,8 % des recouvrements mesurés au départ ont disparu. Sur 883 poses, 29 couples de pièces se traversent encore de plus de 5 mm, avec un maximum de 14 mm sur quelques points, surtout à l'accroupissement complet et bras levé sur le côté.
+- En mouvement, les tissus traversent encore les os par endroits : 98 % des recouvrements mesurés au départ, par pose, ont disparu. Sur 1 530 poses, 59 couples de pièces se traversent encore de plus de 5 mm, jusqu'à 14 mm (plafond de la mesure) sur quelques points, surtout genou ou hanche très pliés et bras levés.
 - La peau n'est pas prévue pour se toucher elle-même dans les flexions maximales.
+
+## Contenu pédagogique
+
+- Appareil reproducteur féminin, cycle, fécondation et grossesse : schémas, car le modèle 3D est masculin.
+- Niveaux Collège, Lycée et Supérieur : repères choisis pour ce projet. Ils suivent les grands thèmes des programmes, sans les remplacer.
+- Courbes des processus (hormones, glycémie, tension, effort) : allures simplifiées, sans valeur de mesure.
+- Exercices : une seule façon correcte est montrée. D'autres existent, selon la morphologie et l'objectif.
+- Conseils d'exercice absents des neuf gestes du quotidien (marche, escaliers, sauts...), qui n'en ont pas besoin.
+- Aucun texte n'a été relu par un professionnel de santé ou un enseignant.
 
 ## Techniques
 

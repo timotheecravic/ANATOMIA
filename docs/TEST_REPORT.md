@@ -7,13 +7,13 @@ Derniers lancements : 24 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 | Série | Commande | Résultat |
 |---|---|---|
 | Types et compilation | `npm run build` | Aucune erreur |
-| Tests unitaires et d'intégration | `npx vitest run` | 220 réussis sur 220 |
-| Chrome (ordinateur) | `npx playwright test --project=chrome` | 79 réussis sur 79 |
-| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 29 réussis sur 29 |
+| Tests unitaires et d'intégration | `npx vitest run` | 237 réussis sur 237 |
+| Chrome (ordinateur) | `npx playwright test --project=chrome` | 84 réussis sur 84 |
+| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 34 réussis sur 34 |
 | Android simulé (Pixel 7) | `npx playwright test --project=mobile` | 6 réussis sur 6 |
 | iPhone 15 simulé | `npx playwright test --project=iphone` | 3 réussis, 3 ignorés (gestes à plusieurs doigts simulables dans Chrome seulement) |
 | Stabilité | `npx playwright test --project=stabilite` | 2 réussis sur 2 |
-| Collisions | `./scripts/rig/controle.sh` | 883 poses mesurées, voir [ANATOMY_VALIDATION.md](ANATOMY_VALIDATION.md) |
+| Collisions | `./scripts/rig/controle.sh` | 1 530 poses mesurées, voir [ANATOMY_VALIDATION.md](ANATOMY_VALIDATION.md) |
 | Dimensions | `.venv/bin/python scripts/validation/mesures.py` | 14 sur 15 dans les valeurs publiées |
 | Peau | `.venv/bin/python scripts/validation/peau.py` | Symétrie, faces externes et triangles retournés : aucun défaut |
 | Firefox | `npx playwright test --project=firefox` | **Non testé** : la version fournie par Playwright ne démarre pas sur macOS 27.2 |
@@ -23,12 +23,13 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 ## Ce que couvrent les tests
 
 - **Données** : chaque pièce a ses triangles, son nom, son système, sa fiche ; droite et gauche vont par deux et sont du bon côté ; les reliefs sont posés sur leur structure ; chaque identifiant cité dans les visites, quiz, mouvements et processus existe.
+- **Contenu pédagogique** : chaque processus a ses étapes sans trou, ses sources, ses limites et son image ; chaque élément d'un parcours existe ; chaque cours a son groupe et son image ; chaque exercice tient dans l'écran d'un téléphone.
 - **Logique** : recherche (accents, fautes, synonymes), couches, visibilité, opacité, isolation, vue éclatée et retour exact à la place d'origine, coupes, rotations, annuler et rétablir, export et import d'une scène, stockage local, ensembles hors connexion.
-- **Parcours** : accueil, navigation, recherche, sélection, fiches, masquage, isolation, transparence, éclatement, coupe, étiquettes, mesures, annotations, comparaison, 88 mouvements, pose à la main, 33 processus, visites, quiz, reconstruction, favoris, réglages, mode sombre, plein écran, hors connexion.
+- **Parcours** : accueil, navigation, recherche, sélection, fiches, masquage, isolation, transparence, éclatement, coupe, étiquettes, mesures, annotations, comparaison, 160 mouvements et leurs filtres, pose à la main, 55 processus et leurs niveaux, cours, parcours et progression, quiz, reconstruction, favoris, réglages, mode sombre, plein écran, hors connexion.
 - **Pannes** : modèle absent, catalogue absent, WebGL 2 indisponible, perte du contexte graphique, stockage refusé, adresse inconnue.
 - **Partage et logo** : balises d'aperçu, taille et poids de l'image, même tracé pour l'icône et l'en-tête, icônes toutes présentes.
 - **Formats** : 17 contrôles, dont les neuf tailles d'écran du cahier des charges et le paysage.
-- **Accessibilité** : axe-core (WCAG 2.2 A et AA) sur 17 écrans, aucune anomalie.
+- **Accessibilité** : axe-core (WCAG 2.2 A et AA) sur 19 écrans, en clair et en sombre, aucune anomalie.
 - **À chaque parcours** : aucune erreur de console, aucune exception, aucune requête en échec.
 
 ## Défauts trouvés par les tests, puis corrigés
@@ -45,6 +46,9 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 | Marche au-dessus du genou gauche, trait à l'aine, creux sur les cuisses et le thorax, arête aux chevilles | Faces internes de la peau mal étiquetées dans la source, reclassées ; petits triangles retournés redressés dans 487 pièces |
 | Longueur des muscles faussée quand le corps se déplace | Poids ramenés à une somme exacte |
 | Limite de l'épaule contournable en tirant longtemps | Le bras est ramené au bord de la zone permise |
+| Nouveaux exercices dont les tissus traversaient les os (jambes très pliées, main sur le pied) | Poses corrigées, de 125 couples à 59 |
+| Exercices allongés et huit films coupés sur téléphone | Vue élargie en portrait, contrôlée par un test |
+| Deux tests hors connexion modifiaient le même fichier en même temps | Lancés l'un après l'autre |
 | Tutoriel posé sur la tête du modèle, barres sous les panneaux | Marges recalculées |
 
 ## Non testé

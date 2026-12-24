@@ -36,5 +36,5 @@ test('reconstruire une pièce au doigt', async ({ page, browserName }) => {
 })
 test('navigation basse, recherche et lecture d’un mouvement', async ({ page }) => {
   await page.goto('/?test=1'); const n = page.getByRole('navigation', { name: 'Navigation principale' }); await expect(n).toBeVisible(); await n.getByRole('link', { name: 'Mouvements' }).click(); await expect(page).toHaveURL(/mouvements/); await n.getByRole('link', { name: 'Accueil' }).click()
-  await page.getByRole('combobox').first().fill('bissep'); await page.getByRole('option').first().click(); await expect(page).toHaveURL(/explorer/); await page.goto('/mouvements/squat?test=1'); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); await expect.poll(() => page.evaluate(() => (window as any).JOUEUR.u)).toBeGreaterThan(0.05)
+  await page.getByRole('combobox', { name: 'Rechercher une structure anatomique' }).fill('bissep'); await page.getByRole('option').first().click(); await expect(page).toHaveURL(/explorer/); await page.goto('/mouvements/squat?test=1'); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); await expect.poll(() => page.evaluate(() => (window as any).JOUEUR.u)).toBeGreaterThan(0.05)
 })

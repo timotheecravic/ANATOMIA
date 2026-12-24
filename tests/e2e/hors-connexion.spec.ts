@@ -11,6 +11,8 @@ async function serveur() {
   await new Promise<void>((x) => h.listen(0, '127.0.0.1', x)); S.url = `http://localhost:${(h.address() as AddressInfo).port}`; S.fermer = () => new Promise((x) => { h.closeAllConnections(); h.close(() => x()) }); return S
 }
 const pris = (page: Page) => page.evaluate(async () => { await navigator.serviceWorker.ready; if (!navigator.serviceWorker.controller) await new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', r, { once: true })) }), P = (page: Page, id: string) => page.locator(`[data-test=paquet-${id}]`)
+// deux de ces tests remplacent dist/sw.js le temps d'un essai : l'un après l'autre
+test.describe.configure({ mode: 'serial' })
 test('télécharger un ensemble, couper le serveur, continuer', async ({ page }) => {
   test.setTimeout(90_000); const s = await serveur(); await page.goto(`${s.url}/parametres`); await pris(page); await expect(P(page, 'corps')).toHaveAttribute('data-etat', 'absent'); const avant = s.demandes.filter((x) => x.startsWith('models/')).length; expect(avant, 'aucun modèle téléchargé sans demande').toBe(0)
   await P(page, 'corps').locator('[data-test=telecharger]').click(); await expect(P(page, 'corps')).toHaveAttribute('data-etat', 'complet', { timeout: 40_000 }); await expect(page.locator('[data-test=utilise]')).toContainText('Mo')

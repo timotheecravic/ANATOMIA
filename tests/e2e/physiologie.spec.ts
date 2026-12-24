@@ -1,10 +1,11 @@
-import { PROCESSUS } from '../../src/data/processus/liste'
+import { niveauFilm, PROCESSUS } from '../../src/data/processus/liste'
 import { expect, t, test } from './base'
 const P = (page: import('@playwright/test').Page) => page.evaluate(() => { const x = (window as any).PROCESSUS; return { u: x.u, lecture: x.lecture, phase: x.phase, id: x.p.id } })
 /** Part des pixels situés sur un contour : le fond est un dégradé lisse, seul un modèle dessiné en produit, même très pâle. */
 const contours = (page: import('@playwright/test').Page) => page.evaluate(() => { const { m } = (window as any).ANATOMIA; m.rendre(); const W = 480, H = 300, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d')!; g.drawImage(m.canvas, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data; let n = 0; for (let y = 0; y < H; y++) for (let x = 2; x < W; x++) { const i = (y * W + x) * 4; if (Math.abs(d[i + 1] - d[i - 7]) > 4) n++ } return n / (W * H) })
 test('bibliothèque : cartes, filtres et recherche', async ({ page }) => {
   await page.goto('/physiologie'); await expect(t(page, 'carte-processus')).toHaveCount(PROCESSUS.length); await t(page, 'cat-digestion').click(); await expect(t(page, 'carte-processus')).toHaveCount(PROCESSUS.filter((p) => p.cat === 'digestion').length); await t(page, 'cat-digestion').click()
+  await page.getByRole('radio', { name: 'Collège' }).or(page.getByRole('button', { name: 'Collège', exact: true })).first().click(); await expect(t(page, 'carte-processus')).toHaveCount(PROCESSUS.filter((p) => niveauFilm(p.id) === 'college').length); await page.goto('/physiologie')
   await t(page, 'recherche-processus').fill('cardiaque'); await expect(t(page, 'carte-processus').first()).toContainText('Battement du cœur'); await t(page, 'recherche-processus').fill('zzzz'); await expect(page.getByText(/aucun/i).first()).toBeVisible()
 })
 const lots = [0, 1, 2, 3, 4, 5].map((i) => PROCESSUS.filter((_, k) => k % 6 === i))

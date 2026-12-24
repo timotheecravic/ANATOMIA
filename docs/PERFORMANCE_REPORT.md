@@ -58,7 +58,7 @@ La scène est utilisable dès qu'elle est visible : le détail fin arrive ensuit
 
 | Élément | Taille |
 |---|--:|
-| Site complet (483 fichiers) | 41 Mo |
+| Site complet (628 fichiers) | 45 Mo |
 | Modèles légers, corps entier (21 fichiers) | 4,3 Mo |
 | Modèles détaillés (76 fichiers) | 16 Mo |
 | Corps articulé (153 fichiers) | 5,6 Mo |

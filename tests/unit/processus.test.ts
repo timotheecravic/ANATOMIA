@@ -3,10 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { fait, liens, marque, PROGRAMMES } from '@/data/apprendre/parcours'
 import { THEMES } from '@/data/apprendre/themes'
 import { GROUPES_VISITE, PUZZLES, VISITES } from '@/data/apprendre/visites'
-import { MOUVEMENTS } from '@/data/mouvements'
+import { CATEGORIES, MOUVEMENTS } from '@/data/mouvements'
+import { LARGEURS } from '@/data/mouvements/largeurs'
 import { processusDe } from '@/data/processus/liens'
 import { CATS, NIVEAUX_FILM, niveauFilm, PROCESSUS } from '@/data/processus/liste'
 import { lienRef, REFS } from '@/data/processus/sources'
+import { largeur } from '@/engine/biomechanics/largeur'
+import { Squelette } from '@/engine/skeleton/squelette'
 import { processus } from '@/features/physiologie/films'
 const image = (f: string) => fs.existsSync(`public/vignettes/${f}.webp`)
 describe('processus de physiologie', () => {
@@ -20,4 +23,7 @@ describe('parcours par public', () => {
   it('chaque élément existe et n’apparaît qu’une fois par parcours', () => { for (const p of PROGRAMMES) { const l = liens(p); expect(new Set(l).size, p.id).toBe(l.length); for (const x of l) { const [t, id] = x.split(':'), ok = t === 'v' ? VISITES.some((v) => v.id === id) : t === 'f' ? PROCESSUS.some((f) => f.id === id) : t === 'm' ? MOUVEMENTS.some((m) => m.id === id) && image(`mouvements/${id}`) : t === 'q' ? id === 'tout' || THEMES.some((q) => q.id === id) : PUZZLES.some((r) => r.id === id); expect(ok, `${p.id} ${x}`).toBe(true) } } })
   it('la progression suit ce qui est terminé', () => { expect(marque('v:main')).toBe('main'); expect(fait('f:coeur', ['f-coeur'], [])).toBe(true); expect(fait('f:coeur', ['coeur'], [])).toBe(false); expect(fait('q:muscles', [], [{ theme: 'muscles' }])).toBe(true); expect(fait('r:genou', ['r-genou'], [])).toBe(true) })
   it('chaque cours a une image et un groupe affiché', () => { const src = fs.readFileSync('src/features/apprendre/Carte.tsx', 'utf8'), film = Object.fromEntries([...src.match(/FILM[^{]*\{([^}]*)\}/)![1].matchAll(/(\w+): '([a-z-]+)'/g)].map((m) => [m[1], m[2]])); for (const v of VISITES) { expect(image(film[v.id] ? `processus/${film[v.id]}` : `cours/${v.id}`), v.id).toBe(true); expect(GROUPES_VISITE.some((g) => g[0] === v.groupe), v.id).toBe(true) } })
+})
+describe('cadrage sur téléphone', () => {
+  it('le corps entier tient en largeur pendant tout le mouvement (sinon relancer scripts/rig/largeurs.mjs)', () => { const sq = new Squelette(JSON.parse(fs.readFileSync('public/data/squelette.json', 'utf8'))), local = CATEGORIES.filter((c) => c[2] === 'articulaire').map((c) => c[0]); for (const m of MOUVEMENTS) if (!local.includes(m.cat) && (m.vue.d ?? 4) >= 3) expect(largeur(sq, m), m.id).toBeLessThanOrEqual((LARGEURS[m.id] ?? 0.72) + 0.001) })
 })

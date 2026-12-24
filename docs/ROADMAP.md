@@ -7,10 +7,10 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | À réaliser | 0 |
 | En cours | 0 |
 | À vérifier | 14 |
-| Terminée et vérifiée | 1409 |
+| Terminée et vérifiée | 1433 |
 | Partiellement réalisée | 14 |
 | Bloquée par une dépendance identifiée | 1 |
-| **Total** | **1438** |
+| **Total** | **1462** |
 
 ## S01 — Organisation autonome et mémoire persistante
 
@@ -1689,3 +1689,32 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 
 | Id | Exigence | État | Note |
 |---|---|---|---|
+
+## S49 — Cap pédagogique — mouvements, physiologie et apprendre
+
+| Id | Exigence | État | Note |
+|---|---|---|---|
+| S49-001 | 49.1 À qui l'application doit servir › Professeurs de SVT et élèves, au collège et au lycée | Terminée et vérifiée |  |
+| S49-002 | 49.1 À qui l'application doit servir › Étudiants en santé : médecine, kinésithérapie, soins infirmiers, STAPS | Terminée et vérifiée |  |
+| S49-003 | 49.1 À qui l'application doit servir › Kinésithérapeutes, pour expliquer un geste ou une structure à un patient | Terminée et vérifiée |  |
+| S49-004 | 49.1 À qui l'application doit servir › Coachs sportifs et pratiquants | Terminée et vérifiée |  |
+| S49-005 | 49.1 À qui l'application doit servir › Médecins et enseignants, comme support visuel | Terminée et vérifiée |  |
+| S49-006 | 49.1 À qui l'application doit servir › Toute personne curieuse | Terminée et vérifiée |  |
+| S49-007 | 49.2 Apprendre : de vrais cours › Sur ordinateur, la visite ne tient plus dans une petite fenêtre : le texte s'écrit en grand sur la scène, et des flèches relient les noms aux structures. Sur mobile, la présentation actuelle reste | Terminée et vérifiée |  |
+| S49-008 | 49.2 Apprendre : de vrais cours › Un cours raconte une histoire : découvrir les os un par un, les assembler petit à petit, voir le mouvement, ajouter ce qui est relié (ligaments, muscles, tendons, nerfs, vaisseaux), entrer dans la structure, puis vérifier ce qu'on a retenu | Terminée et vérifiée |  |
+| S49-009 | 49.2 Apprendre : de vrais cours › Exemple de référence : la main. Chaque os est montré, la main se construit, elle se ferme, puis les muscles et les nerfs apparaissent | Terminée et vérifiée |  |
+| S49-010 | 49.2 Apprendre : de vrais cours › Cours séparés pour la tête, le bras, la main, le thorax, la colonne, le bassin, la jambe, le pied, les grandes articulations, les grands muscles (jusqu'à l'intérieur de la fibre) et les organes | Terminée et vérifiée |  |
+| S49-011 | 49.2 Apprendre : de vrais cours › Trois niveaux de texte : essentiel, lycée, études supérieures | Terminée et vérifiée |  |
+| S49-012 | 49.2 Apprendre : de vrais cours › Un affichage adapté à la projection en classe | Terminée et vérifiée |  |
+| S49-013 | 49.2 Apprendre : de vrais cours › Des parcours par public : collège, lycée, études de santé, kinésithérapie, sport | Terminée et vérifiée |  |
+| S49-014 | 49.3 Mouvements : utile aux coachs et aux kinés › Beaucoup plus d'exercices : haut et bas du corps, tronc, étirements, rééducation et mobilité, gestes sportifs | Terminée et vérifiée |  |
+| S49-015 | 49.3 Mouvements : utile aux coachs et aux kinés › Pour chaque exercice : matériel, difficulté, points clés, erreurs fréquentes, version plus facile et plus difficile | Terminée et vérifiée | 106 exercices et étirements ; les gestes du quotidien n’en ont pas |
+| S49-016 | 49.3 Mouvements : utile aux coachs et aux kinés › Filtres simples par muscle, matériel et objectif | Terminée et vérifiée |  |
+| S49-017 | 49.3 Mouvements : utile aux coachs et aux kinés › Les contenus de rééducation expliquent un geste. Ils ne prescrivent rien | Terminée et vérifiée |  |
+| S49-018 | 49.4 Physiologie : couvrir les programmes › Nouveaux domaines : reproduction, défenses de l'organisme, hormones, os et muscles à l'effort, électricité du cœur, odorat, douleur | Terminée et vérifiée |  |
+| S49-019 | 49.4 Physiologie : couvrir les programmes › Du schéma simple de collège au mécanisme détaillé d'études supérieures | Terminée et vérifiée |  |
+| S49-020 | 49.4 Physiologie : couvrir les programmes › La reproduction est traitée comme dans un manuel de SVT : schémas anatomiques, sobres et neutres. Le modèle 3D étant masculin, l'appareil féminin est représenté par des schémas, et c'est dit clairement | Terminée et vérifiée |  |
+| S49-021 | 49.5 Exigences › Le plus éducatif, le plus fiable, le plus beau et le plus simple possible, avec une finition professionnelle | Terminée et vérifiée | Contrôlé par le projet ; relecture par un professionnel encore souhaitable |
+| S49-022 | 49.5 Exigences › Chaque contenu cite ses sources, relues avant publication, et signale ce qui est simplifié | Terminée et vérifiée | Sources relevées et vérifiées sur PubMed et OpenStax ; aucun relecteur extérieur |
+| S49-023 | 49.5 Exigences › Aucun chiffre inventé, aucun diagnostic, aucun conseil médical personnalisé | Terminée et vérifiée |  |
+| S49-024 | 49.5 Exigences › Une notion par écran, des phrases courtes, un vocabulaire expliqué | Terminée et vérifiée |  |
