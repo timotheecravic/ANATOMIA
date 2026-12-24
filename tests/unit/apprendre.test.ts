@@ -4,6 +4,10 @@ import { Atlas } from '@/data/atlas'
 import { Savoir } from '@/data/fiches'
 import { accorder, avecArticle, cibleDe, creerPaires, creerQuestions, hasard, questionDe, vivier } from '@/data/apprendre/questions'
 import { disperser, seuil } from '@/data/apprendre/puzzle'
+import { vues } from '@/data/apprendre/cours'
+import { cleRelief } from '@/data/reliefs'
+import { MOUVEMENTS } from '@/data/mouvements'
+import { PROCESSUS } from '@/data/processus/liste'
 import { SAVOIRS } from '@/data/apprendre/savoirs'
 import { THEMES } from '@/data/apprendre/themes'
 import { PUZZLES, VISITES } from '@/data/apprendre/visites'
@@ -13,6 +17,14 @@ describe('contenus', () => {
     const l = [...THEMES.flatMap((t) => t.essentiels.split(' ')), ...SAVOIRS.flatMap((s) => [s[1], ...s[3].split(' ')]), ...VISITES.flatMap((v) => v.etapes.flatMap((e) => e.c.split(' '))), ...PUZZLES.flatMap((p) => p.pieces.split(' '))]
     expect([...new Set(l)].filter((id) => !cibleDe(atlas, sv, id))).toEqual([])
   })
+  it('chaque visite cite des pièces, reliefs, mouvements et extraits qui existent', async () => {
+    const mvts = new Set(MOUVEMENTS.map((m) => m.id)), films = new Set(PROCESSUS.map((p) => p.id)), reliefs = lire('reliefs') as Record<string, [string, ...unknown[]][]>, l = (s?: string) => (s ? s.split(' ').filter(Boolean) : []), faux: string[] = []
+    expect(new Set(VISITES.map((v) => v.id)).size).toBe(VISITES.length)
+    for (const v of VISITES) { if (v.suite && !VISITES.some((x) => x.id === v.suite)) faux.push(`${v.id} suite ${v.suite}`)
+      for (const e of v.etapes) { for (const id of [...l(e.noms).map((k) => k.split('=')[0]), ...l(e.pose), ...l(e.voile), ...(e.pres === '*' ? [] : l(e.pres)), ...l(v.autour), ...l(v.fond)]) if (!cibleDe(atlas, sv, id, v.cote ?? null)) faux.push(`${v.id} ${id}`); if (e.mvt && !mvts.has(e.mvt)) faux.push(`${v.id} mvt ${e.mvt}`); if (e.film && !films.has(e.film.id)) faux.push(`${v.id} film ${e.film.id}`)
+        for (const k of l(e.reperes)) { const [id, r] = k.includes('/') ? k.split('/') : [e.c.split(' ')[0], k]; if (!(reliefs[id] ?? []).some((x) => cleRelief(x[0]) === r)) faux.push(`${v.id} relief ${id}/${r}`) } } }
+    expect(faux).toEqual([])
+  })
   it('chaque question de compréhension a un thème et trois leurres au moins deux à deux différents de la réponse', () => { for (const s of SAVOIRS) { expect(THEMES.some((t) => t.id === s[2]), s[0]).toBe(true); expect(s[3].split(' ').includes(s[1]), s[0]).toBe(false); expect(new Set(s[3].split(' ')).size, s[0]).toBeGreaterThanOrEqual(3) } })
   it('chaque étape de visite a un texte', () => { for (const v of VISITES) for (const e of v.etapes) if (!e.texte) expect(cibleDe(atlas, sv, e.c.split(' ')[0])!.texte.length, `${v.id} ${e.c}`).toBeGreaterThan(20) })
 })
@@ -21,6 +33,7 @@ describe('questions', () => {
   for (const t of [{ id: 'tout' }, ...THEMES]) it(`thème ${t.id} : dix questions valides`, () => { for (const niveau of ['essentiel', 'complet'] as const) for (const graine of [1, 2, 3]) {
     const q = creerQuestions(atlas, sv, { theme: t.id, n: 10, niveau, types: [...types], graine }); expect(q.length).toBe(10); expect(new Set(q.map((x) => x.cle)).size).toBe(10)
     for (const x of q) { expect(x.cible.sids.length).toBeGreaterThan(0); if (!x.toucher) { expect(x.bonne, x.titre).toBeGreaterThanOrEqual(0); expect(new Set(x.choix).size).toBe(x.choix.length); expect(x.choix.length).toBeGreaterThanOrEqual(3) } else expect(x.cible.ok.length).toBeGreaterThan(0) } } })
+  it('chaque cours a un quiz sur ce qu’il montre', () => { for (const v of VISITES) { const pool = vues(v), q = creerQuestions(atlas, sv, { theme: 'tout', pool, n: 10, niveau: 'essentiel', types: ['trouver', 'nommer', 'savoir'], graine: 3 }); if (pool.length < 4) continue; expect(q.length, v.id).toBeGreaterThanOrEqual(6); for (const x of q) expect(pool, `${v.id} ${x.cle}`).toContain(x.cible.id) } })
   it('même graine, mêmes questions', () => { const f = () => creerQuestions(atlas, sv, { theme: 'muscles', n: 8, niveau: 'essentiel', types: [...types], graine: 42 }).map((x) => x.titre + x.choix.join()); expect(f()).toEqual(f()) })
   it('une question se reconstruit depuis sa clé', () => { const q = creerQuestions(atlas, sv, { theme: 'squelette', n: 5, niveau: 'essentiel', types: ['trouver', 'nommer'], graine: 7 }); for (const x of q) { const y = questionDe(atlas, sv, x.cle, hasard(1))!; expect(y.titre).toBe(x.titre); expect(y.cible.sids).toEqual(x.cible.sids) } })
   it('le côté demandé est le seul accepté', () => { const c = cibleDe(atlas, sv, 'femur', 'r')!; expect(c.nom).toBe('Fémur droit'); expect(c.ok.every((s) => atlas.structures[s].cote === 'r')).toBe(true); const b = cibleDe(atlas, sv, 'g:biceps', 'l')!; expect(b.sids.every((s) => atlas.structures[s].cote === 'l')).toBe(true) })

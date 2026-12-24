@@ -1,7 +1,7 @@
 /** Atelier d'un processus : couches, trajets, corps vivant, schémas et repères, tous libérés à la fermeture. */
 import * as THREE from 'three'
 import type { V3 } from '@/data/atlas'
-import type { PoseCamera } from '../camera/camera'
+import type { Camera, PoseCamera } from '../camera/camera'
 import { Flux } from '../fluids/flux'
 import { chargerPoids, chargerTrajets, type Trajets } from '../fluids/trajets'
 import type { Lecture, Partie } from '../lecture'
@@ -52,6 +52,8 @@ export class Atelier {
     for (const s of this.atlas.structures) { this.m.etat.tourner(s.sid, [0, 0, 0, 1]); this.m.etat.deplacer(s.sid, 0, 0, 0) } this.m.etat.sale(); if (this.rig && repos) this.rig.desactiver()
   }
 }
+/** Cadrage d'un processus dans la zone laissée libre par les panneaux. */
+export function vueDe(cam: Camera, p: Processus, etape = -1): Cadre { const v = { ...p.vue, ...(etape >= 0 ? p.etapes[etape].cam : {}) }, L = cam.margesVers ?? cam.marges, H = Math.max(140, cam.h - L.h - L.b), W = Math.max(140, cam.w - L.g - L.d); return { ...v, d: (v.d ?? 1) * Math.max(cam.h / H, (cam.h / W) * (p.large ?? 0.78)) * 0.86 } }
 /** Horloge d'un processus. */
 export class Projecteur implements Lecture {
   u = 0; vitesse = 1; sens: 1 | -1 = 1; boucle = true; lecture = false; private ecoute = new Set<() => void>()

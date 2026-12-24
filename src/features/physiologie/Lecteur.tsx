@@ -8,13 +8,14 @@ import { ficheDe, PROCESSUS } from '@/data/processus/liste'
 import { lienRef, REFS } from '@/data/processus/sources'
 import { VUES } from '@/engine/camera/camera'
 import { useScene3D, type Contexte } from '@/engine/partage'
-import { Atelier, Projecteur, type Precision, type Processus, type Repere, type Valeurs } from '@/engine/physiology/atelier'
+import { Atelier, Projecteur, type Precision, type Processus, type Valeurs, vueDe } from '@/engine/physiology/atelier'
 import { brancher } from '@/engine/selection/interactions'
 import { capturer, telecharger } from '@/features/explorer/actions'
 import { Repere3D } from '@/features/explorer/Repere3D'
 import { panne as messagePanne } from '@/services/reseau'
 import { mouvementReduit } from '@/state/prefs'
 import { sang } from './films/commun'
+import { Reperes } from './Reperes'
 import { processus } from './films'
 const PREC: Record<Precision, [string, string]> = { modele: ['Trajets du modèle anatomique', 'Les structures et les trajets viennent du modèle. Les vitesses sont pédagogiques.'], reconstruit: ['En partie reconstruit', 'Les structures viennent du modèle ; certains trajets ou mouvements ont été reconstruits.'], schema: ['Schéma', 'Trop petit pour le modèle anatomique : dessin en 3D simplifié, hors échelle.'] }
 export default function LecteurProcessus() {
@@ -44,7 +45,7 @@ function Preparer({ c, p }: { c: Contexte; p: Processus }) {
 }
 function Scene({ c, j, p }: { c: Contexte; j: Projecteur; p: Processus }) {
   const mobile = useMobile(), couche = usePaysage() && mobile, nav = useNavigate(), { m } = c, [droite, setD] = useState(!mobile), [gauche, setG] = useState(false), [onglet, setO] = useState<'etapes' | 'comprendre' | 'sources'>('etapes'), [val, setVal] = useState<Valeurs>(() => Object.fromEntries((p.options ?? []).map((o) => [o.id, o.v]))), [plein, setPlein] = useState(false), [choisi, setC] = useState<number | null>(null)
-  const cadrer = useCallback((ms = 700, i = -1) => { const v = { ...p.vue, ...(i >= 0 ? p.etapes[i].cam : {}) }, L = m.camera.margesVers ?? m.camera.marges, H = Math.max(140, m.camera.h - L.h - L.b), W = Math.max(140, m.camera.w - L.g - L.d); m.camera.aller({ ...v, d: (v.d ?? 1) * Math.max(m.camera.h / H, (m.camera.h / W) * (p.large ?? 0.78)) * 0.86 }, ms) }, [m, p])
+  const cadrer = useCallback((ms = 700, i = -1) => { m.camera.aller(vueDe(m.camera, p, i), ms) }, [m, p])
   const regler = (o: Partial<Valeurs>) => setVal((v) => ({ ...v, ...o }) as Valeurs), init = useRef(true)
   useEffect(() => { if (init.current) { init.current = false; return } void Promise.resolve(j.film.options?.(val)).then(() => { if (!j.lecture) j.montrer(); else m.demander() }) }, [val, j, m])
   useEffect(() => { const n = couche ? { g: 0, d: droite || gauche ? Math.min(340, innerWidth * 0.46) + 12 : 0, h: 54, b: 70 } : mobile ? { g: 0, d: 0, h: 60, b: droite || gauche ? Math.min(innerHeight * 0.46, 420) + 64 : 170 } : { g: gauche ? 330 : 0, d: droite ? 372 : 0, h: 62, b: 150 }; m.camera.margesVers = n; Object.assign(m.camera.marges, n); m.camera.projeter(); m.demander(); return () => { m.camera.margesVers = null; Object.assign(m.camera.marges, { g: 0, d: 0, h: 0, b: 0 }); m.camera.projeter() } }, [m, mobile, couche, droite, gauche])
@@ -82,18 +83,4 @@ function Sources({ p }: { p: Processus }) { return <><Section titre="Niveau de p
 function Options({ p, v, regler }: { p: Processus; v: Valeurs; regler: (o: Partial<Valeurs>) => void }) {
   return <><Section titre="Afficher">{(p.options ?? []).map((o) => o.type === 'oui' ? <Interrupteur key={o.id} nom={o.nom} aide={o.aide} test={`opt-${o.id}`} v={!!v[o.id]} onChange={(x) => regler({ [o.id]: x })} /> : o.type === 'curseur' ? <Curseur key={o.id} nom={o.nom} test={`opt-${o.id}`} min={o.min} max={o.max} pas={o.pas} v={+v[o.id]} montre={o.unite ? `${v[o.id]} ${o.unite}` : `${Math.round(((+v[o.id] - o.min) / (o.max - o.min)) * 100)} %`} onChange={(x) => regler({ [o.id]: x })} /> : o.liste ? <div key={o.id} className="py-1.5"><Liste nom={o.nom} test={`opt-${o.id}`} v={String(v[o.id])} onChange={(x) => regler({ [o.id]: x })} groupes={[{ l: o.options }]} /></div> : <div key={o.id} className="py-1.5"><p className="mb-1.5 text-sm">{o.nom}</p><Segments nom={o.nom} petit v={String(v[o.id])} onChange={(x) => regler({ [o.id]: x })} options={o.options} /></div>)}</Section>
     {p.options!.length > 0 && <Bouton petit test="opt-defaut" onClick={() => regler(Object.fromEntries(p.options!.map((o) => [o.id, o.v])))}>Réglages de départ</Bouton>}</>
-}
-/** Noms ancrés dans la scène, écartés les uns des autres et reliés à leur point. */
-function Reperes({ c, j, mobile }: { c: Contexte; j: Projecteur; mobile: boolean }) {
-  const r = useRef<HTMLDivElement>(null), cle = useLecture(j, () => (j.film.reperes?.(j.u) ?? []).map((x) => x.t + (x.doux ? '~' : '')).join('|')), noms = cle ? cle.split('|') : []
-  useEffect(() => {
-    const maj = () => {
-      const e = r.current; if (!e) return; const L: Repere[] = j.film.reperes?.(j.u) ?? [], cam = c.m.camera, M = cam.margesVers ?? cam.marges, mil = M.g + (cam.w - M.g - M.d) / 2; if (L.length !== e.children.length) return
-      const P = L.map((x, i) => { const p = x.p ? (x.fixe ? x.p : x.sid !== undefined ? c.ctl.versCourant(x.sid, x.p) : j.a.point(x.p)) : c.ctl.versCourant(x.sid!, c.atlas.structures[x.sid!].ctr), q = cam.projeterPoint(p), n = e.children[i] as HTMLElement, w = n.dataset.w ? +n.dataset.w : ((n.dataset.w = String((n.lastElementChild as HTMLElement).offsetWidth)), +n.dataset.w); const dehors = q[0] < M.g - 8 || q[0] > cam.w - M.d + 8 || q[1] < M.h - 30 || q[1] > cam.h - M.b + 30; n.style.opacity = dehors ? '0' : '1'; return { x: q[0], y: q[1], ty: q[1], g: q[0] < mil, w, n, dehors } }).filter((x) => !x.dehors)
-      for (const g of [true, false]) { const l = P.filter((x) => x.g === g).sort((a, b) => a.y - b.y); for (let k = 0; k < 3; k++) for (let i = 1; i < l.length; i++) { const d = 25 - (l[i].ty - l[i - 1].ty); if (d > 0) { l[i].ty += d / 2; l[i - 1].ty -= d / 2 } } }
-      const e0 = mobile ? 22 : 34; for (const x of P) { const dx = x.g ? -e0 : e0, dy = Math.min(cam.h - M.b - 12, Math.max(M.h + 14, x.ty)) - x.y; let ox = dx; const bx = x.x + (x.g ? dx - x.w : dx); if (bx < M.g + 6) ox += M.g + 6 - bx; if (bx + x.w > cam.w - M.d - 6) ox -= bx + x.w - (cam.w - M.d - 6); x.n.style.transform = `translate(${x.x.toFixed(1)}px,${x.y.toFixed(1)}px)`; const li = x.n.children[1].firstElementChild as SVGLineElement; li.setAttribute('x2', ox.toFixed(1)); li.setAttribute('y2', dy.toFixed(1)); (x.n.lastElementChild as HTMLElement).style.transform = `translate(${(x.g ? ox - x.w : ox).toFixed(1)}px,calc(${dy.toFixed(1)}px - 50%))` }
-    }
-    maj(); return c.m.on('image', maj)
-  }, [c, j, cle, mobile])
-  return <div ref={r} data-test="reperes" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">{noms.map((n, i) => <div key={n + i} className="absolute top-0 left-0 transition-opacity duration-200"><span className="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-texte ring-2 ring-carte" /><svg aria-hidden className="absolute overflow-visible" width="1" height="1"><line x1="0" y1="0" x2="0" y2="0" stroke="var(--texte)" strokeOpacity=".45" /></svg><span className={`absolute rounded-md px-2 py-0.5 text-[12px] leading-tight whitespace-nowrap shadow-carte ${n.endsWith('~') ? 'bg-carte/85 text-doux' : 'bg-carte font-medium'}`}>{n.replace('~', '')}</span></div>)}</div>
 }

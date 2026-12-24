@@ -2,8 +2,23 @@ import { expect, test } from './base'
 test('visite guidée : du début à la fin', async ({ page }) => {
   await page.goto('/apprendre/visite/oeil?test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 })
   for (let i = 0; i < 7; i++) { await page.getByTestId('suivant').or(page.locator('[data-test=suivant]')).first().click() }
-  await expect(page.locator('[data-test=etape-nom]')).toContainText('Muscles de l’œil'); await page.locator('[data-test=terminer]').click()
+  await expect(page.locator('[data-test=etape-nom]')).toContainText('Muscles de l’œil'); await page.locator('[data-test=suivant]').click(); await expect(page.locator('[data-test=etape-nom]')).toContainText('Voir'); await page.locator('[data-test=terminer]').click()
   await expect(page).toHaveURL(/\/apprendre$/); await expect(page.getByLabel('Terminée')).toHaveCount(1)
+})
+test('cours construit : la main s’assemble, se ferme, puis se vérifie', async ({ page }) => {
+  await page.goto('/apprendre/visite/main?e=3&test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 }); const nom = page.locator('[data-test=etape-nom]'); await expect(nom).toContainText('Lunatum')
+  // seules les pièces déjà posées existent : radius, ulna, scaphoïde, lunatum
+  const os = () => page.evaluate(() => { const { ctl, atlas } = (window as any).ANATOMIA; return ctl.scene.isole.map((s: number) => atlas.idDe(s)).sort() }); await expect.poll(os).toEqual(['lunate-bone-r', 'radius-r', 'scaphoid-bone-r', 'ulna-r'])
+  // les pièces ont rejoint leur place, la flèche du titre touche l'os
+  await expect.poll(() => page.evaluate(() => Object.keys((window as any).ANATOMIA.ctl.scene.places).length), { timeout: 8000 }).toBe(0)
+  if ((page.viewportSize()?.width ?? 0) > 900) { await expect(page.locator('.fl-titre')).toHaveAttribute('d', /^M/); await page.locator('[data-test=plan]').click(); await page.getByRole('button', { name: /La main se ferme/ }).last().click() } else await page.goto('/apprendre/visite/main?e=15&test=1')
+  await expect(nom).toContainText('La main se ferme'); await page.waitForTimeout(1500)
+  await page.goto('/apprendre/visite/main?e=22&test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 }); await page.locator('[data-test=quiz-cours]').click(); await expect(page).toHaveURL(/cours=main/); await expect(page.locator('[data-test=question]')).toBeVisible({ timeout: 30000 })
+})
+test('niveau du cours : le texte s’enrichit et le choix est gardé', async ({ page }) => {
+  await page.goto('/apprendre/visite/genou?e=2&test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 }); if ((page.viewportSize()?.width ?? 0) < 900) return
+  await expect(page.locator('[data-test=etape-plus]')).toHaveCount(0); await page.getByText('Lycée', { exact: true }).click(); await expect(page.locator('[data-test=etape-plus]')).toContainText('ménisque médial')
+  await page.goto('/apprendre/visite/quadriceps?e=5&test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 }); await page.getByText('Supérieur', { exact: true }).click(); await expect(page.locator('[data-test=faits]')).toContainText('Origine')
 })
 test('quiz : erreur, bilan, puis révision', async ({ page }) => {
   await page.goto('/apprendre/quiz?theme=organes&n=2&types=nommer&graine=5&test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 })
