@@ -42,6 +42,8 @@ export class Squelette {
     this.n = d.ordre.length; d.ordre.forEach((k, i) => { this.ix.set(k, i); this.j[k] = d.j[i] }); this.par = new Int16Array(d.ordre.map((_, i) => (d.j[i].p ? this.ix.get(d.j[i].p!)! : -1))); this.centre = d.j.map((x) => x.c)
     this.cordes = d.j.flatMap((l, i) => (l.ra ? [{ i, a: this.ix.get(l.ra)!, b: this.ix.get(l.rb!)!, u: unit(sub(l.pb!, l.pa!)) }] : []))
     this.q = d.ordre.map(() => ID); this.t = d.ordre.map(() => [0, 0, 0] as V3)
+    // les parts sont arrondies au centième dans le fichier : sans remise à 1, déplacer tout le corps allongerait les muscles
+    for (const [, pts] of Object.values(d.m)) for (const x of pts) { const w = x.slice(3) as [number, number][], k = w.reduce((n, e) => n + e[1], 0); if (k > 0 && Math.abs(k - 1) > 1e-9) for (const e of w) e[1] /= k }
     const v = unit(sub(this.c('ulna-r'), this.c('humerus-r'))); this.bras0 = { e: Math.acos(-v[1]) / RAD, plan: Math.atan2(v[2], -v[0]) / RAD, s: entre(BAS, v) }; const w = unit(sub(this.c('carpe-r'), this.c('ulna-r'))); this.coude0 = Math.acos(dot(v, w)) / RAD
   }
   c(k: string): V3 { return this.centre[this.ix.get(k)!] }
@@ -74,7 +76,7 @@ export class Squelette {
     if (po || op) { const g = this.ax('carpe', 'long', s), pa = this.ax('carpe', 'paume', s), ab = unit(cross(pa, g)); void ab; this.loc(`mc1-${S}`, qm(axe(g, 38 * (op / 100) * -1), qm(axe(this.ax('carpe', 'flex', s), 22 * (op / 100)), axe(this.ax('mc1', 'flex', s), 12 * (po / 100))))); this.loc(`ph11-${S}`, axe(this.ax('ph11', 'flex', s), 38 * (Math.max(po, op * 0.6) / 100))); this.loc(`ph12-${S}`, axe(this.ax('ph12', 'flex', s), 55 * (Math.max(po, op * 0.35) / 100))) }
   }
   /** Orientation de l'humérus par rapport au thorax : plan d'élévation (0 frontal, 90 sagittal), élévation, rotation interne. */
-  private humerus(plan: number, e: number, rot: number, s: Cote): Q { const f = plan * RAD, a: V3 = [-Math.sin(f), 0, -Math.cos(f)], s0 = s === 'd' ? this.bras0.s : ([this.bras0.s[0], -this.bras0.s[1], -this.bras0.s[2], this.bras0.s[3]] as Q); return qm(axe(this.cotee(a, s), e), qm(axe(this.cotee(Y, s), rot), qi(s0))) }
+  humerus(plan: number, e: number, rot: number, s: Cote): Q { const f = plan * RAD, a: V3 = [-Math.sin(f), 0, -Math.cos(f)], s0 = s === 'd' ? this.bras0.s : ([this.bras0.s[0], -this.bras0.s[1], -this.bras0.s[2], this.bras0.s[3]] as Q); return qm(axe(this.cotee(a, s), e), qm(axe(this.cotee(Y, s), rot), qi(s0))) }
   private jambe(s: Cote) {
     const S = s === 'd' ? 'r' : 'l', f = this.val('hanche.flex', s), a = this.val('hanche.abd', s), r = this.val('hanche.rot', s), g = this.val('genou', s)
     if (f || a || r) this.loc(`femur-${S}`, qm(axe(X, -f), qm(axe(this.cotee([0, 0, -1], s), a), axe(this.cotee(Y, s), r))))

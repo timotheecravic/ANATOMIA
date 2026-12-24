@@ -1,13 +1,17 @@
 /** Lecteur de mouvements : temps, vitesse, sens, phases, état de contraction calculé depuis la longueur des muscles. */
-import { coteDe, sidsMuscle } from '@/data/mouvements'
+import { coteDe, MUSCLES, sidsMuscle } from '@/data/mouvements'
 import type { Image, Mouvement, Role, RoleMuscle } from '@/data/mouvements/types'
+import type { V3 } from '@/data/atlas'
 import type { Contexte } from '../partage'
 import { obtenirRig, type Rig } from '../skeleton/rig'
 import type { Pose } from '../skeleton/squelette'
 import { Decor } from './decor'
+import { glisser, type Partie } from './poignees'
 export type Contraction = 'raccourcit' | 'allonge' | 'stable'
 export interface CourbeMuscle { cle: string; sids: number[]; l: Float32Array; min: number; max: number }
 export const N = 60
+export interface Etirement { cle: string; nom: string; cote: 'droit' | 'gauche' | null; sids: number[]; /** longueur rapportée au corps debout */ x: number }
+export interface Bilan { longs: Etirement[]; courts: Etirement[] }
 export const CONTRACTION: Record<Contraction, { nom: string; court: string; actif: string }> = { raccourcit: { nom: 'se raccourcit', court: 'se raccourcit', actif: 'contraction concentrique' }, allonge: { nom: 's’allonge', court: 's’allonge', actif: 'contraction excentrique : il freine' }, stable: { nom: 'garde sa longueur', court: 'stable', actif: 'contraction isométrique' } }
 export class Joueur {
   mv: Mouvement | null = null; u = 0; vitesse = 1; sens: 1 | -1 = 1; boucle = true; lecture = false; courbes = new Map<string, CourbeMuscle>(); mesures = new Map<string, Float32Array>(); decor: Decor; ajout: Pose | null = null; /** Le dernier instant rejoint le premier ; sinon la boucle marque un temps d'arrêt avant de recommencer. */ private cyclique = true; private repos = 0; private libre: Pose | null = null; private ecoute = new Set<() => void>();
@@ -30,6 +34,17 @@ export class Joueur {
   aller(u: number) { this.libre = null; this.u = u < 0 ? 0 : u > 1 ? 1 : u; this.appliquer() }
   /** Curseur d'angle d'un mouvement articulaire : pose exacte, hors du déroulé. */
   angleLibre(x: number) { const a = this.mv?.angle; if (!a) return; this.lecture = false; this.libre = a.pose(x); this.appliquer() }
+  /** Pose tenue à la main : départ de la pose affichée, puis chaque poignée tirée la modifie. */
+  poserLibre(P: Pose = { ...this.rig.sq.P }) { this.lecture = false; this.libre = P; this.appliquer() }
+  tirer(partie: Partie, cible: V3): string[] { if (!this.libre) this.poserLibre(); const r = glisser(this.rig.sq, this.libre!, partie, cible); this.libre = r.P; this.appliquer(); return r.limites }
+  reprendre() { this.libre = null; this.appliquer() }
+  /** Muscles que la pose étire et raccourcit le plus, par rapport au corps debout ; les deux côtés sont réunis quand ils se valent. */
+  bilan(n = 6): Bilan {
+    const tous: Etirement[] = [], at = this.c.atlas, cles = Object.keys(MUSCLES).map((k) => ({ k, l: (['r', 'l'] as const).map((s) => sidsMuscle(at, k, s).filter((x) => this.rig.lignes.has(x) && at.structures[x].cote === s)) })), L = this.rig.sonder({ ...this.rig.sq.P }, undefined, [...new Set(cles.flatMap((x) => x.l.flat()))]); this.appliquer()
+    for (const { k, l } of cles) { const [r, g] = l.map((s) => (s.length ? s.reduce((a, x) => a + L.get(x)!, 0) / s.length : null)), nom = MUSCLES[k][0]; if (r !== null && g !== null && Math.abs(r - g) < 0.03) tous.push({ cle: k, nom, cote: null, sids: l.flat(), x: (r + g) / 2 }); else { if (r !== null) tous.push({ cle: k, nom, cote: 'droit', sids: l[0], x: r }); if (g !== null) tous.push({ cle: k, nom, cote: 'gauche', sids: l[1], x: g }) } }
+    const garder = (l: Etirement[]) => { const vus = new Set<number>(), o: Etirement[] = []; for (const e of l) { if (o.length === n) break; if (e.sids.some((s) => vus.has(s))) continue; e.sids.forEach((s) => vus.add(s)); o.push(e) } return o }
+    return { longs: garder(tous.filter((e) => e.x > 1.05).sort((a, b) => b.x - a.x)), courts: garder(tous.filter((e) => e.x < 0.95).sort((a, b) => a.x - b.x)) }
+  }
   get enLibre() { return !!this.libre }
   /** Instant du cycle où l'angle mesuré est le plus proche de la valeur voulue, près de l'instant courant. */
   allerAngle(k: string, x: number) { const t = this.mesures.get(k); if (!t) return; let b = 0, s = 1e9; for (let i = 0; i < N; i++) { const a = t[i], z = t[i + 1], f = z !== a ? Math.min(1, Math.max(0, (x - a) / (z - a))) : 0, e = Math.abs(a + (z - a) * f - x), p = (i + f) / N, c = e + Math.abs(p - this.u) * 0.8; if (c < s) { s = c; b = p } } this.lecture = false; this.aller(b) }

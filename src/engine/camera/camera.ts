@@ -49,5 +49,7 @@ export class Camera {
     const near = Math.max(0.002, d - 2.6), far = d + 4; if (Math.abs(this.cam.near - near) > near * 0.1 || Math.abs(this.cam.far - far) > 0.2) { this.cam.near = near; this.cam.far = far; this.cam.updateProjectionMatrix() }
     return bouge
   }
+  /** Point sous le pointeur, dans le plan de l'écran passant par « p ». */
+  dansPlan(x: number, y: number, p: V3): V3 { const z = new THREE.Vector3(...p).project(this.cam).z, v = new THREE.Vector3((x / this.w) * 2 - 1, 1 - (y / this.h) * 2, z).unproject(this.cam); return [v.x, v.y, v.z] }
   projeterPoint(p: V3): [number, number, number] { const v = new THREE.Vector3(...p).project(this.cam); return [((v.x + 1) / 2) * this.w, ((1 - v.y) / 2) * this.h, v.z] }
 }
