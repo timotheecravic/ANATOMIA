@@ -3,24 +3,33 @@
 ## Scientifiques
 
 - Aucun professionnel de santé n'a validé les contenus. Outil éducatif, pas un outil médical.
-- Un seul corps : un homme adulte de 1,74 m. Les variations entre personnes ne sont pas montrées.
-- 1 255 structures sur 1 830 ont un texte propre. Les autres (194 artères, 129 régions de peau, 108 veines, 83 nerfs, 45 parties de l'encéphale et 16 autres) ont un texte générique, signalé dans la fiche.
-- Muscles agonistes, antagonistes et synergistes : indiqués par mouvement, pas muscle par muscle.
+- Un seul corps : un homme adulte de 1,71 m. Les variations entre personnes sont écrites dans certaines fiches, pas montrées.
+- Dimensions comparées à des valeurs publiées pour 15 mesures seulement ([MESURES.md](MESURES.md)). L’œsophage y mesure 28 cm, contre 23 à 25 habituellement.
 - Les animations sont pédagogiques. Les trajectoires suivent des études publiées ; ce ne sont pas des enregistrements ni des simulations de forces.
+- Pose à la main : le bras, la jambe et le tronc suivent les limites des articulations, pas l'équilibre du corps ni la force des muscles.
 - Vitesses des fluides et tailles des particules : ajustées pour être visibles.
-- Trajets reconstruits, absents du modèle : lymphe, liquide cérébro-spinal, faisceaux dans le cerveau, sang à l'intérieur du cœur, fins canaux. Chaque page l'indique.
 - Les couleurs sont des conventions de dessin.
+
+## Formes construites pour Anatomia
+
+Aucun modèle libre n'existait. Ces pièces sont calculées à partir de leurs voisines et de valeurs publiées. Leur emplacement et leur épaisseur sont plausibles ; leur contour exact ne l'est pas toujours. La fiche de chaque pièce l'indique.
+
+- Derme et tissu sous-cutané : couches continues sous la peau. L'épaisseur du gras suit la place libre jusqu'aux muscles.
+- Cartilages articulaires : surfaces de l'os épaissies selon des mesures en IRM.
+- Cavités du corps, péricarde, péritoine, cavités articulaires : volume laissé libre par les organes et les os.
+- Bronchioles : un arbre qui remplit chaque poumon ; les vraies ramifications sont bien plus nombreuses.
+- Dents de sagesse, papilles de la langue, osselets, tympan, oreille interne.
+- Trajets de la lymphe, du liquide cérébro-spinal, des faisceaux du cerveau, du sang dans le cœur et des petits canaux.
+- Capillaire, alvéole, néphron, synapse, fibre musculaire et cellules de la peau : schémas agrandis, car ces structures sont microscopiques.
 
 ## Modèle
 
-- Absents : dents de sagesse, péricarde et péritoine comme pièces, cavités articulaires, bronchioles, faisceau latéral du plexus brachial, vaisseaux lymphatiques.
-- Cartilage des articulations : visible comme une zone bleutée sur l'os, pas comme une pièce à part.
-- Épiderme, derme, hypoderme, capillaire, alvéole et néphron existent seulement en schémas agrandis.
-- Osselets, tympan, cochlée et canaux semi-circulaires : formes simplifiées créées pour Anatomia (la source était sous licence non commerciale).
-- Nerf vague gauche plus court que le droit ; quelques nerfs manquent pour certains muscles.
+- Tailles corrigées par rapport à la source : testicules, thyroïde, vésicule biliaire, prostate (trop petits) et yeux (trop grands).
+- Lèvres : même couleur que la peau, le modèle ne sépare pas la partie rouge.
+- Cheveux et sourcils : masses simplifiées.
 - Reliefs osseux : décrits sur un seul os par famille répétitive (une côte, une vertèbre par étage, une phalange).
-- Haut du tendon quadricipital dentelé de très près.
-- Aux amplitudes extrêmes, quelques pièces se traversent, par exemple la scapula et le bras levé à 150°.
+- En mouvement, les tissus traversent encore les os par endroits : 98,8 % des recouvrements mesurés au départ ont disparu, il en reste quelques-uns de quelques millimètres aux amplitudes extrêmes.
+- La peau n'est pas prévue pour se toucher elle-même dans les flexions maximales.
 
 ## Techniques
 
@@ -30,5 +39,4 @@
 - Favoris, notes et résultats restent sur l'appareil : ils disparaissent si l'on efface les données du navigateur. Export et import sont dans les paramètres.
 - La vue éclatée du corps entier est chargée ; elle est plus lisible par région.
 - Presse à cuisses : les rails sont dessinés sans support.
-- Les liens partagés contiennent la vue, pas les annotations.
-- Firefox, Edge, Safari et les téléphones physiques n'ont pas été essayés directement (voir TEST_REPORT).
+- Firefox, Edge et les appareils physiques n'ont pas été essayés (voir [TEST_REPORT.md](TEST_REPORT.md)).

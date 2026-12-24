@@ -194,13 +194,14 @@ def epurer(p):
     if jeter.any() or len(np.unique(t)) < len(v): p["v"], p["t"], p["m"] = garde(p, ~jeter)
 for p in P:
     if p["kind"] == "s" and p.get("derive") != "construit": epurer(p)
+complements.raccorder(P)
 # --- orientation, normales, mesures, export
 def finish(p):
     v, t = p["v"], p["t"]
     e = np.sort(np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]]), 1); _, c = np.unique(e, axis=0, return_counts=True)
-    p["open"] = int((c == 1).sum()); a, b, d = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; c0 = v.mean(0)
+    p["open"] = p.get("open0", int((c == 1).sum())); a, b, d = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; c0 = v.mean(0)
     vol = float(np.einsum("ij,ij->i", a - c0, np.cross(b - c0, d - c0)).sum() / 6)
-    if vol < 0 and p["open"] < len(c) * .02: t = p["t"] = t[:, ::-1]; b, d = d, b; vol = -vol
+    if vol < 0 and "open0" not in p and p["open"] < len(c) * .02: t = p["t"] = t[:, ::-1]; b, d = d, b; vol = -vol
     n = np.cross(b - a, d - a); ar = np.linalg.norm(n, axis=1); p["area"] = float(ar.sum() / 2); p["vol"] = vol; n /= ar[:, None] + 1e-20
     N = np.zeros_like(v); W = np.zeros(len(v)); X = np.zeros(len(v))
     for i in range(3):
@@ -208,14 +209,16 @@ def finish(p):
         w = np.arccos(np.clip((g * h).sum(1) / (np.linalg.norm(g, axis=1) * np.linalg.norm(h, axis=1) + 1e-20), -1, 1))
         for x in range(3): N[:, x] += np.bincount(t[:, i], w * n[:, x], len(v))
         W += np.bincount(t[:, i], ar, len(v)); X += np.bincount(t[:, i], ar * p["m"], len(v))
-    N /= np.linalg.norm(N, axis=1)[:, None] + 1e-20; p["n"] = N; p["x"] = X / (W + 1e-20)
-out = WORK / "geo"; out.mkdir(exist_ok=True); V, N, X, T, meta = [], [], [], [], []; nv = nt = 0
+    N /= np.linalg.norm(N, axis=1)[:, None] + 1e-20
+    if "nf" in p: q = np.isfinite(p["nf"][:, 0]); N[q] = p["nf"][q]
+    p["n"] = N; p["x"] = X / (W + 1e-20)
+out = WORK / "geo"; out.mkdir(exist_ok=True); V, N, X, T, F, meta = [], [], [], [], [], []; nv = nt = 0
 for p in P:
     finish(p); v = p["v"]
     if p["kind"] != "a": p["name"] = nom_corrige(p["name"], float(v[:, 0].mean())); p["chain"] = [q if q.endswith(".g") else nom_corrige(q) for q in p["chain"]]
     meta.append(dict(name=p["name"], kind=p["kind"], chain=p["chain"], cols=p["cols"], prim=p["prim"], sec=p["sec"], src=p["src"], derive=p.get("derive"), v0=nv, vn=len(v), t0=nt, tn=len(p["t"]), open=p["open"], area=p["area"], vol=p["vol"], c=v.mean(0).round(5).tolist(), min=v.min(0).round(5).tolist(), max=v.max(0).round(5).tolist(), lines=p["lines"], **({k: p[k] for k in ("muscle", "end", "n", "side", "bone")} if p["kind"] == "a" and "bone" in p else {})))
     if p["kind"] == "a": meta[-1]["n"] = ""
-    V.append(v.astype(np.float32)); N.append(p["n"].astype(np.float32)); X.append(p["x"].astype(np.float32)); T.append(p["t"].astype(np.uint32)); nv += len(v); nt += len(p["t"])
-np.concatenate(V).tofile(out / "pos.f32"); np.concatenate(N).tofile(out / "nor.f32"); np.concatenate(X).tofile(out / "mix.f32"); np.concatenate(T).tofile(out / "idx.u32")
+    V.append(v.astype(np.float32)); N.append(p["n"].astype(np.float32)); X.append(p["x"].astype(np.float32)); F.append(p.get("fixe", np.zeros(len(v), np.uint8))); T.append(p["t"].astype(np.uint32)); nv += len(v); nt += len(p["t"])
+np.concatenate(V).tofile(out / "pos.f32"); np.concatenate(N).tofile(out / "nor.f32"); np.concatenate(X).tofile(out / "mix.f32"); np.concatenate(T).tofile(out / "idx.u32"); np.concatenate(F).tofile(out / "fixe.u8")
 json.dump(dict(pieces=meta, nv=nv, nt=nt), open(out / "pieces.json", "w"))
 print(len(meta), "pièces", nv, "sommets", nt, "triangles ; fermées :", sum(m["open"] == 0 for m in meta))

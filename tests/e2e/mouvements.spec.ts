@@ -18,3 +18,10 @@ test('comparaison : caméras liées en miroir puis libres', async ({ page }) => 
   await t(page, 'lier').click(); await page.mouse.move(300, 500); await page.mouse.down(); await page.mouse.move(360, 500, { steps: 5 }); await page.mouse.up(); await page.waitForTimeout(500); const c = await P(); expect(c[1]).toBeCloseTo(b, 1); expect(c[0]).not.toBeCloseTo(a, 2)
   await t(page, 'exemples').selectOption('couches'); await expect(t(page, 'nom-b')).toContainText('Squelette'); const [d] = await Promise.all([page.waitForEvent('download'), t(page, 'photo').click()]); expect(d.suggestedFilename()).toBe('anatomia-comparaison.png')
 })
+test('pose à la main : tirer, clavier, limites, retour au mouvement', async ({ page }) => {
+  await page.goto('/mouvements'); await t(page, 'entree-pose').click(); await expect(t(page, 'pose-angles')).toBeVisible({ timeout: 25_000 }); const P = () => page.evaluate(async () => ({ ...(await (window as any).ANATOMIA.rig()).sq.P }) as Record<string, number>)
+  const b = (await t(page, 'poignee-pied.d').boundingBox())!, x = b.x + b.width / 2, y = b.y + b.height / 2; await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x - 30, y - 190, { steps: 10 }); await expect(page.getByRole('status').filter({ hasText: /Pied droit|Limite/ })).toBeVisible(); await page.mouse.up()
+  const a = await P(); expect(a['genou.d']).toBeGreaterThan(40); expect(a['genou.d']).toBeLessThanOrEqual(145); expect(a['genou.g'] ?? 0).toBeLessThan(1); await expect(t(page, 'pose-muscles').first().getByRole('button').first()).toBeVisible()
+  await t(page, 'poignee-main.g').focus(); for (let i = 0; i < 6; i++) await page.keyboard.press('Shift+ArrowUp'); expect((await P())['coude.g']).toBeGreaterThan(20)
+  await t(page, 'pose-debout').click(); expect(Object.values(await P()).every((v) => Math.abs(v) < 1e-6)).toBe(true); await t(page, 'pose-fermer').click(); await expect(t(page, 'transport')).toBeVisible(); await expect(t(page, 'poignees')).toHaveCount(0); await expect(t(page, 'titre-mouvement')).toHaveText('Squat')
+})

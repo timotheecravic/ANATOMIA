@@ -13,7 +13,7 @@ Les phases du cahier des charges sont construites et contrôlées. Reste la mise
 | Ressources | Sources vérifiées, modèles convertis, compressés, renommés ; fiches ; miniatures |
 | Exploration | Accueil, cartes successives, recherche, explorateur, couches, vue éclatée, coupes, étiquettes, reliefs, mesures, annotations, comparaison, export |
 | Mouvements | Squelette articulé de 133 segments, 88 mouvements, rôles des muscles, vues combinées |
-| Physiologie | 31 processus, du battement du cœur à la coupe de la peau |
+| Physiologie | 33 processus, du battement du cœur à la coupe de la peau |
 | Apprentissage | Visites, quiz sur le modèle, fiches de révision, associations, reconstructions |
 | Confort | Mobile, hors connexion, réglages, aide, tutoriel, accessibilité |
 | Contrôle | Tests automatiques, mesures, audit du cahier exigence par exigence |

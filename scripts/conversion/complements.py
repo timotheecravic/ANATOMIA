@@ -100,6 +100,25 @@ def enveloppe(P):
         fin = next((x for k, x in FINE.items() if re.search(k, nom)), None); c = " ".join(p["chain"]); z = next(i for i, z in enumerate(ZONES) if re.search(z[2], c, re.I) or z[2] == ""); cote = p["name"][-1] if "limb" in ZONES[z][0] else ""
         V.append(v); T.append((t if sens > 0 else t[:, ::-1]) + n); E.append(np.full(len(t), (fin if fin is not None else ZONES[z][1]) * mm)); Z += [(z, cote)] * len(t); n += len(v)
     v, t, e = np.concatenate(V), np.concatenate(T), np.concatenate(E); r = np.round(v / 4e-5).astype(np.int64); _, u, inv = np.unique(r, axis=0, return_index=True, return_inverse=True); v = v[u]; t = inv.ravel()[t]; ok = (t[:, 0] != t[:, 1]) & (t[:, 1] != t[:, 2]) & (t[:, 0] != t[:, 2]); return v, t[ok], e[ok], [z for z, k in zip(Z, ok) if k]
+def raccorder(P):
+    """Éclairage continu de la peau : les régions se touchent bord à bord, mais chacune arrondissait sa lumière au bord (écart mesuré : 42° en médiane), d'où des coutures.
+    La face externe reçoit les normales de l'enveloppe soudée ; elle est séparée de la tranche, qui garde les siennes. Les formes et les limites ne changent pas."""
+    L, V, T, n = [], [], [], 0
+    for p in P:
+        if p["kind"] != "s" or "Regions of human body.g" not in p["chain"] or p["sec"] != "Skin-in": continue
+        f = p["m"] == 0
+        if f.sum() < 4 or re.search("Nail|Hair|lashes", p["name"]): continue
+        e = np.sort(np.concatenate([p["t"][:, [0, 1]], p["t"][:, [1, 2]], p["t"][:, [2, 0]]]), 1); nb = np.unique(e, axis=0, return_counts=True)[1]; p["open0"] = int((nb == 1).sum()); ferme = p["open0"] < len(nb) * .02 # à l'endroit d'abord : quelques petites régions (lèvres, menton) sont retournées dans la source
+        c0 = p["v"].mean(0); a, b, d = (p["v"][p["t"][:, i]] - c0 for i in range(3)); p["t"] = p["t"][:, ::-1] if ferme and np.einsum("ij,ij->i", a, np.cross(b, d)).sum() < 0 else p["t"]
+        u, t = np.unique(p["t"][f], return_inverse=True); t = t.reshape(-1, 3); v = p["v"][u]; q = p["v"][np.unique(p["t"][~f])] if (~f).any() else v; dd, jj = cKDTree(q).query(v); loin = dd > 1 * mm; sens = -np.sign(np.median((normales(v, t) * (q[jj] - v)).sum(1)[loin])) if loin.any() and not ferme else 1
+        L.append((p, f, u, t, n)); V.append(v); T.append((t if sens >= 0 else t[:, ::-1]) + n); n += len(v)
+    v, t = np.concatenate(V), np.concatenate(T); r = np.round(v / 4e-5).astype(np.int64); inv = np.unique(r, axis=0, return_inverse=True)[1].ravel(); m = inv.max() + 1; N = np.zeros((m, 3)); a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; g = np.cross(b - a, c - a); g /= np.linalg.norm(g, axis=1)[:, None] + 1e-20
+    for i in range(3):
+        o, x, y = v[t[:, i]], v[t[:, (i + 1) % 3]], v[t[:, (i + 2) % 3]]; k, l = x - o, y - o; w = np.arccos(np.clip((k * l).sum(1) / (np.linalg.norm(k, axis=1) * np.linalg.norm(l, axis=1) + 1e-20), -1, 1)); np.add.at(N, inv[t[:, i]], g * w[:, None])
+    N = (N / (np.linalg.norm(N, axis=1)[:, None] + 1e-20))[inv]
+    for p, f, u, t, n in L:
+        k = len(p["v"]); p["v"] = np.concatenate([p["v"], p["v"][u]]); q = p["t"].copy(); q[f] = t + k; nf = np.full((k + len(u), 3), np.nan); nf[k:] = N[n:n + len(u)]; fx = np.zeros(len(nf), np.uint8); fx[k + np.unique(bords(t))] = 1; g = np.unique(q); j = np.full(len(nf), -1); j[g] = np.arange(len(g)); p["v"], p["t"], p["nf"], p["fixe"] = p["v"][g], j[q], nf[g], fx[g] # bord commun : gardé tel quel par la simplification, sinon un jour apparaît entre deux régions
+    print("peau raccordée :", len(L), "régions")
 def libre(v, n, profond, maxi):
     """Distance libre sous la peau, vers la profondeur, avant le premier fascia, muscle ou os."""
     x = np.zeros(len(v)); vivant = np.ones(len(v), bool)
@@ -283,8 +302,36 @@ def tendon_quadriceps(by):
         k = np.maximum(np.bincount(t.ravel(), minlength=len(v)), 1); x = lisse_champ(v, t, np.bincount(t.ravel(), np.repeat(f, 3), len(v)) / k, 26) - .5; mv = np.bincount(t.ravel(), np.repeat(m, 3), len(v)) / k; vb, tb = couper_champ(v, t, x); va, ta = couper_champ(v, t, -x); mt = mv[cKDTree(v).query(va[ta].mean(1))[1]] > .5
         a.update(v=va, t=ta, m=mt.astype(np.uint8)); b.update(v=vb, t=tb, m=np.zeros(len(tb), np.uint8))
 
+# --- organes trop petits dans le modèle d'origine, comparés aux volumes publiés : testicules (17 ml en moyenne), thyroïde (12 à 18 ml), vésicule biliaire (7 à 10 cm)
+def volume(v, t): c = v.mean(0); a, b, d = v[t[:, 0]] - c, v[t[:, 1]] - c, v[t[:, 2]] - c; return abs(float(np.einsum("ij,ij->i", a, np.cross(b, d)).sum() / 6))
+def dilater(P, centres, k, r0, r1):
+    """Agrandit k fois ce qui est à moins de r0 des centres, puis s'éteint doucement jusqu'à r1 : les tissus voisins s'écartent sans se croiser."""
+    def f(x):
+        u = np.zeros_like(x)
+        for c in centres: d = x - c; r = np.linalg.norm(d, axis=1); q = np.clip((r - r0) / (r1 - r0), 0, 1); u += d * ((k - 1) * (1 - q * q * (3 - 2 * q)) * np.minimum(1, r0 / np.maximum(r, r0)))[:, None]
+        return x + u
+    lo, hi = np.min(centres, 0) - r1, np.max(centres, 0) + r1; n = 0
+    for p in P:
+        if (p["v"].max(0) < lo).any() or (p["v"].min(0) > hi).any(): continue
+        p["v"] = f(p["v"]); n += 1
+        if p.get("lines"): p["lines"] = [dict(l, p=f(np.array(l["p"], float)).tolist()) for l in p["lines"]]
+    return n
+def gonfler(P, p, cible, maxi, jeu=.35 * mm):
+    """Épaissit un organe vers l'extérieur jusqu'au volume visé, en s'arrêtant avant les pièces voisines."""
+    lo, hi = p["v"].min(0) - .02, p["v"].max(0) + .02; Q = [q["v"][((q["v"] > lo) & (q["v"] < hi)).all(1)] for q in P if q is not p and q["kind"] == "s" and q["chain"][-1] != "Regions of human body.g" and not re.search("parathyroid|Peritoneum|cavity", q["name"])]; A = cKDTree(np.concatenate([q for q in Q if len(q)])); v0, t = p["v"], p["t"]; v = v0.copy(); a = volume(v, t); sens = 1 if (np.einsum("ij,ij->i", v[t[:, 0]] - v.mean(0), np.cross(v[t[:, 1]] - v.mean(0), v[t[:, 2]] - v.mean(0)))).sum() > 0 else -1
+    for _ in range(60):
+        if volume(v, t) >= cible: break
+        n = normales(v, t) * sens; d = A.query(v + n * .3 * mm)[0]; pas = np.where(d > jeu + .3 * mm, .12 * mm, 0) * (np.linalg.norm(v - v0, axis=1) < maxi); v = v + n * lisse_champ(v, t, pas, 6)[:, None]
+    p["v"] = v; p["derive"] = p.get("derive") or "ajusté"; print("  ", p["name"], round(a * 1e6, 1), "->", round(volume(v, t) * 1e6, 1), "ml, déplacement max", round(float(np.linalg.norm(v - v0, axis=1).max()) * 1000, 1), "mm")
+def proportions(P, by):
+    c = [by[f"Testis.{s}"]["v"].mean(0) for s in "rl"]; a = volume(by["Testis.r"]["v"], by["Testis.r"]["t"]); n = dilater(P, c, 1.3, .017, .046); print("   testicules", round(a * 1e6, 1), "->", round(volume(by["Testis.r"]["v"], by["Testis.r"]["t"]) * 1e6, 1), "ml ;", n, "pièces suivent")
+    gonfler(P, by["Thyroid gland"], 13e-6, 3.2 * mm); gonfler(P, by["Gallbladder"], 40e-6, 6 * mm); gonfler(P, by["Prostate"], 21e-6, 4 * mm)
+    for s in "rl":  # l'iris s'arrêtait avant le bord de la cornée et laissait voir les fibres du cristallin : on prolonge sa racine jusqu'au corps ciliaire
+        v = by[f"Iris.{s}"]["v"]; K = by[f"Cornea.{s}"]["v"]; c = (K.min(0) + K.max(0)) / 2; d = v[:, :2] - c[:2]; r = np.linalg.norm(d, axis=1); q = np.clip((r / r.max() - .45) / .55, 0, 1); but = np.linalg.norm(K[:, :2] - c[:2], axis=1).max() * 1.03 / r.max(); v = v.copy(); v[:, :2] = c[:2] + d * (1 + (but - 1) * q * q * (3 - 2 * q))[:, None]; by[f"Iris.{s}"]["v"] = v; by[f"Iris.{s}"]["derive"] = "ajusté"
+    o = [(lambda v: (v.min(0) + v.max(0)) / 2)(by[f"Sclera.{s}"]["v"]) for s in "rl"]; e = lambda: round(float(np.ptp(by["Sclera.r"]["v"], axis=0).max()) * 1000, 1); a = e(); n = dilater(P, o, .88, .0148, .023); print("   œil", a, "->", e(), "mm ;", n, "pièces suivent")
+
 def completer(P, by, add, brut):
-    t0 = time.time(); garde = {}
+    t0 = time.time(); garde = {}; proportions(P, by)
     def ajouter(nom, v, t, m=None, chain=None, prim=None, ref=None, derive="construit"):
         r = by[ref] if ref else None; add(nom, v, t, np.zeros(len(t)) if m is None else m, kind="s", chain=chain if chain is not None else r["chain"], cols=[], prim=prim or r["prim"], sec=r["sec"] if r else None, lines=None, src="anatomia" if not ref else r["src"], derive=derive); by[nom] = P[-1]
     lignes = lambda n: [(np.array(l["p"], float), np.array(l["r"], float)) for l in brut[n]["lines"]]

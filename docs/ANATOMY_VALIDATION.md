@@ -8,9 +8,9 @@ Relancés à chaque modification avec `npx vitest run`.
 
 | Contrôle | Portée |
 |---|---|
-| Chaque pièce a des triangles, un nom français, un système, une fiche | 3 196 pièces, 1 830 structures |
+| Chaque pièce a des triangles, un nom français, un système, une fiche | 3 269 pièces, 1 876 structures |
 | Droite et gauche vont par deux et sont du bon côté du corps | toutes les pièces paires |
-| Dimensions du catalogue identiques à celles des modèles | 69 blocs |
+| Dimensions du catalogue identiques à celles des modèles | 76 blocs |
 | Aucun triangle orphelin, aucune pièce perdue par la simplification | deux niveaux de détail |
 | Voisins et attaches renvoient à des structures réelles | 705 zones d'attache |
 | Reliefs posés sur leur structure et du bon côté | 1 088 points |
@@ -26,15 +26,30 @@ Relancés à chaque modification avec `npx vitest run`.
 | Amplitudes des articulations | études mesurées, citées dans chaque mouvement | valeurs et sources affichées |
 | Couplages du genou | MyoSim (modèle biomécanique publié) | rotule, glissement et rotation du tibia |
 | Physiologie | chapitres StatPearls | références affichées dans chaque processus |
+| Dimensions du corps et des organes | 15 valeurs publiées (PubMed, StatPearls) | 14 dans la plage publiée, 1 au-dessus (œsophage), détail dans [MESURES.md](MESURES.md) |
+
+## Collisions entre pièces
+
+`./scripts/rig/controle.sh` pose le corps à 9 instants de chaque mouvement et mesure ce qui se traverse, sommet par sommet.
+
+| Mesure | Avant | Maintenant |
+|---|--:|--:|
+| Tissus à l'intérieur des os, profondeur cumulée | 2 380 m | 29,1 m |
+| Os à l'intérieur d'autres os, profondeur cumulée | 57 m | 5,4 m |
+| Couples de pièces qui se traversent de plus de 5 mm | 394 | 31 |
 
 ## Contrôles visuels
 
-Captures relues une à une pendant la construction : corps entier par système, 88 mouvements à plusieurs instants, 31 processus, vues éclatées et coupes. Ils ont fait corriger, entre autres :
+Captures relues une à une pendant la construction : corps entier par système, 88 mouvements à plusieurs instants, 33 processus, vues éclatées et coupes. Ils ont fait corriger, entre autres :
 
 - « rectum » et « côlon sigmoïde » inversés ;
 - un fragment d'hypothalamus placé dans le thorax ;
 - des pièces en double ou attribuées au mauvais côté ;
-- des vaisseaux et un follicule mal placés dans le schéma de la peau.
+- des vaisseaux et un follicule mal placés dans le schéma de la peau ;
+- le trapèze, dont les parties haute et basse étaient échangées dans la source ;
+- 52 attaches musculaires du mauvais côté, 118 origines et terminaisons inversées, 23 copies symétriques manquantes ;
+- les régions de la peau, séparées par des coutures visibles, et les lèvres retournées vers l'intérieur ;
+- la cornée opaque, qui cachait l'iris.
 
 ## Niveau de fiabilité affiché
 
@@ -43,7 +58,6 @@ Chaque fiche indique dans son onglet Sources l'un de ces niveaux :
 | Niveau | Sens |
 |---|---|
 | Modèle identifié, texte rédigé | forme d'une source connue ; texte fondé sur les connaissances courantes, sans validation médicale |
-| Modèle identifié, texte générique | texte à compléter |
 | Forme construite ou découpée | illustration pédagogique, limites indicatives |
 
 Les mouvements et les processus annoncent leur précision de la même façon : trajets du modèle, en partie reconstruits, ou schéma.

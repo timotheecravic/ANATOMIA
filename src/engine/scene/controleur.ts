@@ -5,7 +5,7 @@ import type { Scene } from '@/state/scene'
 import { plansDe, retiree } from '../clipping/coupe'
 import { appliquerIntensite, cibles } from '../explosion/eclate'
 import { Etiquettes } from '../labels/etiquettes'
-import { calculer, sidsRegion, type Visuel } from '../layers/visibilite'
+import { calculer, sidsRegion, transparents, type Visuel } from '../layers/visibilite'
 import type { Moteur } from '../renderer/moteur'
 export interface RigCourant { point(sid: number, p: V3): V3; inverse(sid: number, p: V3): V3 }
 const tourne = (q: number[], v: V3): V3 => { const t = [2 * (q[1] * v[2] - q[2] * v[1]), 2 * (q[2] * v[0] - q[0] * v[2]), 2 * (q[0] * v[1] - q[1] * v[0])]; return [v[0] + q[3] * t[0] + q[1] * t[2] - q[2] * t[1], v[1] + q[3] * t[1] + q[2] * t[0] - q[0] * t[2], v[2] + q[3] * t[2] + q[0] * t[1] - q[1] * t[0]] }
@@ -26,7 +26,7 @@ export class Controleur {
   appliquer(sc: Scene, force = false): Promise<void> {
     const a = this.scene; if (a && this.pieces && (a.isole !== sc.isole || a.region !== sc.region || a.couches !== sc.couches)) this.pieces = this.garder ? this.pieces : null; this.garder = false; this.scene = sc; let p: Promise<void> = Promise.resolve(); const chg = (...k: (keyof Scene)[]) => force || !a || k.some((x) => a[x] !== sc[x])
     if (chg('rayonX')) this.m.u.uRayonX.value = sc.rayonX ? 1 : 0
-    const visu = chg('couches', 'masquees', 'forcees', 'opacites', 'isole', 'reste', 'cote', 'region', 'plan', 'profondeur', 'rayonX') || (sc.profondeur.v > 0 && chg('selection'))
+    const visu = chg('couches', 'masquees', 'forcees', 'opacites', 'isole', 'reste', 'cote', 'region', 'plan', 'profondeur', 'rayonX') || (chg('selection') && (sc.profondeur.v > 0 || [...(a?.selection ?? []), ...sc.selection].some((k) => transparents(this.atlas).has(k))))
     if (visu) { this.visuel = calculer(this.atlas, sc, this.extraO); const c = this.visuel.capsule, A = this.m.u.uMasqueA.value as THREE.Vector4, B = this.m.u.uMasqueB.value as THREE.Vector4; if (c) { A.set(c.a[0], c.a[1], c.a[2], c.r); B.set(c.b[0], c.b[1], c.b[2], 0.14) } else A.set(0, 0, 0, 0); p = this.m.appliquer(this.visuel, !!c) }
     if (visu || chg('couleurs', 'couches')) this.couleurs(sc)
     if (visu || chg('eclate', 'places', 'verrous', 'selection')) this.eclater(sc)
@@ -39,6 +39,8 @@ export class Controleur {
   survoler(s: number | null) { if (s === this.survol) return; this.survol = s; this.m.marquer(this.scene?.selection ?? [], s) }
   private couleurs(sc: Scene) {
     const n = new Map<number, string>(); for (const s of this.atlas.structures) { const c = sc.couches[this.atlas.systemes[s.sys].id].col; if (c) n.set(s.sid, c) }
+    // pupille : derrière l'iris, l'intérieur de l'œil est sombre ; seul ou choisi, le cristallin garde sa couleur
+    const S = this.atlas.parId, iris = S.get('iris')?.sids ?? []; for (const k of S.get('lens')?.sids ?? []) if (this.visuel && this.visuel.dehors[k] > 0 && !sc.selection.includes(k) && iris.some((i) => this.visuel!.dehors[i] > 0.5 && this.atlas.structures[i].cote === this.atlas.structures[k].cote)) n.set(k, '#15100E')
     for (const [k, c] of Object.entries(sc.couleurs)) n.set(+k, c); if (this.extraC) for (const [k, c] of this.extraC) n.set(k, c)
     for (const k of this.coul.keys()) if (!n.has(k)) this.m.etat.couleur(k, null); for (const [k, c] of n) if (this.coul.get(k) !== c) this.m.etat.couleur(k, c); this.coul = n
   }

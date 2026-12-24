@@ -16,6 +16,10 @@ export const CATEGORIES: Categorie[] = [
   { id: 'lymphe', nom: 'Système lymphatique', desc: 'Les relais de l’immunité', img: 'lymphe', sys: ['lymphatique'], groupes: ['thymus'] },
   { id: 'hormones', nom: 'Système endocrinien', desc: 'Les glandes qui produisent les hormones', img: 'hormones', sys: ['endocrinien'] },
   { id: 'sens', nom: 'Organes sensoriels', desc: 'L’œil, l’oreille, le nez, la langue', img: 'sens', sys: ['sens'], groupes: ['oeil', 'oreille', 'muscles-oeil'] },
+  { id: 'peau', nom: 'Peau et graisse', desc: 'Épiderme, derme et tissu sous-cutané', img: 'peau', sys: ['peau', 'graisse'], regions: [['tete', 'Tête'], ['cou', 'Cou'], ['thorax', 'Thorax'], ['abdomen', 'Abdomen'], ['bras', 'Bras'], ['main', 'Main'], ['cuisse', 'Cuisse'], ['jambe', 'Jambe'], ['pied', 'Pied']].map(([id, nom]) => ({ id, nom })) },
+  { id: 'fascias', nom: 'Fascias', desc: 'Les enveloppes qui séparent les muscles', img: 'fascias', sys: ['fascias'] },
+  { id: 'cavites', nom: 'Cavités du corps', desc: 'Thorax, abdomen, bassin et péricarde', img: 'cavites', sys: ['cavites'] },
+  { id: 'reproduction', nom: 'Reproduction', desc: 'Testicules, prostate et voies du sperme', img: 'reproduction', sys: ['genital'] },
   { id: 'mouvements', nom: 'Mouvements', desc: 'Marche, squat et exercices animés', img: 'mouvements', vers: '/mouvements' },
   { id: 'fluides', nom: 'Fluides corporels', desc: 'Sang, lymphe, bile, urine et air', img: 'fluides', vers: '/physiologie' },
 ]

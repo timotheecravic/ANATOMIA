@@ -43,7 +43,7 @@ export function relations(atlas: Atlas, sv: Savoir, sid: number): Relations {
 export function niveau(c: Concept, f: Fiche | null): { code: 'doc' | 'modele' | 'construit' | 'valider'; texte: string } {
   if (c.src === 3) return { code: 'construit', texte: 'Forme reconstruite par Anatomia à partir de descriptions générales : illustration pédagogique.' }
   if (c.derive) return { code: 'construit', texte: 'Forme découpée ou recalée par Anatomia à partir de modèles identifiés : les limites sont indicatives.' }
-  if (!f || f.g) return { code: 'valider', texte: 'Modèle issu d’une source identifiée ; texte générique, à compléter.' }
+  if (!f) return { code: 'valider', texte: 'Modèle issu d’une source identifiée ; texte à compléter.' }
   return { code: 'modele', texte: 'Modèle issu d’une source identifiée ; texte rédigé à partir des connaissances anatomiques courantes, sans validation médicale indépendante.' }
 }
 export const SOURCES = ['Z-Anatomy — CC BY-SA 4.0 (Gauthier Kervyn, Marcin Zielinski, Lluis Vinent et contributeurs)', 'BodyParts3D — The Database Center for Life Science — CC BY 4.0', 'HuBMAP / Human Reference Atlas — CC BY 4.0', 'Anatomia — modélisation originale, CC BY-SA 4.0']

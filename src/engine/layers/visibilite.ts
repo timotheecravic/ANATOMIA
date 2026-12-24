@@ -25,7 +25,7 @@ export function calculer(atlas: Atlas, sc: Scene, extra?: Map<number, number> | 
   const n = atlas.structures.length, dehors = new Float32Array(n), dedans = new Float32Array(n)
   const masq = new Set(sc.masquees), forc = new Set(sc.forcees), iso = sc.isole ? new Set(sc.isole) : null, sel = new Set(sc.selection), pr = sc.profondeur, cible = pr.portee === 'selection' ? new Set(pr.sids) : null
   const cs = sc.couches, sys = atlas.systemes.map((s) => cs[s.id]), att = atlas.sys('attaches'), reg = sc.region ? atlas.regParId.get(sc.region) : null, sysCible = pr.portee === 'systeme' && pr.cible ? atlas.sys(pr.cible) : -1
-  let cap: Capsule | null = null
+  const clair = transparents(atlas); let cap: Capsule | null = null
   if (pr.v > 0 && pr.portee === 'region' && pr.cible) cap = capsule(atlas, sidsRegion(atlas, pr.cible, sc.cote, ['articulations', 'tendons']).length ? sidsRegion(atlas, pr.cible, sc.cote, ['articulations', 'tendons']) : sidsRegion(atlas, pr.cible, sc.cote))
   if (pr.v > 0 && pr.portee === 'selection' && cible!.size) cap = capsule(atlas, pr.sids)
   for (const s of atlas.structures) {
@@ -44,12 +44,17 @@ export function calculer(atlas: Atlas, sc: Scene, extra?: Map<number, number> | 
       const f = rampe(s.d, pr.v); if (pr.portee === 'corps' || (pr.portee === 'systeme' && s.sys === sysCible)) { o *= f; i = o } else if (cap) i = o * f
     }
     if (extra) { const e = extra.get(k); if (e !== undefined) { o = e; i = e } }
+    const t = clair.get(k); if (t !== undefined && sc.opacites[k] === undefined && !sel.has(k) && !(iso?.has(k) && iso.size < 3)) { o = Math.min(o, t); i = Math.min(i, t) }
     dehors[k] = o; dedans[k] = i
   }
   // une couche entièrement couverte par une autre, opaque, n'est pas dessinée : sans cela elle affleure par endroits
   if (sc.coupe.mode === 'aucune' && !sc.eclate.v && !iso) for (const [k, dessus] of couvertes(atlas)) if (dehors[k] > 0 && !sel.has(k) && dessus.every((j) => dehors[j] > 0.995 && dedans[j] > 0.995 && !sc.places[j])) dehors[k] = dedans[k] = 0
   return { dehors, dedans, capsule: cap }
 }
+/** Milieux transparents de l'œil : on voit l'iris à travers la cornée. Choisis ou isolés, ils redeviennent pleins. */
+const CLAIRS: Record<string, number> = { cornea: 0.14, 'anterior-chamber-of-eyeball': 0.08, 'vitreous-body': 0.4 }
+const clairs = new WeakMap<Atlas, Map<number, number>>()
+export function transparents(atlas: Atlas) { let m = clairs.get(atlas); if (!m) { m = new Map(); for (const [id, o] of Object.entries(CLAIRS)) for (const s of atlas.parId.get(id)?.sids ?? []) m.set(s, o); clairs.set(atlas, m) } return m }
 const memo = new WeakMap<Atlas, [number, number[]][]>()
 /** Hypoderme sous le derme de la même zone ; derme sous toute la peau. */
 function couvertes(atlas: Atlas): [number, number[]][] {

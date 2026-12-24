@@ -6,11 +6,12 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 
 ## Ce qu'on peut faire
 
-- **Explorer** 1 830 structures, couche par couche : peau, muscles, os, organes, vaisseaux, nerfs.
+- **Explorer** 1 876 structures, couche par couche : peau, graisse, muscles, os, cartilages, organes, vaisseaux, nerfs.
 - **Chercher** par nom courant ou savant, même avec une faute de frappe.
 - **Manipuler** : isoler, masquer, rendre transparent, couper, éclater, mesurer, annoter, comparer deux vues.
 - **Voir bouger** 88 mouvements et exercices, avec le rôle de chaque muscle.
-- **Comprendre** 31 processus : battement du cœur, respiration, digestion, influx nerveux...
+- **Poser le corps à la main** : tirer une main ou un pied, les articulations suivent sans dépasser leurs limites.
+- **Comprendre** 33 processus : battement du cœur, respiration, digestion, influx nerveux...
 - **Apprendre** avec des visites guidées, des quiz sur le modèle et des reconstructions.
 - **Emporter** : l'application s'installe et fonctionne hors connexion pour les parties téléchargées.
 
@@ -89,6 +90,7 @@ Inutile pour lancer l'application. Pour refaire les modèles à partir des sourc
 | Un mouvement | `src/data/mouvements/` | rien, l'application se recharge |
 | La feuille de route | `docs/roadmap-status.json` | `python3 scripts/validation/roadmap.py` |
 | La couverture anatomique | – | `python3 scripts/validation/couverture.py` |
+| Les dimensions comparées | – | `.venv/bin/python scripts/validation/mesures.py` |
 
 ## Organisation
 
@@ -101,7 +103,7 @@ Inutile pour lancer l'application. Pour refaire les modèles à partir des sourc
 | `public` | Modèles, données et images publiés |
 | `docs` | Cahier des charges, décisions, sources, licences, rapports |
 
-Documents utiles : [avancement](docs/PROGRESS.md), [couverture anatomique](docs/ANATOMY_COVERAGE.md), [validation](docs/ANATOMY_VALIDATION.md), [performances](docs/PERFORMANCE_REPORT.md), [limites connues](docs/KNOWN_LIMITATIONS.md).
+Documents utiles : [avancement](docs/PROGRESS.md), [couverture anatomique](docs/ANATOMY_COVERAGE.md), [validation](docs/ANATOMY_VALIDATION.md), [dimensions](docs/MESURES.md), [performances](docs/PERFORMANCE_REPORT.md), [limites connues](docs/KNOWN_LIMITATIONS.md).
 
 ## Avertissement
 

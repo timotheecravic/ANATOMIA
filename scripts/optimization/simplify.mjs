@@ -7,7 +7,7 @@ const G = new URL('../../sources/work/geo/', import.meta.url), O = new URL('../.
 const shared = (f) => { const b = fs.readFileSync(new URL(f, G)); const s = new SharedArrayBuffer(b.length); new Uint8Array(s).set(b); return s }
 if (isMainThread) {
   const { pieces } = JSON.parse(fs.readFileSync(new URL('pieces.json', G)))
-  const data = { pos: shared('pos.f32'), nor: shared('nor.f32'), mix: shared('mix.f32'), idx: shared('idx.u32') }
+  const data = { pos: shared('pos.f32'), nor: shared('nor.f32'), mix: shared('mix.f32'), idx: shared('idx.u32'), fixe: shared('fixe.u8') }
   const order = pieces.map((p, i) => [p.tn, i]).sort((a, b) => b[0] - a[0]).map((x) => x[1]), n = 6
   const out = new Array(pieces.length)
   await Promise.all(Array.from({ length: n }, (_, k) => new Promise((ok, no) => {
@@ -28,11 +28,11 @@ if (isMainThread) {
   S.useExperimentalFeatures = true
   const { jobs, data } = workerData
   for (const j of jobs) {
-    const pos = new Float32Array(data.pos, j.v0 * 12, j.vn * 3).slice(), nor = new Float32Array(data.nor, j.v0 * 12, j.vn * 3), mix = new Float32Array(data.mix, j.v0 * 4, j.vn)
+    const pos = new Float32Array(data.pos, j.v0 * 12, j.vn * 3).slice(), nor = new Float32Array(data.nor, j.v0 * 12, j.vn * 3), mix = new Float32Array(data.mix, j.v0 * 4, j.vn), fx = new Uint8Array(data.fixe, j.v0, j.vn).slice(), fixe = fx.some(Boolean) ? fx : null
     const idx = new Uint32Array(data.idx, j.t0 * 12, j.tn * 3).slice()
     const at = new Float32Array(j.vn * 4); for (let i = 0; i < j.vn; i++) { at[i * 4] = nor[i * 3]; at[i * 4 + 1] = nor[i * 3 + 1]; at[i * 4 + 2] = nor[i * 3 + 2]; at[i * 4 + 3] = mix[i] }
     const lim = (e, k) => { let x = Math.min(e, j.d * k); if (j.r) x = Math.min(x, j.r * (k > .008 ? .55 : .28)); return Math.max(x, 1e-6) }
-    const run = (I, e, w) => S.simplifyWithAttributes(I, pos, 3, at, 4, [w, w, w, j.sec ? w * 1.5 : 0], null, 0, e, ['ErrorAbsolute', ...(j.kind === 'a' ? ['LockBorder'] : [])])[0]
+    const run = (I, e, w) => S.simplifyWithAttributes(I, pos, 3, at, 4, [w, w, w, j.sec ? w * 1.5 : 0], fixe, 0, e, ['ErrorAbsolute', ...(j.kind === 'a' ? ['LockBorder'] : [])])[0]
     const ed = j.fil ? .00004 : j.gras ? .0002 : lim(.00022, .003), el = j.fil ? .00018 : j.gras ? .0013 : j.fin ? lim(.00035, .006) : lim(.0011, .014) // cœur : parois fines, le niveau léger reste précis
     // la simplification ne doit pas raccourcir une pièce fine : on resserre l'erreur tant que l'encombrement change trop
     const boite = (I) => { const b = [9, 9, 9, -9, -9, -9]; for (const v of I) for (let c = 0; c < 3; c++) { const x = pos[v * 3 + c]; if (x < b[c]) b[c] = x; if (x > b[c + 3]) b[c + 3] = x } return b }, B = boite(idx)

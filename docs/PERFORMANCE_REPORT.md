@@ -63,4 +63,4 @@ La scène est utilisable dès qu'elle est visible : le détail fin arrive ensuit
 
 ## Choix qui comptent
 
-Un état par pièce dans une texture au lieu d'un matériau par pièce (20 à 35 appels de rendu pour 3 196 pièces), deux niveaux de détail, compression meshopt décodée hors du fil principal, rendu seulement quand quelque chose bouge, densité d'écran adaptée automatiquement.
+Un état par pièce dans une texture au lieu d'un matériau par pièce (20 à 35 appels de rendu pour 3 269 pièces), deux niveaux de détail, compression meshopt décodée hors du fil principal, rendu seulement quand quelque chose bouge, densité d'écran adaptée automatiquement.

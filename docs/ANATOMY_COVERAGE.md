@@ -2,32 +2,34 @@
 
 Fichier généré par `scripts/validation/couverture.py` à partir de `public/data/atlas.json` : chaque nombre est compté dans les données publiées.
 
-- **1830 structures distinctes** (un nom = une structure, droite et gauche comptées une fois).
-- **3196 pièces 3D sélectionnables** (droite et gauche comptées séparément).
-- **705 zones d’attache musculaire** (origines et terminaisons) affichables en plus.
+- **1876 structures distinctes** (un nom = une structure, droite et gauche comptées une fois).
+- **3269 pièces 3D sélectionnables** (droite et gauche comptées séparément).
+- **728 zones d’attache musculaire** (origines et terminaisons) affichables en plus.
 
 ## Par système
 
 | Système | Structures | Pièces 3D | Texte propre à la structure ou à sa famille | Fiche détaillée |
 |---|--:|--:|--:|--:|
-| Peau et téguments | 129 | 256 | 0 | 0 |
-| Fascias et aponévroses | 32 | 62 | 30 | 30 |
-| Muscles | 235 | 468 | 233 | 233 |
-| Tendons et ligaments | 200 | 389 | 196 | 196 |
-| Articulations | 116 | 183 | 112 | 112 |
-| Squelette | 159 | 277 | 159 | 159 |
+| Peau et téguments | 129 | 256 | 129 | 129 |
+| Derme et tissu sous-cutané | 8 | 12 | 8 | 8 |
+| Fascias et aponévroses | 32 | 62 | 32 | 32 |
+| Muscles | 235 | 468 | 235 | 235 |
+| Tendons et ligaments | 200 | 389 | 200 | 200 |
+| Articulations | 134 | 216 | 134 | 134 |
+| Squelette | 161 | 281 | 161 | 161 |
 | Cœur | 19 | 19 | 19 | 19 |
-| Artères | 251 | 427 | 57 | 57 |
-| Veines | 150 | 232 | 42 | 42 |
-| Encéphale et moelle | 169 | 287 | 124 | 124 |
-| Nerfs | 128 | 255 | 45 | 45 |
-| Organes sensoriels | 23 | 46 | 19 | 19 |
-| Appareil respiratoire | 37 | 37 | 37 | 37 |
-| Appareil digestif | 47 | 53 | 47 | 47 |
+| Artères | 251 | 427 | 251 | 251 |
+| Veines | 150 | 232 | 150 | 150 |
+| Encéphale et moelle | 169 | 287 | 169 | 169 |
+| Nerfs | 130 | 259 | 130 | 130 |
+| Organes sensoriels | 23 | 46 | 23 | 23 |
+| Appareil respiratoire | 39 | 39 | 39 | 39 |
+| Appareil digestif | 50 | 56 | 50 | 50 |
 | Appareil urinaire | 10 | 18 | 10 | 10 |
 | Appareil génital | 9 | 14 | 9 | 9 |
 | Système endocrinien | 7 | 10 | 7 | 7 |
 | Système lymphatique | 109 | 163 | 109 | 109 |
+| Cavités et séreuses | 11 | 15 | 11 | 11 |
 
 ## Élément par élément (§7 du cahier des charges)
 
@@ -37,9 +39,9 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 |---|--:|--:|---|
 | Surface corporelle | 129 | 256 | Région anale, Angle de la bouche, Incisure antérieure de l’auricule |
 | Peau | 59 | 118 | Région anale, Région antérieure de la cheville, Région antérieure du bras |
-| Épiderme | – | – | dessiné en coupe agrandie (page Physiologie, « La peau en coupe ») |
-| Derme | – | – | dessiné en coupe agrandie (page Physiologie, « La peau en coupe ») |
-| Hypoderme | – | – | dessiné en coupe agrandie (page Physiologie, « La peau en coupe ») |
+| Épiderme | – | – | face externe des régions de la peau ; couches de cellules dessinées en coupe agrandie (page Physiologie, « La peau en coupe ») |
+| Derme | 4 | 6 | Derme du tronc, Derme de la tête et du cou, Derme du membre inférieur |
+| Hypoderme | 4 | 6 | Hypoderme du tronc, Hypoderme de la tête et du cou, Hypoderme du membre inférieur |
 | Tissus sous-cutanés | 8 | 16 | Bourse acromiale sous-cutanée, Bourse sous-cutanée de la malléole latérale, Bourse sous-cutanée de la malléole médiale |
 | Structures associées disponibles | 7 | 12 | Sourcil, Cils, Poils de sourcil |
 
@@ -51,7 +53,7 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Tendons | 4 | 8 | Tendon calcanéen, Tendon intermédiaire du muscle digastrique, Tendon du long extenseur des orteils |
 | Aponévroses | 3 | 6 | Aponévrose épicrânienne, Aponévrose palmaire, Aponévrose plantaire |
 | Fascias disponibles | 20 | 38 | Fascia antébrachial, Lame antérieure du fascia thoracolombaire, Fascia brachial |
-| Origines et insertions | – | 705 | zones colorées sur les os |
+| Origines et insertions | – | 728 | zones colorées sur les os |
 
 ### Système squelettique
 
@@ -79,19 +81,19 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Tibias | 1 | 2 | Tibia |
 | Fibulas | 1 | 2 | Fibula |
 | Os des pieds | 27 | 54 | Calcanéus, Os cuboïde, Phalange distale du cinquième orteil |
-| Dents | 14 | 28 | Canine inférieure, Première molaire inférieure, Première prémolaire inférieure |
+| Dents | 16 | 32 | Canine inférieure, Première molaire inférieure, Première prémolaire inférieure |
 
 ### Système articulaire
 
 | Élément demandé | Structures | Pièces 3D | Exemples |
 |---|--:|--:|---|
-| Cartilages | 18 | 33 | Cartilage aryténoïde, Cartilage corniculé, Cartilage costal de la huitième côte |
+| Cartilages | 35 | 65 | Cartilage aryténoïde, Cartilage corniculé, Cartilage costal de la huitième côte |
 | Capsules articulaires | 16 | 32 | Capsule articulaire de l’articulation acromio-claviculaire, Capsule articulaire de l’articulation du coude, Capsule articulaire de l’articulation glénohumérale |
 | Ménisques | 2 | 4 | Ménisque latéral, Ménisque médial |
 | Disques intervertébraux | 23 | 23 | Disque intervertébral C2-C3, Disque intervertébral C3-C4, Disque intervertébral C4-C5 |
 | Bourrelets articulaires | 2 | 4 | Bourrelet acétabulaire, Bourrelet glénoïdal |
 | Bourses synoviales disponibles | 39 | 78 | Bourse iliopectinée, Bourse ansérine, Bourse bicipitoradiale |
-| Cavités articulaires disponibles | 0 | 0 | **absent des sources libres retenues** |
+| Cavités articulaires disponibles | 4 | 8 | Cavité articulaire du genou, Cavité articulaire de la hanche, Cavité articulaire glénohumérale |
 
 ### Système ligamentaire et tendineux
 
@@ -101,7 +103,7 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Tendons | 4 | 8 | Tendon calcanéen, Tendon intermédiaire du muscle digastrique, Tendon du long extenseur des orteils |
 | Structures de stabilisation | 19 | 38 | Septum intermusculaire antérieur de la jambe, Rétinaculum des extenseurs du poignet, Rétinaculum des fléchisseurs de la cheville |
 | Gaines tendineuses | 20 | 40 | Gaine tendineuse commune des fléchisseurs, Gaine tendineuse commune des muscles fibulaires, Partie cruciforme de la gaine fibreuse des doigts |
-| Zones d’insertion | – | 705 | zones colorées sur les os |
+| Zones d’insertion | – | 728 | zones colorées sur les os |
 
 ### Système cardiovasculaire
 
@@ -129,7 +131,7 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Moelle épinière | 16 | 18 | Tractus corticospinal antérieur, Corne antérieure de la moelle épinière, Canal central de la moelle |
 | Nerfs crâniens | 12 | 24 | Nerf abducens (VI), Nerf accessoire (XI), Nerf facial (VII) |
 | Nerfs périphériques | 112 | 224 | Branche communicante du nerf médian avec le nerf ulnaire, Nerf abducens (VI), Nerf accessoire (XI) |
-| Plexus nerveux | 11 | 22 | Division antérieure du tronc inférieur du plexus brachial, Division antérieure du tronc moyen du plexus brachial, Division antérieure du tronc supérieur du plexus brachial |
+| Plexus nerveux | 13 | 26 | Division antérieure du tronc inférieur du plexus brachial, Division antérieure du tronc moyen du plexus brachial, Division antérieure du tronc supérieur du plexus brachial |
 | Ganglions | 2 | 4 | Ganglions du tronc sympathique, Ganglion spinal |
 | Système nerveux autonome disponible | 3 | 6 | Ganglions du tronc sympathique, Nerfs sympathiques, Tronc sympathique |
 
@@ -142,7 +144,7 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Larynx | 8 | 12 | Partie ary-épiglottique du muscle aryténoïdien oblique, Cartilage aryténoïde, Cartilage cricoïde |
 | Trachée | 1 | 1 | Trachée |
 | Bronches | 28 | 28 | Bronche segmentaire basale antéromédiale du poumon gauche, Bronche segmentaire basale antérieure du poumon gauche (BVIII), Bronche segmentaire basale antérieure du poumon droit (BVIII) |
-| Bronchioles disponibles | 0 | 0 | **absent des sources libres retenues** |
+| Bronchioles disponibles | 2 | 2 | Bronchioles du poumon droit, Bronchioles du poumon gauche |
 | Lobes pulmonaires | 5 | 5 | Lobe inférieur du poumon gauche, Lobe inférieur du poumon droit, Lobe moyen du poumon droit |
 | Diaphragme | 1 | 1 | Diaphragme |
 | Plèvres | 1 | 1 | Plèvre |
@@ -154,7 +156,7 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 |---|--:|--:|---|
 | Cavité buccale | 4 | 4 | Gencive, Oropharynx, Palais mou |
 | Langue | 1 | 1 | Langue |
-| Dents | 14 | 28 | Canine inférieure, Première molaire inférieure, Première prémolaire inférieure |
+| Dents | 16 | 32 | Canine inférieure, Première molaire inférieure, Première prémolaire inférieure |
 | Glandes salivaires | 7 | 14 | Glande parotide accessoire, Glande parotide, Glande sublinguale |
 | Œsophage | 1 | 1 | Œsophage |
 | Estomac | 2 | 2 | Muqueuse de l’estomac, Estomac |
@@ -228,56 +230,56 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Fascias | 32 | 62 | Fascia antébrachial, Septum intermusculaire antérieur de la jambe, Lame antérieure du fascia thoracolombaire |
 | Membranes | 9 | 18 | Membrane intercostale externe, Membrane intercostale interne, Membrane interosseuse de l’avant-bras |
 | Cavités corporelles | 3 | 3 | Muqueuse de la cavité nasale, Sinus de l’os frontal, Sinus de l’os sphénoïdal |
-| Enveloppes et protection | 3 | 4 | Faux du cerveau, Dure-mère spinale, Tente du cervelet |
+| Enveloppes et protection | 5 | 6 | Faux du cerveau, Dure-mère spinale, Tente du cervelet |
 
 ## Par région (§8)
 
 | Région | Structures |
 |---|--:|
-| Tête | 475 |
-| — Crâne | 360 |
-| — Face | 99 |
+| Tête | 484 |
+| — Crâne | 356 |
+| — Face | 103 |
 | — Front | 11 |
-| — Tempes | 12 |
-| — Yeux | 82 |
+| — Tempes | 17 |
+| — Yeux | 85 |
 | — Nez | 6 |
-| — Oreilles | 67 |
-| — Bouche | 28 |
-| — Mâchoire | 97 |
-| — Région occipitale | 14 |
-| Cou | 214 |
+| — Oreilles | 71 |
+| — Bouche | 26 |
+| — Mâchoire | 101 |
+| — Région occipitale | 8 |
+| Cou | 220 |
 | — Gorge | 121 |
 | — Nuque | 60 |
-| Tronc | 628 |
-| — Thorax | 356 |
-| — Pectoraux | 54 |
-| — Abdomen | 242 |
-| — Dos | 80 |
-| — Région scapulaire | 44 |
-| — Région lombaire | 26 |
-| — Bassin | 117 |
-| — Région pelvienne | 26 |
-| Membre supérieur | 339 |
-| — Épaule | 111 |
-| — Bras | 46 |
-| — Coude | 73 |
+| Tronc | 646 |
+| — Thorax | 364 |
+| — Pectoraux | 58 |
+| — Abdomen | 245 |
+| — Dos | 83 |
+| — Région scapulaire | 43 |
+| — Région lombaire | 29 |
+| — Bassin | 120 |
+| — Région pelvienne | 30 |
+| Membre supérieur | 350 |
+| — Épaule | 115 |
+| — Bras | 47 |
+| — Coude | 78 |
 | — Avant-bras | 58 |
-| — Poignet | 107 |
-| — Main | 70 |
-| — Paume | 38 |
-| — Doigts | 53 |
-| Membre inférieur | 417 |
-| — Hanche | 139 |
-| — Région fessière | 20 |
-| — Cuisse | 52 |
-| — Genou | 99 |
-| — Creux poplité | 40 |
+| — Poignet | 110 |
+| — Main | 71 |
+| — Paume | 42 |
+| — Doigts | 54 |
+| Membre inférieur | 430 |
+| — Hanche | 142 |
+| — Région fessière | 21 |
+| — Cuisse | 53 |
+| — Genou | 102 |
+| — Creux poplité | 38 |
 | — Jambe | 49 |
-| — Mollet | 14 |
-| — Cheville | 63 |
-| — Pied | 142 |
-| — Plante du pied | 50 |
-| — Orteils | 46 |
+| — Mollet | 13 |
+| — Cheville | 66 |
+| — Pied | 144 |
+| — Plante du pied | 48 |
+| — Orteils | 47 |
 
 ## Reliefs, faces et parties nommés
 
@@ -287,12 +289,11 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 
 | Source | Structures |
 |---|--:|
-| Z-Anatomy (CC BY-SA 4.0) | 1812 |
+| Z-Anatomy (CC BY-SA 4.0) | 1816 |
 | BodyParts3D (CC BY 4.0) | 1 |
 | HuBMAP / Human Reference Atlas (CC BY 4.0) | 6 |
-| Formes construites pour Anatomia (illustration) | 11 |
+| Formes construites pour Anatomia (illustration) | 53 |
 
 ## Éléments demandés mais absents
 
-- Système articulaire : Cavités articulaires disponibles.
-- Système respiratoire : Bronchioles disponibles.
+Aucun.

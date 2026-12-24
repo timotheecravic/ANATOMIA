@@ -19,11 +19,14 @@ Ces fichiers (environ 2 Go) ne sont pas dans le dépôt. `scripts/tout-reconvert
 - Un fragment égaré de l'hypothalamus, situé dans le thorax, a été retiré.
 - Des noms illisibles (`?x`, `????????`) ont reçu un nom prudent.
 - L'oreille interne, les osselets et le tympan sont des formes simplifiées originales.
+- Le trapèze avait ses parties haute et basse échangées ; 52 attaches étaient du mauvais côté et 118 origines et terminaisons inversées.
+- Testicules, thyroïde, vésicule biliaire et prostate étaient trop petits, les yeux trop grands : ramenés vers les valeurs publiées ([MESURES.md](MESURES.md)).
+- Quelques régions de la peau (lèvres, philtrum, sillon du menton) étaient retournées vers l'intérieur.
 
 ## Limites connues de la source
 
-- 28 dents : les dents de sagesse ne sont pas modélisées.
-- Un seul sujet, un homme adulte de 1,74 m. Les variations entre personnes ne sont pas représentées.
+- 28 dents : les dents de sagesse ont été ajoutées à partir des deuxièmes molaires.
+- Un seul sujet, un homme adulte de 1,71 m. Les variations entre personnes ne sont pas représentées.
 
 ## Reliefs, faces et parties
 
@@ -40,8 +43,13 @@ Les 1 088 points nommés viennent des légendes de Z-Anatomy. Dans le fichier Bl
 ## Formes et trajets construits pour Anatomia
 
 - Oreille interne, osselets, tympan : formes simplifiées.
+- Derme et tissu sous-cutané, cartilages articulaires, cavités du corps et des articulations, péricarde, péritoine, bronchioles, dents de sagesse, papilles de la langue, tendon du quadriceps : calculés à partir des structures voisines (`scripts/conversion/complements.py`).
 - Feuillets des valves en mouvement, trajets du sang dans le cœur, de la lymphe, du liquide cérébro-spinal, des petits canaux : reconstruits à partir des structures voisines et signalés dans l'application.
 - Nerf optique : extrémité ramenée au contact de l'œil.
+
+## Dimensions de référence
+
+Taille et volume des organes comparés à 15 valeurs publiées, avec un lien pour chacune : [MESURES.md](MESURES.md).
 
 ## Études sur les mouvements
 

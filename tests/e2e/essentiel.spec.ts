@@ -16,3 +16,7 @@ test('sélection à la souris, fiche, masquage, annulation', async ({ page }) =>
 test('recherche tolérante depuis l’accueil', async ({ page }) => {
   await page.goto('/'); const r = t(page, 'recherche').first(); await r.click(); await r.fill('bisseps brakial'); await expect(t(page, 'resultat').first()).toContainText(/biceps brachial/i); await r.press('Enter'); await expect(page).toHaveURL(/explorer\?(s|g)=/); await expect(page.locator('[data-pret="1"]')).toBeVisible({ timeout: 25_000 })
 })
+test('toutes les catégories de l’accueil ouvrent une page remplie', async ({ page }) => {
+  await page.goto('/'); const l = await page.locator('[data-test^="carte-"]').evaluateAll((e) => e.map((x) => [(x as HTMLElement).dataset.test, (x as HTMLAnchorElement).getAttribute('href')!, (x.querySelector('img') as HTMLImageElement)?.getAttribute('src')])); expect(l.length).toBe(20)
+  for (const [id, href, img] of l) { expect((await page.request.get(img!)).ok(), `${id} : image`).toBe(true); if (!href!.startsWith('/parcourir')) continue; await page.goto(href!); await expect(page.locator('main a[href*="/explorer?"], main a[href*="/parcourir/"]').nth(1), id!).toBeVisible() }
+})
