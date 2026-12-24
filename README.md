@@ -43,6 +43,15 @@ Le site complet se trouve dans `dist/` (32 Mo, 450 fichiers, aucun serveur néce
 2. **Netlify sans GitHub** : déposer le dossier `dist/` sur la page de dépôt manuel.
 3. **Autre hébergeur statique** : servir `dist/` et renvoyer toute adresse inconnue vers `index.html`. Les en-têtes conseillés sont dans `public/_headers`.
 
+Limites des offres gratuites, relevées le 24 décembre 2026 (à revérifier avant la mise en ligne) :
+
+| Hébergeur | Trafic gratuit par mois | Au-delà |
+|---|---|---|
+| [Netlify](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/) | environ 15 Go : 300 crédits, 20 par Go, 15 par publication | site en pause jusqu'au mois suivant |
+| [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | 100 Go (limite souple) | GitHub peut limiter le site. Demande une adaptation : adresse en sous-dossier, pas d'en-têtes personnalisés |
+
+Une première visite pèse de 1,5 Mo (accueil) à 10 Mo (corps entier détaillé). Avec Netlify relié à GitHub, chaque envoi sur `main` compte comme une publication.
+
 Pour essayer la version compilée avec les mêmes en-têtes que l'hébergeur :
 
 ```bash

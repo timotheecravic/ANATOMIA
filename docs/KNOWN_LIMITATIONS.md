@@ -25,6 +25,7 @@
 ## Techniques
 
 - Internet nécessaire à la première visite. Ensuite, seules les parties ouvertes ou téléchargées marchent hors connexion.
+- Hébergement gratuit limité : sur Netlify, environ 15 Go par mois, soit un peu plus de 1 000 premières visites du corps entier. Ensuite, le site est mis en pause jusqu'au mois suivant.
 - WebGL 2 nécessaire. Sans lui, les fiches restent lisibles.
 - Favoris, notes et résultats restent sur l'appareil : ils disparaissent si l'on efface les données du navigateur. Export et import sont dans les paramètres.
 - La vue éclatée du corps entier est chargée ; elle est plus lisible par région.
