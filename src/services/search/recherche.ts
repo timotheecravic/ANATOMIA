@@ -8,6 +8,13 @@ export const normaliser = (s: string) => s.toLowerCase().normalize('NFD').replac
 const VIDES = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'l', 'd', 'a', 'au', 'aux', 'et', 'en', 'un', 'une', 'of', 'the'])
 const racine = (m: string) => (m.length > 4 ? m.replace(/(aux|eaux)$/, (x) => (x === 'eaux' ? 'eau' : 'al')).replace(/[sx]$/, '') : m)
 export const mots = (s: string) => normaliser(s).split(' ').filter((m) => m && !VIDES.has(m)).map(racine)
+/** Écriture phonétique simplifiée : « bisseps brakial » retrouve « biceps brachial ». */
+const cachePhon = new Map<string, string>()
+export function phonetique(m: string): string {
+  let p = cachePhon.get(m); if (p !== undefined) return p
+  p = m.replace(/ph/g, 'f').replace(/(ch|qu|q|ck)/g, 'k').replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/(eau|au)/g, 'o').replace(/(ae|oe|ei|ai)/g, 'e').replace(/y/g, 'i').replace(/z/g, 's').replace(/g(?=[eiy])/g, 'j').replace(/h/g, '').replace(/(.)\1+/g, '$1').replace(/(e|t|d|p)$/, '')
+  if (cachePhon.size > 20000) cachePhon.clear(); cachePhon.set(m, p); return p
+}
 /** Distance d'édition bornée (avec transposition). */
 export function distance(a: string, b: string, max: number): number {
   if (Math.abs(a.length - b.length) > max) return max + 1
@@ -19,6 +26,7 @@ function motVs(q: string, m: string, dernier: boolean): number {
   if (m === q) return 1
   if (m.startsWith(q)) return dernier || q.length > 3 ? 0.86 - Math.min(0.2, (m.length - q.length) * 0.02) : 0.55
   if (q.length > 3 && m.includes(q)) return 0.55
+  if (q.length > 3) { const a = phonetique(q), b = phonetique(m); if (a.length > 2 && a === b) return 0.74; if (dernier && a.length > 3 && b.startsWith(a)) return 0.6 }
   if (q.length > 3) { const max = q.length > 7 ? 2 : 1, d = distance(q, m, max); if (d <= max) return 0.72 - d * 0.14; if (m.length > q.length) { const e = distance(q, m.slice(0, q.length), max); if (e <= max) return 0.6 - e * 0.14 } }
   return 0
 }
