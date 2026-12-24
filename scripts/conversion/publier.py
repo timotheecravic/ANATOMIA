@@ -37,7 +37,8 @@ for k, x in enumerate(S):
     e = [x["c"], "mrl".index(x["side"]), bi[PK["b"][k]], x["col"][1:], (x["col2"] or "")[1:], CAT["matieres"][CAT["tissus"][x["t"]][1]], *r4(p["c"]), *r4(p["min"]), *r4(p["max"]), x["d"], {"superficiel": 1, "intermédiaire": 2, "profond": 3}.get(x.get("prof"), 0), round(p["vol"] * 1e6, 3) if p["open"] == 0 else 0, PK["l"][str(k)], PK["d"][str(k)], int(p["open"] == 0), x["vois"], ax or 0]
     if x["sys"] == "attaches": e.append([x["end"], ci.get(noms.en_(x["bone"]), base.get(noms.en_(x["bone"]).lower(), -1)), x["mu"]])
     ss.append(e)
-json.dump(dict(v=1, sys=CAT["systemes"], reg=[[a, b, regi[c] if c else -1] for a, b, c in CAT["regions"]], g=G, c=cc, b=[[b, sysi[PK["blocs"][b]["sys"]], PK["blocs"][b]["od"]] for b in blocs], leger=PK["leger"], s=ss), open(OUT / "atlas.json", "w"), ensure_ascii=False, separators=(",", ":"))
+import typo
+json.dump(typo.atlas(dict(v=1, sys=CAT["systemes"], reg=[[a, b, regi[c] if c else -1] for a, b, c in CAT["regions"]], g=G, c=cc, b=[[b, sysi[PK["blocs"][b]["sys"]], PK["blocs"][b]["od"]] for b in blocs], leger=PK["leger"], s=ss)), open(OUT / "atlas.json", "w"), ensure_ascii=False, separators=(",", ":"))
 # reliefs osseux : le point retenu est l'extrémité la plus proche de l'os
 os_ = {GP[x["i"]]["name"]: x for x in S if x["sys"] != "attaches"}; rel = collections.defaultdict(list); n = 0; trees = {}
 for r in RAW["landmarks"]:
@@ -47,7 +48,7 @@ for r in RAW["landmarks"]:
     d, _ = trees[b].query(np.array(r["p"])); f = noms.fr(r["name"])
     if not f: continue
     rel[os_[b]["c"]].append([f, noms.la(r["name"]) or "", *r4(r["p"][int(np.argmin(d))]), "mrl".index(os_[b]["side"])]); n += 1
-json.dump({C[k]["id"]: v for k, v in rel.items()}, open(OUT / "reliefs.json", "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump({C[k]["id"]: [[typo.fr(x[0]), *x[1:]] for x in v] for k, v in rel.items()}, open(OUT / "reliefs.json", "w"), ensure_ascii=False, separators=(",", ":"))
 import gzip
 for f in ("atlas.json", "reliefs.json"): b = (OUT / f).read_bytes(); print(f, len(b) // 1024, "Ko, compressé", len(gzip.compress(b)) // 1024, "Ko")
 print(n, "reliefs,", len(G), "groupes,", len(blocs), "blocs")

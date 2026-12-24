@@ -48,15 +48,5 @@ for c in C:
 # regroupe les textes identiques
 T, ti, out = [], {}, {}
 for i, d in F.items(): x = {k: v for k, v in d.items() if k != "x"}; k = json.dumps(x, ensure_ascii=False, sort_keys=True); ti.setdefault(k, len(T)); (T.append(x) if ti[k] == len(T) else None); out[ID[i]] = ti[k]
-import re  # espaces insécables de la ponctuation française
-s = json.dumps(dict(t=T, c=[out.get(i, -1) for i in range(len(C))], g=G), ensure_ascii=False, separators=(",", ":"))
-(ROOT / "public/data/fiches.json").write_text(re.sub(r"« ", "«\u00a0", re.sub(r"(?<=[^\W_]|[»)’%°]) (?=[;:?!»%](?:[\s,.)\"]|$))", "\u00a0", s)))
-import collections
-R = collections.Counter(); 
-for c in C:
-    if SY[c[6]] != "attaches": R[SY[c[6]], "génériques" if F[c[0]].get("g") else "rédigées"] += 1
-for s in SY: print(f"{s:14} rédigées {R[s, 'rédigées']:4}  génériques {R[s, 'génériques']:4}")
-b = (ROOT / "public/data/fiches.json").read_bytes(); print(len(T), "textes distincts,", len(G), "groupes,", len(b) // 1024, "Ko,", len(gzip.compress(b)) // 1024, "Ko compressé")
-for g in G:
-    if len(g[5]) < 2: print("groupe trop petit", g[0], len(g[5]))
-print("phalanges:", [i for i in IDS if "phalan" in i][:6], "| dents:", [i for i in IDS if SPE["@dents"](i)][:12]); print({g[0]: len(g[5]) for g in G if "@" in open(D / "groupes.txt").read().split(g[0] + " |")[1].split("\n")[0]})
+import typo
+json.dump(typo.fiches(dict(t=T, c=[out.get(i, -1) for i in range(len(C))], g=G)), open(ROOT / "public/data/fiches.json", "w"), ensure_ascii=False, separators=(",", ":"))

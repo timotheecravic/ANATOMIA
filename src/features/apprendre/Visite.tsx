@@ -1,0 +1,41 @@
+/** Visite guidée : une structure à la fois, texte court, modèle toujours manipulable. */
+import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
+import { Attente, Bouton, BoutonIcone, cx, useMobile } from '@/components/ui'
+import { cibleDe, vivier } from '@/data/apprendre/questions'
+import { theme } from '@/data/apprendre/themes'
+import { visite, type Etape, type Visite as V } from '@/data/apprendre/visites'
+import { useScene3D, type Contexte } from '@/engine/partage'
+import { brancher } from '@/engine/selection/interactions'
+import { useLocal } from '@/state/prefs'
+import { afficher, angle, liberer, marges, recul } from './scene'
+export default function Visite() {
+  const hote = useRef<HTMLDivElement>(null), { c, erreur } = useScene3D(hote), { id = '' } = useParams()
+  return <main className="fixed inset-0 overflow-hidden bg-fond"><div ref={hote} className="absolute inset-0" />{erreur ? <div className="absolute inset-0 grid place-items-center p-6 text-center"><div><p className="max-w-sm text-doux">{erreur}</p><Link to="/apprendre" className="mt-4 inline-block font-medium text-accent-texte">Retour à Apprendre</Link></div></div> : c ? <Parcours key={id} c={c} id={id} /> : <div className="absolute inset-0 grid place-items-center"><Attente texte="Préparation de la visite…" /></div>}</main>
+}
+/** Parcours construit depuis un thème : ses structures essentielles, de la tête aux pieds. */
+function depuisTheme(c: Contexte, id: string): V | null {
+  const t = theme(id.replace(/^t-/, '')); if (!t || !id.startsWith('t-')) return null; const l = vivier(c.atlas, c.savoir, t, 'essentiel').map((x) => cibleDe(c.atlas, c.savoir, x)!).map((x) => ({ x, y: x.sids.reduce((a, s) => a + c.atlas.structures[s].ctr[1], 0) / x.sids.length })).sort((a, b) => b.y - a.y).map(({ x }): Etape => ({ c: x.id }))
+  return { id, nom: t.type === 'region' ? `Parcours : ${t.nom.toLowerCase()}` : `Parcours : ${t.nom.toLowerCase()}`, desc: '', minutes: Math.ceil(l.length / 3), montre: t.montre, intro: `${l.length} structures à connaître, de haut en bas.`, etapes: l }
+}
+function Parcours({ c, id }: { c: Contexte; id: string }) {
+  const v = useMemo(() => visite(id) ?? depuisTheme(c, id), [c, id]), [p, setP] = useSearchParams(), nav = useNavigate(), mobile = useMobile(), { m, ctl, atlas, savoir } = c, n = v?.etapes.length ?? 0, i = Math.min(n - 1, Math.max(-1, (+(p.get('e') ?? 0) || 0) - 1)), [pret, setPret] = useState(false), aller = useCallback((k: number) => setP(k < 0 ? {} : { e: String(k + 1) }, { replace: true }), [setP])
+  const cibles = useMemo(() => (v?.etapes ?? []).map((e) => { const l = e.c.split(' ').map((x) => cibleDe(atlas, savoir, x, v!.cote ?? null)).filter((x) => !!x); return { nom: e.nom ?? (l.length === 1 && !v!.cote ? (l[0]!.cote === 'm' ? (atlas.parId.get(e.c)?.fr ?? l[0]!.nom) : l[0]!.nom) : l[0]!.nom), texte: e.texte ?? l[0]!.texte, plus: e.texte ? undefined : l[0]!.fiche?.d, sids: l.flatMap((x) => x!.sids), id: l[0]!.id, vue: e.vue, marge: e.marge } }), [v, atlas, savoir]), x = i >= 0 ? cibles[i] : null
+  useEffect(() => { ctl.etiquettes!.mode = 'aucune'; return () => { liberer(c); ctl.etiquettes!.mode = 'selection' } }, [c, ctl])
+  useEffect(() => marges(c, mobile, 300, 420), [c, mobile])
+  useEffect(() => { if (!v) return; void afficher(c, x ? { montre: v.montre, sids: x.sids, viser: true, selection: [] } : { montre: v.montre }).then(() => setPret(true)); const t = setTimeout(() => { if (x) ctl.cadrer(x.sids, { angle: x.vue ?? angle(c, x.sids), marge: x.marge ? 1 / Math.max(0.35, x.marge) * 0.8 : recul(c, x.sids), ms: 850 }); else { const s = v.cote ? cibles.flatMap((y) => y.sids).filter((k) => atlas.structures[k].max[1] - atlas.structures[k].min[1] < 0.3) : id === 'squelette' || id === 'muscles' ? undefined : cibles.flatMap((y) => y.sids); ctl.cadrer(s, { angle: [0.4, 1.48], ms: 700, marge: 1.15 }) } }, 40); return () => clearTimeout(t) }, [c, ctl, v, x, cibles, atlas, id])
+  useEffect(() => brancher(c.racine, m.camera, { clic() {}, double() { if (x) ctl.cadrer(x.sids, { marge: 1.7 }) }, contexte() {}, survol() {}, sortie() {} }, () => 'selection', (t) => { m.tenue = t }), [c, m, ctl, x])
+  const finir = useCallback(() => { useLocal.getState().noter((l) => ({ lecons: l.lecons.includes(id) ? l.lecons : [...l.lecons, id] })); nav('/apprendre') }, [id, nav])
+  useEffect(() => { const f = (e: KeyboardEvent) => { if (e.target instanceof Element && e.target.closest('input,select,textarea,dialog')) return; if (e.key === 'Escape') nav('/apprendre'); else if (e.key === 'ArrowRight' && i < n - 1) aller(i + 1); else if (e.key === 'ArrowLeft' && i >= 0) aller(i - 1); else return; e.preventDefault() }; addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [i, n, aller, nav])
+  if (!v) return <div className="absolute inset-0 grid place-items-center p-6 text-center"><div><h1 className="text-xl font-semibold">Cette visite n’existe pas</h1><Link to="/apprendre" className="mt-3 inline-block font-medium text-accent-texte">Voir toutes les visites</Link></div></div>
+  const quiz = id.startsWith('t-') ? id.slice(2) : ({ squelette: 'squelette', muscles: 'muscles', organes: 'organes', genou: 'genou', epaule: 'epaule', coeur: 'circulation', cerveau: 'nerfs', main: 'main', colonne: 'squelette', oeil: 'sens' } as Record<string, string>)[id] ?? 'tout'
+  return <>{pret && <span hidden data-pret="1" />}
+    <header className="pointer-events-none absolute inset-x-3 top-[max(12px,env(safe-area-inset-top))] z-30 flex items-center gap-2"><div className="verre pointer-events-auto flex min-w-0 items-center rounded-2xl p-1 shadow-flotte"><BoutonIcone i={ArrowLeft} nom="Quitter la visite" test="retour" onClick={() => nav('/apprendre')} /><h1 className="truncate px-2 text-sm font-semibold">{v.nom}</h1></div><div className="flex-1" /><div className="verre pointer-events-auto flex items-center rounded-2xl p-1 shadow-flotte"><BoutonIcone i={RotateCcw} nom="Recentrer" onClick={() => ctl.cadrer(x?.sids, { marge: 1.7 })} /></div></header>
+    <section aria-label="Étape de la visite" className={cx('verre defile absolute z-20 rounded-3xl p-5 shadow-flotte', mobile ? 'inset-x-2 bottom-[max(8px,env(safe-area-inset-bottom))] max-h-[44dvh] !p-4' : 'top-[72px] right-3 max-h-[calc(100dvh-90px)] w-[392px]')}>
+      <div className="mb-4 flex gap-1" aria-hidden>{cibles.map((_, k) => <button key={k} type="button" tabIndex={-1} onClick={() => aller(k)} className="group flex-1 py-1.5"><span className={cx('block h-1.5 rounded-full transition', k <= i ? 'bg-accent' : 'bg-bord group-hover:bg-doux')} /></button>)}</div>
+      <div aria-live="polite" className="min-h-[96px]">{x ? <><p className="text-[13px] text-doux tabular-nums">{i + 1} sur {n}</p><h2 data-test="etape-nom" className="mt-0.5 text-xl leading-snug font-semibold">{x.nom}</h2><p className="mt-2 text-[15px] leading-relaxed">{x.texte}</p>{x.plus && !mobile && <p className="mt-2 text-sm text-doux">{x.plus}</p>}<Link to={x.id.startsWith('g:') ? `/explorer?g=${x.id.slice(2)}` : `/explorer?s=${atlas.idDe(x.sids[0])}`} className="mt-3 inline-block text-[13px] font-medium text-accent-texte">Voir la fiche complète</Link></> : <><h2 data-test="etape-nom" className="text-xl leading-snug font-semibold">{v.nom}</h2><p className="mt-2 text-[15px] leading-relaxed">{v.intro}</p><p className="mt-2 text-sm text-doux">{n} étapes. Vous pouvez tourner et agrandir le modèle à tout moment.</p></>}</div>
+      <div className="mt-5 flex items-center gap-2"><Bouton test="precedent" disabled={i < 0} icone={ArrowLeft} onClick={() => aller(i - 1)}>Retour</Bouton>{i < n - 1 ? <Bouton variante="plein" test="suivant" className="flex-1" onClick={() => aller(i + 1)}>{i < 0 ? 'Commencer' : 'Suivant'}<ArrowRight size={17} aria-hidden /></Bouton> : <Bouton variante="plein" test="terminer" className="flex-1" icone={Check} onClick={finir}>Terminer</Bouton>}</div>
+      {i === n - 1 && <Link to={`/apprendre/quiz?theme=${quiz}`} className="mt-3 block text-center text-sm font-medium text-accent-texte">Vérifier avec un quiz</Link>}
+    </section></>
+}

@@ -2,7 +2,7 @@ import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
-import { typographie } from './scripts/vite/typo';
+import { typographie } from './scripts/vite/typo.ts';
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), typographie()],
