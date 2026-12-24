@@ -4,6 +4,7 @@ import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router'
 import { Attente, cx, dire, Messages, useMobile } from '@/components/ui'
 import { appliquerMaj, useHorsLigne } from '@/services/horsligne'
+import { guetter } from '@/services/precharger'
 import { Limite } from '@/components/Limite'
 import { Logo } from '@/components/Logo'
 import { usePrefs, useStockage } from '@/state/prefs'
@@ -29,7 +30,7 @@ function BarreMobile() { return <nav aria-label="Navigation principale" classNam
 /** Les pages 3D occupent tout l'écran, sans l'en-tête du site. */
 const SCENE = /^\/(explorer|comparer|mouvements\/.+|physiologie\/.+|apprendre\/(quiz|visite|reassemblage).*)/
 export default function App() {
-  useTheme(); useReseau(); const loc = useLocation(), plein = SCENE.test(loc.pathname); useMobile()
+  useTheme(); useReseau(); useEffect(guetter, []); const loc = useLocation(), plein = SCENE.test(loc.pathname); useMobile()
   useEffect(() => { window.scrollTo(0, 0) }, [loc.pathname])
   return <Limite cle={loc.pathname}>{!plein && <><a href="#contenu" className="fixed top-2 left-2 z-50 -translate-y-20 rounded-lg bg-plein px-4 py-2 text-white focus:translate-y-0">Aller au contenu</a><Entete /></>}<Suspense fallback={<div className="grid min-h-[60dvh] place-items-center"><Attente /></div>}><Routes><Route path="/" element={<Accueil />} /><Route path="/explorer" element={<Explorer />} /><Route path="/parcourir/*" element={<Parcourir />} /><Route path="/mouvements" element={<Mouvements />} /><Route path="/mouvements/:id" element={<Lecteur />} /><Route path="/physiologie" element={<Physiologie />} /><Route path="/physiologie/:id" element={<LecteurProcessus />} /><Route path="/apprendre/quiz" element={<Seance />} /><Route path="/apprendre/visite/:id" element={<Visite />} /><Route path="/apprendre/reassemblage" element={<Reassemblage />} /><Route path="/apprendre/associer" element={<Associer />} /><Route path="/apprendre/*" element={<Apprendre />} /><Route path="/favoris" element={<Favoris />} /><Route path="/comparer" element={<Comparer />} /><Route path="/parametres" element={<Parametres />} /><Route path="/aide/*" element={<Aide />} /><Route path="*" element={<Page><h1 className="text-2xl font-semibold">Cette page n’existe pas</h1><p className="mt-2 text-doux">L’adresse est peut-être incomplète.</p><Link to="/" className="mt-5 inline-block font-medium text-accent-texte">Revenir à l’accueil</Link></Page>} /></Routes></Suspense>{!plein && <BarreMobile />}<Messages /></Limite>
 }

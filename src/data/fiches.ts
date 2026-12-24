@@ -27,7 +27,7 @@ export const deplier = (t: string) => t.replace(/\b(arteres|nerfs|veines) ([a-z'
 const cache = new Map<number, Relations>()
 /** Relations d'une structure : tout vient du catalogue (attaches, contacts mesurés) ou de noms cités dans sa fiche. */
 export function relations(atlas: Atlas, sv: Savoir, sid: number): Relations {
-  const vu = cache.get(sid); if (vu) return vu
+  const vu = cache.get(sid); if (vu && atlas.complet) return vu
   const s = atlas.structures[sid], c = atlas.concepts[s.c], f = sv.fiche(s.c), sys = (k: number) => atlas.systemes[atlas.structures[k].sys].id, uniq = (a: number[]) => [...new Set(a)]
   const meme = (k: number) => { const t = atlas.structures[k]; return t.cote === 'm' || s.cote === 'm' || t.cote === s.cote }
   const att = atlas.structures.filter((a) => a.attache && a.c === s.c && meme(a.sid)), os = uniq(att.map((a) => a.attache!.os).filter((x) => x >= 0)).flatMap((i) => atlas.concepts[i].sids.filter(meme)).slice(0, 12)

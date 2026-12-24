@@ -1,10 +1,11 @@
 /** Lecteur GLB minimal pour les blocs du projet (KHR_mesh_quantization + EXT_meshopt_compression). */
 import { MeshoptDecoder } from 'meshoptimizer/decoder'
+import { prendre } from './avance'
 export interface MailleBloc { nom: string; decalage: [number, number, number]; echelle: number; pos: Uint16Array; nor: Int8Array; etat: Uint16Array; index: Uint16Array | Uint32Array }
 let pret: Promise<void> | null = null
 function init() { return (pret ??= MeshoptDecoder.ready.then(() => { try { MeshoptDecoder.useWorkers?.(Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 4) - 2))) } catch { /* décodage sur le fil principal */ } })) }
 export async function lireGLB(url: string, signal?: AbortSignal): Promise<MailleBloc[]> {
-  const [r] = await Promise.all([fetch(url, { signal }), init()])
+  const [avance] = await Promise.all([prendre(url), init()]), r = avance ? new Response(avance) : await fetch(url, { signal })
   if (!r.ok) throw new Error(r.headers.has('x-hors-connexion') ? 'hors-connexion' : `Modèle indisponible : ${url} (${r.status})`)
   const b = await r.arrayBuffer(), h = new DataView(b)
   if (h.getUint32(0, true) !== 0x46546c67) throw new Error(`Fichier GLB invalide : ${url}`)

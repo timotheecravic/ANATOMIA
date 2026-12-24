@@ -10,6 +10,8 @@ from scipy.sparse import coo_matrix
 from scipy.interpolate import PchipInterpolator
 from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "optimization"))
+from compact import colonnes16, colonnes8, ecrire
 R = Path(__file__).resolve().parents[2]; W = R / "sources/work"; Q = 6e-5
 GP = json.load(open(W / "geo/pieces.json"))["pieces"]; CAT = json.load(open(W / "catalogue.json")); S = CAT["structures"]
 POS = np.memmap(W / "geo/pos.f32", np.float32, "r").reshape(-1, 3); IDX = np.memmap(W / "geo/idx.u32", np.uint32, "r").reshape(-1, 3)
@@ -178,10 +180,10 @@ if __name__ == "__main__":
         k = x["sid"]
         if k < 0 or x["cle"] in ("lymphe",): PW.append(None); continue
         l = LOD[S[k]["i"]]; v = LP[l["v0"]:l["v0"] + l["vn"]]; w = pz[str(k)]; PW.append(w[cKDTree(v).query(x["p"])[1]].astype(np.uint8))
-    tous = np.vstack([x["p"] for x, w in zip(X, PW) if w is not None]); tw = np.vstack([w for w in PW if w is not None]); TT = cKDTree(tous); PW = [w if w is not None else tw[TT.query(x["p"])[1]] for x, w in zip(X, PW)]; PW = np.vstack(PW); PW[:, 7] = 255 - np.minimum(255, PW[:, 4:7].astype(int).sum(1)); PW.astype(np.uint8).tofile(R / "public/data/trajets-poids.bin")
+    tous = np.vstack([x["p"] for x, w in zip(X, PW) if w is not None]); tw = np.vstack([w for w in PW if w is not None]); TT = cKDTree(tous); PW = [w if w is not None else tw[TT.query(x["p"])[1]] for x, w in zip(X, PW)]; PW = np.vstack(PW); PW[:, 7] = 255 - np.minimum(255, PW[:, 4:7].astype(int).sum(1)); ecrire(R / "public/data/trajets-poids.bin", colonnes8(PW.astype(np.uint8)))
     # écriture
     B, I, o = [], [], 0; ix = {id(x): n for n, x in enumerate(X)}
     for x in X:
-        a = np.c_[x["p"] / Q, x["r"] / Q * 4]; B.append(np.clip(np.round(a), -32767, 32767).astype("<i2")); I.append([x["cle"], x["sid"], o, len(a), x["vers"], round(x["d0"], 3), x["amont"] or 0, int(x["saut"])]); o += len(a)
-    np.concatenate(B).tofile(R / "public/data/trajets.bin"); json.dump(dict(v=1, q=Q, s=I), open(R / "public/data/trajets.json", "w"), separators=(",", ":")); print(len(I), "segments", o, "points", (R / "public/data/trajets.bin").stat().st_size // 1024, "Ko +", (R / "public/data/trajets.json").stat().st_size // 1024, "Ko")
+        a = np.c_[x["p"] / Q, np.maximum(x["r"], 2e-4) / Q * 4]; B.append(np.clip(np.round(a), -32767, 32767).astype("<i2")); I.append([x["cle"], x["sid"], o, len(a), x["vers"], round(x["d0"], 3), x["amont"] or 0, int(x["saut"])]); o += len(a)
+    ecrire(R / "public/data/trajets.bin", colonnes16(np.concatenate(B))); json.dump(dict(v=1, q=Q, s=I), open(R / "public/data/trajets.json", "w"), separators=(",", ":")); print(len(I), "segments", o, "points", (R / "public/data/trajets.bin").stat().st_size // 1024, "Ko +", (R / "public/data/trajets.json").stat().st_size // 1024, "Ko")
     print("tube digestif :", [(nom(x["sid"]), len(x["p"]), x["p"][0].round(2).tolist(), x["p"][-1].round(2).tolist(), round(float(np.median(x["r"])), 3)) for x in X if x["cle"] == "digestif"])

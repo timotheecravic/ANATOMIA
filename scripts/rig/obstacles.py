@@ -1,8 +1,10 @@
 """Champs de distance des grands os, lus par le shader pour repousser les muscles et les tendons hors des os.
 python obstacles.py : collisions … obst.brut 5 -> sources/work/rig/obstacles.bin (mesure) et public/models/rig/obstacles.bin + table « o » de squelette.json (affichage).
 Côté gauche : le même champ, lu en miroir."""
-import gzip, sys
+import sys
 from squelette import *
+sys.path.insert(0, str(ROOT / "scripts/optimization"))
+from compact import couches, ecrire
 O = "bassin femur tibia patella talus pied scapula clavicule humerus ulna radius rangee carpe".split() + [f"mc{i}" for i in range(1, 6)] + [f"ph{i}{k}" for i in range(1, 6) for k in (1, 2, 3)] + ["sternum"] + [f"cote{i}" for i in range(1, 11)]; BAS, HAUT = -.020, .012
 segs = json.load(open(OUT / "squelette.json"))["ordre"]; b = (OUT / "obst.brut").read_bytes(); p = 0; G = {}
 for s in segs:
@@ -29,8 +31,8 @@ for s in sorted(Q, key=lambda s: -Q[s][1].shape[1]):
 H = z + eh; tex = np.full((H, L, L), 255, np.uint8)  # axes : hauteur du corps en couches, pour des blocs allongés
 for s, (x, y, z) in T.items(): q = Q[s][1].transpose(1, 0, 2); tex[z:z + q.shape[0], y:y + q.shape[1], x:x + q.shape[2]] = q
 # différences le long de x : se compresse mieux
-(ROOT / "public/models/rig/obstacles.bin").write_bytes(tex.tobytes()); d = json.load(open(ROOT / "public/data/squelette.json")); d["o"] = dict(n=[L, L, H], s={s: [*np.round(Q[s][0], 5).tolist(), *Q[s][1].shape[::-1], *T[s]] for s in Q}); json.dump(d, open(ROOT / "public/data/squelette.json", "w"), separators=(",", ":"))
-print("obstacles", tex.shape, tex.size // 1024, "Ko,", len(gzip.compress(tex.tobytes())) // 1024, "Ko compressé ;", {s: Q[s][1].shape for s in Q})
+poids_ = ecrire(ROOT / "public/models/rig/obstacles.bin", couches(tex)); d = json.load(open(ROOT / "public/data/squelette.json")); d["o"] = dict(n=[L, L, H], s={s: [*np.round(Q[s][0], 5).tolist(), *Q[s][1].shape[::-1], *T[s]] for s in Q}); json.dump(d, open(ROOT / "public/data/squelette.json", "w"), separators=(",", ":"))
+print("obstacles", tex.shape, tex.size // 1024, "Ko,", poids_ // 1024, "Ko compressé ;", {s: Q[s][1].shape for s in Q})
 if "--sommets" in sys.argv: # places libres des quatre indices : les os que le sommet doit éviter (collisions … eviter.u8 6)
     E = np.fromfile(OUT / "eviter.u8", np.uint8).reshape(-1, 4); Z = dict(np.load(OUT / "poids.npz")); nb = 0
     for k, z in Z.items():

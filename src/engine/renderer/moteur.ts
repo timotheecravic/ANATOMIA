@@ -55,18 +55,20 @@ export class Moteur {
     if (!p) { p = lireGLB(`${BASE}models/leger/${sys}.glb`).then(async (ms) => { await Promise.all(ms.map(async (m) => { const b = this.blocs.find((x) => x.id === m.nom); if (b && b.niveau === 0) { b.charger(m, 1); if (this.animation) await this.rigUrl?.(b); this.composer(b) } })); this.demander() }).catch((e) => { this.leger.delete(sys); this.emettre('erreur', panne(`le système « ${this.atlas.sysParId.get(sys)?.fr ?? sys} »`)); throw e }); this.leger.set(sys, p) }
     return p
   }
+  /** Nombre de chargements de modèles légers en cours. */
+  enPreparation = 0
   private async revenirLeger(b: Bloc) { const sys = this.atlas.systemes[b.sys].id, ms = await lireGLB(`${BASE}models/leger/${sys}.glb`); const m = ms.find((x) => x.nom === b.id); if (m) { b.charger(m, 1); if (this.animation) await this.rigUrl?.(b); this.composer(b); this.demander() } }
   /** Charge les systèmes nécessaires aux structures visibles (niveau léger), en parallèle. */
   async preparer(): Promise<void> {
     const sys = new Set<string>(); for (const b of this.blocs) if (!b.niveau && b.sids.some((s) => this.classe[s])) sys.add(this.atlas.systemes[b.sys].id)
-    if (!sys.size) return; let en = 0; const total = sys.size; this.emettre('charge', { en, total })
-    await Promise.all([...sys].map((s) => this.chargerLeger(s).catch(() => {}).then(() => this.emettre('charge', { en: ++en, total })))); this.recomposer(); this.demander()
+    if (!sys.size) return; let en = 0; const total = sys.size; this.emettre('charge', { en, total }); this.enPreparation++ // le détail attend : il prendrait la place des modèles légers sur le réseau
+    await Promise.all([...sys].map((s) => this.chargerLeger(s).catch(() => {}).then(() => this.emettre('charge', { en: ++en, total })))); this.enPreparation--; this.recomposer(); this.demander()
   }
   /** En mouvement : où se trouvait, au repos, le point regardé (les zones à détailler sont repérées au repos). */
   versRepos: ((p: V3) => V3) | null = null
   /** Remplace les blocs proches par leur version détaillée dans la limite du budget de triangles. */
   private affiner() {
-    const max = this.profil.tri; if (!max || this.enDetail.size >= 3) return
+    const max = this.profil.tri; if (!max || this.enDetail.size >= 3 || this.enPreparation) return
     let total = 0; for (const b of this.blocs) if (b.actif) total += b.triangles
     const { d } = this.camera.pose, c = this.versRepos?.(this.camera.pose.c) ?? this.camera.pose.c; let best: Bloc | null = null, score = 0
     for (const b of this.blocs) { if (b.niveau !== 1 || !b.actif || this.enDetail.has(b.i) || this.echecs.has(b.i)) continue; let n = 0, s = 0; for (const sid of b.sids) if (this.classe[sid]) { const t = this.atlas.structures[sid]; n += t.h[1] / 3; const ds = Math.hypot(Math.max(t.min[0] - c[0], 0, c[0] - t.max[0]), Math.max(t.min[1] - c[1], 0, c[1] - t.max[1]), Math.max(t.min[2] - c[2], 0, c[2] - t.max[2])); s = Math.max(s, 1 / (0.12 + ds / Math.max(0.05, d * 0.3))) } if (total + n > max && total > max * 0.25 && s < 5) continue; if (s < 0.4 && d < 2) continue; if (s > score) { score = s; best = b } }

@@ -1,5 +1,7 @@
 /** Contrôles anatomiques des mouvements et des attaches : amplitudes plausibles, os qui ne se traversent pas, attaches du bon côté. */
 import { readFileSync, readdirSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { couches } from '@/services/assets/binaire'
 import { MeshoptDecoder as M } from 'meshoptimizer/decoder'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { Atlas, type V3 } from '@/data/atlas'
@@ -24,7 +26,7 @@ describe('mouvements', () => {
 })
 describe('os pendant les mouvements', () => {
   /** Sommets de chaque os, par segment ; champ de distance signé publié pour l'affichage. */
-  const os = new Map<number, V3[]>(), brut = new Uint8Array(readFileSync('public/models/rig/obstacles.bin')), o = D.o!
+  const os = new Map<number, V3[]>(), o = D.o!, brut = couches(new Uint8Array(gunzipSync(readFileSync('public/models/rig/obstacles.bin'))), o.n[0] * o.n[1])
   const champ = (k: number, p: V3) => { const nom = D.ordre[k], c = o.s[nom.replace(/-l$/, '-r')], x = ((nom.endsWith('-l') ? -p[0] : p[0]) - c[0]) / 0.003, y = (p[1] - c[1]) / 0.003, z = (p[2] - c[2]) / 0.003; if (x < 0 || y < 0 || z < 0 || x >= c[3] - 1 || y >= c[4] - 1 || z >= c[5] - 1) return 0.012; const i = Math.round(x), j = Math.round(y), l = Math.round(z); return (brut[((c[8] + j) * o.n[1] + c[7] + l) * o.n[0] + c[6] + i] / 255) * 0.032 - 0.02 }
   beforeAll(async () => {
     await M.ready

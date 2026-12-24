@@ -1,4 +1,5 @@
 /** Relie le squelette articulé au moteur 3D : poids par sommet, transformations par segment, muscles à volume constant. */
+import { couches, lireBinaire } from '@/services/assets/binaire'
 import { panne } from '@/services/reseau'
 import * as THREE from 'three'
 import { MeshoptDecoder } from 'meshoptimizer/decoder'
@@ -29,8 +30,8 @@ export class Rig implements RigCourant {
     this.champs.forEach((c, i) => { if (c) { this.dq.set([c[0], c[1], c[2], c[9], c[6], c[7], c[8], 1], L + i * 8); this.dq.set([c[3], c[4], c[5]], 2 * L + i * 8) } })
   }
   private async chargerObstacles() {
-    const o = this.sq.d.o; if (!o || this.dist) return; const r = await fetch(`${BASE}models/rig/obstacles.bin`); if (!r.ok) return; const d = new Uint8Array(await r.arrayBuffer()); if (d.length !== o.n[0] * o.n[1] * o.n[2]) return
-    const t = new THREE.Data3DTexture(d, ...o.n); t.format = THREE.RedFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; this.dist = d; this.m.u.uDist.value = t; (this.m.u.uDistN.value as THREE.Vector3).set(1 / o.n[0], 1 / o.n[1], 1 / o.n[2]); this.m.u.uPousse.value = 1
+    const o = this.sq.d.o; if (!o || this.dist) return; const d = couches(await lireBinaire(`${BASE}models/rig/obstacles.bin`, 'ce mouvement'), o.n[0] * o.n[1]); if (d.length !== o.n[0] * o.n[1] * o.n[2]) return
+    const t = new THREE.Data3DTexture(d, ...o.n); t.format = THREE.RedFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; this.dist = d; this.m.u.uDist.value = t; (this.m.u.uDistN.value as THREE.Vector3).set(1 / o.n[0], 1 / o.n[1], 1 / o.n[2]); this.m.u.uPousse.value = 1; this.m.demander()
   }
   private champ(c: number[], p: V3): number {
     const n = this.sq.d.o!.n, x = ((c[9] ? -p[0] : p[0]) - c[0]) / 0.003, y = (p[1] - c[1]) / 0.003, z = (p[2] - c[2]) / 0.003; if (x < 0 || y < 0 || z < 0 || x >= c[3] - 1 || y >= c[4] - 1 || z >= c[5] - 1) return 0.012
@@ -56,7 +57,8 @@ export class Rig implements RigCourant {
   /** Active la déformation : les blocs visibles reçoivent leurs poids avant le premier mouvement. */
   async activer() {
     this.actif = true; this.m.animation = true; this.m.rigUrl = (b) => this.armer(b).catch(() => {}); this.m.versRepos = (p) => this.sq.versRepos(p); this.m.u.uOs.value = this.tex; this.ctl.rig = this
-    await Promise.all([this.chargerObstacles().catch(() => {}), ...this.m.blocs.map((b) => this.armer(b).catch(() => {}))]); this.m.recomposer(); this.m.demander()
+    await Promise.all(this.m.blocs.map((b) => this.armer(b).catch(() => {}))); this.m.recomposer(); this.m.demander()
+    const suite = () => void (this.m.enPreparation ? setTimeout(suite, 100) : this.chargerObstacles().catch(() => {})); setTimeout(suite, 100) // après les modèles : les os écartent les tissus dès que ce fichier arrive
   }
   desactiver() { this.actif = false; this.m.animation = false; this.m.rigUrl = null; this.m.versRepos = null; this.ctl.rig = null; for (const b of this.m.blocs) b.poserRig(null); for (const L of this.lignes.values()) this.m.etat.gonfler(L.sid, 0); this.m.etat.sale(); this.cache.clear(); this.sq.poser({}); this.ecrire(); this.m.demander() }
   /** Longueurs relatives des muscles dans une pose, sans toucher à l'affichage. */

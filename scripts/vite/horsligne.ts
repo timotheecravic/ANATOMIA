@@ -5,7 +5,7 @@ import path from 'node:path'
 import type { Plugin } from 'vite'
 const lister = (d: string, b = d): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((x) => (x.name.startsWith('.') ? [] : x.isDirectory() ? lister(path.join(d, x.name), b) : [path.relative(b, path.join(d, x.name)).split(path.sep).join('/')])).sort()
 /** Fichiers indispensables, gardés dès la première visite. Tout le reste est chargé à l'usage ou sur demande. */
-const SOCLE = (p: string) => p === 'index.html' || (/^assets\//.test(p) && (!/\.woff2?$/.test(p) || /latin/.test(p))) || /^(icone.*|manifest\.webmanifest|ressources\.json)$/.test(p) || /^data\/(atlas|fiches)\.json$/.test(p)
+const SOCLE = (p: string) => p === 'index.html' || (/^assets\//.test(p) && (!/\.woff2?$/.test(p) || /latin/.test(p))) || /^(icone.*|manifest\.webmanifest|ressources\.json)$/.test(p) || /^data\/(atlas|fiches|voisins)\.json$/.test(p)
 const IGNORE = (p: string) => /^(sw\.js|_headers|_redirects|robots\.txt|.*\.map)$/.test(p)
 export function horsLigne(): Plugin {
   let sortie = 'dist', racine = '.'; const inventaire = (dir: string) => lister(dir).filter((p) => !IGNORE(p) && p !== 'ressources.json').map((p) => { const b = fs.readFileSync(path.join(dir, p)); return { p, t: b.length, h: createHash('sha256').update(b).digest('hex').slice(0, 10) } })

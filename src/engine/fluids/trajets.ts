@@ -1,5 +1,6 @@
 /** Graphe orienté des trajets : vaisseaux, nerfs, bronches et organes creux du modèle, plus quelques trajets reconstruits. */
 import { BASE, type V3 } from '@/data/atlas'
+import { colonnes16, colonnes8, lireBinaire } from '@/services/assets/binaire'
 export type Cle = 'artere' | 'coronaire' | 'veine' | 'veineC' | 'porte' | 'pulA' | 'pulV' | 'nerf' | 'bronche' | 'digestif' | 'uretere' | 'uretre' | 'salive' | 'larme' | 'bile' | 'pancreas' | 'odSup' | 'odInf' | 'remplD' | 'ejecD' | 'og' | 'remplG' | 'ejecG' | 'lymphe' | 'lcs' | 'lcsEsp' | 'lcsMoelle' | 'calice' | 'tubule'
 /** De « odSup » à « tubule », les trajets sont absents du modèle d'origine : reconstruits à partir des structures voisines et annoncés comme tels dans l'application. */
 export interface Segment { i: number; cle: Cle; sid: number; o: number; n: number; sens: 1 | -1; d0: number; amont: [number, number] | null; saut: boolean; lon: number }
@@ -27,7 +28,7 @@ export class Trajets {
   proche(cles: Cle[], p: V3, filtre?: (s: Segment) => boolean): Segment | null { let b: Segment | null = null, d = Infinity; for (const s of this.de(cles)) { if (filtre && !filtre(s)) continue; const q = this.point(s.o + s.n - 1), e = Math.hypot(q[0] - p[0], q[1] - p[1], q[2] - p[2]); if (e < d) { d = e; b = s } } return b }
 }
 let p: Promise<Trajets> | null = null
-export const chargerTrajets = () => (p ??= Promise.all([fetch(`${BASE}data/trajets.json`).then((r) => r.json()), fetch(`${BASE}data/trajets.bin`).then((r) => r.arrayBuffer())]).then(([j, b]) => new Trajets(j, new Int16Array(b))).catch(() => { p = null; throw new Error('Les trajets des fluides sont indisponibles.') }))
+export const chargerTrajets = () => (p ??= Promise.all([fetch(`${BASE}data/trajets.json`).then((r) => r.json()), lireBinaire(`${BASE}data/trajets.bin`, 'les trajets des fluides')]).then(([j, b]) => new Trajets(j, colonnes16(b, 4))).catch(() => { p = null; throw new Error('Les trajets des fluides sont indisponibles.') }))
 let w: Promise<Uint8Array> | null = null
 /** Poids du squelette articulé en chaque point, chargés seulement pour combiner un flux et un mouvement. */
-export const chargerPoids = (t: Trajets) => (w ??= fetch(`${BASE}data/trajets-poids.bin`).then((r) => { if (!r.ok) throw new Error(); return r.arrayBuffer() }).then((b) => (t.poids = new Uint8Array(b))).catch((e) => { w = null; throw e }))
+export const chargerPoids = (t: Trajets) => (w ??= lireBinaire(`${BASE}data/trajets-poids.bin`, 'les trajets des fluides').then((b) => (t.poids = colonnes8(b, 8))).catch((e) => { w = null; throw e }))

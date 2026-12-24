@@ -5,12 +5,13 @@ import { Recherche } from '@/components/Recherche'
 import { Vignette } from '@/components/Vignette'
 import { CATEGORIES, type Categorie } from '@/data/categories'
 import { BASE, chargerAtlas, type Atlas } from '@/data/atlas'
+import { prechargerCatalogue } from '@/services/precharger'
 import { useLocal } from '@/state/prefs'
 import { Page } from '@/App'
 import { cx } from '@/components/ui'
 export default function Accueil() {
   const { recents, favoris, derniere } = useLocal(), [a, setA] = useState<Atlas | null>(null); useEffect(() => { if (recents.length || favoris.length) void chargerAtlas().then(setA) }, [recents.length, favoris.length])
-  useEffect(() => { const t = setTimeout(() => { void import('@/features/explorer/Explorer') }, 1500); return () => clearTimeout(t) }, [])
+  useEffect(() => { const t = setTimeout(prechargerCatalogue, 1500); return () => clearTimeout(t) }, [])
   const noms = (l: string[]) => (a ? l.map((id) => ({ id, k: a.sidParId.get(id) })).filter((x) => x.k !== undefined).slice(0, 8).map((x) => ({ id: x.id, nom: a.nom(x.k!) })) : [])
   return <Page large><section className="relative mx-auto max-w-3xl pt-4 pb-10 text-center md:pt-10 md:pb-14"><h1 className="monte text-[clamp(2.1rem,6.5vw,3.75rem)] leading-[1.05] font-semibold tracking-[-0.035em]">Explorez le corps humain.</h1><p className="monte mx-auto mt-4 max-w-xl text-[17px] leading-relaxed text-balance text-doux" style={{ animationDelay: '40ms' }}>Découvrez chaque structure et comprenez son fonctionnement en trois dimensions.</p><div className="monte relative z-20 mt-8" style={{ animationDelay: '80ms' }}><Recherche grand /></div><div className="monte mt-5 flex flex-wrap justify-center gap-2" style={{ animationDelay: '120ms' }}><Link to="/explorer?p=muscles" data-test="entrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-plein px-5 text-sm font-medium text-white transition hover:brightness-110">Ouvrir le corps entier<ArrowRight size={17} aria-hidden /></Link>{derniere && <Link to="/explorer?reprendre=1" data-test="reprendre" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-bord bg-carte px-5 text-sm font-medium hover:border-accent"><Play size={15} aria-hidden />Reprendre : {derniere.titre}</Link>}</div></section>
     <section aria-label="Catégories"><div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">{CATEGORIES.map((c, i) => <Carte key={c.id} c={c} i={i} />)}</div></section>

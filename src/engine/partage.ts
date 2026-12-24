@@ -1,6 +1,6 @@
 /** Une seule scène WebGL pour toute l'application : le canevas change de page sans être recréé. */
 import { useEffect, useState, type RefObject } from 'react'
-import { chargerAtlas, type Atlas } from '@/data/atlas'
+import { chargerAtlas, chargerVoisins, type Atlas } from '@/data/atlas'
 import { chargerSavoir, type Savoir } from '@/data/fiches'
 import { mouvementReduit, usePrefs } from '@/state/prefs'
 import { useScene } from '@/state/scene'
@@ -25,7 +25,7 @@ export function obtenir(): Promise<Contexte> {
   return (attente ??= Promise.all([chargerAtlas(), chargerSavoir()]).then(([atlas, savoir]) => {
     ctx = fabriquer(atlas, savoir); const { m, ctl } = ctx; usePrefs.subscribe(() => requestAnimationFrame(() => ctx && appliquerPrefs(ctx)))
     if (import.meta.env.DEV || new URLSearchParams(location.search).has('test')) (window as any).ANATOMIA = { ...ctx, useScene, usePrefs, rig: () => import('./skeleton/rig').then((x) => x.obtenirRig(m, ctl)), joueur: () => import('./biomechanics/joueur').then((x) => x.creerJoueur(ctx!)), mouvements: () => import('@/data/mouvements'), sceneMvt: () => import('@/features/mouvements/scene') }
-    return ctx
+    setTimeout(() => void chargerVoisins(atlas).catch(() => {}), 2500); return ctx
   }).catch((e) => { attente = null; throw e }))
 }
 /** Seconde scène, pour comparer deux vues ; elle est détruite en quittant la page. */
