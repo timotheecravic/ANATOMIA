@@ -16,7 +16,7 @@ Derniers lancements : 24 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 | En-têtes de l'hébergeur | `node scripts/servir.mjs` puis `ANATOMIA_URL=http://localhost:4180` | 12 parcours Chrome et 8 parcours WebKit réussis, hors connexion compris |
 | Firefox | `npx playwright test --project=firefox` | **Non testé** : la version fournie par Playwright ne démarre pas sur macOS 27.2 |
 
-Après la série Chrome complète, deux corrections ont suivi (double appui, six noms de structures) : les parcours concernés ont été relancés, pas la série entière.
+Dernière série complète, sur la version finale : Chrome a donné 75 réussites et 1 échec. Le test « modèle absent » simulait une panne que le service worker masquait ; le test a été corrigé, puis les six tests de panne ont été répétés quatre fois : 24 réussites sur 24. La stabilité a été mesurée juste avant la correction du double appui.
 
 ## Ce que couvrent les tests
 

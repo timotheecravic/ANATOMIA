@@ -1,6 +1,8 @@
 /** Pannes provoquées : perte du contexte graphique, fichiers absents, appareil sans WebGL 2, stockage bloqué. */
 import { test as brut } from '@playwright/test'
 import { calme, expect, explorer, rempli, scene, t, test } from './base'
+// le service worker répondrait à la place du réseau : la panne simulée n'arriverait jamais
+brut.use({ serviceWorkers: 'block' })
 test('perte du contexte graphique : message, reprise, vue conservée', async ({ page }) => {
   await explorer(page, 's=femur-r'); await calme(page); const avant = await rempli(page); expect(avant).toBeGreaterThan(0.01)
   await page.evaluate(() => { const w = window as any; w.perte = w.ANATOMIA.m.canvas.getContext('webgl2').getExtension('WEBGL_lose_context'); w.perte.loseContext() }); await expect(page.getByText('L’affichage 3D a été interrompu')).toBeVisible()
