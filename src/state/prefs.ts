@@ -28,6 +28,8 @@ export const useLocal = create<EtatLocal>((set, get) => ({
   ...lire(CL, LOCAL0), noter(f) { set(f(get())); const s = get() as any; ecrire(CL, Object.fromEntries(Object.keys(LOCAL0).map((k) => [k, s[k]]))) },
   favori(id) { get().noter((l) => ({ favoris: l.favoris.includes(id) ? l.favoris.filter((x) => x !== id) : [id, ...l.favoris] })) }, vu(id) { get().noter((l) => ({ recents: [id, ...l.recents.filter((x) => x !== id)].slice(0, 24) })) },
 }))
+/** Garde la trace d'un élément vu, pour la progression des parcours. */
+export const marquerVu = (cle: string) => { const l = useLocal.getState(); if (!l.lecons.includes(cle)) l.noter((x) => ({ lecons: [...x.lecons, cle] })) }
 export const exporterDonnees = () => ({ app: 'anatomia', type: 'donnees', v: 1, prefs: Object.fromEntries(Object.keys(PREFS0).map((k) => [k, (usePrefs.getState() as any)[k]])), local: Object.fromEntries(Object.keys(LOCAL0).map((k) => [k, (useLocal.getState() as any)[k]])) })
 export function importerDonnees(x: any) { if (x?.app !== 'anatomia' || x.type !== 'donnees') throw new Error('Ce fichier ne contient pas de données Anatomia.'); const faux = (v: unknown) => ({ getItem: () => JSON.stringify(v) }); usePrefs.getState().regler(lire('', PREFS0, faux(x.prefs))); const l = lire('', LOCAL0, faux(x.local)); useLocal.getState().noter(() => l) }
 export function toutEffacer() { usePrefs.getState().regler(PREFS0); useLocal.getState().noter(() => LOCAL0); try { localStorage.removeItem(CP); localStorage.removeItem(CL) } catch { /* stockage bloqué */ } }

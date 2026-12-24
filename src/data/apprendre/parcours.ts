@@ -1,0 +1,58 @@
+/** Parcours par public : des cours, animations, mouvements et exercices rangés dans un ordre conseillé.
+ *  Les niveaux scolaires sont des repères, pas une copie des programmes officiels.
+ *  Lien : « v » cours, « f » animation de physiologie, « m » mouvement, « q » quiz par thème, « r » reconstruction. */
+export type TypeLien = 'v' | 'f' | 'm' | 'q' | 'r'
+export interface Programme { id: string; nom: string; desc: string; intro: string; niveau: 'essentiel' | 'lycee' | 'sup'; chapitres: { nom: string; liens: string }[] }
+export const PROGRAMMES: Programme[] = [
+  { id: 'college', nom: 'Collège', desc: 'Les grandes fonctions du corps, simplement', niveau: 'essentiel', intro: 'Bouger, respirer, manger, sentir, se défendre et transmettre la vie. Une idée par étape, avec des mots simples.', chapitres: [
+    { nom: 'Bouger', liens: 'v:squelette v:muscles f:commande-motrice m:coude-flexion f:effort' },
+    { nom: 'Respirer et faire circuler le sang', liens: 'v:respirer f:alveoles v:coeur f:circulation' },
+    { nom: 'Se nourrir et éliminer', liens: 'v:digerer f:absorption v:uriner' },
+    { nom: 'Percevoir', liens: 'v:oeil v:oreille v:gout-odorat f:voie-sensitive' },
+    { nom: 'Se défendre', liens: 'f:coagulation f:immunite' },
+    { nom: 'Transmettre la vie', liens: 'f:spermatozoides f:cycle-menstruel f:fecondation' },
+    { nom: 'Vérifier', liens: 'q:squelette q:organes r:crane r:coeur' },
+  ] },
+  { id: 'lycee', nom: 'Lycée', desc: 'Effort, nerfs, hormones, cellules et immunité', niveau: 'lycee', intro: 'Du mouvement réflexe à la fabrication des protéines. Le texte des cours passe au niveau lycée : plus de mécanismes, plus de vocabulaire.', chapitres: [
+    { nom: 'Le cœur et l’effort', liens: 'v:coeur f:coeur f:tension f:effort' },
+    { nom: 'Le mouvement et ses commandes', liens: 'f:reflexe f:influx f:synapse f:commande-motrice v:cerveau' },
+    { nom: 'Le muscle et son énergie', liens: 'v:biceps-interieur f:contraction f:energie-muscle f:glycemie' },
+    { nom: 'Le stress', liens: 'f:stress v:hormones' },
+    { nom: 'La cellule et les gènes', liens: 'v:cellule f:division f:proteine' },
+    { nom: 'L’immunité', liens: 'v:defenses f:immunite f:anticorps' },
+    { nom: 'Hormones et reproduction', liens: 'v:reproduction v:feminin f:cycle-menstruel f:fecondation' },
+    { nom: 'Vérifier', liens: 'q:muscles q:nerfs q:organes' },
+  ] },
+  { id: 'sante', nom: 'Études de santé', desc: 'Toute l’anatomie, région par région', niveau: 'sup', intro: 'Os, articulations, muscles, nerfs, viscères, puis physiologie. Au niveau supérieur, chaque structure donne ses attaches, ses nerfs et ses vaisseaux.', chapitres: [
+    { nom: 'Les os', liens: 'v:tete-os v:colonne v:thorax-os v:bras-os v:main v:bassin v:jambe-os v:pied' },
+    { nom: 'Les articulations', liens: 'v:epaule v:coude v:hanche v:genou v:cheville v:disque v:machoire' },
+    { nom: 'Les muscles', liens: 'v:visage-muscles v:poitrine-epaule v:dos-muscles v:abdos v:bras-muscles v:avant-bras v:fessiers v:quadriceps v:ischios v:mollet' },
+    { nom: 'Nerfs et sens', liens: 'v:cerveau v:nerfs-bras v:nerfs-jambe v:oeil v:oreille v:gout-odorat' },
+    { nom: 'Viscères et vaisseaux', liens: 'v:coeur v:vaisseaux v:respirer v:digerer v:uriner v:reproduction v:feminin v:hormones' },
+    { nom: 'Physiologie', liens: 'f:electricite-coeur f:tension f:hemoglobine f:nephron f:glycemie f:coagulation f:anticorps f:atherosclerose f:os-vivant f:lcs' },
+    { nom: 'S’entraîner', liens: 'q:tout q:nerfs q:articulations r:poignet r:pied r:genou' },
+  ] },
+  { id: 'kine', nom: 'Kinés et rééducation', desc: 'Articulations, douleur et exercices à expliquer', niveau: 'sup', intro: 'Pour montrer à un patient ce qui bouge et ce qui travaille. Les exercices sont des exemples à comprendre, pas des prescriptions.', chapitres: [
+    { nom: 'L’épaule', liens: 'v:epaule v:poitrine-epaule m:scapula-mouvements m:pendule m:glisse-mur m:rotation-externe-elastique m:scaption' },
+    { nom: 'Le coude et la main', liens: 'v:coude v:main m:pronation m:main-fermeture m:excentrique-poignet' },
+    { nom: 'Le cou et le dos', liens: 'v:colonne v:disque v:dos-muscles f:disque m:rentre-menton m:chat-vache m:bird-dog m:dead-bug' },
+    { nom: 'La hanche et le genou', liens: 'v:hanche v:genou v:fessiers m:pont-fessier m:coquillage m:extension-terminale m:squat' },
+    { nom: 'La cheville et le pied', liens: 'v:cheville v:pied v:mollet m:excentrique-mollet m:equilibre-une-jambe m:marche' },
+    { nom: 'Comprendre', liens: 'f:douleur f:reflexe f:synovie f:fracture v:os-interieur f:retour-veineux' },
+    { nom: 'Vérifier', liens: 'q:articulations q:muscles r:genou' },
+  ] },
+  { id: 'sport', nom: 'Sport et coaching', desc: 'Les muscles de chaque exercice, et l’effort', niveau: 'lycee', intro: 'Quels muscles travaillent, lesquels stabilisent, et ce qui se passe dans le corps pendant et après l’effort.', chapitres: [
+    { nom: 'Pousser', liens: 'v:poitrine-epaule m:pompes m:developpe-couche m:developpe-militaire m:dips' },
+    { nom: 'Tirer', liens: 'v:dos-muscles v:bras-muscles m:tractions m:rowing m:face-pull m:curl-biceps' },
+    { nom: 'Les jambes', liens: 'v:quadriceps v:ischios v:fessiers m:squat m:souleve-de-terre m:hip-thrust m:nordic m:extension-mollets' },
+    { nom: 'Le tronc', liens: 'v:abdos m:gainage m:gainage-lateral m:dead-bug m:rotation-russe' },
+    { nom: 'Comprendre l’effort', liens: 'v:biceps-interieur f:effort f:energie-muscle f:hypertrophie f:glycemie f:tension' },
+    { nom: 'Sauter, courir, lancer', liens: 'm:course m:saut m:reception-saut m:lancer m:frappe-ballon m:rameur' },
+    { nom: 'S’étirer', liens: 'm:etirement-ischios m:etirement-quadriceps m:etirement-psoas m:etirement-pectoraux m:etirement-mollet' },
+    { nom: 'Vérifier', liens: 'q:muscles' },
+  ] },
+]
+export const liens = (p: Programme) => p.chapitres.flatMap((c) => c.liens.split(' '))
+/** Nom de la marque gardée sur l'appareil quand un élément est terminé ou vu. */
+export const marque = (lien: string) => { const [t, id] = lien.split(':') as [TypeLien, string]; return t === 'v' ? id : `${t}-${id}` }
+export const fait = (lien: string, lecons: string[], parties: { theme: string }[]) => (lien.startsWith('q:') ? parties.some((x) => x.theme === lien.slice(2)) : lecons.includes(marque(lien)))

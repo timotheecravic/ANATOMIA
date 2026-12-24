@@ -1,6 +1,7 @@
 import { COURS_MUSCLES } from './cours-muscles'
 import { COURS_NERFS, COURS_ORGANES } from './cours-organes'
 import { COURS_ARTICULATIONS, COURS_OS } from './cours-os'
+import { COURS_VIVANT } from './cours-vivant'
 /** Visites guidées. Chaque étape montre une ou plusieurs structures ; le texte vient de la fiche quand il n'est pas écrit ici. */
 export interface Etape {
   /** structures visées */ c: string; nom?: string; texte?: string; /** angle horizontal et vertical de la caméra */ vue?: [number, number]; marge?: number
@@ -9,7 +10,7 @@ export interface Etape {
   /** cours construit : pièces posées à cette étape (par défaut, la cible) */ pose?: string; /** couches de cette étape */ montre?: Record<string, number>
   /** pièces à cadrer de près ; « * » pour la cible seule */ pres?: string; /** pièces rendues transparentes à cette étape, pour voir dedans */ voile?: string; /** mouvement joué pendant l'étape */ mvt?: string; /** extrait d'un processus : plongée à l'intérieur */ film?: { id: string; de: number; a: number; /** centre et recul propres à cet extrait */ c?: [number, number, number]; d?: number; t?: number }
 }
-export type GroupeVisite = 'os' | 'articulations' | 'muscles' | 'organes' | 'nerfs'
+export type GroupeVisite = 'os' | 'articulations' | 'muscles' | 'organes' | 'nerfs' | 'cellules'
 export interface Visite { id: string; nom: string; desc: string; minutes: number; groupe: GroupeVisite; montre: Record<string, number>; cote?: 'r' | 'l'; intro: string; etapes: Etape[]; /** les pièces s'assemblent étape après étape */ construit?: boolean; /** cours construit : une pièce plus longue que « maxi » n'éloigne pas la caméra, qui garde au moins « mini » autour des petites */ maxi?: number; mini?: number; /** pièces cadrées à chaque étape, sauf indication contraire */ autour?: string; /** cours construit : repères estompés, toujours présents */ fond?: string; /** visite conseillée ensuite */ suite?: string }
 const e = (c: string, vue?: [number, number], nom?: string, texte?: string, marge?: number): Etape => ({ c, vue, nom, texte, marge }), F = 0, A = 3.14, TQ = 0.6
 const MU = { muscles: 1, tendons: 1, articulations: 1, squelette: 1, sens: 1 }, VI = { coeur: 1, respiratoire: 1, digestif: 1, urinaire: 1, endocrinien: 1, lymphatique: 1, squelette: 0.12 }
@@ -18,7 +19,8 @@ const BASES: Visite[] = [
   { id: 'muscles', groupe: 'muscles', nom: 'Découvrir les muscles', desc: 'Les grands muscles, de face puis de dos', minutes: 5, montre: MU, intro: 'Le corps compte plus de 600 muscles. Voici ceux que l’on voit et que l’on utilise le plus.', etapes: [e('sternocleidomastoid-muscle', [TQ, 1.5]), e('g:deltoide', [TQ, 1.45], 'Deltoïde'), e('g:grand-pectoral', [F, 1.5], 'Grand pectoral'), e('g:biceps', [F, 1.5], 'Biceps brachial'), e('rectus-abdominis-muscle', [F, 1.5]), e('external-abdominal-oblique-muscle', [TQ, 1.5]), e('g:quadriceps', [F, 1.5], 'Quadriceps'), e('sartorius-muscle', [F, 1.5]), e('tibialis-anterior-muscle', [F, 1.5]), e('g:trapeze', [A, 1.5], 'Trapèze'), e('latissimus-dorsi-muscle', [A, 1.5]), e('g:triceps', [A - TQ, 1.5], 'Triceps brachial'), e('gluteus-maximus-muscle', [A, 1.5]), e('g:ischio-jambiers', [A, 1.5], 'Ischio-jambiers'), e('g:gastrocnemien', [A, 1.5], 'Gastrocnémien')] },
   { id: 'organes', groupe: 'organes', nom: 'Découvrir les organes', desc: 'Respirer, digérer, filtrer : qui fait quoi', minutes: 4, montre: VI, intro: 'Les organes du thorax et de l’abdomen, dans leur position réelle. Le squelette est estompé pour garder des repères.', etapes: [e('g:coeur', [F, 1.5], 'Cœur'), e('g:poumons', [F, 1.5], 'Poumons'), e('trachea', [F, 1.5]), e('oesophagus', [TQ, 1.5]), e('stomach', [F, 1.5]), e('g:foie', [F, 1.5], 'Foie'), e('gallbladder', [F, 1.7]), e('pancreas', [F, 1.45]), e('spleen', [2.3, 1.5]), e('g:intestin-grele', [F, 1.5], 'Intestin grêle'), e('g:colon', [F, 1.5], 'Côlon'), e('kidney', [A, 1.5]), e('ureter urinary-bladder', [F, 1.5], 'Uretères et vessie', 'Les uretères poussent l’urine des reins vers la vessie, qui la garde jusqu’à la miction.')] },
 ]
-export const VISITES: Visite[] = [...BASES, ...COURS_OS, ...COURS_ARTICULATIONS, ...COURS_MUSCLES, ...COURS_ORGANES, ...COURS_NERFS]
+export const VISITES: Visite[] = [...BASES, ...COURS_OS, ...COURS_ARTICULATIONS, ...COURS_MUSCLES, ...COURS_ORGANES, ...COURS_NERFS, ...COURS_VIVANT]
+export const GROUPES_VISITE: [GroupeVisite, string][] = [['os', 'Os'], ['articulations', 'Articulations'], ['muscles', 'Muscles'], ['organes', 'Organes'], ['nerfs', 'Nerfs et sens'], ['cellules', 'Cellules et défenses']]
 export const visite = (id: string) => VISITES.find((v) => v.id === id)
 /** Reconstructions proposées : pièces à remettre en place, la première reste fixe. */
 export interface Puzzle { id: string; nom: string; desc: string; pieces: string; cote?: 'r' | 'l'; vue: [number, number]; ecart: number }

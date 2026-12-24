@@ -61,3 +61,8 @@ export const PROCESSUS: Fiche[] = ([
 ] as [string, string, Cat, string, string][]).map(([id, nom, cat, court, syn]) => ({ id, nom, cat, court, syn }))
 export const ficheDe = (id: string) => PROCESSUS.find((p) => p.id === id)
 export const PROCESSUS_RECHERCHE = PROCESSUS.map((p) => ({ type: 'processus' as const, id: `/physiologie/${p.id}`, nom: p.nom, categorie: `Physiologie · ${CATS.find((c) => c[0] === p.cat)![1]}`, syn: [p.syn, ...p.syn.split(' ')] }))
+/** Repère indicatif : à partir de quelles études le sujet est abordé en général. Ce n'est pas un programme officiel. */
+export type NiveauFilm = 'college' | 'lycee' | 'sup'
+export const NIVEAUX_FILM: [NiveauFilm, string][] = [['college', 'Collège'], ['lycee', 'Lycée'], ['sup', 'Supérieur']]
+const COLLEGE = 'circulation coeur respiration alveoles digestion salive deglutition absorption urine commande-motrice voie-sensitive lumiere son gout odorat peau muscle effort immunite coagulation fracture spermatozoides cycle-menstruel fecondation'.split(' '), SUP = 'nephron hemoglobine electricite-coeur lcs humeur-aqueuse sereuses os-vivant coronaires lymphe sucs-digestifs bile equilibre atherosclerose disque douleur'.split(' ')
+export const niveauFilm = (id: string): NiveauFilm => (COLLEGE.includes(id) ? 'college' : SUP.includes(id) ? 'sup' : 'lycee')
