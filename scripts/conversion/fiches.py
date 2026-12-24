@@ -48,7 +48,9 @@ for c in C:
 # regroupe les textes identiques
 T, ti, out = [], {}, {}
 for i, d in F.items(): x = {k: v for k, v in d.items() if k != "x"}; k = json.dumps(x, ensure_ascii=False, sort_keys=True); ti.setdefault(k, len(T)); (T.append(x) if ti[k] == len(T) else None); out[ID[i]] = ti[k]
-json.dump(dict(t=T, c=[out.get(i, -1) for i in range(len(C))], g=G), open(ROOT / "public/data/fiches.json", "w"), ensure_ascii=False, separators=(",", ":"))
+import re  # espaces insécables de la ponctuation française
+s = json.dumps(dict(t=T, c=[out.get(i, -1) for i in range(len(C))], g=G), ensure_ascii=False, separators=(",", ":"))
+(ROOT / "public/data/fiches.json").write_text(re.sub(r"« ", "«\u00a0", re.sub(r"(?<=[^\W_]|[»)’%°]) (?=[;:?!»%](?:[\s,.)\"]|$))", "\u00a0", s)))
 import collections
 R = collections.Counter(); 
 for c in C:

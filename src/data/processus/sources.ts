@@ -39,5 +39,6 @@ cochlee|Casale J et al. Physiology, Cochlear Function|30285378
 vestibule|Casale J et al. Physiology, Vestibular System|30422573
 humeur|Sunderland DK et al. Physiology, Aqueous Humor Circulation|31985990
 pleure|D'Agostino HP et al. Physiology, Pleural Fluid|30020725
+synovial|Seidman AJ et al. Synovial Fluid Analysis|30725799
 liquides|Brinkman JE et al. Physiology, Body Fluids|29494054`).split('\n').map((l) => { const [k, ref, pmid] = l.split('|'); return [k, { ref: `${ref}. StatPearls`, pmid }] }))
 export const lienRef = (k: string) => `https://pubmed.ncbi.nlm.nih.gov/${REFS[k].pmid}/`

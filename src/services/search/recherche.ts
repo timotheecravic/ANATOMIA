@@ -1,7 +1,7 @@
 /** Recherche locale tolérante (accents, fautes, pluriels, termes incomplets), sans serveur. */
 import type { Atlas } from '@/data/atlas'
 import type { Savoir } from '@/data/fiches'
-export type TypeEntree = 'structure' | 'groupe' | 'region' | 'systeme' | 'mouvement' | 'page'
+export type TypeEntree = 'structure' | 'groupe' | 'region' | 'systeme' | 'mouvement' | 'processus' | 'page'
 export interface Entree { type: TypeEntree; id: string; nom: string; categorie: string; region: string; sid?: number; pair?: boolean; poids: number; cles: { t: string; m: string[]; k: number }[] }
 export interface Resultat { e: Entree; score: number; via: string | null }
 export const normaliser = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, ' ').trim()

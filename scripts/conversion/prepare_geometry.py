@@ -140,6 +140,10 @@ def sommets_papillaires(*noms_):
 for ven, centre, nom_, vois, pap, lon in (("Left ventricle", (.0235, 1.2857, -.0042), "Anterior leaflet of left atrioventricular valve", ["Posterior leaflet of left atrioventricular valve"], ["Inferior papillary muscle of left ventricle"], .023),
         ("Right ventricle", (-.0105, 1.2843, .0298), "Superior leaflet of right atrioventricular valve", ["Septal leaflet of right atrioventricular valve", "Inferior leaflet of right atrioventricular valve"], ["Anterior papillary muscle of right ventricle", "Septal papillary muscle of right ventricle"], .021)):
     an = min(formes.bord_libre(by[ven]["v"], by[ven]["t"]), key=lambda q: np.linalg.norm(q.mean(0) - centre)); v, t = formes.cuspide(an, np.vstack([by[x]["v"] for x in vois]), sommets_papillaires(*pap), lon); like(vois[0], nom_, v, t, src="anatomia", derive="reconstruction")
+# --- nerf optique : son extrémité entrait dans l'œil ; elle est ramenée sur la surface de la sclère
+for cote in "lr":
+    s_, n_ = by[f"Sclera.{cote}"]["v"], next(p for p in P if p["name"] == f"Optic nerve (II).{cote}"); arr = s_[s_[:, 2] < s_[:, 2].mean()]; c_ = np.linalg.lstsq(np.c_[2 * arr, np.ones(len(arr))], (arr ** 2).sum(1), rcond=None)[0]; r_ = np.sqrt(c_[3] + (c_[:3] ** 2).sum()); d_ = n_["v"] - c_[:3]; l_ = np.linalg.norm(d_, axis=1); k_ = l_ < r_
+    n_["v"] = np.where(k_[:, None], c_[:3] + d_ / np.maximum(l_, 1e-6)[:, None] * r_, n_["v"]); print("nerf optique", cote, int(k_.sum()), "sommets ramenés, rayon", round(float(r_), 4))
 # --- fragments égarés : îlots minuscules très loin du reste de la pièce, et sommets inutilisés
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components

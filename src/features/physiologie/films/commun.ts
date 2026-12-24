@@ -44,3 +44,16 @@ export function unite(v: V3, repli: V3 = [0, 0, 1]): V3 { const l = Math.hypot(.
 export const courbe = (pts: V3[], n = 24): V3[] => new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, 'centripetal').getSpacedPoints(n).map((p) => [p.x, p.y, p.z])
 /** Rampe : 0 hors de l'intervalle, 1 au milieu. */
 export const bosse = (a: number, b: number, x: number) => (x <= a || x >= b ? 0 : Math.sin((Math.PI * (x - a)) / (b - a)))
+/** Signal nerveux : une tête lumineuse et sa traîne, visibles à travers le corps. */
+export class Signal {
+  g = new THREE.Group(); private d: THREE.Mesh[] = []; private m: THREE.MeshBasicMaterial[] = []; tete: Marqueur
+  constructor(private a: Atelier, private ch: Chemin, private col?: string, private n = 14) { const s = new THREE.SphereGeometry(1, 12, 8); for (let i = 0; i < n; i++) { const m = new THREE.MeshBasicMaterial({ depthTest: false, transparent: true, opacity: 0.85 * (1 - i / n) ** 0.7 }), x = new THREE.Mesh(s, m); x.renderOrder = 890 - i; this.d.push(x); this.m.push(m); this.g.add(x) } a.ajouter(this.g); this.tete = new Marqueur(a, 0.0042) }
+  private lieu(u: number) { const e = this.ch.en(u); return { ...e, p: e.sid >= 0 ? this.a.point(e.p, e.sid) : e.p } }
+  private teinte(m: THREE.MeshBasicMaterial, c: string) { m.color.setRGB(...([1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255) as V3)) }
+  /** Une seule impulsion. */
+  placer(u: number, voir = true) { this.g.visible = voir; this.tete.voir(voir); if (!voir) return this.tete.pos; const t = this.lieu(u), r = Math.max(3e-4, this.a.m.camera.pose.d * 0.0036); this.tete.placer(t.p, this.col ?? t.col); this.d.forEach((x, i) => { const v = u - (i + 1) * 0.007; x.visible = v > 0; if (!x.visible) return; const e = this.lieu(v); x.position.set(...e.p); x.scale.setScalar(r * (1 - (0.7 * i) / this.n)); this.teinte(this.m[i], this.col ?? e.col) }); return t.p }
+  /** Salve continue : les impulsions se suivent tant que l'ordre dure. */
+  salve(t: number, de = 0, a = 1) { this.g.visible = true; this.tete.voir(false); const r = Math.max(3e-4, this.a.m.camera.pose.d * 0.003); this.d.forEach((x, i) => { const e = this.lieu(de + (a - de) * (((t + i / this.n) % 1 + 1) % 1)); x.visible = true; x.position.set(...e.p); x.scale.setScalar(r); this.teinte(this.m[i], this.col ?? e.col) }) }
+}
+/** Change la couleur d'une structure pendant l'animation, sans tout recalculer. */
+export function teinteur(a: Atelier) { const v = new Map<number, string | null>(); return (sids: number[], c: string | null) => { for (const s of sids) if (v.get(s) !== c) { v.set(s, c); a.m.etat.couleur(s, c ?? a.C.get(s) ?? null) } } }
