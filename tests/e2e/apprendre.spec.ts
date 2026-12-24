@@ -16,3 +16,19 @@ test('quiz : toucher la bonne structure sur le modèle', async ({ page }) => {
   const p = await page.evaluate(async () => { const { m, atlas } = (window as any).ANATOMIA; m.camera.aller({ t: 3.4 }, 0); await new Promise((r) => setTimeout(r, 600)); const cle = document.querySelector('[data-test=question]')!.getAttribute('data-cle')!, nom = document.querySelector('[data-test=titre-question]')!.textContent!; for (let y = 100; y < innerHeight - 20; y += 14) for (let x = 20; x < innerWidth - 440; x += 14) { const t = await m.pointage.pointer(x, y); if (t && nom.toLowerCase().includes('triceps') && /triceps/i.test(atlas.nom(t.sid)) && /droit/.test(atlas.nom(t.sid))) return { x, y, cle } } return { x: 0, y: 0, cle } })
   expect(p.x, p.cle).toBeGreaterThan(0); await page.mouse.click(p.x, p.y); await expect(page.locator('[data-test=correction]')).toHaveAttribute('data-bon', '1')
 })
+test('reconstruction : glisser une pièce, placer les autres', async ({ page }) => {
+  await page.goto('/apprendre/reassemblage?g=coeur&test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 }); await page.waitForTimeout(900); const R = page.locator('[data-test=reassemblage]'); await expect(R).toHaveAttribute('data-reste', '6')
+  await page.locator('[data-test=piece]').first().click(); await page.waitForTimeout(200)
+  const p = await page.evaluate(async () => { const { m, ctl, atlas } = (window as any).ANATOMIA, s = ctl.scene.selection[0], c = atlas.structures[s].ctr, d = ctl.scene.places[s].p, a = m.camera.projeterPoint(c.map((v: number, i: number) => v + d[i])), b = m.camera.projeterPoint(c); return { s, a, b } })
+  await page.mouse.move(p.a[0], p.a[1]); await page.mouse.down(); await page.waitForTimeout(150); await page.mouse.move((p.a[0] + p.b[0]) / 2, (p.a[1] + p.b[1]) / 2, { steps: 6 }); await page.mouse.move(p.b[0] + 6, p.b[1] - 5, { steps: 6 }); await page.mouse.up()
+  await expect(R).toHaveAttribute('data-reste', '5'); await page.waitForTimeout(100)
+  for (let i = 5; i > 0; i--) { await page.locator('[data-test=piece]').first().click(); await page.locator('[data-test=placer]').click(); await expect(R).toHaveAttribute('data-reste', String(i - 1)) }
+  await expect(page.locator('[data-test=reussi]')).toContainText('1 pièce placée par vous, 5 avec l’aide'); expect(await page.evaluate(() => Object.keys((window as any).ANATOMIA.ctl.scene.places).length)).toBe(0)
+  await page.goto('/apprendre'); await expect(page.getByLabel('Terminé', { exact: true })).toHaveCount(1)
+})
+test('associer : au clavier, avec une erreur', async ({ page }) => {
+  await page.goto('/apprendre/associer?theme=muscles&graine=3'); const N = page.locator('[data-test=nom]'), F = page.locator('[data-test=fait]'); await expect(N).toHaveCount(5); const ids = await N.evaluateAll((l) => l.map((x) => (x as HTMLElement).dataset.id!))
+  await N.nth(0).focus(); await page.keyboard.press('Enter'); await F.and(page.locator(`[data-id="${ids[1]}"]`)).focus(); await page.keyboard.press('Enter'); await expect(page.getByText('ne vont pas ensemble')).toBeVisible()
+  for (const id of ids) { await N.and(page.locator(`[data-id="${id}"]`)).focus(); await page.keyboard.press('Enter'); await F.and(page.locator(`[data-id="${id}"]`)).focus(); await page.keyboard.press('Enter') }
+  await expect(page.locator('[data-test=fini]')).toContainText('4 sur 5 du premier coup')
+})

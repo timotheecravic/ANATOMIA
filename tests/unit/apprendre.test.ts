@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { Atlas } from '@/data/atlas'
 import { Savoir } from '@/data/fiches'
 import { avecArticle, cibleDe, creerPaires, creerQuestions, hasard, questionDe, vivier } from '@/data/apprendre/questions'
+import { disperser, seuil } from '@/data/apprendre/puzzle'
 import { SAVOIRS } from '@/data/apprendre/savoirs'
 import { THEMES } from '@/data/apprendre/themes'
 import { PUZZLES, VISITES } from '@/data/apprendre/visites'
@@ -29,3 +30,9 @@ describe('questions', () => {
 })
 if (process.env.MONTRER) for (const t of ['tout', 'muscles', 'squelette', 'main']) for (const x of creerQuestions(atlas, sv, { theme: t, n: 12, niveau: t === 'tout' ? 'essentiel' : 'complet', types: ['trouver', 'nommer', 'savoir', 'action', 'nerf'], graine: 5 })) console.log(`[${x.type}${x.toucher ? ' 3D' : ''}] ${x.titre} => ${x.choix.map((c, i) => (i === x.bonne ? `*${c}*` : c)).join(' | ') || x.cible.nom}`)
 if (process.env.MONTRER) for (const t of ['muscles', 'organes', 'nerfs']) console.log(creerPaires(atlas, sv, t, 5, 3).map((x) => `${x.nom} = ${x.fait}`).join('\n'))
+describe('reconstruction', () => {
+  const pieces = (id: string) => { const z = PUZZLES.find((p) => p.id === id)!; return z.pieces.split(' ').flatMap((x) => cibleDe(atlas, sv, x, z.cote ?? null)!.sids).map((sid) => { const s = atlas.structures[sid]; return { sid, ctr: s.ctr, t: Math.hypot(...s.max.map((v, i) => v - s.min[i])) } }) }
+  for (const z of PUZZLES) it(`${z.nom} : toutes les pièces sont écartées sauf la première, dans le plan de l’écran`, () => { for (const g of [1, 2, 3]) { const P = pieces(z.id), d = disperser(P, [1, 0, 0], [0, 1, 0], 1.4, hasard(g), z.ecart); expect(P.length).toBeGreaterThanOrEqual(5); expect(d.pos.has(P[0].sid)).toBe(false); expect(d.pos.size).toBe(P.length - 1); for (const v of d.pos.values()) { expect(Math.abs(v[2])).toBeLessThan(1e-9); expect(Math.hypot(...v)).toBeGreaterThan(0.01) } } })
+  it('même graine, même disposition', () => { const P = pieces('crane'), f = () => [...disperser(P, [1, 0, 0], [0, 1, 0], 1, hasard(9)).pos]; expect(f()).toEqual(f()) })
+  it('aimantation plus large au doigt, bornée', () => { expect(seuil(true, 40)).toBeGreaterThan(seuil(false, 40)); expect(seuil(false, 5000)).toBe(36); expect(seuil(true, 1)).toBe(26) })
+})
