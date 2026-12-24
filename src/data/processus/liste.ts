@@ -45,6 +45,19 @@ export const PROCESSUS: Fiche[] = ([
   ['coagulation', 'Arrêter un saignement', 'defense', 'Plaquettes, fibrine et réparation du vaisseau', 'coagulation hémostase plaquettes fibrine caillot thrombose cicatrisation plaie'],
   ['fracture', 'Réparation d’une fracture', 'locomoteur', 'Caillot, cal mou, cal dur, remodelage', 'fracture os cassé cal consolidation cicatrisation osseuse plâtre rééducation'],
   ['os-vivant', 'L’os se renouvelle', 'locomoteur', 'Des cellules creusent l’os, d’autres le reconstruisent', 'remodelage osseux ostéoclaste ostéoblaste ostéocyte calcium ostéoporose'],
+  ['electricite-coeur', 'Électricité du cœur et ECG', 'circulation', 'Le signal qui commande le battement, et son tracé', 'électrocardiogramme ecg nœud sinusal his purkinje onde p qrs t rythme cardiaque pacemaker arythmie'],
+  ['tension', 'Garder sa tension en se levant', 'circulation', 'Capteurs, bulbe et cœur : le baroréflexe', 'pression artérielle baroréflexe barorécepteur sinus carotidien hypotension orthostatique vertige système nerveux autonome sympathique vague'],
+  ['effort', 'Le corps à l’effort', 'circulation', 'Cœur, souffle et répartition du sang pendant la course', 'exercice sport course débit cardiaque fréquence cardiaque endurance entraînement ventilation'],
+  ['atherosclerose', 'Plaque dans une artère', 'circulation', 'Du cholestérol dans la paroi jusqu’au caillot', 'athérosclérose athérome cholestérol ldl plaque infarctus avc sténose prévention'],
+  ['douleur', 'Du pied au cerveau : la douleur', 'nerveux', 'Réflexe de retrait, montée du signal, frein du cerveau', 'nociception nocicepteur mal piqûre réflexe de retrait spinothalamique thalamus douleur chronique kiné'],
+  ['odorat', 'Sentir une odeur', 'sens', 'Des molécules dans le nez jusqu’au souvenir', 'olfaction nez bulbe olfactif nerf olfactif amygdale hippocampe parfum goût'],
+  ['stress', 'La réaction au stress', 'hormones', 'Adrénaline en secondes, cortisol en minutes', 'cortisol adrénaline surrénale hypothalamus hypophyse acth crh sympathique peur anxiété axe hhs'],
+  ['glycemie', 'Régler le sucre du sang', 'hormones', 'Insuline, glucagon, muscle et foie', 'glycémie glucose insuline glucagon diabète pancréas glycogène glut4 homéostasie'],
+  ['hypertrophie', 'Comment un muscle grossit', 'locomoteur', 'De la charge à la fibre plus épaisse', 'hypertrophie musculation force entraînement protéines myofibrille cellule satellite récupération'],
+  ['disque', 'Le disque entre deux vertèbres', 'locomoteur', 'Charge, flexion, repos et hernie', 'disque intervertébral hernie discale lombaire noyau pulpeux anneau fibreux sciatique mal de dos lombalgie'],
+  ['spermatozoides', 'Le trajet des spermatozoïdes', 'reproduction', 'Du testicule à l’urètre', 'spermatogenèse testicule épididyme conduit déférent prostate vésicule séminale testostérone appareil reproducteur masculin puberté'],
+  ['cycle-menstruel', 'Le cycle menstruel', 'reproduction', 'Ovaire, utérus et hormones, jour après jour', 'règles ovulation follicule corps jaune œstradiol progestérone lh fsh endomètre appareil reproducteur féminin puberté contraception'],
+  ['fecondation', 'De la fécondation à la nidation', 'reproduction', 'La première semaine de l’embryon', 'ovocyte spermatozoïde embryon blastocyste morula trompe utérus grossesse hcg nidation'],
 ] as [string, string, Cat, string, string][]).map(([id, nom, cat, court, syn]) => ({ id, nom, cat, court, syn }))
 export const ficheDe = (id: string) => PROCESSUS.find((p) => p.id === id)
 export const PROCESSUS_RECHERCHE = PROCESSUS.map((p) => ({ type: 'processus' as const, id: `/physiologie/${p.id}`, nom: p.nom, categorie: `Physiologie · ${CATS.find((c) => c[0] === p.cat)![1]}`, syn: [p.syn, ...p.syn.split(' ')] }))

@@ -6,13 +6,16 @@ import type { Schema } from '@/engine/physiology/schema'
 import { mel } from './commun'
 import { P } from './schemas'
 export const TAU = Math.PI * 2
+/** Axe de la moelle du modèle : profondeur (z) selon la hauteur. */
+const AXE: [number, number][] = [[1.54, -0.029], [1.443, -0.037], [1.349, -0.0695], [1.254, -0.0695], [1.157, -0.047], [1.06, -0.0255]]
+export const zc = (y: number) => { for (let i = 1; i < AXE.length; i++) if (y >= AXE[i][0]) { const [a, p] = AXE[i - 1], [b, q] = AXE[i], t = Math.min(1, (y - b) / (a - b)); return q + (p - q) * t * t * (3 - 2 * t) } return -0.0255 }
 export const quat = (x: number, y: number, z: number) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))
 const Y = new THREE.Vector3(0, 1, 0), D = new THREE.Vector3(), Q = new THREE.Quaternion()
 /** Rotation qui amène l'axe y sur la direction a → b. */
 export const vers = (a: V3, b: V3) => Q.setFromUnitVectors(Y, D.set(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize())
 /** Segments droits très nombreux : fibres, filaments, queues. */
 export class Fils {
-  B; constructor(S: Schema, n: number, private r: number, col: string | ((i: number) => string)) { this.B = S.nuage(n, 1, new THREE.CylinderGeometry(1, 1, 1, 8, 1)); for (let i = 0; i < n; i++) this.B.teinter(i, typeof col === 'string' ? col : col(i)) }
+  B; constructor(S: Schema, n: number, private r: number, col: string | ((i: number) => string), /** sans capuchon : segments bout à bout d’une même ligne */ ouvert = false) { this.B = S.nuage(n, 1, new THREE.CylinderGeometry(1, 1, ouvert ? 1.12 : 1, 8, 1, ouvert)); for (let i = 0; i < n; i++) this.B.teinter(i, typeof col === 'string' ? col : col(i)) }
   poser(i: number, a: V3, b: V3, e = 1) { const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); this.B.poser(i, mel(a, b, 0.5), e > 0 && l > 1e-6 ? [this.r * e, l, this.r * e] : 0, vers(a, b)) }
   fini() { this.B.fini() }
 }
@@ -36,15 +39,15 @@ export interface Serie { nom: string; col: string; f: (u: number) => number; /**
 /** Graphique dessiné dans la scène : courbes en relief, curseur qui suit la lecture. */
 export class Graphe {
   private c; private b; private pts
-  constructor(S: Schema, private x: number, private y: number, private l: number, private h: number, private s: Serie[], fond = '#C9CED8', z = 0) {
-    this.z = z; const n = 160; S.boite(P(x + l / 2, y - 0.0015, z), [l + 0.004, 0.0016, 0.0016], fond); S.boite(P(x - 0.0015, y + h / 2, z), [0.0016, h, 0.0016], fond)
-    for (const e of s) S.tube(Array.from({ length: n + 1 }, (_, i) => this.p(e, i / n)), 0.0017, e.col, 1, false, 240)
-    this.c = S.boite(P(x, y + h / 2, z), [0.0012, h * 1.04, 0.0012], '#6B7280'); this.pts = s.map((e) => S.sphere(this.p(e, 0), 0.0046, e.col)); this.b = P(x, y + h / 2, z)
+  constructor(S: Schema, private x: number, private y: number, private l: number, private h: number, private s: Serie[], fond = '#C9CED8', z = 0, e = 1, n = 160) {
+    this.z = z; S.boite(P(x + l / 2, y - 0.0015 * e, z), [l + 0.004 * e, 0.0016 * e, 0.0016 * e], fond); S.boite(P(x - 0.0015 * e, y + h / 2, z), [0.0016 * e, h, 0.0016 * e], fond)
+    for (const q of s) S.tube(Array.from({ length: n + 1 }, (_, i) => this.p(q, i / n)), 0.0017 * e, q.col, 1, false, Math.round(n * 1.5))
+    this.c = S.boite(P(x, y + h / 2, z), [0.0012 * e, h * 1.04, 0.0012 * e], '#6B7280'); this.pts = s.map((q) => S.sphere(this.p(q, 0), 0.0046 * e, q.col)); this.b = P(x, y + h / 2, z)
   }
   private z: number
   p(e: Serie, u: number): V3 { return P(this.x + this.l * u, this.y + this.h * e.f(u), this.z) }
   image(u: number) { this.c.obj.position.set(this.b[0] + this.l * u, this.b[1], this.b[2]); this.s.forEach((e, i) => this.pts[i].obj.position.set(...this.p(e, u))) }
   reperes(): Repere[] { return this.s.map((e) => ({ t: e.nom, p: this.p(e, e.a ?? 0.96), fixe: true, doux: true })) }
 }
-/** Courbe lisse passant par des valeurs données : [position, valeur]. */
-export const passe = (l: [number, number][]) => (u: number) => { let i = 0; while (i < l.length - 2 && u > l[i + 1][0]) i++; const [a, b] = [l[i], l[i + 1]], h = b[0] - a[0], t = Math.min(1, Math.max(0, (u - a[0]) / h)), m = (j: number) => (j <= 0 || j >= l.length - 1 ? 0 : (l[j][1] - l[j - 1][1]) * (l[j + 1][1] - l[j][1]) <= 0 ? 0 : (l[j + 1][1] - l[j - 1][1]) / (l[j + 1][0] - l[j - 1][0])), t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * a[1] + (t3 - 2 * t2 + t) * h * m(i) + (3 * t2 - 2 * t3) * b[1] + (t3 - t2) * h * m(i + 1) }
+/** Courbe lisse et sans dépassement passant par des valeurs données : [position, valeur]. */
+export const passe = (l: [number, number][]) => (u: number) => { let i = 0; while (i < l.length - 2 && u > l[i + 1][0]) i++; const [a, b] = [l[i], l[i + 1]], h = b[0] - a[0], t = Math.min(1, Math.max(0, (u - a[0]) / h)), m = (j: number) => (j <= 0 || j >= l.length - 1 ? 0 : (l[j][1] - l[j - 1][1]) * (l[j + 1][1] - l[j][1]) <= 0 ? 0 : (() => { const p = (l[j][1] - l[j - 1][1]) / (l[j][0] - l[j - 1][0]), q = (l[j + 1][1] - l[j][1]) / (l[j + 1][0] - l[j][0]), s = (l[j + 1][1] - l[j - 1][1]) / (l[j + 1][0] - l[j - 1][0]); return Math.sign(s) * Math.min(Math.abs(s), 3 * Math.abs(p), 3 * Math.abs(q)) })()), t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * a[1] + (t3 - 2 * t2 + t) * h * m(i) + (3 * t2 - 2 * t3) * b[1] + (t3 - t2) * h * m(i + 1) }
