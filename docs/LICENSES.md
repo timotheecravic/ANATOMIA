@@ -24,6 +24,8 @@ Les modèles ont été nettoyés, renommés, simplifiés en deux niveaux de dét
 
 Le résultat est publié en **CC BY-SA 4.0**, comme l'exige Z-Anatomy.
 
+Les images tirées de ces modèles (miniatures, captures, image de partage `public/partage.jpg`) suivent la même licence. Le logo est un dessin original.
+
 ## Textes et nomenclature
 
 - Noms français, latins et anglais : table de Z-Anatomy et [Terminologia Anatomica 2](https://fipat.library.dal.ca/ta2/) (FIPAT).

@@ -5,7 +5,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 const D = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist'), port = +(process.argv[2] ?? 4180)
-const T = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', glb: 'model/gltf-binary', bin: 'application/octet-stream' }
+const T = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', webmanifest: 'application/manifest+json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', ico: 'image/x-icon', webp: 'image/webp', woff2: 'font/woff2', glb: 'model/gltf-binary', bin: 'application/octet-stream' }
 /** Relu après chaque compilation : l'empreinte du script de démarrage change avec lui. */
 let regles = [], date = 0
 function relire() { const t = fs.statSync(path.join(D, '_headers')).mtimeMs; if (t === date) return; date = t; regles = []; for (const l of fs.readFileSync(path.join(D, '_headers'), 'utf8').split('\n')) { if (!l.trim() || l.startsWith('#')) continue; if (l.startsWith('/')) regles.push([new RegExp(`^${l.trim().replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*')}$`), {}]); else { const i = l.indexOf(':'); regles.at(-1)[1][l.slice(0, i).trim()] = l.slice(i + 1).trim() } } }

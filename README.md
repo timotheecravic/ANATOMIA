@@ -1,6 +1,8 @@
+<img src="public/icone.svg" width="72" alt="Logo d'Anatomia" />
+
 # Anatomia
 
-Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans compte, directement dans le navigateur.
+Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans compte, directement dans le navigateur : [learn-anatomia.netlify.app](https://learn-anatomia.netlify.app/).
 
 ![Corps entier, muscles](docs/captures/muscles-tous.webp)
 
@@ -42,7 +44,7 @@ L'application s'ouvre sur http://localhost:5173.
 npm run build
 ```
 
-Le site complet se trouve dans `dist/` (41 Mo, 481 fichiers, aucun serveur nécessaire). Trois possibilités :
+Le site complet se trouve dans `dist/` (41 Mo, 483 fichiers, aucun serveur nécessaire). Trois possibilités :
 
 1. **Netlify relié à GitHub** : choisir ce dépôt. `netlify.toml` contient déjà les réglages.
 2. **Netlify sans GitHub** : déposer le dossier `dist/` sur la page de dépôt manuel.
@@ -92,6 +94,9 @@ Inutile pour lancer l'application. Pour refaire les modèles à partir des sourc
 | Un nom, un synonyme | `scripts/conversion/noms.py` | `scripts/suite-conversion.sh` |
 | Une fiche | `scripts/conversion/contenu/` | `.venv/bin/python scripts/conversion/fiches.py` |
 | Un mouvement | `src/data/mouvements/` | rien, l'application se recharge |
+| Le logo | `public/icone.svg` et `src/components/Logo.tsx` (même tracé) | `node scripts/optimization/icones.mjs` |
+| L'image de partage | `scripts/optimization/partage.mjs` | ce script, serveur de développement lancé |
+| L'adresse du site | `og:image` dans `index.html` | `npm run build` |
 | La feuille de route | `docs/roadmap-status.json` | `python3 scripts/validation/roadmap.py` |
 | La couverture anatomique | – | `python3 scripts/validation/couverture.py` |
 | Les dimensions comparées | – | `.venv/bin/python scripts/validation/mesures.py` |

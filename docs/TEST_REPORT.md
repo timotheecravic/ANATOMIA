@@ -7,7 +7,7 @@ Derniers lancements : 24 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 | Série | Commande | Résultat |
 |---|---|---|
 | Types et compilation | `npm run build` | Aucune erreur |
-| Tests unitaires et d'intégration | `npx vitest run` | 215 réussis sur 215 |
+| Tests unitaires et d'intégration | `npx vitest run` | 220 réussis sur 220 |
 | Chrome (ordinateur) | `npx playwright test --project=chrome` | 79 réussis sur 79 |
 | WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 29 réussis sur 29 |
 | Android simulé (Pixel 7) | `npx playwright test --project=mobile` | 6 réussis sur 6 |
@@ -26,6 +26,7 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 - **Logique** : recherche (accents, fautes, synonymes), couches, visibilité, opacité, isolation, vue éclatée et retour exact à la place d'origine, coupes, rotations, annuler et rétablir, export et import d'une scène, stockage local, ensembles hors connexion.
 - **Parcours** : accueil, navigation, recherche, sélection, fiches, masquage, isolation, transparence, éclatement, coupe, étiquettes, mesures, annotations, comparaison, 88 mouvements, pose à la main, 33 processus, visites, quiz, reconstruction, favoris, réglages, mode sombre, plein écran, hors connexion.
 - **Pannes** : modèle absent, catalogue absent, WebGL 2 indisponible, perte du contexte graphique, stockage refusé, adresse inconnue.
+- **Partage et logo** : balises d'aperçu, taille et poids de l'image, même tracé pour l'icône et l'en-tête, icônes toutes présentes.
 - **Formats** : 17 contrôles, dont les neuf tailles d'écran du cahier des charges et le paysage.
 - **Accessibilité** : axe-core (WCAG 2.2 A et AA) sur 17 écrans, aucune anomalie.
 - **À chaque parcours** : aucune erreur de console, aucune exception, aucune requête en échec.

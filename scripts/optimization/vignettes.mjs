@@ -1,18 +1,8 @@
 /** Miniatures et images de cartes rendues depuis les vrais modèles, avec transparence.
  *  Le serveur de développement doit tourner. node scripts/optimization/vignettes.mjs [cartes|vignettes] */
-import { chromium } from 'playwright'
+import { ouvrir } from './rendu.mjs'
 import { writeFileSync } from 'node:fs'
 const quoi = process.argv[2] ?? 'tout', T = 112, COL = 12, LIG = 12, SUR = 3
-const ouvrir = async (w, h) => { const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }); p.on('pageerror', (e) => console.log(e.message)); await p.goto('http://localhost:5173/explorer?p=corps'); await p.waitForSelector('[data-pret="1"]', { timeout: 30000 })
-  await p.evaluate(async () => { const A = window.ANATOMIA, { m, atlas } = A, { lireGLB } = await import('/src/services/assets/glb.ts'), L = await import('/scripts/optimization/angle.ts'); window.L = L; m.profil = { ...m.profil, tri: 0 }; m.pause = true; A.ctl.etiquettes.mode = 'aucune'
-    const v = { dehors: new Float32Array(atlas.structures.length).fill(1), dedans: new Float32Array(atlas.structures.length).fill(1), capsule: null }; await m.appliquer(v, false)
-    for (let i = 0; i < m.blocs.length; i += 6) await Promise.all(m.blocs.slice(i, i + 6).map(async (x) => { const [g] = await lireGLB(`/models/detail/${x.id}.glb`); x.charger(g, 2) })); m.recomposer()
-    const cv = document.createElement('canvas'), W = m.canvas.width, H = m.canvas.height; cv.width = W; cv.height = H; const g = cv.getContext('2d', { willReadFrequently: true })
-    const lire = (f) => { m.reglerFond(f, f); m.rendre(); g.clearRect(0, 0, W, H); g.drawImage(m.canvas, 0, 0); return g.getImageData(0, 0, W, H) }
-    window.detourer = () => { m.camera.projeter(); m.camera.avancer(performance.now(), false); const a = lire('#ffffff'), n = lire('#000000'), A = a.data, N = n.data; for (let i = 0; i < A.length; i += 4) { const d = Math.max(A[i] - N[i], A[i + 1] - N[i + 1], A[i + 2] - N[i + 2], 0), al = 255 - d; if (al < 3) { N[i + 3] = 0; continue } const k = 255 / al; N[i] = Math.min(255, N[i] * k); N[i + 1] = Math.min(255, N[i + 1] * k); N[i + 2] = Math.min(255, N[i + 2] * k); N[i + 3] = al } g.putImageData(n, 0, 0); return cv }
-    window.montrer = (sids, fond = {}) => { v.dehors.fill(0); for (const [k, o] of Object.entries(fond)) v.dehors[k] = o; for (const s of sids) v.dehors[s] = 1
-      const P = (id) => atlas.parId.get(id)?.sids ?? [], iris = P('iris').some((k) => v.dehors[k] === 1 && sids.length > 1); for (const k of P('lens')) m.etat.couleur(k, iris ? '#15100E' : null); if (iris) { for (const k of P('cornea')) v.dehors[k] = Math.min(v.dehors[k], 0.14); for (const k of P('anterior-chamber-of-eyeball')) v.dehors[k] = Math.min(v.dehors[k], 0.08) } v.dedans.set(v.dehors); m.appliquer(v, false) } })
-  return { b, p } }
 const b64 = (s, f) => { const d = Buffer.from(s.split(',')[1], 'base64'); writeFileSync(f, d); return d.length }
 if (quoi !== 'cartes') {
   const { b, p } = await ouvrir(T * SUR, T * SUR), t0 = Date.now()

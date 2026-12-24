@@ -26,3 +26,5 @@
 | Déformation du corps | Quaternions duaux, rotation autour de l'articulation, os repoussés des tissus par une carte de distances | Pas de muscle froissé au coude ou au poignet, presque plus de traversées |
 | Pose à la main | Cinématique inverse maison, par petits pas, bornée par les amplitudes publiées | Réponse immédiate, et aucune position impossible |
 | Premier affichage | Fichiers demandés dès la page d'accueil, catalogue compact, binaires compressés | Scène visible en 2,3 à 3,5 s en 4G simulée, cache vide |
+| Logo | Un A dont le vide dessine une personne ; une moitié peau, une moitié muscle | Dit « Anatomia » et « corps humain » d'un coup, lisible à 16 pixels, sur fond clair comme sombre |
+| Image de partage | Un même corps en trois couches, rendu depuis les vrais modèles | Montre ce que fait le site sans l'expliquer ; le script refuse une étiquette posée à côté de sa structure |
