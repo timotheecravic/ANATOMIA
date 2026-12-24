@@ -43,3 +43,8 @@ export function Messages() { const { l, retirer } = useMessages(); return <div a
 export const Attente = ({ texte = 'Chargement…' }: { texte?: string }) => <div role="status" className="flex items-center gap-2.5 text-sm text-doux"><span className="tourne size-4 rounded-full border-2 border-bord border-t-accent" />{texte}</div>
 export const Titre = ({ children, sous }: { children: ReactNode; sous?: ReactNode }) => <div className="mb-6"><h1 className="text-[clamp(1.6rem,4vw,2.25rem)] leading-tight font-semibold tracking-tight">{children}</h1>{sous && <p className="mt-1.5 max-w-2xl text-doux">{sous}</p>}</div>
 export const Section = ({ titre, children, droite }: { titre: string; children: ReactNode; droite?: ReactNode }) => <section className="border-t border-bord py-3 first:border-0"><div className="mb-2 flex items-center justify-between"><h3 className="text-[13px] font-semibold text-doux">{titre}</h3>{droite}</div>{children}</section>
+
+/** Vrai si la personne se déplace au clavier : Espace active alors le bouton ciblé, au lieu de piloter la scène. */
+let auClavier = false
+if (typeof window !== 'undefined') { addEventListener('keydown', (e) => { if (e.key === 'Tab') auClavier = true }, true); addEventListener('pointerdown', () => { auClavier = false }, true) }
+export const espaceLibre = (t: Element) => !(auClavier && t.closest('button,a,[role=switch],[role=tab],[role=radio]'))

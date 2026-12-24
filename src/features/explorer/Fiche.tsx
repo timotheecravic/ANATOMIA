@@ -1,6 +1,6 @@
 /** Fiche anatomique : six onglets, deux niveaux de lecture, structures liées cliquables. */
 import { Boxes, Eye, EyeOff, Focus, GitFork, Link2, PersonStanding, Printer, Scan, Star, Waypoints } from 'lucide-react'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { Bouton, Segments, cx } from '@/components/ui'
 import { niveau, relations, SOURCES } from '@/data/fiches'
@@ -8,12 +8,13 @@ import type { Contexte } from '@/engine/partage'
 import { useLocal, usePrefs } from '@/state/prefs'
 import { useScene } from '@/state/scene'
 import * as A from './actions'
-import { mouvementsDe } from '@/data/liens-mouvements'
+import { chargerLiens, mouvementsDe } from '@/data/liens-mouvements'
 type Onglet = 'presentation' | 'anatomie' | 'fonction' | 'relations' | 'mouvements' | 'sources'
 const Ligne = ({ nom, children }: { nom: string; children: ReactNode }) => (children ? <div className="py-1.5"><dt className="text-[13px] text-doux">{nom}</dt><dd className="text-sm leading-relaxed">{children}</dd></div> : null)
 export function Liens({ c, l, titre }: { c: Contexte; l: number[]; titre: string }) { if (!l.length) return null; return <div className="py-2"><p className="mb-1.5 text-[13px] text-doux">{titre}</p><div className="flex flex-wrap gap-1.5">{l.map((k) => <button key={k} type="button" data-test="lien-structure" onPointerEnter={() => c.ctl.survoler(k)} onPointerLeave={() => c.ctl.survoler(null)} onClick={() => A.selectionner([k], { centrer: true, montrer: true })} className="rounded-lg border border-bord bg-carte px-2.5 py-1 text-left text-[13px] font-medium hover:border-accent">{c.atlas.nom(k, usePrefs.getState().langue)}</button>)}</div></div> }
 export function Fiche({ c, sid }: { c: Contexte; sid: number }) {
-  const { atlas, savoir } = c, st = atlas.structures[sid], co = atlas.concepts[st.c >= 0 ? st.c : 0], f = st.c >= 0 ? savoir.fiche(st.c) : null, r = useMemo(() => relations(atlas, savoir, sid), [atlas, savoir, sid]), [o, setO] = useState<Onglet>('presentation'), { niveau: nv, regler, langue, synonymes } = usePrefs(), fav = useLocal((s) => s.favoris), nav = useNavigate(), id = atlas.idDe(sid), sys = atlas.systemes[st.sys], op = useScene((s) => s.scene.opacites[sid] ?? 1), mvt = useMemo(() => (st.c >= 0 ? mouvementsDe(co.id) : []), [co.id, st.c]), nivo = niveau(co, f), app = nv === 'approfondi', autre = co.sids.find((k) => k !== sid && atlas.structures[k].cote !== st.cote)
+  const { atlas, savoir } = c, st = atlas.structures[sid], co = atlas.concepts[st.c >= 0 ? st.c : 0], f = st.c >= 0 ? savoir.fiche(st.c) : null, r = useMemo(() => relations(atlas, savoir, sid), [atlas, savoir, sid]), [o, setO] = useState<Onglet>('presentation'), { niveau: nv, regler, langue, synonymes } = usePrefs(), fav = useLocal((s) => s.favoris), nav = useNavigate(), id = atlas.idDe(sid), sys = atlas.systemes[st.sys], op = useScene((s) => s.scene.opacites[sid] ?? 1), [relies, setRelies] = useState(false), mvt = useMemo(() => (relies && st.c >= 0 ? mouvementsDe(co.id) : []), [co.id, st.c, relies]), nivo = niveau(co, f), app = nv === 'approfondi', autre = co.sids.find((k) => k !== sid && atlas.structures[k].cote !== st.cote)
+  useEffect(() => { let v = true; void chargerLiens().then(() => v && setRelies(true)).catch(() => {}); return () => { v = false } }, [])
   const regions = co.reg.filter((x) => atlas.regions[x].par >= 0 || co.reg.length === 1).map((x) => atlas.regions[x].fr), dim = Math.max(...st.max.map((v, i) => v - st.min[i])) * 1000
   const onglets: [Onglet, string, boolean][] = [['presentation', 'Présentation', true], ['anatomie', 'Anatomie', true], ['fonction', 'Fonction', !!(f?.a || f?.f)], ['relations', 'Relations', true], ['mouvements', 'Mouvements', mvt.length > 0], ['sources', 'Sources', true]]
   const actif = onglets.find((x) => x[0] === o)?.[2] ? o : 'presentation'

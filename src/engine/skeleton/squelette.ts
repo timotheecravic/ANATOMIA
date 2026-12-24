@@ -8,7 +8,11 @@ export type Cote = 'd' | 'g'
 interface Lien { p: string | null; c: V3; flex?: V3; axe?: V3; long?: V3; paume?: V3; apex?: V3; tuberosite?: V3; base?: V3; bout?: V3; r?: number }
 export interface Donnees { ordre: string[]; j: Lien[]; m: Record<string, [number, (number | [number, number])[][]]> }
 /** Objectif d'une main ou d'un pied : point tenu, orientation globale, direction du coude ou du genou. */
-export interface Cible { p: V3; q?: Q; pole: V3; point?: V3; souple?: number }
+type Vif<T> = T | (() => T)
+const lu = <T,>(x: Vif<T>): T => (typeof x === 'function' ? (x as () => T)() : x)
+export interface Cible { p: Vif<V3>; q?: Vif<Q>; pole: Vif<V3>; point?: V3 }
+interface CibleLue { p: V3; q?: Q; pole: V3; point?: V3 }
+const lire = (c: Cible): CibleLue => ({ p: lu(c.p), q: c.q ? lu(c.q) : undefined, pole: lu(c.pole), point: c.point })
 export interface Objectifs { pied?: Partial<Record<Cote, Cible>>; main?: Partial<Record<Cote, Cible>>; ancre?: { seg: string; p: V3; monde: V3; axes?: string }; equilibre?: { z: number; charge?: { p: () => V3; m: number } } }
 const X: V3 = [1, 0, 0], Y: V3 = [0, 1, 0], Z: V3 = [0, 0, 1], BAS: V3 = [0, -1, 0]
 /** Part de chaque étage vertébral dans le mouvement total (valeurs de White et Panjabi, normalisées). */
@@ -103,7 +107,8 @@ export class Squelette {
     const D = len(sub(T, A)), d = (x: number) => len(sub(C(x), A0)); let x0 = min, x1 = max; if (D >= d(x0)) x1 = x0; else if (D <= d(x1)) x0 = x1; else for (let i = 0; i < 26; i++) { const m = (x0 + x1) / 2; if (d(m) > D) x0 = m; else x1 = m }
     const x = (x0 + x1) / 2; void B0; const e1 = unit(sub(C(x), A0)), e2 = perp(cross(e1, a), e1), f1 = unit(sub(T, A)), f2 = perp(pole, f1); return [repere(e1, e2, f1, f2), x]
   }
-  private ikJambe(s: Cote, o: Cible) {
+  private ikJambe(s: Cote, cible: Cible) {
+    const o = lire(cible)
     const S = s === 'd' ? 'r' : 'l', H = this.c(`femur-${S}`), K = this.c(`tibia-${S}`), C = this.c(`talus-${S}`), i0 = this.ix.get(`femur-${S}`)!, bas = this.ix.get('bassin')!, qf = o.q ?? ID, pt = o.point ?? C; let T = add(o.p, qr(qf, sub(C, pt)))
     for (let n = 0; n < 3; n++) {
       const A = this.point('bassin', H), a = this.ax('tibia', 'flex', s), [q, g] = this.deuxOs(H, K, (x) => add(K, qr(this.rotGenou(x, s), sub(C, K))), a, 0, 150, A, T, o.pole), qt = qm(q, this.rotGenou(g, s)), rel = qm(qi(qt), qf), [ch, reste] = torsion(rel, this.ax('talus', 'flex', s))
@@ -120,7 +125,8 @@ export class Squelette {
   main(s: Cote, long: V3, paume: V3): Q { const g = this.prise(s), f1 = unit(long); return repere(g.long, perp(g.paume, g.long), f1, perp(paume, f1)) }
   /** Orientation globale du pied : direction de la pointe et inclinaison (positif : talon levé). */
   pied(s: Cote, ouverture = 0, talon = 0): Q { const l = this.j['pied-r'].long!, a = Math.atan2(l[0], l[2]) / RAD; return qm(axe(this.cotee(Y, s), -ouverture - a), qm(axe(qr(axe(this.cotee(Y, s), a), X), talon), ID)) }
-  private ikBras(s: Cote, o: Cible) {
+  private ikBras(s: Cote, cible: Cible) {
+    const o = lire(cible)
     const S = s === 'd' ? 'r' : 'l', H = this.c(`humerus-${S}`), E = this.c(`ulna-${S}`), W = this.c(`carpe-${S}`), R = this.c(`radius-${S}`), th = this.ix.get('sternum')!, i0 = this.ix.get(`clavicule-${S}`)!, pt = o.point ?? this.prise(s).p, a = this.ax('ulna', 'flex', s), ra = mul(this.ax('radius', 'axe', s), -1)
     let pr = this.val('prono', s), T: V3 | null = null, corr: V3 = [0, 0, 0]; const qLibre = !o.q
     for (let n = 0; n < 9; n++) {

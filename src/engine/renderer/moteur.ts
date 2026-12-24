@@ -26,7 +26,7 @@ export class Moteur {
     if (!this.renderer.getContext().getExtension('EXT_color_buffer_float')) { /* sélection en entiers : non requis */ }
     this.camera = new Camera(() => this.demander()); this.etat = new Etat(atlas); this.classe = new Uint8Array(atlas.structures.length)
     const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z)
-    this.u = { uEtat: { value: this.etat.tex }, uOs: { value: null }, uRig: { value: 0 }, uLum: { value: v3(0, 0, 1) }, uHaut: { value: v3(0, 1, 0) }, uSelCol: { value: v3(0.13, 0.13, 0.88) }, uCiel: { value: v3(0.62, 0.65, 0.7) }, uSol: { value: v3(0.2, 0.18, 0.17) }, uTemps: { value: 0 }, uDetail: { value: 1 }, uContraste: { value: 1 }, uRayonX: { value: 0 }, uPlan: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uNbPlan: { value: 0 }, uMasqueA: { value: new THREE.Vector4(0, 0, 0, 0) }, uMasqueB: { value: new THREE.Vector4(0, 0, 0, 0.12) } }
+    this.u = { uEtat: { value: this.etat.tex }, uOs: { value: null }, uRig: { value: 0 }, uTeinte: { value: 1 }, uLum: { value: v3(0, 0, 1) }, uHaut: { value: v3(0, 1, 0) }, uSelCol: { value: v3(0.13, 0.13, 0.88) }, uCiel: { value: v3(0.62, 0.65, 0.7) }, uSol: { value: v3(0.2, 0.18, 0.17) }, uTemps: { value: 0 }, uDetail: { value: 1 }, uContraste: { value: 1 }, uRayonX: { value: 0 }, uPlan: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uNbPlan: { value: 0 }, uMasqueA: { value: new THREE.Vector4(0, 0, 0, 0) }, uMasqueB: { value: new THREE.Vector4(0, 0, 0, 0.12) } }
     const mk = (fs: string, o: Partial<THREE.ShaderMaterialParameters> = {}, extra: Record<string, THREE.IUniform> = {}, defs: Record<string, any> = {}) => new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VS, fragmentShader: fs, uniforms: { ...this.u, uQ: { value: new THREE.Vector4() }, uPasse: { value: 0 }, ...extra }, side: THREE.DoubleSide, defines: defs, ...o })
     const mult = { transparent: true, blending: THREE.NormalBlending, premultipliedAlpha: false }
     this.mats = { opaque: mk(FS), pre: mk(FS, { ...mult, colorWrite: false, depthWrite: true }, { uPasse: { value: 1 } }, { PREPASSE: 1 }), trans: mk(FS, { ...mult, depthWrite: false, depthFunc: THREE.LessEqualDepth }, { uPasse: { value: 1 } }), pick: mk(FS_PICK, {}, { uSeuil: { value: 0.24 }, uExclus: { value: new Array(12).fill(-1) }, uNbExclus: { value: 0 } }, { PICK: 1 }), masque: mk(FS_MASQUE, { depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.MaxEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor }) }
@@ -50,7 +50,7 @@ export class Moteur {
   // --- chargement progressif
   private async chargerLeger(sys: string) {
     let p = this.leger.get(sys)
-    if (!p) { p = lireGLB(`${BASE}models/leger/${sys}.glb`).then((ms) => { for (const m of ms) { const b = this.blocs.find((x) => x.id === m.nom); if (b && b.niveau === 0) { b.charger(m, 1); this.composer(b) } } this.demander() }).catch((e) => { this.leger.delete(sys); this.emettre('erreur', `Le système « ${this.atlas.sysParId.get(sys)?.fr ?? sys} » n'a pas pu être chargé. ${navigator.onLine ? '' : 'Vous êtes hors connexion.'}`); throw e }); this.leger.set(sys, p) }
+    if (!p) { p = lireGLB(`${BASE}models/leger/${sys}.glb`).then(async (ms) => { await Promise.all(ms.map(async (m) => { const b = this.blocs.find((x) => x.id === m.nom); if (b && b.niveau === 0) { b.charger(m, 1); if (this.animation) await this.rigUrl?.(b); this.composer(b) } })); this.demander() }).catch((e) => { this.leger.delete(sys); this.emettre('erreur', `Le système « ${this.atlas.sysParId.get(sys)?.fr ?? sys} » n'a pas pu être chargé. ${navigator.onLine ? '' : 'Vous êtes hors connexion.'}`); throw e }); this.leger.set(sys, p) }
     return p
   }
   private async revenirLeger(b: Bloc) { const sys = this.atlas.systemes[b.sys].id, ms = await lireGLB(`${BASE}models/leger/${sys}.glb`); const m = ms.find((x) => x.nom === b.id); if (m) { b.charger(m, 1); if (this.animation) await this.rigUrl?.(b); this.composer(b); this.demander() } }
@@ -120,6 +120,8 @@ export class Moteur {
     const r = this.renderer; r.info.reset(); this.aides.updateMatrixWorld(); r.setRenderTarget(null); r.clear(true, true, false); r.render(this.scene, this.camera.cam); if (!this.capture) this.rendreContour(); this.emettre('image', undefined)
   }
   get stats(): Stats { const d = [...this.durees].sort((a, b) => a - b), m = d[d.length >> 1] || 0; let t = 0, n = 0, det = 0; for (const b of this.blocs) if (b.actif) { t += b.triangles; n++; if (b.niveau === 2) det++ } return { ips: m ? Math.round(1000 / m) : 0, triangles: Math.round(t), appels: this.renderer.info.render.calls, image: m, px: this.px, blocs: n, detail: det } }
+  /** Teinte des structures sélectionnées : 0 = contour seul, pour ne pas masquer une couleur qui a un sens. */
+  teinte(v: number) { this.u.uTeinte.value = v; this.demander() }
   couleurContour(hex: string) { const c = hexLin(hex); (this.u.uSelCol.value as THREE.Vector3).set(...c); ((this.sel.quad!.material as THREE.RawShaderMaterial).uniforms.c.value as THREE.Vector3).set(...([1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as V3)) }
   /** Image PNG à la définition demandée. */
   async photo(echelle = 1): Promise<Blob> {

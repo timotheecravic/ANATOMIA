@@ -30,6 +30,8 @@ export class Rig implements RigCourant {
     await Promise.all(this.m.blocs.map((b) => this.armer(b).catch(() => {}))); this.m.recomposer(); this.m.demander()
   }
   desactiver() { this.actif = false; this.m.animation = false; this.m.rigUrl = null; this.ctl.rig = null; for (const b of this.m.blocs) b.poserRig(null); for (const L of this.lignes.values()) this.m.etat.gonfler(L.sid, 0); this.m.etat.sale(); this.cache.clear(); this.sq.poser({}); this.ecrire(); this.m.demander() }
+  /** Longueurs relatives des muscles dans une pose, sans toucher à l'affichage. */
+  sonder(P: Pose, o: Objectifs | undefined, sids: number[]): Map<number, number> { this.sq.poser(P, o); const r = new Map<number, number>(); for (const s of sids) { const L = this.lignes.get(s)!; r.set(s, L.repos ? this.longueur(L) / L.repos : 1) } return r }
   poser(P: Pose, o?: Objectifs) { this.sq.poser(P, o); this.ecrire(); this.muscles(); this.m.demander() }
   private ecrire() {
     const { q, t, n } = this.sq, D = this.dq

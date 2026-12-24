@@ -44,7 +44,7 @@ bool coupe(vec3 p) { for (int i = 0; i < uNbPlan; i++) if (dot(uPlan[i].xyz, p) 
 `
 export const FS = /* glsl */ `
 precision highp float; precision highp int;
-uniform vec3 cameraPosition; uniform vec3 uLum, uHaut, uSelCol, uCiel, uSol; uniform float uPasse, uTemps, uDetail, uContraste, uRayonX;
+uniform vec3 cameraPosition; uniform vec3 uLum, uHaut, uSelCol, uCiel, uSol; uniform float uTeinte, uPasse, uTemps, uDetail, uContraste, uRayonX;
 ${DECOUPE}
 flat in vec4 vCol; flat in vec4 vCol2; flat in vec4 vF; flat in vec3 vAxe; in vec3 vN; in vec3 vW; in vec3 vL; in vec2 vA;
 out vec4 sortie;
@@ -82,7 +82,7 @@ void main() {
   col += min(D * F * sp * 1.6, 1.4) * d * a2;
   float bord = tranche ? 0. : pow(1. - nv, 3.5); col = mix(col, col * .62, bord * .55 * uContraste); col += vec3(.75, .82, 1.) * pow(1. - nv, 5.) * .10 * a2;
   if (survol) col = mix(col, col * 1.22 + .035, .85);
-  if (choisi) { col = mix(col, uSelCol * (.35 + .75 * (d * .7 + .3)), .30 + .4 * bord); }
+  if (choisi) { col = mix(col, uSelCol * (.35 + .75 * (d * .7 + .3)), (.30 + .4 * bord) * uTeinte); }
   if (uRayonX > 0.) { float e = pow(1. - nv, 1.6); col = mix(col, vec3(.72, .84, .95) * (e * .9 + .06), uRayonX); op = mix(op, (mat == 1 ? .22 : .05) + e * (mat == 1 ? .75 : .22), uRayonX); }
   else if (uPasse > .5) op = clamp(op + bord * .35 * op * (1. - op) * 2., 0., 1.);
   col = col * (1. + col * .10) / (1. + col * .22);

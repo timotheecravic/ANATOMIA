@@ -3,8 +3,8 @@ import { create } from 'zustand'
 import type { Langue, V3 } from '@/data/atlas'
 import type { Qualite } from '@/engine/renderer/moteur'
 import type { SceneExport } from './scene'
-export interface Prefs { theme: 'auto' | 'clair' | 'sombre'; fond: string | null; texte: number; etiquettes: number; langue: Langue; synonymes: boolean; niveau: 'simple' | 'approfondi'; sensRot: number; sensZoom: number; inverse: boolean; vitesse: number; reduit: 'auto' | 'oui' | 'non'; qualite: Qualite; daltonien: boolean; tuto: boolean }
-export const PREFS0: Prefs = { theme: 'auto', fond: null, texte: 1, etiquettes: 1, langue: 'fr', synonymes: true, niveau: 'simple', sensRot: 1, sensZoom: 1, inverse: false, vitesse: 1, reduit: 'auto', qualite: 'auto', daltonien: false, tuto: false }
+export interface Prefs { theme: 'auto' | 'clair' | 'sombre'; fond: string | null; texte: number; etiquettes: number; langue: Langue; synonymes: boolean; niveau: 'simple' | 'approfondi'; sensRot: number; sensZoom: number; inverse: boolean; vitesse: number; reduit: 'auto' | 'oui' | 'non'; qualite: Qualite; daltonien: boolean; tuto: boolean; roles: string[] | null }
+export const PREFS0: Prefs = { theme: 'auto', fond: null, texte: 1, etiquettes: 1, langue: 'fr', synonymes: true, niveau: 'simple', sensRot: 1, sensZoom: 1, inverse: false, vitesse: 1, reduit: 'auto', qualite: 'auto', daltonien: false, tuto: false, roles: null }
 export interface PointAncre { sid: number; p: V3 }
 export interface Annotation { id: string; type: 'epingle' | 'fleche' | 'dessin'; pts: PointAncre[]; texte: string; col: string; date: number }
 export interface Mesure { id: string; type: 'distance' | 'angle'; pts: PointAncre[] }
