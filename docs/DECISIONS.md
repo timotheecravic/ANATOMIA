@@ -5,11 +5,11 @@
 | Base anatomique | Z-Anatomy, complétée par HuBMAP et des formes originales | Le plus complet des atlas libres ; licence compatible avec une diffusion publique |
 | Rendu | Three.js, shaders écrits pour le projet | 3 997 pièces indépendantes (3 269 structures et 728 zones d'attache) à 60 images par seconde : un matériau par pièce aurait été trop lent |
 | Regroupement | 76 blocs (système × zone), état de chaque pièce dans une texture | Couleur, opacité, déplacement et sélection changent sans recréer la géométrie |
-| Fichiers | glTF binaire compressé (meshopt), deux niveaux de détail | 3,8 Mo pour tout le corps au premier niveau ; le détail arrive ensuite, près de la caméra |
+| Fichiers | glTF binaire compressé (meshopt), deux niveaux de détail | 4,3 Mo pour tout le corps au premier niveau ; le détail arrive ensuite, près de la caméra |
 | Sélection | Rendu des identifiants hors écran | Exacte au pixel, y compris sur les pièces déplacées ou animées |
 | Interface | React, TypeScript strict, Tailwind, Zustand | État sérialisable : annuler, exporter et partager utilisent le même objet |
 | Une seule scène | Le même canevas suit l'utilisateur de page en page | Un seul contexte graphique, retour instantané |
-| Miniatures | Rendues une fois depuis les vrais modèles | 134 images (4,3 Mo) pour toutes les cartes, aucune scène 3D par carte |
+| Miniatures | Rendues une fois depuis les vrais modèles | Planches de miniatures (4,3 Mo) et 20 grandes images pour toutes les cartes, aucune scène 3D par carte |
 | Hébergement | Site statique, aucun serveur, aucun compte | Gratuit, durable, et rien de l'utilisateur ne quitte l'appareil |
 | Code | MIT | Réutilisation la plus simple ; les modèles restent en CC BY-SA |
 | React Three Fiber et Drei | Non retenus | Le moteur pilote lui-même 76 blocs et une texture d'état : une couche React par objet n'apportait rien |
@@ -25,4 +25,4 @@
 | Milieux de l'œil | Cornée et corps vitré transparents, sauf choisis ou isolés | On voit l'iris et la pupille comme dans la réalité |
 | Déformation du corps | Quaternions duaux, rotation autour de l'articulation, os repoussés des tissus par une carte de distances | Pas de muscle froissé au coude ou au poignet, presque plus de traversées |
 | Pose à la main | Cinématique inverse maison, par petits pas, bornée par les amplitudes publiées | Réponse immédiate, et aucune position impossible |
-| Premier affichage | Fichiers demandés dès la page d'accueil, catalogue compact, binaires compressés | Moins de 3 secondes en 4G sur toutes les pages mesurées |
+| Premier affichage | Fichiers demandés dès la page d'accueil, catalogue compact, binaires compressés | Scène visible en 2,3 à 3,5 s en 4G simulée, cache vide |

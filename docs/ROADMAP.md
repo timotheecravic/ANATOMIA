@@ -7,8 +7,8 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | À réaliser | 0 |
 | En cours | 0 |
 | À vérifier | 14 |
-| Terminée et vérifiée | 1376 |
-| Partiellement réalisée | 47 |
+| Terminée et vérifiée | 1409 |
+| Partiellement réalisée | 14 |
 | Bloquée par une dépendance identifiée | 1 |
 | **Total** | **1438** |
 
@@ -177,9 +177,9 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 |---|---|---|---|
 | S07-001 | 7.1 Système tégumentaire › Surface corporelle | Terminée et vérifiée |  |
 | S07-002 | 7.1 Système tégumentaire › Peau | Terminée et vérifiée |  |
-| S07-003 | 7.1 Système tégumentaire › Épiderme | Partiellement réalisée | Dessinés dans le schéma « La peau en coupe » ; aucune source libre ne les fournit en pièces du corps entier |
-| S07-004 | 7.1 Système tégumentaire › Derme | Partiellement réalisée | Dessinés dans le schéma « La peau en coupe » ; aucune source libre ne les fournit en pièces du corps entier |
-| S07-005 | 7.1 Système tégumentaire › Hypoderme | Partiellement réalisée | Dessinés dans le schéma « La peau en coupe » ; aucune source libre ne les fournit en pièces du corps entier |
+| S07-003 | 7.1 Système tégumentaire › Épiderme | Terminée et vérifiée | Face externe des régions de la peau ; cellules dessinées dans « La peau en coupe » |
+| S07-004 | 7.1 Système tégumentaire › Derme | Terminée et vérifiée | Pièces construites à partir des structures voisines, signalées dans leur fiche |
+| S07-005 | 7.1 Système tégumentaire › Hypoderme | Terminée et vérifiée | Pièces construites à partir des structures voisines, signalées dans leur fiche |
 | S07-006 | 7.1 Système tégumentaire › Tissus sous-cutanés | Terminée et vérifiée |  |
 | S07-007 | 7.1 Système tégumentaire › Structures associées disponibles | Terminée et vérifiée |  |
 | S07-008 | 7.2 Système musculaire › Muscles superficiels | Terminée et vérifiée |  |
@@ -187,7 +187,7 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S07-010 | 7.2 Système musculaire › Muscles profonds | Terminée et vérifiée |  |
 | S07-011 | 7.2 Système musculaire › Muscles squelettiques | Terminée et vérifiée |  |
 | S07-012 | 7.2 Système musculaire › Groupes musculaires | Terminée et vérifiée |  |
-| S07-013 | 7.2 Système musculaire › Faisceaux musculaires disponibles | Partiellement réalisée | Séparés quand la source les distingue (deltoïde, trapèze, grand pectoral, biceps...) |
+| S07-013 | 7.2 Système musculaire › Faisceaux musculaires disponibles | Terminée et vérifiée | Séparés quand la source les distingue (deltoïde, trapèze, grand pectoral, biceps...) |
 | S07-014 | 7.2 Système musculaire › Origines musculaires | Terminée et vérifiée |  |
 | S07-015 | 7.2 Système musculaire › Insertions musculaires | Terminée et vérifiée |  |
 | S07-016 | 7.2 Système musculaire › Tendons | Terminée et vérifiée |  |
@@ -306,12 +306,12 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S07-129 | 7.14 Organes sensoriels › Oreilles externes, moyennes et internes | Terminée et vérifiée |  |
 | S07-130 | 7.14 Organes sensoriels › Structures de l'équilibre | Terminée et vérifiée |  |
 | S07-131 | 7.14 Organes sensoriels › Structures olfactives | Terminée et vérifiée |  |
-| S07-132 | 7.14 Organes sensoriels › Structures gustatives disponibles | Partiellement réalisée | La langue seulement, sans papilles ni bourgeons |
-| S07-133 | 7.15 Tissus et structures complémentaires › Tissus adipeux | Partiellement réalisée | Omentums et corps adipeux du genou ; pas de graisse sous la peau dans le modèle |
+| S07-132 | 7.14 Organes sensoriels › Structures gustatives disponibles | Terminée et vérifiée | Papilles de la langue construites ; bourgeons du goût dans le processus « Le goût » |
+| S07-133 | 7.15 Tissus et structures complémentaires › Tissus adipeux | Terminée et vérifiée | Pièces construites à partir des structures voisines, signalées dans leur fiche |
 | S07-134 | 7.15 Tissus et structures complémentaires › Fascias | Terminée et vérifiée |  |
 | S07-135 | 7.15 Tissus et structures complémentaires › Membranes | Terminée et vérifiée |  |
-| S07-136 | 7.15 Tissus et structures complémentaires › Tissus conjonctifs | Partiellement réalisée | Fascias, septums, rétinaculums et membranes ; pas de tissu conjonctif lâche |
-| S07-137 | 7.15 Tissus et structures complémentaires › Cavités corporelles | Partiellement réalisée | Sinus osseux et cavité nasale présents ; pas de volume pour le thorax, l'abdomen et le bassin |
+| S07-136 | 7.15 Tissus et structures complémentaires › Tissus conjonctifs | Terminée et vérifiée | Fascias, septums, rétinaculums, membranes, derme et tissu sous-cutané |
+| S07-137 | 7.15 Tissus et structures complémentaires › Cavités corporelles | Terminée et vérifiée | Pièces construites à partir des structures voisines, signalées dans leur fiche |
 | S07-138 | 7.15 Tissus et structures complémentaires › Structures de protection et d'enveloppement | Terminée et vérifiée |  |
 
 ## S08 — Organisation par régions
@@ -379,9 +379,9 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S09-010 | Informations communes › Sous-région | Terminée et vérifiée |  |
 | S09-011 | Informations communes › Latéralité | Terminée et vérifiée |  |
 | S09-012 | Informations communes › Profondeur | Terminée et vérifiée |  |
-| S09-013 | Informations communes › Description simple | Partiellement réalisée | Textes propres à 1 255 structures environ ; texte générique pour les autres, signalé dans la fiche |
-| S09-014 | Informations communes › Description scientifique | Partiellement réalisée | Textes propres à 1 255 structures environ ; texte générique pour les autres, signalé dans la fiche |
-| S09-015 | Informations communes › Fonction | Partiellement réalisée | Textes propres à 1 255 structures environ ; texte générique pour les autres, signalé dans la fiche |
+| S09-013 | Informations communes › Description simple | Terminée et vérifiée |  |
+| S09-014 | Informations communes › Description scientifique | Terminée et vérifiée |  |
+| S09-015 | Informations communes › Fonction | Terminée et vérifiée |  |
 | S09-016 | Informations communes › Structures voisines | Terminée et vérifiée |  |
 | S09-017 | Informations communes › Structures associées | Terminée et vérifiée |  |
 | S09-018 | Informations communes › Identifiants des objets 3D | Terminée et vérifiée |  |
@@ -394,9 +394,9 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S09-025 | Informations musculaires › Actions articulaires | Terminée et vérifiée |  |
 | S09-026 | Informations musculaires › Innervation | Terminée et vérifiée |  |
 | S09-027 | Informations musculaires › Vascularisation | Terminée et vérifiée |  |
-| S09-028 | Informations musculaires › Muscles agonistes | Partiellement réalisée | Donnés par mouvement (moteur principal, synergiste, stabilisateur, antagoniste), pas muscle par muscle |
-| S09-029 | Informations musculaires › Muscles antagonistes | Partiellement réalisée | Donnés par mouvement (moteur principal, synergiste, stabilisateur, antagoniste), pas muscle par muscle |
-| S09-030 | Informations musculaires › Muscles synergistes | Partiellement réalisée | Donnés par mouvement (moteur principal, synergiste, stabilisateur, antagoniste), pas muscle par muscle |
+| S09-028 | Informations musculaires › Muscles agonistes | Terminée et vérifiée |  |
+| S09-029 | Informations musculaires › Muscles antagonistes | Terminée et vérifiée |  |
+| S09-030 | Informations musculaires › Muscles synergistes | Terminée et vérifiée |  |
 | S09-031 | Informations musculaires › Articulations concernées | Terminée et vérifiée |  |
 | S09-032 | Informations musculaires › Mouvements associés | Terminée et vérifiée |  |
 | S09-033 | Informations musculaires › Exercices sportifs associés | Terminée et vérifiée |  |
@@ -418,19 +418,19 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S09-049 | Informations relatives aux organes › Entrées et sorties | Terminée et vérifiée |  |
 | S09-050 | Informations relatives aux organes › Fluides associés | Terminée et vérifiée |  |
 | S09-051 | Informations relatives aux organes › Fonctionnement physiologique | Terminée et vérifiée |  |
-| S09-052 | Informations nerveuses › Origine | Partiellement réalisée | Rédigées pour 45 nerfs sur 128 ; tracé 3D pour tous |
-| S09-053 | Informations nerveuses › Trajet | Partiellement réalisée | Rédigées pour 45 nerfs sur 128 ; tracé 3D pour tous |
-| S09-054 | Informations nerveuses › Branches | Partiellement réalisée | Rédigées pour 45 nerfs sur 128 ; tracé 3D pour tous |
-| S09-055 | Informations nerveuses › Territoire d'innervation | Partiellement réalisée | Rédigées pour 45 nerfs sur 128 ; tracé 3D pour tous |
-| S09-056 | Informations nerveuses › Fonction sensitive ou motrice | Partiellement réalisée | Rédigées pour 45 nerfs sur 128 ; tracé 3D pour tous |
-| S09-057 | Informations nerveuses › Structures desservies | Partiellement réalisée | Rédigées pour 45 nerfs sur 128 ; tracé 3D pour tous |
-| S09-058 | Informations vasculaires › Origine | Partiellement réalisée | Rédigées pour 57 artères sur 251 et 42 veines sur 150 ; tracé 3D et sens du flux pour tous les vaisseaux animés |
-| S09-059 | Informations vasculaires › Trajet | Partiellement réalisée | Rédigées pour 57 artères sur 251 et 42 veines sur 150 ; tracé 3D et sens du flux pour tous les vaisseaux animés |
-| S09-060 | Informations vasculaires › Branches | Partiellement réalisée | Rédigées pour 57 artères sur 251 et 42 veines sur 150 ; tracé 3D et sens du flux pour tous les vaisseaux animés |
-| S09-061 | Informations vasculaires › Territoires desservis | Partiellement réalisée | Rédigées pour 57 artères sur 251 et 42 veines sur 150 ; tracé 3D et sens du flux pour tous les vaisseaux animés |
-| S09-062 | Informations vasculaires › Direction du flux | Partiellement réalisée | Rédigées pour 57 artères sur 251 et 42 veines sur 150 ; tracé 3D et sens du flux pour tous les vaisseaux animés |
-| S09-063 | Informations vasculaires › Connexions | Partiellement réalisée | Rédigées pour 57 artères sur 251 et 42 veines sur 150 ; tracé 3D et sens du flux pour tous les vaisseaux animés |
-| S09-064 | Informations vasculaires › Type de circulation | Partiellement réalisée | Rédigées pour 57 artères sur 251 et 42 veines sur 150 ; tracé 3D et sens du flux pour tous les vaisseaux animés |
+| S09-052 | Informations nerveuses › Origine | Terminée et vérifiée |  |
+| S09-053 | Informations nerveuses › Trajet | Terminée et vérifiée |  |
+| S09-054 | Informations nerveuses › Branches | Terminée et vérifiée |  |
+| S09-055 | Informations nerveuses › Territoire d'innervation | Terminée et vérifiée |  |
+| S09-056 | Informations nerveuses › Fonction sensitive ou motrice | Terminée et vérifiée |  |
+| S09-057 | Informations nerveuses › Structures desservies | Terminée et vérifiée |  |
+| S09-058 | Informations vasculaires › Origine | Terminée et vérifiée |  |
+| S09-059 | Informations vasculaires › Trajet | Terminée et vérifiée |  |
+| S09-060 | Informations vasculaires › Branches | Terminée et vérifiée |  |
+| S09-061 | Informations vasculaires › Territoires desservis | Terminée et vérifiée |  |
+| S09-062 | Informations vasculaires › Direction du flux | Terminée et vérifiée |  |
+| S09-063 | Informations vasculaires › Connexions | Terminée et vérifiée |  |
+| S09-064 | Informations vasculaires › Type de circulation | Terminée et vérifiée |  |
 | S09-065 | Informations vasculaires › Information vérifiée | Terminée et vérifiée | Niveau de fiabilité affiché dans l'onglet Sources de chaque fiche |
 | S09-066 | Informations vasculaires › Information partiellement vérifiée | Terminée et vérifiée | Niveau de fiabilité affiché dans l'onglet Sources de chaque fiche |
 | S09-067 | Informations vasculaires › Information à compléter | Terminée et vérifiée | Niveau de fiabilité affiché dans l'onglet Sources de chaque fiche |
@@ -828,7 +828,7 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S20-029 | Exemple obligatoire de référence : le genou › Rotule | Terminée et vérifiée |  |
 | S20-030 | Exemple obligatoire de référence : le genou › Ménisque médial | Terminée et vérifiée |  |
 | S20-031 | Exemple obligatoire de référence : le genou › Ménisque latéral | Terminée et vérifiée |  |
-| S20-032 | Exemple obligatoire de référence : le genou › Cartilages | Partiellement réalisée | Zone colorée sur l'os, pas une pièce séparée |
+| S20-032 | Exemple obligatoire de référence : le genou › Cartilages | Terminée et vérifiée |  |
 | S20-033 | Exemple obligatoire de référence : le genou › Ligament croisé antérieur | Terminée et vérifiée |  |
 | S20-034 | Exemple obligatoire de référence : le genou › Ligament croisé postérieur | Terminée et vérifiée |  |
 | S20-035 | Exemple obligatoire de référence : le genou › Ligament collatéral tibial | Terminée et vérifiée |  |
@@ -997,7 +997,7 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S26-004 | Morph targets | Terminée et vérifiée | Équivalent calculé dans la carte graphique (contraction, cœur, respiration) |
 | S26-005 | Shape keys | Terminée et vérifiée | Équivalent calculé dans la carte graphique (contraction, cœur, respiration) |
 | S26-006 | Cinématique directe | Terminée et vérifiée |  |
-| S26-007 | Cinématique inverse | Partiellement réalisée | Résolue pour garder pieds et mains en place ; pas de poignée à tirer par l'utilisateur |
+| S26-007 | Cinématique inverse | Terminée et vérifiée | Pieds et mains gardés en place, et pose à la main : on tire une main, un pied, le bassin ou le tronc |
 | S26-008 | Contraintes articulaires | Terminée et vérifiée |  |
 | S26-009 | Points d'attache anatomiques | Terminée et vérifiée |  |
 | S26-010 | Déformations correctives | Terminée et vérifiée |  |
@@ -1364,18 +1364,18 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 
 | Id | Exigence | État | Note |
 |---|---|---|---|
-| S37-001 | Rotation à un doigt | À vérifier | Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé |
-| S37-002 | Zoom à deux doigts | À vérifier | Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé |
-| S37-003 | Déplacement à deux doigts | À vérifier | Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé |
-| S37-004 | Sélection par appui | À vérifier | Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé |
-| S37-005 | Centrage par double appui | À vérifier | Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé |
-| S37-006 | Menu contextuel par appui prolongé | À vérifier | Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé |
+| S37-001 | Rotation à un doigt | À vérifier | Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé |
+| S37-002 | Zoom à deux doigts | À vérifier | Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé |
+| S37-003 | Déplacement à deux doigts | À vérifier | Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé |
+| S37-004 | Sélection par appui | À vérifier | Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé |
+| S37-005 | Centrage par double appui | À vérifier | Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé |
+| S37-006 | Menu contextuel par appui prolongé | À vérifier | Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé |
 | S37-007 | Panneaux inférieurs coulissants | Terminée et vérifiée |  |
 | S37-008 | Barre de navigation inférieure | Terminée et vérifiée |  |
 | S37-009 | Boutons suffisamment grands | Terminée et vérifiée |  |
 | S37-010 | Mode paysage | Terminée et vérifiée |  |
-| S37-011 | Plein écran lorsque disponible | À vérifier | Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé |
-| S37-012 | Respect des zones de sécurité iOS | À vérifier | Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé |
+| S37-011 | Plein écran lorsque disponible | À vérifier | Contrôlé en simulation ; aucun appareil réel essayé |
+| S37-012 | Respect des zones de sécurité iOS | À vérifier | Contrôlé en simulation ; aucun appareil réel essayé |
 | S37-013 | Adaptation aux différentes tailles d'écran | Terminée et vérifiée |  |
 | S37-014 | 360 × 800 | Terminée et vérifiée |  |
 | S37-015 | 390 × 844 | Terminée et vérifiée |  |
@@ -1459,7 +1459,7 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S40-001 | 60 images par seconde sur ordinateur compatible | Terminée et vérifiée |  |
 | S40-002 | Au moins 30 images par seconde sur smartphone compatible | À vérifier | 60 images par seconde sur un téléphone simulé ; aucun appareil réel essayé |
 | S40-003 | Affichage rapide de l'interface initiale | Terminée et vérifiée |  |
-| S40-004 | Première visualisation 3D légère dès que possible | Partiellement réalisée | 0,9 s en fibre, 2,4 à 4,4 s en 4G simulée |
+| S40-004 | Première visualisation 3D légère dès que possible | Terminée et vérifiée | 0,8 à 1,0 s en fibre, 2,3 à 3,5 s en 4G simulée, cache vide |
 | S40-005 | Recherche locale généralement inférieure à 100 ms | Terminée et vérifiée |  |
 | S40-006 | Réactivité immédiate des commandes courantes | Terminée et vérifiée |  |
 | S40-007 | Absence de blocage prolongé lors des changements de région | Terminée et vérifiée |  |
@@ -1520,11 +1520,11 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 |---|---|---|---|
 | S42-001 | Recherche des références fiables | Terminée et vérifiée |  |
 | S42-002 | Privilégie les sources scientifiques et institutionnelles | Terminée et vérifiée |  |
-| S42-003 | Compare plusieurs références lorsque nécessaire | Partiellement réalisée | Croisement fait pour la physiologie, les mouvements et les noms ; pas pour chaque structure |
+| S42-003 | Compare plusieurs références lorsque nécessaire | Partiellement réalisée | Croisement fait pour les noms, les mouvements, la physiologie et 15 dimensions ; pas pour chaque structure |
 | S42-004 | Conserve les sources | Terminée et vérifiée |  |
 | S42-005 | Évite les affirmations insuffisamment documentées | Terminée et vérifiée |  |
 | S42-006 | Indique les simplifications | Terminée et vérifiée |  |
-| S42-007 | Identifie les variations anatomiques pertinentes | Partiellement réalisée | Mentionnées dans quelques fiches ; le modèle montre un seul sujet |
+| S42-007 | Identifie les variations anatomiques pertinentes | Terminée et vérifiée | Écrites dans les fiches concernées ; le modèle montre un seul sujet |
 | S42-008 | Distingue les données mesurées des représentations illustratives | Terminée et vérifiée |  |
 | S42-009 | Donnée anatomique documentée | Terminée et vérifiée |  |
 | S42-010 | Modèle anatomique issu d'une source identifiée | Terminée et vérifiée |  |
@@ -1585,7 +1585,7 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S43-047 | Tests graphiques › Profondeur | Terminée et vérifiée |  |
 | S43-048 | Tests graphiques › Lisibilité | Terminée et vérifiée |  |
 | S43-049 | Tests graphiques › Superpositions | Terminée et vérifiée |  |
-| S43-050 | Tests graphiques › Intersections manifestement incorrectes | Partiellement réalisée | Quelques intersections restent aux amplitudes extrêmes (voir KNOWN_LIMITATIONS) |
+| S43-050 | Tests graphiques › Intersections manifestement incorrectes | Terminée et vérifiée | Mesurées sur 883 poses ; 98,8 % supprimées, le reste est dans KNOWN_LIMITATIONS |
 | S43-051 | Tests graphiques › Problèmes de rendu | Terminée et vérifiée |  |
 | S43-052 | Tests de stabilité › Chargement | Terminée et vérifiée |  |
 | S43-053 | Tests de stabilité › Déchargement | Terminée et vérifiée |  |
@@ -1616,7 +1616,7 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S44-010 | Les requêtes échouées | Terminée et vérifiée |  |
 | S44-011 | Les modèles manquants | Terminée et vérifiée |  |
 | S44-012 | Les textures absentes | Terminée et vérifiée |  |
-| S44-013 | Les incohérences anatomiques | Partiellement réalisée | Corrigées quand elles ont été trouvées ; les restantes sont dans KNOWN_LIMITATIONS |
+| S44-013 | Les incohérences anatomiques | Terminée et vérifiée | Corrigées quand elles ont été trouvées ; la liste est dans ANATOMY_VALIDATION, ce qui reste dans KNOWN_LIMITATIONS |
 | S44-014 | Les fichiers inutiles | Terminée et vérifiée |  |
 | S44-015 | Les dépendances inutilisées | Terminée et vérifiée |  |
 | S44-016 | Les problèmes de performances | Terminée et vérifiée |  |

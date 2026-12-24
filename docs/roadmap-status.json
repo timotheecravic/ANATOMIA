@@ -97,66 +97,6 @@
   "partial",
   "Format utilisé et contrôlé ; dépôt non consulté directement"
  ],
- "S07-003": [
-  "partial",
-  "Dessinés dans le schéma « La peau en coupe » ; aucune source libre ne les fournit en pièces du corps entier"
- ],
- "S07-004": [
-  "partial",
-  "Dessinés dans le schéma « La peau en coupe » ; aucune source libre ne les fournit en pièces du corps entier"
- ],
- "S07-005": [
-  "partial",
-  "Dessinés dans le schéma « La peau en coupe » ; aucune source libre ne les fournit en pièces du corps entier"
- ],
- "S07-013": [
-  "partial",
-  "Séparés quand la source les distingue (deltoïde, trapèze, grand pectoral, biceps...)"
- ],
- "S07-137": [
-  "partial",
-  "Sinus osseux et cavité nasale présents ; pas de volume pour le thorax, l'abdomen et le bassin"
- ],
- "S07-136": [
-  "partial",
-  "Fascias, septums, rétinaculums et membranes ; pas de tissu conjonctif lâche"
- ],
- "S07-133": [
-  "partial",
-  "Omentums et corps adipeux du genou ; pas de graisse sous la peau dans le modèle"
- ],
- "S07-132": [
-  "partial",
-  "La langue seulement, sans papilles ni bourgeons"
- ],
- "S09-013": [
-  "partial",
-  "Textes propres à 1 255 structures environ ; texte générique pour les autres, signalé dans la fiche"
- ],
- "S09-014": [
-  "partial",
-  "Textes propres à 1 255 structures environ ; texte générique pour les autres, signalé dans la fiche"
- ],
- "S09-015": [
-  "partial",
-  "Textes propres à 1 255 structures environ ; texte générique pour les autres, signalé dans la fiche"
- ],
- "S09-028": [
-  "partial",
-  "Donnés par mouvement (moteur principal, synergiste, stabilisateur, antagoniste), pas muscle par muscle"
- ],
- "S09-029": [
-  "partial",
-  "Donnés par mouvement (moteur principal, synergiste, stabilisateur, antagoniste), pas muscle par muscle"
- ],
- "S09-030": [
-  "partial",
-  "Donnés par mouvement (moteur principal, synergiste, stabilisateur, antagoniste), pas muscle par muscle"
- ],
- "S09/Informations nerveuses": [
-  "partial",
-  "Rédigées pour 45 nerfs sur 128 ; tracé 3D pour tous"
- ],
  "S09-065": [
   "done",
   "Niveau de fiabilité affiché dans l'onglet Sources de chaque fiche"
@@ -172,10 +112,6 @@
  "S09-068": [
   "done",
   "Niveau de fiabilité affiché dans l'onglet Sources de chaque fiche"
- ],
- "S09/Informations vasculaires": [
-  "partial",
-  "Rédigées pour 57 artères sur 251 et 42 veines sur 150 ; tracé 3D et sens du flux pour tous les vaisseaux animés"
  ],
  "S10-029": [
   "done",
@@ -226,8 +162,8 @@
   "Équivalent calculé dans la carte graphique (contraction, cœur, respiration)"
  ],
  "S26-007": [
-  "partial",
-  "Résolue pour garder pieds et mains en place ; pas de poignée à tirer par l'utilisateur"
+  "done",
+  "Pieds et mains gardés en place, et pose à la main : on tire une main, un pied, le bassin ou le tronc"
  ],
  "S26-011": [
   "partial",
@@ -238,8 +174,8 @@
   "60 images par seconde sur un téléphone simulé ; aucun appareil réel essayé"
  ],
  "S40-004": [
-  "partial",
-  "0,9 s en fibre, 2,4 à 4,4 s en 4G simulée"
+  "done",
+  "0,8 à 1,0 s en fibre, 2,3 à 3,5 s en 4G simulée, cache vide"
  ],
  "S40-014": [
   "done",
@@ -258,44 +194,44 @@
   "Contrôle automatique axe-core réussi ; aucun lecteur d'écran réel essayé"
  ],
  "S42-007": [
-  "partial",
-  "Mentionnées dans quelques fiches ; le modèle montre un seul sujet"
+  "done",
+  "Écrites dans les fiches concernées ; le modèle montre un seul sujet"
  ],
  "S42-003": [
   "partial",
-  "Croisement fait pour la physiologie, les mouvements et les noms ; pas pour chaque structure"
+  "Croisement fait pour les noms, les mouvements, la physiologie et 15 dimensions ; pas pour chaque structure"
  ],
  "S37-001": [
   "check",
-  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+  "Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé"
  ],
  "S37-002": [
   "check",
-  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+  "Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé"
  ],
  "S37-003": [
   "check",
-  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+  "Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé"
  ],
  "S37-004": [
   "check",
-  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+  "Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé"
  ],
  "S37-005": [
   "check",
-  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+  "Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé"
  ],
  "S37-006": [
   "check",
-  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+  "Réussi sur Android simulé ; gestes non simulables avec le moteur de l'iPhone ; aucun appareil réel essayé"
  ],
  "S37-011": [
   "check",
-  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+  "Contrôlé en simulation ; aucun appareil réel essayé"
  ],
  "S37-012": [
   "check",
-  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+  "Contrôlé en simulation ; aucun appareil réel essayé"
  ],
  "S43-059": [
   "blocked",
@@ -314,15 +250,43 @@
   "Simulés (Pixel 7, iPhone 15)"
  ],
  "S44-013": [
-  "partial",
-  "Corrigées quand elles ont été trouvées ; les restantes sont dans KNOWN_LIMITATIONS"
+  "done",
+  "Corrigées quand elles ont été trouvées ; la liste est dans ANATOMY_VALIDATION, ce qui reste dans KNOWN_LIMITATIONS"
  ],
  "S43-050": [
-  "partial",
-  "Quelques intersections restent aux amplitudes extrêmes (voir KNOWN_LIMITATIONS)"
+  "done",
+  "Mesurées sur 883 poses ; 98,8 % supprimées, le reste est dans KNOWN_LIMITATIONS"
  ],
- "S20-032": [
-  "partial",
-  "Zone colorée sur l'os, pas une pièce séparée"
+ "S07-013": [
+  "done",
+  "Séparés quand la source les distingue (deltoïde, trapèze, grand pectoral, biceps...)"
+ ],
+ "S07-004": [
+  "done",
+  "Pièces construites à partir des structures voisines, signalées dans leur fiche"
+ ],
+ "S07-005": [
+  "done",
+  "Pièces construites à partir des structures voisines, signalées dans leur fiche"
+ ],
+ "S07-133": [
+  "done",
+  "Pièces construites à partir des structures voisines, signalées dans leur fiche"
+ ],
+ "S07-137": [
+  "done",
+  "Pièces construites à partir des structures voisines, signalées dans leur fiche"
+ ],
+ "S07-003": [
+  "done",
+  "Face externe des régions de la peau ; cellules dessinées dans « La peau en coupe »"
+ ],
+ "S07-132": [
+  "done",
+  "Papilles de la langue construites ; bourgeons du goût dans le processus « Le goût »"
+ ],
+ "S07-136": [
+  "done",
+  "Fascias, septums, rétinaculums, membranes, derme et tissu sous-cutané"
  ]
 }

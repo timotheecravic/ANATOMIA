@@ -4,6 +4,7 @@ import type { Page } from '@playwright/test'
 import { calme, expect, explorer, scene, t, test } from './base'
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js')
 const PAGES = ['/', '/parcourir/muscles', '/mouvements', '/physiologie', '/apprendre', '/apprendre/associer', '/favoris', '/parametres', '/aide', '/aide/sources'], SCENES = ['/explorer?s=femur-r&test=1', '/mouvements/squat?test=1', '/physiologie/coeur?test=1', '/apprendre/quiz?theme=squelette&types=nommer&test=1', '/apprendre/visite/genou?test=1', '/apprendre/reassemblage?g=coeur&test=1', '/comparer?test=1']
+test.use({ bypassCSP: true }) // axe-core est injecté dans la page, ce que la politique de sécurité du site interdit à juste titre
 async function analyser(page: Page) {
   await page.addScriptTag({ path: AXE }); return page.evaluate(async () => { const r = await (window as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'], resultTypes: ['violations'] }); return r.violations.flatMap((v: any) => v.nodes.slice(0, 6).map((n: any) => `${v.id} [${v.impact}] ${n.target.join(' ')} · ${n.html.slice(0, 110)} · ${(n.any[0]?.message ?? n.all[0]?.message ?? '').slice(0, 130)}`)) })
 }

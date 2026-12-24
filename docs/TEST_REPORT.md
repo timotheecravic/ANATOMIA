@@ -7,22 +7,23 @@ Derniers lancements : 24 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 | Série | Commande | Résultat |
 |---|---|---|
 | Types et compilation | `npm run build` | Aucune erreur |
-| Tests unitaires et d'intégration | `npx vitest run` | 156 réussis sur 156 |
-| Chrome (ordinateur) | `npx playwright test --project=chrome` | 76 réussis sur 76 |
-| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 27 réussis sur 27 |
+| Tests unitaires et d'intégration | `npx vitest run` | 215 réussis sur 215 |
+| Chrome (ordinateur) | `npx playwright test --project=chrome` | 78 réussis sur 78 |
+| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 29 réussis sur 29 |
 | Android simulé (Pixel 7) | `npx playwright test --project=mobile` | 6 réussis sur 6 |
 | iPhone 15 simulé | `npx playwright test --project=iphone` | 3 réussis, 3 ignorés (gestes à plusieurs doigts simulables dans Chrome seulement) |
 | Stabilité | `npx playwright test --project=stabilite` | 2 réussis sur 2 |
-| En-têtes de l'hébergeur | `node scripts/servir.mjs` puis `ANATOMIA_URL=http://localhost:4180` | 12 parcours Chrome et 8 parcours WebKit réussis, hors connexion compris |
+| Collisions | `./scripts/rig/controle.sh` | 883 poses mesurées, voir [ANATOMY_VALIDATION.md](ANATOMY_VALIDATION.md) |
+| Dimensions | `.venv/bin/python scripts/validation/mesures.py` | 14 sur 15 dans les valeurs publiées |
 | Firefox | `npx playwright test --project=firefox` | **Non testé** : la version fournie par Playwright ne démarre pas sur macOS 27.2 |
 
-Dernière série complète, sur la version finale : Chrome a donné 75 réussites et 1 échec. Le test « modèle absent » simulait une panne que le service worker masquait ; le test a été corrigé, puis les six tests de panne ont été répétés quatre fois : 24 réussites sur 24. La stabilité a été mesurée juste avant la correction du double appui.
+Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de sécurité de l'hébergeur (`node scripts/servir.mjs`), sauf les quatre tests hors connexion, qui lancent leur propre serveur pour pouvoir le couper.
 
 ## Ce que couvrent les tests
 
 - **Données** : chaque pièce a ses triangles, son nom, son système, sa fiche ; droite et gauche vont par deux et sont du bon côté ; les reliefs sont posés sur leur structure ; chaque identifiant cité dans les visites, quiz, mouvements et processus existe.
 - **Logique** : recherche (accents, fautes, synonymes), couches, visibilité, opacité, isolation, vue éclatée et retour exact à la place d'origine, coupes, rotations, annuler et rétablir, export et import d'une scène, stockage local, ensembles hors connexion.
-- **Parcours** : accueil, navigation, recherche, sélection, fiches, masquage, isolation, transparence, éclatement, coupe, étiquettes, mesures, annotations, comparaison, 88 mouvements, 31 processus, visites, quiz, reconstruction, favoris, réglages, mode sombre, plein écran, hors connexion.
+- **Parcours** : accueil, navigation, recherche, sélection, fiches, masquage, isolation, transparence, éclatement, coupe, étiquettes, mesures, annotations, comparaison, 88 mouvements, pose à la main, 33 processus, visites, quiz, reconstruction, favoris, réglages, mode sombre, plein écran, hors connexion.
 - **Pannes** : modèle absent, catalogue absent, WebGL 2 indisponible, perte du contexte graphique, stockage refusé, adresse inconnue.
 - **Formats** : 17 contrôles, dont les neuf tailles d'écran du cahier des charges et le paysage.
 - **Accessibilité** : axe-core (WCAG 2.2 A et AA) sur 17 écrans, aucune anomalie.
@@ -37,8 +38,11 @@ Dernière série complète, sur la version finale : Chrome a donné 75 réussite
 | Reliefs osseux placés à côté de l'os, parfois de plusieurs centimètres | Points relus depuis les accroches du fichier d'origine |
 | Bouton « Montrer en 3D » sans état annoncé aux lecteurs d'écran | État transmis |
 | Écran vide si le navigateur interdit le stockage | L'application continue et prévient |
+| Bouton de vitesse qui dépassait de 3 pixels sur un écran de 360 pixels | Bouton resserré |
+| Longueur des muscles faussée quand le corps se déplace | Poids ramenés à une somme exacte |
+| Limite de l'épaule contournable en tirant longtemps | Le bras est ramené au bord de la zone permise |
 | Tutoriel posé sur la tête du modèle, barres sous les panneaux | Marges recalculées |
 
 ## Non testé
 
-Téléphones et tablettes physiques, Safari et Edge eux-mêmes (leurs moteurs le sont), Firefox, lecteurs d'écran réels.
+Téléphones et tablettes physiques, simulateur iOS (non installé sur la machine de test), Safari et Edge eux-mêmes (leurs moteurs le sont), Firefox, lecteurs d'écran réels.

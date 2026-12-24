@@ -19,6 +19,10 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 |---|---|---|---|
 | ![Genou éclaté](docs/captures/vue-eclatee.webp) | ![Coupe sagittale](docs/captures/coupe.webp) | ![Squat](docs/captures/animation-squat.webp) | ![Cœur](docs/captures/physiologie-coeur.webp) |
 
+| Peau et regard | Pose à la main |
+|---|---|
+| ![Œil de près](docs/captures/oeil.webp) | ![Pose à la main](docs/captures/pose.webp) |
+
 Toutes les captures : [docs/captures](docs/captures).
 
 ## Lancer en local
@@ -38,7 +42,7 @@ L'application s'ouvre sur http://localhost:5173.
 npm run build
 ```
 
-Le site complet se trouve dans `dist/` (32 Mo, 450 fichiers, aucun serveur nécessaire). Trois possibilités :
+Le site complet se trouve dans `dist/` (41 Mo, 481 fichiers, aucun serveur nécessaire). Trois possibilités :
 
 1. **Netlify relié à GitHub** : choisir ce dépôt. `netlify.toml` contient déjà les réglages.
 2. **Netlify sans GitHub** : déposer le dossier `dist/` sur la page de dépôt manuel.
@@ -51,7 +55,7 @@ Limites des offres gratuites, relevées le 24 décembre 2026 (à revérifier ava
 | [Netlify](https://docs.netlify.com/manage/accounts-and-billing/billing/billing-for-credit-based-plans/how-credits-work/) | environ 15 Go : 300 crédits, 20 par Go, 15 par publication | site en pause jusqu'au mois suivant |
 | [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) | 100 Go (limite souple) | GitHub peut limiter le site. Demande une adaptation : adresse en sous-dossier, pas d'en-têtes personnalisés |
 
-Une première visite pèse de 1,5 Mo (accueil) à 10 Mo (corps entier détaillé). Avec Netlify relié à GitHub, chaque envoi sur `main` compte comme une publication.
+Une première visite pèse de 1,6 Mo (accueil) à 10 Mo (corps entier détaillé). Avec Netlify relié à GitHub, chaque envoi sur `main` compte comme une publication.
 
 Pour essayer la version compilée avec les mêmes en-têtes que l'hébergeur :
 
