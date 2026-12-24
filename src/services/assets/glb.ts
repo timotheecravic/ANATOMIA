@@ -5,7 +5,7 @@ let pret: Promise<void> | null = null
 function init() { return (pret ??= MeshoptDecoder.ready.then(() => { try { MeshoptDecoder.useWorkers?.(Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 4) - 2))) } catch { /* décodage sur le fil principal */ } })) }
 export async function lireGLB(url: string, signal?: AbortSignal): Promise<MailleBloc[]> {
   const [r] = await Promise.all([fetch(url, { signal }), init()])
-  if (!r.ok) throw new Error(`Modèle indisponible : ${url} (${r.status})`)
+  if (!r.ok) throw new Error(r.headers.has('x-hors-connexion') ? 'hors-connexion' : `Modèle indisponible : ${url} (${r.status})`)
   const b = await r.arrayBuffer(), h = new DataView(b)
   if (h.getUint32(0, true) !== 0x46546c67) throw new Error(`Fichier GLB invalide : ${url}`)
   const n = h.getUint32(12, true), g = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 20, n))), bin = new Uint8Array(b, 28 + n)

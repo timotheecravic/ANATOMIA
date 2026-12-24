@@ -1,4 +1,5 @@
 /** Relie le squelette articulé au moteur 3D : poids par sommet, transformations par segment, muscles à volume constant. */
+import { panne } from '@/services/reseau'
 import * as THREE from 'three'
 import { MeshoptDecoder } from 'meshoptimizer/decoder'
 import type { V3 } from '@/data/atlas'
@@ -9,7 +10,7 @@ import { add, qr } from './quat'
 import { Squelette, type Donnees, type Objectifs, type Pose } from './squelette'
 const BASE = import.meta.env.BASE_URL
 let donnees: Promise<Donnees> | null = null
-export const chargerSquelette = () => (donnees ??= fetch(`${BASE}data/squelette.json`).then((r) => { if (!r.ok) throw new Error('Les données du squelette articulé sont indisponibles.'); return r.json() }).catch((e) => { donnees = null; throw e }))
+export const chargerSquelette = () => (donnees ??= fetch(`${BASE}data/squelette.json`).then((r) => { if (!r.ok) throw new Error(panne('le corps articulé')); return r.json() }).catch((e) => { donnees = null; throw e }))
 export interface Ligne { sid: number; r: number; repos: number; l: number; pts: { p: V3; w: [number, number][] }[] }
 export class Rig implements RigCourant {
   tex: THREE.DataTexture; private dq: Float32Array; actif = false; lignes = new Map<number, Ligne>(); private cache = new Map<string, number[]>(); private fichiers = new Map<string, Promise<Uint8Array>>()
@@ -20,7 +21,7 @@ export class Rig implements RigCourant {
   }
   private lire(b: Bloc): Promise<Uint8Array> {
     const k = `${b.niveau === 2 ? 'd' : 'l'}-${b.id}`, n = b.sommets; let p = this.fichiers.get(k)
-    if (!p) { p = fetch(`${BASE}models/rig/${k}.bin`).then(async (r) => { if (!r.ok) throw new Error(`Déformation indisponible : ${k}`); const s = new Uint8Array(await r.arrayBuffer()), out = new Uint8Array(n * 8); await MeshoptDecoder.ready; MeshoptDecoder.decodeVertexBuffer(out, n, 8, s); return out }); p.catch(() => this.fichiers.delete(k)); this.fichiers.set(k, p) }
+    if (!p) { p = fetch(`${BASE}models/rig/${k}.bin`).then(async (r) => { if (!r.ok) throw new Error(panne('ce mouvement')); const s = new Uint8Array(await r.arrayBuffer()), out = new Uint8Array(n * 8); await MeshoptDecoder.ready; MeshoptDecoder.decodeVertexBuffer(out, n, 8, s); return out }); p.catch(() => this.fichiers.delete(k)); this.fichiers.set(k, p) }
     return p
   }
   private async armer(b: Bloc) { if (!b.niveau || b.rig) return; const n = b.niveau, w = await this.lire(b); if (b.niveau === n && w.length === b.sommets * 8) b.poserRig(w) }

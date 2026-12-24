@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test } from './base'
 test('visite guidée : du début à la fin', async ({ page }) => {
   await page.goto('/apprendre/visite/oeil?test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 })
   for (let i = 0; i < 7; i++) { await page.getByTestId('suivant').or(page.locator('[data-test=suivant]')).first().click() }

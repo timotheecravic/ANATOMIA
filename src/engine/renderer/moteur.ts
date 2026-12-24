@@ -1,6 +1,7 @@
 /** Moteur de rendu d'ANATOMIA : Three.js sans surcouche, rendu à la demande. */
 import * as THREE from 'three'
 import { BASE, type Atlas, type V3 } from '@/data/atlas'
+import { panne } from '@/services/reseau'
 import { lireGLB } from '@/services/assets/glb'
 import { Camera } from '../camera/camera'
 import { FS, FS_MASQUE, FS_PICK, VS } from '../materials/shaders'
@@ -36,6 +37,7 @@ export class Moteur {
     this.scene.matrixWorldAutoUpdate = false; this.aides.renderOrder = 400; this.scene.add(this.aides); this.aides.matrixWorldAutoUpdate = true
     this.fond = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: { a: { value: v3(1, 1, 1) }, b: { value: v3(0.9, 0.9, 0.9) }, r: { value: 1 } }, vertexShader: 'in vec3 position; out vec2 v; void main(){ v = position.xy; gl_Position = vec4(position.xy, 1., 1.); }', fragmentShader: 'precision highp float; uniform vec3 a, b; uniform float r; in vec2 v; out vec4 s; void main(){ vec2 p = v * vec2(min(r, 1.4), 1.) - vec2(0., .08); float d = smoothstep(.15, 1.65, length(p)); vec3 c = mix(a, b, d); c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 255.; s = vec4(c, 1.); }' })); this.fond.frustumCulled = false; this.fond.renderOrder = -1000; this.scene.add(this.fond)
     this.pointage = new Pointage(this.renderer, this.scene, this.camera, this.blocs, this.mats.pick); this.contour()
+    addEventListener('online', this.retour)
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.pause = true; this.emettre('perte', true) }); canvas.addEventListener('webglcontextrestored', () => { this.pause = false; this.etat.sale(); for (const b of this.blocs) if (b.niveau) { const m = b.maille!, n = b.niveau; b.charger(m, n) } this.recomposer(); this.emettre('perte', false); this.demander() })
     this.ro = new ResizeObserver(() => this.taille()); this.ro.observe(hote); this.taille(); this.raf = requestAnimationFrame(this.boucle)
   }
@@ -50,7 +52,7 @@ export class Moteur {
   // --- chargement progressif
   private async chargerLeger(sys: string) {
     let p = this.leger.get(sys)
-    if (!p) { p = lireGLB(`${BASE}models/leger/${sys}.glb`).then(async (ms) => { await Promise.all(ms.map(async (m) => { const b = this.blocs.find((x) => x.id === m.nom); if (b && b.niveau === 0) { b.charger(m, 1); if (this.animation) await this.rigUrl?.(b); this.composer(b) } })); this.demander() }).catch((e) => { this.leger.delete(sys); this.emettre('erreur', `Le système « ${this.atlas.sysParId.get(sys)?.fr ?? sys} » n'a pas pu être chargé. ${navigator.onLine ? '' : 'Vous êtes hors connexion.'}`); throw e }); this.leger.set(sys, p) }
+    if (!p) { p = lireGLB(`${BASE}models/leger/${sys}.glb`).then(async (ms) => { await Promise.all(ms.map(async (m) => { const b = this.blocs.find((x) => x.id === m.nom); if (b && b.niveau === 0) { b.charger(m, 1); if (this.animation) await this.rigUrl?.(b); this.composer(b) } })); this.demander() }).catch((e) => { this.leger.delete(sys); this.emettre('erreur', panne(`le système « ${this.atlas.sysParId.get(sys)?.fr ?? sys} »`)); throw e }); this.leger.set(sys, p) }
     return p
   }
   private async revenirLeger(b: Bloc) { const sys = this.atlas.systemes[b.sys].id, ms = await lireGLB(`${BASE}models/leger/${sys}.glb`); const m = ms.find((x) => x.nom === b.id); if (m) { b.charger(m, 1); if (this.animation) await this.rigUrl?.(b); this.composer(b); this.demander() } }
@@ -129,5 +131,7 @@ export class Moteur {
     const p = this.px, max = this.renderer.capabilities.maxTextureSize, e = Math.min(echelle, max / (this.camera.w * p), max / (this.camera.h * p)); this.renderer.setPixelRatio(p * e); this.renderer.setSize(this.camera.w, this.camera.h, false); this.sel.rt?.setSize(Math.ceil(this.camera.w * p * e), Math.ceil(this.camera.h * p * e)); const ancien = this.px; this.px = p * e; this.rendre()
     const b = await new Promise<Blob | null>((ok) => this.canvas.toBlob(ok, 'image/png')); this.px = ancien; this.appliquerPx(ancien); this.demander(); if (!b) throw new Error('Capture impossible'); return b
   }
-  dispose() { this.mort = true; cancelAnimationFrame(this.raf); this.ro.disconnect(); for (const a of this.enDetail.values()) a.abort(); for (const b of this.blocs) b.liberer(); for (const m of Object.values(this.mats)) m.dispose(); this.etat.dispose(); this.pointage.dispose(); this.sel.rt?.dispose(); this.renderer.dispose(); this.surImage.clear(); this.ecoute.clear() }
+  /** Connexion rétablie : les blocs détaillés en échec peuvent être redemandés. */
+  private retour = () => { this.echecs.clear(); this.demander() }
+  dispose() { this.mort = true; removeEventListener('online', this.retour); cancelAnimationFrame(this.raf); this.ro.disconnect(); for (const a of this.enDetail.values()) a.abort(); for (const b of this.blocs) b.liberer(); for (const m of Object.values(this.mats)) m.dispose(); this.etat.dispose(); this.pointage.dispose(); this.sel.rt?.dispose(); this.renderer.dispose(); this.surImage.clear(); this.ecoute.clear() }
 }

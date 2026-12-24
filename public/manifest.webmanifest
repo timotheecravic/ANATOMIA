@@ -1,0 +1,24 @@
+{
+  "name": "Anatomia, atlas 3D du corps humain",
+  "short_name": "Anatomia",
+  "description": "Atlas 3D interactif, libre et gratuit du corps humain.",
+  "lang": "fr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F7F8FA",
+  "theme_color": "#F7F8FA",
+  "categories": ["education", "medical"],
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "shortcuts": [
+    { "name": "Explorer le corps", "url": "explorer" },
+    { "name": "Mouvements", "url": "mouvements" },
+    { "name": "Apprendre", "url": "apprendre" }
+  ]
+}

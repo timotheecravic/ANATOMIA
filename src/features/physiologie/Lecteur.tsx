@@ -12,6 +12,7 @@ import { Atelier, Projecteur, type Precision, type Processus, type Repere, type 
 import { brancher } from '@/engine/selection/interactions'
 import { capturer, telecharger } from '@/features/explorer/actions'
 import { Repere3D } from '@/features/explorer/Repere3D'
+import { panne as messagePanne } from '@/services/reseau'
 import { mouvementReduit } from '@/state/prefs'
 import { sang } from './films/commun'
 import { processus } from './films'
@@ -32,7 +33,7 @@ function Preparer({ c, p }: { c: Contexte; p: Processus }) {
     const pret = avant.then(async () => {
       if (!v) return; a = new Atelier(c); c.ctl.etiquettes!.mode = 'aucune'
       try { await a.preparer(); if (!v) return; const f = await p.creer(a); if (!v) return void f.fermer?.(); x = new Projecteur(a, p, f); x.montrer(); if (import.meta.env.DEV || location.search.includes('test')) (window as any).PROCESSUS = x; setJ(x); if (!mouvementReduit()) x.jouer() }
-      catch (e) { if (v) { console.error(e); setP('Cette animation n’a pas pu être préparée. Vérifiez votre connexion, puis réessayez.') } }
+      catch (e) { if (v) { console.error(e); setP(messagePanne('cette animation')) } }
     })
     return () => { v = false; x?.fermer(); attente--
       const rendre = () => { a?.fermer(attente === 0); if (!attente) { c.ctl.extraC = c.ctl.extraO = null; c.ctl.scene = null; c.ctl.etiquettes!.mode = 'selection' } liberer() }
