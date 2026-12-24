@@ -183,6 +183,35 @@ pts, own = np.concatenate(pts), np.concatenate(own); tr = cKDTree(pts); d, j = t
 ct = collections.defaultdict(collections.Counter); ii, jj = np.nonzero(np.isfinite(d)); A, B = own[ii], own[j[ii, jj]]; m = A != B
 for a, b in zip(A[m], B[m]): ct[a][b] += 1
 for k, x in enumerate(S): x["vois"] = [int(b) for b, c in ct[k].most_common(16) if c > 2]
+# peau : ce qui se trouve juste dessous ; cavités : ce qu'elles contiennent, ou ce qui les borde pour les articulations
+import volumes
+F = np.fromfile(WORK / "lod/detail.u32", np.uint32).reshape(-1, 3)
+def groupe(noms, garder=lambda x: True):
+    P, O = [], []
+    for k, x in enumerate(S):
+        if x["sys"] in noms and garder(x): l = L[x["i"]]; v = V[l["v0"]:l["v0"] + l["vn"]]; q = v[np.linspace(0, len(v) - 1, min(len(v), 1500)).astype(int)]; P.append(q); O.append(np.full(len(q), k))
+    return cKDTree(np.concatenate(P)), np.concatenate(O)
+def compter(v, G, r, k=1):
+    d, j = G[0].query(v, k=k, distance_upper_bound=r, workers=8); d, j = d.reshape(len(v), -1), j.reshape(len(v), -1); n = collections.Counter()
+    for a in range(d.shape[1]): m = np.isfinite(d[:, a]); n.update(G[1][j[m, a]].tolist())
+    return n
+G1, G2, G3 = groupe({"muscles"}, lambda x: x.get("prof") != "profond"), groupe({"squelette", "tendons"}), groupe({"veines", "nerfs", "arteres"}, lambda x: x["dp"] < .02)
+SOUS = groupe({q[0] for q in SYST} - {"attaches", "peau", "graisse", "cavites"})
+for k, x in enumerate(S):
+    if x["sys"] not in ("peau", "cavites"): continue
+    l = L[x["i"]]; v = np.asarray(V[l["v0"]:l["v0"] + l["vn"]]); q = v[np.linspace(0, len(v) - 1, min(len(v), 2500)).astype(int)]; n = len(q)
+    if x["sys"] == "peau":
+        m, o, s = compter(q, G1, .035), compter(q, G2, .018), compter(q, G3, .012); x["vois"] = [int(b) for b, c in m.most_common(6) if c > .04 * n] + [int(b) for b, c in o.most_common(4) if c > .08 * n] + [int(b) for b, c in s.most_common(4) if c > .03 * n]
+    elif C[x["c"]]["id"].startswith("articular-cavity"): x["vois"] = [int(b) for b, c in compter(q, SOUS, .003, 4).most_common(14) if c > .01 * n]
+    else:
+        t = F[l["d0"]:l["d0"] + l["dn"]].astype(int); lo, hi = v.min(0) - .006, v.max(0) + .006; g = volumes.Grille(lo, hi, .003); D = g.plein((v, t)); T = []
+        for j, y in enumerate(S):
+            if y["sys"] in ("attaches", "peau", "graisse", "cavites", "muscles", "tendons", "squelette", "articulations", "fascias", "lymphatique") and not ("thymus" in C[y["c"]]["id"] and C[x["c"]]["id"] == "thoracic-cavity"): continue
+            m = L[y["i"]]; w = np.asarray(V[m["v0"]:m["v0"] + m["vn"]]); i = np.round((w - lo) / .003).astype(int); ok = ((i >= 0) & (i < np.array(D.shape))).all(1)
+            if ok.sum() < .5 * len(w) or (y["sys"] in ("arteres", "veines", "nerfs") and re.search(r"poumon|segmentaire|intercostale|ténia", C[y["c"]]["fr"], re.I)): continue
+            r = D[tuple(i[ok].T)].sum() / len(w)
+            if r > .5: T.append((y["sys"] not in ("arteres", "veines", "nerfs"), float(np.prod(w.max(0) - w.min(0))), j))
+        T.sort(reverse=True); x["vois"] = [int(j) for a, _, j in T if a][:12] + [int(j) for a, _, j in T if not a][:4]
 json.dump(dict(systemes=SYST, regions=REG, concepts=C, structures=S, tissus=TIS, matieres=MAT), open(WORK / "catalogue.json", "w"), ensure_ascii=False)
 ids = [x["id"] for x in S]; print(len(C), "concepts", len(S), "structures ; doublons d'identifiant", [k for k, v in collections.Counter(ids).items() if v > 1][:10])
 print(collections.Counter(x["sys"] for x in S)); print(collections.Counter(x["zone"] for x in S))

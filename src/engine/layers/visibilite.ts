@@ -46,5 +46,14 @@ export function calculer(atlas: Atlas, sc: Scene, extra?: Map<number, number> | 
     if (extra) { const e = extra.get(k); if (e !== undefined) { o = e; i = e } }
     dehors[k] = o; dedans[k] = i
   }
+  // une couche entièrement couverte par une autre, opaque, n'est pas dessinée : sans cela elle affleure par endroits
+  if (sc.coupe.mode === 'aucune' && !sc.eclate.v && !iso) for (const [k, dessus] of couvertes(atlas)) if (dehors[k] > 0 && !sel.has(k) && dessus.every((j) => dehors[j] > 0.995 && dedans[j] > 0.995 && !sc.places[j])) dehors[k] = dedans[k] = 0
   return { dehors, dedans, capsule: cap }
+}
+const memo = new WeakMap<Atlas, [number, number[]][]>()
+/** Hypoderme sous le derme de la même zone ; derme sous toute la peau. */
+function couvertes(atlas: Atlas): [number, number[]][] {
+  let l = memo.get(atlas); if (l) return l; l = []; const g = atlas.sysParId.get('graisse')?.i, p = atlas.sysParId.get('peau')?.i, S = atlas.structures, id = (k: number) => atlas.concepts[S[k].c].id
+  if (g !== undefined) { const G = S.filter((s) => s.sys === g).map((s) => s.sid), peau = S.filter((s) => s.sys === p && /-(region|fossa|surfaces|triangle)|^(palm|sole|dorsum)/.test(id(s.sid))).map((s) => s.sid); for (const k of G) { const zone = id(k).split('-of-')[1], derme = G.filter((j) => j !== k && id(j) === `dermis-of-${zone}` && S[j].cote === S[k].cote); if (id(k).startsWith('subcutaneous') && derme.length) l.push([k, derme]); if (peau.length) l.push([k, peau]) } }
+  memo.set(atlas, l); return l
 }
