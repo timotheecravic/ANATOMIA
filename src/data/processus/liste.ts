@@ -1,5 +1,5 @@
 /** Liste légère des processus : cartes, recherche et navigation, sans charger les animations. */
-export const CATS = [['circulation', 'Cœur et circulation'], ['respiration', 'Respiration'], ['fluides', 'Flux et fluides'], ['digestion', 'Digestion'], ['rein', 'Reins et urine'], ['nerveux', 'Système nerveux'], ['sens', 'Sens']] as const
+export const CATS = [['circulation', 'Cœur et circulation'], ['respiration', 'Respiration'], ['fluides', 'Flux et fluides'], ['digestion', 'Digestion'], ['rein', 'Reins et urine'], ['nerveux', 'Système nerveux'], ['sens', 'Sens'], ['locomoteur', 'Muscles et os'], ['cellule', 'Cellule et énergie'], ['hormones', 'Hormones et équilibre'], ['defense', 'Défenses et réparation'], ['reproduction', 'Reproduction']] as const
 export type Cat = (typeof CATS)[number][0]
 export interface Fiche { id: string; nom: string; cat: Cat; court: string; syn: string }
 export const PROCESSUS: Fiche[] = ([
@@ -12,7 +12,7 @@ export const PROCESSUS: Fiche[] = ([
   ['alveoles', 'Échanges dans une alvéole', 'respiration', 'L’oxygène entre dans le sang, le dioxyde de carbone en sort', 'alvéole hématose oxygène dioxyde de carbone gaz'],
   ['lymphe', 'Circulation de la lymphe', 'fluides', 'Le liquide des tissus filtré puis rendu au sang', 'lymphatique ganglions nœuds canal thoracique drainage'],
   ['lcs', 'Liquide cérébro-spinal', 'fluides', 'Le liquide qui entoure le cerveau et la moelle', 'liquide céphalo-rachidien lcr ventricules cérébraux moelle'],
-  ['synovie', 'Liquide synovial', 'fluides', 'Comment l’articulation du genou se lubrifie', 'synovie lubrification cartilage genou articulation'],
+  ['synovie', 'Liquide synovial', 'locomoteur', 'Comment l’articulation du genou se lubrifie', 'synovie lubrification cartilage genou articulation'],
   ['bile', 'Bile', 'fluides', 'Du foie à la vésicule, puis au duodénum', 'vésicule biliaire cholédoque foie graisses'],
   ['salive', 'Salive', 'fluides', 'Les glandes salivaires et leurs canaux', 'parotide submandibulaire sublinguale bouche glande'],
   ['sucs-digestifs', 'Sucs digestifs', 'fluides', 'Sécrétions de l’estomac, du pancréas et de l’intestin', 'suc gastrique pancréatique intestinal enzymes acide sécrétion'],
@@ -29,13 +29,22 @@ export const PROCESSUS: Fiche[] = ([
   ['reflexe', 'Réflexe rotulien', 'nerveux', 'Une réponse décidée par la moelle épinière', 'arc réflexe rotule quadriceps moelle étirement'],
   ['influx', 'Influx nerveux', 'nerveux', 'Le signal saute d’un nœud à l’autre de l’axone', 'potentiel d’action axone myéline nœud de Ranvier neurone'],
   ['synapse', 'Jonction nerf-muscle', 'nerveux', 'Le message chimique qui déclenche la contraction', 'synapse neuromusculaire acétylcholine plaque motrice'],
-  ['contraction', 'Contraction d’un muscle', 'nerveux', 'Actine et myosine glissent dans le sarcomère', 'sarcomère actine myosine calcium fibre musculaire'],
-  ['muscle', 'Un muscle de l’intérieur', 'nerveux', 'Enveloppes, faisceaux, fibres et myofibrilles', 'faisceau musculaire fascicule épimysium périmysium endomysium tissu conjonctif fibre myofibrille structure du muscle'],
+  ['contraction', 'Contraction d’un muscle', 'locomoteur', 'Actine et myosine glissent dans le sarcomère', 'sarcomère actine myosine calcium fibre musculaire'],
+  ['muscle', 'Un muscle de l’intérieur', 'locomoteur', 'Enveloppes, faisceaux, fibres et myofibrilles', 'faisceau musculaire fascicule épimysium périmysium endomysium tissu conjonctif fibre myofibrille structure du muscle'],
   ['lumiere', 'Voir : lumière et mise au point', 'sens', 'Pupille, cristallin, rétine et nerf optique', 'vision œil accommodation pupille rétine cristallin'],
   ['son', 'Entendre un son', 'sens', 'Tympan, osselets et cochlée', 'audition oreille marteau enclume étrier cochlée'],
   ['gout', 'Le goût', 'sens', 'Papilles, bourgeons du goût et message nerveux', 'papille gustative bourgeon goût langue salive sucré salé acide amer umami'],
   ['peau', 'La peau en coupe', 'sens', 'Épiderme, derme, hypoderme : barrière, température et toucher', 'épiderme derme hypoderme tégument sueur transpiration poil toucher mélanine graisse sous-cutanée'],
   ['equilibre', 'Sens de l’équilibre', 'sens', 'Les canaux semi-circulaires détectent les rotations', 'vestibule canaux semi-circulaires vertige oreille interne'],
+  ['energie-muscle', 'L’énergie du muscle', 'locomoteur', 'Trois systèmes fabriquent l’ATP, du sprint au marathon', 'atp phosphocréatine glycolyse aérobie anaérobie lactate mitochondrie filière énergétique endurance sprint métabolisme'],
+  ['division', 'Division d’une cellule', 'cellule', 'La mitose, étape par étape', 'mitose chromosome chromatide prophase métaphase anaphase télophase cytocinèse adn cancer'],
+  ['proteine', 'De l’ADN à la protéine', 'cellule', 'Transcription puis traduction d’un gène', 'adn arn messager gène ribosome transcription traduction codon acide aminé génétique noyau'],
+  ['hemoglobine', 'Hémoglobine et oxygène', 'respiration', 'Comment le sang charge et libère l’oxygène', 'globule rouge hème fer saturation spo2 courbe de dissociation coopérativité'],
+  ['immunite', 'Se défendre contre une infection', 'defense', 'Bactéries, macrophages et neutrophiles : l’inflammation', 'immunité innée inflammation phagocytose globules blancs leucocytes macrophage neutrophile cytokine plaie infection'],
+  ['anticorps', 'Anticorps et mémoire', 'defense', 'Reconnaître un virus, le neutraliser, s’en souvenir', 'immunité adaptative lymphocyte vaccin vaccination virus antigène plasmocyte immunoglobuline mémoire'],
+  ['coagulation', 'Arrêter un saignement', 'defense', 'Plaquettes, fibrine et réparation du vaisseau', 'coagulation hémostase plaquettes fibrine caillot thrombose cicatrisation plaie'],
+  ['fracture', 'Réparation d’une fracture', 'locomoteur', 'Caillot, cal mou, cal dur, remodelage', 'fracture os cassé cal consolidation cicatrisation osseuse plâtre rééducation'],
+  ['os-vivant', 'L’os se renouvelle', 'locomoteur', 'Des cellules creusent l’os, d’autres le reconstruisent', 'remodelage osseux ostéoclaste ostéoblaste ostéocyte calcium ostéoporose'],
 ] as [string, string, Cat, string, string][]).map(([id, nom, cat, court, syn]) => ({ id, nom, cat, court, syn }))
 export const ficheDe = (id: string) => PROCESSUS.find((p) => p.id === id)
 export const PROCESSUS_RECHERCHE = PROCESSUS.map((p) => ({ type: 'processus' as const, id: `/physiologie/${p.id}`, nom: p.nom, categorie: `Physiologie · ${CATS.find((c) => c[0] === p.cat)![1]}`, syn: [p.syn, ...p.syn.split(' ')] }))

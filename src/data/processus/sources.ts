@@ -46,5 +46,54 @@ peau|Yousef H et al. Anatomy, Skin (Integument), Epidermis|29262154
 peau2|Agarwal S et al. Histology, Skin|30726010
 temperature|Osilla EV et al. Physiology, Temperature Regulation|29939615
 synovial|Seidman AJ et al. Synovial Fluid Analysis|30725799
-liquides|Brinkman JE et al. Physiology, Body Fluids|29494054`).split('\n').map((l) => { const [k, ref, pmid] = l.split('|'); return [k, { ref: `${ref}. StatPearls`, pmid }] }))
+liquides|Brinkman JE et al. Physiology, Body Fluids|29494054
+mitose|Rehman I et al. Genetics, Mitosis|29494056
+cycleCellulaire|Mercadante AA et al. Genetics, Cancer Cell Cycle Phases|33085305
+meiose|Gottlieb SF et al. Genetics, Meiosis|29494069
+transcription|Mercadante AA et al. Biochemistry, Replication and Transcription|30986011
+proteine|Hoerter JE et al. Biochemistry, Protein Synthesis|31424745
+atp|Dunn J et al. Physiology, Adenosine Triphosphate|31985968
+glycolyse|Naifeh N et al. Biochemistry, Aerobic Glycolysis|29262043
+krebs|Alabduladhem TO et al. Physiology, Krebs Cycle|32310492
+oxydative|Deshpande OA et al. Biochemistry, Oxidative Phosphorylation|31985985
+effort|Patel PN et al. Exercise Physiology|29489294
+oxygene|Rhodes CE et al. Physiology, Oxygen Transport|30855920
+courbeO2|Patel S et al. Physiology, Oxygen Transport And Carbon Dioxide Dissociation Curve|30969637
+menstruel|Thiyagarajan DK et al. Physiology, Menstrual Cycle|29763196
+ovulation|Holesh JE et al. Physiology, Ovulation|28723025
+fsh|Orlowski M et al. Physiology, Follicle Stimulating Hormone|30571063
+progesterone|Cable JK et al. Physiology, Progesterone|32644386
+fecondation|Oliver R et al. Embryology, Fertilization|31194343
+semaine1|Khan YS et al. Embryology, Week 1|32119449
+semaine2|Rehman B et al. Embryology, Week 2-3|31536285
+masculin|Gurung P et al. Physiology, Male Reproductive System|30860700
+glucose|Hantzidiamantis PJ et al. Physiology, Glucose|31424785
+glut4|Vargas E et al. Physiology, Glucose Transporter Type 4|30726007
+glucagon|Venugopal SK et al. Physiology, Glucagon|30725767
+sinusal|Kashou AH et al. Physiology, Sinoatrial Node|29083608
+ecg|Hegde S et al. Electrocardiogram: Fundamentals, Interpretation, and Rhythm Analysis|31747210
+barorecepteur|Denault D et al. Physiology, Baroreceptors|30844199
+autonome|LeBouef T et al. Physiology, Autonomic Nervous System|30860751
+immunite|Sabir S et al. Physiology, Immune Response|30969623
+anticorps|Aziz M et al. Physiology, Antibody|31536276
+hemostase|LaPelusa A et al. Physiology, Hemostasis|31424847
+plaquettes|Denault D et al. Physiology, Platelet|29262002
+coagulation|Chaudhry R et al. Physiology, Coagulation Pathways|29489185
+fracture|Sheen JR et al. Fracture Healing Overview|31869142
+remodelage|Rowe P et al. Physiology, Bone Remodeling|29763038
+os|Kamel-ElSayed SA et al. Physiology, Bone|28722997
+odorat|Branigan B et al. Physiology, Olfactory|31194396
+douleur|Chen J et al. Physiology, Pain|30969611
+nociception|Armstrong SA et al. Physiology, Nociception|31855389
+spinothalamique|Al-Chalabi M et al. Neuroanatomy, Spinothalamic Tract|29939601
+stress|Chu B et al. Physiology, Stress Reaction|31082164
+cortisol|Kaur J et al. Physiology, Cortisol|30855827
+catecholamines|Khalil B et al. Physiology, Catecholamines|29939538
+hypothalamus|Shahid Z et al. Physiology, Hypothalamus|30571001
+atherosclerose|Riya F et al. Atherosclerosis|29939576
+ldl|Venugopal SK et al. Biochemistry, Low Density Lipoprotein|29763186
+disque|Waxenbaum JA et al. Anatomy, Back, Intervertebral Discs|29262063`).split('\n').map((l) => { const [k, ref, pmid] = l.split('|'); return [k, { ref: `${ref}. StatPearls`, pmid }] }))
+/** Articles de synthèse, hors StatPearls. */
+const ARTICLES = { hypertrophie: ['Roberts MD et al. Mechanisms of mechanical overload-induced skeletal muscle hypertrophy. Physiological Reviews, 2023', '37382939'], fluideDisque: ['Schmidt H et al. Review of the fluid flow within intervertebral discs. J Biomech, 2016', '27651134'] }
+for (const [k, [ref, pmid]] of Object.entries(ARTICLES)) REFS[k] = { ref, pmid }
 export const lienRef = (k: string) => `https://pubmed.ncbi.nlm.nih.gov/${REFS[k].pmid}/`
