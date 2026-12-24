@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { Atlas } from '@/data/atlas'
 import { Savoir } from '@/data/fiches'
-import { avecArticle, cibleDe, creerPaires, creerQuestions, hasard, questionDe, vivier } from '@/data/apprendre/questions'
+import { accorder, avecArticle, cibleDe, creerPaires, creerQuestions, hasard, questionDe, vivier } from '@/data/apprendre/questions'
 import { disperser, seuil } from '@/data/apprendre/puzzle'
 import { SAVOIRS } from '@/data/apprendre/savoirs'
 import { THEMES } from '@/data/apprendre/themes'
@@ -35,4 +35,13 @@ describe('reconstruction', () => {
   for (const z of PUZZLES) it(`${z.nom} : toutes les pièces sont écartées sauf la première, dans le plan de l’écran`, () => { for (const g of [1, 2, 3]) { const P = pieces(z.id), d = disperser(P, [1, 0, 0], [0, 1, 0], 1.4, hasard(g), z.ecart); expect(P.length).toBeGreaterThanOrEqual(5); expect(d.pos.has(P[0].sid)).toBe(false); expect(d.pos.size).toBe(P.length - 1); for (const v of d.pos.values()) { expect(Math.abs(v[2])).toBeLessThan(1e-9); expect(Math.hypot(...v)).toBeGreaterThan(0.01) } } })
   it('même graine, même disposition', () => { const P = pieces('crane'), f = () => [...disperser(P, [1, 0, 0], [0, 1, 0], 1, hasard(9)).pos]; expect(f()).toEqual(f()) })
   it('aimantation plus large au doigt, bornée', () => { expect(seuil(true, 40)).toBeGreaterThan(seuil(false, 40)); expect(seuil(false, 5000)).toBe(36); expect(seuil(true, 1)).toBe(26) })
+})
+describe('qualité des questions', () => {
+  const Q = THEMES.flatMap((t) => (['action', 'nerf'] as const).flatMap((type) => [1, 2, 3].flatMap((g) => creerQuestions(atlas, sv, { theme: t.id, n: 10, niveau: 'complet', types: [type], graine: g }))))
+  it('assez de questions d’action et de nerf', () => { expect(Q.filter((q) => q.type === 'action').length).toBeGreaterThan(80); expect(Q.filter((q) => q.type === 'nerf').length).toBeGreaterThan(80) })
+  it('l’intitulé ne contient pas l’action demandée', () => { expect(Q.filter((q) => q.type === 'action' && /élévateur|abaisseur|fléchisseur|extenseur|adducteur|abducteur|opposant|supinateur|pronateur/i.test(q.titre)).map((q) => q.titre)).toEqual([]) })
+  it('verbes accordés avec le sujet, pour tous les choix', () => { for (const q of Q.filter((x) => x.type === 'action')) { const pl = q.titre.startsWith('Que font'); for (const c of q.choix) expect(accorder(c, pl), q.titre).toBe(c); if (/^Que (fait|font) (les )/.test(q.titre)) expect(pl, q.titre).toBe(true) } })
+  it('un nerf proposé à tort n’est jamais un nerf réel du muscle', () => { for (const q of Q.filter((x) => x.type === 'nerf')) q.choix.forEach((c, i) => { if (i !== q.bonne) for (const y of c.split(/ et |, /)) expect((q.cible.fiche!.n ?? '').toLowerCase().includes(y.toLowerCase().replace(/^nerfs? /, '')), `${q.titre} ${c}`).toBe(false) }) })
+  it('accord des verbes', () => { expect(accorder('Rapprochent les doigts', false)).toBe('Rapproche les doigts'); expect(accorder('Élève et avance la lèvre', true)).toBe('Élèvent et avancent la lèvre'); expect(accorder('Fléchissent la base des doigts', false)).toBe('Fléchit la base des doigts'); expect(accorder('Rotation latérale du bras', true)).toBe('Rotation latérale du bras') })
+  it('le niveau complet évite les subdivisions répétitives', () => { for (const t of THEMES) for (const id of vivier(atlas, sv, t, 'complet').filter((x) => !t.essentiels.split(' ').includes(x))) expect(atlas.parId.get(id)?.fr ?? '').not.toMatch(/^(Rameau|Branche|Artère segmentaire|Bronche segmentaire)/) })
 })

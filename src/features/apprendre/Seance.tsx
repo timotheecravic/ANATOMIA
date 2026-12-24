@@ -18,7 +18,7 @@ import { ACCENT, afficher, angle, FAUX, JUSTE, liberer, marges, recul, voisinage
 export const aRevoir = (q: Record<string, Reponse>) => Object.values(q).filter((x) => x.ko > 0 && x.ok < 2).map((x) => x.q)
 export default function Seance() {
   const hote = useRef<HTMLDivElement>(null), { c, erreur } = useScene3D(hote)
-  return <main className="fixed inset-0 overflow-hidden bg-fond"><div ref={hote} className="absolute inset-0" />{erreur ? <div className="absolute inset-0 grid place-items-center p-6 text-center"><div><p className="max-w-sm text-doux">{erreur}</p><Link to="/apprendre/associer" className="mt-4 inline-block font-medium text-accent-texte">Faire un exercice sans 3D</Link></div></div> : c ? <Partie c={c} /> : <div className="absolute inset-0 grid place-items-center"><Attente texte="Préparation des questions…" /></div>}</main>
+  return <main className="fixed inset-0 overflow-hidden supports-[overflow:clip]:overflow-clip bg-fond"><div ref={hote} className="absolute inset-0" />{erreur ? <div className="absolute inset-0 grid place-items-center p-6 text-center"><div><p className="max-w-sm text-doux">{erreur}</p><Link to="/apprendre/associer" className="mt-4 inline-block font-medium text-accent-texte">Faire un exercice sans 3D</Link></div></div> : c ? <Partie c={c} /> : <div className="absolute inset-0 grid place-items-center"><Attente texte="Préparation des questions…" /></div>}</main>
 }
 interface Resultat { q: Question; bon: boolean }
 function Partie({ c }: { c: Contexte }) {

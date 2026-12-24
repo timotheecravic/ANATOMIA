@@ -12,7 +12,7 @@ import { useLocal } from '@/state/prefs'
 import { afficher, angle, liberer, marges, recul } from './scene'
 export default function Visite() {
   const hote = useRef<HTMLDivElement>(null), { c, erreur } = useScene3D(hote), { id = '' } = useParams()
-  return <main className="fixed inset-0 overflow-hidden bg-fond"><div ref={hote} className="absolute inset-0" />{erreur ? <div className="absolute inset-0 grid place-items-center p-6 text-center"><div><p className="max-w-sm text-doux">{erreur}</p><Link to="/apprendre" className="mt-4 inline-block font-medium text-accent-texte">Retour à Apprendre</Link></div></div> : c ? <Parcours key={id} c={c} id={id} /> : <div className="absolute inset-0 grid place-items-center"><Attente texte="Préparation de la visite…" /></div>}</main>
+  return <main className="fixed inset-0 overflow-hidden supports-[overflow:clip]:overflow-clip bg-fond"><div ref={hote} className="absolute inset-0" />{erreur ? <div className="absolute inset-0 grid place-items-center p-6 text-center"><div><p className="max-w-sm text-doux">{erreur}</p><Link to="/apprendre" className="mt-4 inline-block font-medium text-accent-texte">Retour à Apprendre</Link></div></div> : c ? <Parcours key={id} c={c} id={id} /> : <div className="absolute inset-0 grid place-items-center"><Attente texte="Préparation de la visite…" /></div>}</main>
 }
 /** Parcours construit depuis un thème : ses structures essentielles, de la tête aux pieds. */
 function depuisTheme(c: Contexte, id: string): V | null {

@@ -18,4 +18,6 @@ describe('recherche', () => {
   it('comprend le côté', () => { expect(m.chercher('fémur gauche', 1)[0].e.id).toMatch(/-l$/); expect(m.chercher('fémur droit', 1)[0].e.id).toMatch(/-r$/) })
   it('ne renvoie rien pour un mot sans rapport', () => { expect(m.chercher('xqzwvv')).toEqual([]) })
   it('répond en moins de 100 ms', () => { const L = ['b', 'bi', 'bicep', 'ligament croise anterieur du genou', 'artere', 'nerf mediam', 'muscl', 'os']; for (const q of L) m.chercher(q, 12); const t = L.map((q) => { const a = performance.now(); m.chercher(q, 12); return performance.now() - a }); expect(Math.max(...t)).toBeLessThan(100) })
+  it('mots courants', () => { for (const [q, r] of [['épiderme', /peau/], ['pomme d’Adam', /cartilage thyroïde/], ['côte flottante', /onzième côte/], ['matière grise', /encéphale/], ['pénis', /pénis/], ['anus', /sphincter anal/], ['grand droit', /droit de l’abdomen/], ['mal de dos', /dos/], ['lobe frontal', /gyrus frontal/]] as const) expect(premiers(q), q).toMatch(r) })
+  it('croise la nature et la région', () => { for (const [q, r] of [['nerf de la main', /nerf/], ['muscle de la cuisse', /sartorius|quadriceps|gracile/], ['cartilage de la hanche', /cartilage articulaire de la tête fémorale/], ['vertèbre lombaire', /vertèbre l\d/], ['cartilage du genou', /cartilage|ménisque/]] as const) expect(premiers(q, 6), q).toMatch(r) })
 })

@@ -71,7 +71,7 @@ export const useScene = create<EtatScene>((set, get) => ({
   survoler(s) { if (get().survol !== s) set({ survol: s }) }, choisirOutil(outil) { set({ outil }) },
 }))
 // --- sérialisation (lien partageable et fichiers de configuration)
-export interface SceneExport { app: 'anatomia'; v: 1; scene: Partial<Record<keyof Scene, unknown>>; camera?: PoseCamera }
+export interface SceneExport { app: 'anatomia'; v: 1; scene: Partial<Record<keyof Scene, unknown>>; camera?: PoseCamera; /** notes, mesures et reliefs joints */ reperes?: unknown }
 type Ids = { id: (sid: number) => string; sid: (id: string) => number | undefined }
 const rec = (o: Record<number, any>, f: (n: number) => string) => Object.fromEntries(Object.entries(o).map(([k, v]) => [f(+k), v]))
 export function exporterScene(s: Scene, ids: Ids, camera?: PoseCamera): SceneExport {

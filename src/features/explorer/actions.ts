@@ -5,6 +5,7 @@ import { VUES, type Vue } from '@/engine/camera/camera'
 import { contexte, type Contexte } from '@/engine/partage'
 import { sidsRegion } from '@/engine/layers/visibilite'
 import { useLocal } from '@/state/prefs'
+import { dessinerCalques, exporterReperes, importerReperes } from './calques'
 import { useOutils } from './outils-etat'
 import { COUPE0, couches, exporterScene, importerScene, PRESETS, scene0, useScene, type Couche, type Scene } from '@/state/scene'
 import { dire } from '@/components/ui'
@@ -60,7 +61,7 @@ export function ouvrir(c: Contexte, q: URLSearchParams): boolean {
   const { atlas, savoir } = c, cote = (q.get('c') === 'r' || q.get('c') === 'l' ? q.get('c') : 'tous') as Scene['cote'], base = { cote }, go = (s: Partial<Scene>, cadre: number[] | null, angle?: [number, number]) => { c.ctl.pieces = null; S().charger(s); requestAnimationFrame(() => { c.ctl.garder = true; c.ctl.appliquer(S().scene); c.ctl.pieces = cadre && cadre.length > 1 ? cadre : null; c.ctl.cadrer(cadre ?? undefined, { angle: angle ?? VUES.face, ms: 0, marge: cadre ? (cadre.length === 1 ? 1.5 : 1.12) : 1.04 }) }) }
   const parCote = (k: number) => cote === 'tous' || atlas.structures[k].cote === 'm' || atlas.structures[k].cote === cote
   const sysVis = (l: string[]) => couches([...new Set(l)])
-  if (q.has('scene')) { try { const x = importerScene(JSON.parse(decodeURIComponent(escape(atob(q.get('scene')!.replace(/-/g, '+').replace(/_/g, '/'))))), ids()); S().charger(x.scene); requestAnimationFrame(() => { c.ctl.appliquer(S().scene); if (x.camera) c.m.camera.aller(x.camera, 0); else c.ctl.cadrer() }); return true } catch { dire('Ce lien de scène est incomplet ou abîmé.'); return false } }
+  if (q.has('scene')) { try { const brut = JSON.parse(decodeURIComponent(escape(atob(q.get('scene')!.replace(/-/g, '+').replace(/_/g, '/'))))), x = importerScene(brut, ids()); S().charger(x.scene); requestAnimationFrame(() => { c.ctl.appliquer(S().scene); if (x.camera) c.m.camera.aller(x.camera, 0); else c.ctl.cadrer() }); const n = importerReperes(brut.reperes, ids()); if (n) dire(n > 1 ? `${n} notes ou mesures reçues avec ce lien.` : 'Une note ou mesure reçue avec ce lien.'); return true } catch { dire('Ce lien de scène est incomplet ou abîmé.'); return false } }
   if (q.has('s')) {
     const l = q.get('s')!.split(',').map((i) => atlas.sidParId.get(i) ?? atlas.parId.get(i)?.sids[0]).filter((x): x is number => x !== undefined); if (!l.length) return false
     const s0 = atlas.structures[l[0]], sys = atlas.systemes[s0.sys].id, prof = s0.d > 0.5 || s0.prof === 3, viscere = !['muscles', 'tendons', 'squelette', 'articulations', 'fascias', 'peau', 'graisse', 'cavites'].includes(sys)
@@ -81,7 +82,9 @@ export function ouvrir(c: Contexte, q: URLSearchParams): boolean {
   if (q.has('reprendre') || q.has('config')) { const L = useLocal.getState(), d = q.has('config') ? L.configs.find((x) => x.id === q.get('config')) : L.derniere; if (!d) return false; try { const x = importerScene(d.scene, ids()); S().charger(x.scene); requestAnimationFrame(() => { c.ctl.appliquer(S().scene); if (x.camera) c.m.camera.aller(x.camera, 0) }); return true } catch { return false } }
   return false
 }
-export function lienScene(c: Contexte) { const e = exporterScene(S().scene, ids(), c.m.camera.copie()); const j = JSON.stringify(e, (_k, v) => (typeof v === 'number' ? +v.toFixed(4) : v)); return `${location.origin}${location.pathname}?scene=${btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}` }
+/** Vue complète, avec les notes, les mesures et les reliefs montrés. */
+export function sceneComplete(c: Contexte, reperes = true) { const r = reperes ? exporterReperes(ids()) : undefined; return { ...exporterScene(S().scene, ids(), c.m.camera.copie()), ...(r ? { reperes: r } : {}) } }
+export function lienScene(c: Contexte, reperes = true) { const e = sceneComplete(c, reperes); const j = JSON.stringify(e, (_k, v) => (typeof v === 'number' ? +v.toFixed(4) : v)); return `${location.origin}${location.pathname}?scene=${btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}` }
 export const memoriser = (c: Contexte) => { const s = S().scene; useLocal.getState().noter(() => ({ derniere: { scene: exporterScene(s, ids(), c.m.camera.copie()), titre: s.titre ?? (s.selection.length ? c.atlas.nom(s.selection[0]) : 'Corps humain'), date: Date.now() } })) }
 /** Nom de fichier simple : sans accent ni espace. */
 export const nomFichier = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -91,7 +94,8 @@ export async function capturer(c: Contexte, echelle: number, etiquettes = true):
   const b = await c.m.photo(echelle), img = await createImageBitmap(b), k = img.width / c.m.camera.w, cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const g = cv.getContext('2d')!; g.drawImage(img, 0, 0)
   const css = getComputedStyle(document.documentElement), col = (n: string) => css.getPropertyValue(n).trim(); g.textBaseline = 'middle'
   if (etiquettes && c.ctl.etiquettes) for (const e of c.ctl.etiquettes.releve()) { g.strokeStyle = e.sel ? col('--accent') : col('--doux'); g.fillStyle = g.strokeStyle; g.lineWidth = k; g.beginPath(); g.moveTo(e.x1 * k, e.y1 * k); g.lineTo(e.x2 * k, e.y2 * k); g.stroke(); g.beginPath(); g.arc(e.x2 * k, e.y2 * k, 2.4 * k, 0, 7); g.fill(); g.fillStyle = e.sel ? col('--accent') : col('--carte'); g.beginPath(); g.roundRect(e.x * k, e.y * k, e.w * k, e.h * k, 7 * k); g.fill(); g.strokeStyle = col('--bord'); g.stroke(); g.fillStyle = e.sel ? '#fff' : col('--texte'); g.font = `500 ${12 * k}px "Inter Variable", sans-serif`; g.fillText(e.texte, (e.x + 8) * k, (e.y + e.h / 2) * k, (e.w - 14) * k) }
-  g.font = `500 ${11 * k}px "Inter Variable", sans-serif`; g.fillStyle = col('--doux'); g.textAlign = 'right'; g.fillText('Anatomia · modèles Z-Anatomy, BodyParts3D, HuBMAP · CC BY-SA 4.0', cv.width - 14 * k, cv.height - 14 * k)
+  if (etiquettes) dessinerCalques(g, k, c.m.canvas)
+  g.font = `500 ${11 * k}px "Inter Variable", sans-serif`; g.fillStyle = col('--doux'); g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText('Anatomia · modèles Z-Anatomy, BodyParts3D, HuBMAP · CC BY-SA 4.0', cv.width - 14 * k, cv.height - 14 * k)
   return new Promise((ok, ko) => cv.toBlob((x) => (x ? ok(x) : ko(new Error('Capture impossible'))), 'image/png'))
 }
 export const mm = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 1000
