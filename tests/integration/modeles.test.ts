@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { MeshoptDecoder as M } from 'meshoptimizer/decoder'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { Atlas } from '@/data/atlas'
+import { reliefsDe, type Reliefs } from '@/data/reliefs'
 const a = new Atlas(JSON.parse(readFileSync('public/data/atlas.json', 'utf8'))), fiches = JSON.parse(readFileSync('public/data/fiches.json', 'utf8'))
 interface Maille { nom: string; d: number[]; e: number; pos: Uint16Array; etat: Uint16Array; idx: Uint16Array | Uint32Array; fichier: string }
 function lire(f: string): Maille[] {
@@ -32,6 +33,12 @@ describe('identifiants et hiérarchie', () => {
   const IMPAIRS = ['intermediate-bronchus', 'middle-lobar-bronchus', 'right-testicular-artery']
   it('droite et gauche vont par deux et sont du bon côté', () => { const seuls: string[] = [], faux: string[] = []; for (const c of a.concepts) { const r = c.sids.filter((s) => a.structures[s].cote === 'r'), l = c.sids.filter((s) => a.structures[s].cote === 'l'); if (r.length !== l.length && !IMPAIRS.includes(c.id)) seuls.push(c.id); if (r.length === 1 && l.length === 1 && a.structures[r[0]].ctr[0] > a.structures[l[0]].ctr[0] && c.id !== 'vagus-nerve-x') faux.push(c.id) } expect(faux).toEqual([]); expect(seuls).toEqual([]) })
   it('les voisins et les attaches renvoient à des structures réelles', () => { for (const s of a.structures) { for (const v of s.vois) expect(a.structures[v], `${s.sid}`).toBeDefined(); expect(s.vois).not.toContain(s.sid); if (s.attache && s.attache.os >= 0) expect(a.concepts[s.attache.os]).toBeDefined() } })
-  it('chaque structure a sa fiche', () => { expect(fiches.c.length).toBe(a.concepts.length); for (const [t] of fiches.c.filter((x: any) => x?.length)) if (typeof t === 'number') expect(fiches.t[t]).toBeDefined() })
+  it('chaque structure a sa fiche', () => { expect(fiches.c.length).toBe(a.concepts.length); for (const c of a.concepts) if (a.systemes[c.sys].id !== 'attaches') { expect(fiches.t[fiches.c[c.i]], c.id).toBeDefined(); expect(fiches.t[fiches.c[c.i]].s?.length, c.id).toBeGreaterThan(8) } for (const [t] of fiches.c.filter((x: any) => x?.length)) if (typeof t === 'number') expect(fiches.t[t]).toBeDefined() })
+})
+describe('reliefs', () => {
+  const R = JSON.parse(readFileSync('public/data/reliefs.json', 'utf8')) as Reliefs
+  it('chaque point est posé sur sa structure, du bon côté', () => { const d: string[] = []; for (const id in R) { const c = a.parId.get(id); if (!c) { d.push(id); continue } for (const k of c.sids) { const s = a.structures[k], l = reliefsDe(a, R, k); expect(new Set(l.map((x) => x.id)).size, id).toBe(l.length); for (const r of l) if (r.p.some((v, i) => v < s.min[i] - 0.014 || v > s.max[i] + 0.014) || !r.n.every(Number.isFinite)) d.push(`${id} ${s.cote} ${r.fr}`) } } expect(d).toEqual([]) })
+  it('latéral est à l’extérieur de médial, supérieur au-dessus d’inférieur', () => { const f: string[] = []; for (const id of ['femur', 'tibia', 'humerus', 'fibula', 'vertebra-l3', 'scapula']) for (const k of a.parId.get(id)!.sids) { const l = reliefsDe(a, R, k); for (const r of l) for (const [x, y, val] of [['latéral', 'médial', (p: number[]) => Math.abs(p[0])], ['supérieur', 'inférieur', (p: number[]) => p[1]]] as const) { if (!new RegExp(`\\b${x}`).test(r.fr)) continue; const o = l.find((q) => q.fr === r.fr.replace(new RegExp(`\\b${x}`), y)); if (o && val(r.p) <= val(o.p)) f.push(`${id} ${r.fr}`) } } expect(f).toEqual([]) })
+  it('sans coquille connue', () => expect(Object.values(R).flat().map((x) => x[0]).filter((x) => /(.)\1\1(?![IV)])|\.$|ligt|fléch\.|ilum|Throch|[a-z]\/[a-z]|^E[pc]/.test(x) && !/\((S?[IVX+]+)\)/.test(x))).toEqual([]))
 })
 describe('images', () => { it('chaque vignette citée existe', () => { const x = JSON.parse(readFileSync('public/vignettes/index.json', 'utf8')); expect(existsSync('public/vignettes/p0.webp')).toBe(true); const n = JSON.stringify(x).match(/p\d+/g) ?? []; for (const f of new Set(n)) expect(existsSync(`public/vignettes/${f}.webp`), f).toBe(true); for (const d of ['mouvements', 'processus']) expect(readdirSync(`public/vignettes/${d}`).length).toBeGreaterThan(5) }) })

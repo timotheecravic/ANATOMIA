@@ -4,21 +4,22 @@ import type { V3 } from '@/data/atlas'
 import type { Atelier } from '@/engine/physiology/atelier'
 import { hasard, Schema } from '@/engine/physiology/schema'
 import { bosse, cadre, COL, courbe, def, defauts, lis, mel, melCol, sang, type V } from './commun'
-const oui = (id: string, nom: string, v = true) => ({ id, nom, type: 'oui' as const, v }), HORS = 'Schéma hors échelle : les tailles, le nombre et la vitesse des particules sont choisis pour être lisibles.'
+export const oui = (id: string, nom: string, v = true) => ({ id, nom, type: 'oui' as const, v })
+export const HORS = 'Schéma hors échelle : les tailles, le nombre et la vitesse des particules sont choisis pour être lisibles.'
 const O2 = '#E5484D', CO2 = '#7C8794', EAU = '#5AA9E6', GLU = '#E3A008', AA = '#9B6BD3', GRAS = '#E8843C', NA = '#8B5CF6', K = '#12A594', CA = '#F2A60C'
-const scene = async (a: Atelier) => { await a.montrer({ sys: {} }); return new Schema(a) }
+export const scene = async (a: Atelier) => { await a.montrer({ sys: {} }); return new Schema(a) }
 /** Cellule : sphère irrégulière, translucide, avec son noyau. */
 function cellule(S: Schema, p: V3, r: number, col: string, g = 1, o = 0.62) { const G = new THREE.SphereGeometry(r, 44, 30), P = G.attributes.position as THREE.BufferAttribute; for (let i = 0; i < P.count; i++) { const x = P.getX(i) / r, y = P.getY(i) / r, z = P.getZ(i) / r, k = 1 + 0.09 * Math.sin(3.1 * x + g) * Math.cos(2.7 * y - g * 1.7) + 0.06 * Math.sin(4.3 * z + g * 2.3); P.setXYZ(i, x * r * k * 1.12, y * r * k * 0.9, z * r * k) } G.computeVertexNormals(); const f = S.forme(G, col, o); f.obj.position.set(...p); S.sphere([p[0] + r * 0.12, p[1] - r * 0.05, p[2]], r * 0.36, melCol(col, '#3D3566', 0.45)); return f }
 const disque = () => { const pts: THREE.Vector2[] = []; for (let i = 0; i <= 16; i++) { const x = i / 16; pts.push(new THREE.Vector2(x, 0.12 + 0.24 * x * x * Math.sqrt(Math.max(0, 1 - x ** 6)))) } const h = [...pts, ...pts.slice().reverse().map((q) => new THREE.Vector2(q.x, -q.y))]; h[0].x = h[h.length - 1].x = 1e-4; const g = new THREE.LatheGeometry(h, 22); g.computeVertexNormals(); return g }
 /** Particules qui parcourent chacune leur chemin, en boucle, sans mémoire : on peut avancer ou reculer. */
-class Essaim {
+export class Essaim {
   private B; private X: { p: V3[]; d: number; v: number }[] = []
   constructor(S: Schema, r: number, l: { p: V3[]; col: string; n?: number; v?: number }[]) { const al = hasard(l.length + 3); for (const x of l) for (let i = 0; i < (x.n ?? 1); i++) this.X.push({ p: x.p, d: ((i + al() * 0.8) / (x.n ?? 1)) % 1, v: (x.v ?? 0.25) * (0.85 + 0.3 * al()) }); this.B = S.nuage(this.X.length, r); let k = 0; for (const x of l) for (let i = 0; i < (x.n ?? 1); i++) this.B.teinter(k++, x.col) }
   image(t: number, taille = 1) { this.X.forEach((x, i) => { const u = (((t * x.v + x.d) % 1) + 1) % 1, k = u * (x.p.length - 1), j = Math.min(x.p.length - 2, Math.floor(k)); this.B.poser(i, mel(x.p[j], x.p[j + 1], k - j), taille * Math.min(1, u * 9, (1 - u) * 9)) }); this.B.fini() }
 }
 const HO: V3 = [0, 1, 0], P = (x: number, y: number, z = 0): V3 => [HO[0] + x, HO[1] + y, HO[2] + z]
 export const capillaires = def({
-  id: 'capillaires', duree: 12, precision: 'schema', vue: cadre(P(0.005, -0.004), 0.94, 0.35, 1.36), sources: ['vaisseaux', 'liquides', 'lymphe'],
+  id: 'capillaires', duree: 12, precision: 'schema', vue: cadre(P(0.005, -0.004), 0.94, 0.35, 1.36), large: 1.05, sources: ['vaisseaux', 'liquides', 'lymphe'],
   resume: 'Les capillaires sont si fins que les globules rouges y passent en file. C’est là, et seulement là, que le sang échange avec les cellules.',
   approfondi: 'L’oxygène et le dioxyde de carbone passent par diffusion : chacun va de l’endroit où il est le plus concentré vers celui où il l’est moins. Le glucose passe entre les cellules de la paroi ou à travers elles. L’eau, elle, est poussée dehors par la pression du sang et retenue par les protéines du plasma. Il en sort un peu plus qu’il n’en revient : la lymphe récupère la différence. Ces échanges ne ressemblent donc pas à un liquide qui coule dans un tuyau.',
   etapes: [{ nom: 'Arrivée du sang', de: 0, a: 0.2, texte: 'Le sang riche en oxygène arrive par une artériole. Il ralentit beaucoup.' }, { nom: 'Oxygène et nutriments', de: 0.2, a: 0.5, texte: 'L’oxygène et le glucose quittent le sang, traversent la fine paroi et gagnent les cellules.' }, { nom: 'Déchets', de: 0.5, a: 0.75, texte: 'Le dioxyde de carbone produit par les cellules fait le chemin inverse.' }, { nom: 'Liquide', de: 0.75, a: 1, texte: 'De l’eau sort au début du capillaire. Une partie y revient, le reste part dans la lymphe.' }],
@@ -52,7 +53,7 @@ export const alveoles = def({
   },
 })
 export const nephron = def({
-  id: 'nephron', duree: 18, precision: 'schema', vue: cadre(P(-0.01, -0.012), 1.16, 0.2, 1.46), sources: ['rein', 'dfg', 'filtration'],
+  id: 'nephron', duree: 18, precision: 'schema', vue: cadre(P(-0.01, -0.012), 1.16, 0.2, 1.46), large: 0.94, sources: ['rein', 'dfg', 'filtration'],
   resume: 'Chaque rein contient environ un million de néphrons. Chacun filtre le sang, reprend ce qui est utile et laisse partir le reste dans l’urine.',
   approfondi: 'La pression du sang pousse l’eau et les petites molécules à travers le glomérule ; les cellules du sang et les grosses protéines restent dehors. Le premier tube reprend à lui seul la majeure partie de l’eau et du sodium, et normalement tout le glucose. L’anse de Henle crée un milieu très salé dans la profondeur du rein. Grâce à lui, le tube collecteur peut reprendre plus ou moins d’eau, sous l’effet d’une hormone, la vasopressine. L’urine est ainsi concentrée ou diluée selon les besoins.',
   etapes: [{ nom: 'Filtration', de: 0, a: 0.22, texte: 'Dans le glomérule, une pelote de capillaires, l’eau et les petites molécules passent dans la capsule.' }, { nom: 'Réabsorption', de: 0.22, a: 0.45, texte: 'Le tube proximal rend au sang le glucose, la majeure partie de l’eau et du sel.' }, { nom: 'Anse de Henle', de: 0.45, a: 0.65, texte: 'La branche descendante perd de l’eau. La branche montante perd du sel, sans laisser passer l’eau.' }, { nom: 'Sécrétion', de: 0.65, a: 0.8, texte: 'Le sang ajoute au tube distal des acides, du potassium et des produits à éliminer.' }, { nom: 'Concentration', de: 0.8, a: 1, texte: 'Le tube collecteur reprend encore de l’eau selon les besoins. Ce qui reste est l’urine.' }],
@@ -84,7 +85,7 @@ export const absorption = def({
   },
 })
 export const influx = def({
-  id: 'influx', duree: 7, precision: 'schema', vue: cadre(P(0, 0.0), 0.8, 0.18, 1.4), sources: ['potentiel', 'synapse'],
+  id: 'influx', duree: 7, precision: 'schema', vue: cadre(P(0, 0.0), 0.8, 0.18, 1.4), large: 1.05, sources: ['potentiel', 'synapse'],
   resume: 'Un influx nerveux est une brève inversion électrique qui se propage le long de l’axone. La gaine de myéline le fait sauter d’un nœud à l’autre et le rend bien plus rapide.',
   approfondi: 'Au repos, l’intérieur de l’axone est négatif par rapport à l’extérieur. Quand un seuil est franchi, des canaux laissent entrer du sodium : le potentiel s’inverse en moins d’une milliseconde. Du potassium sort ensuite et ramène le repos. Le signal ne faiblit pas en route, car il est recréé à chaque nœud de Ranvier. La zone qui vient d’être active ne répond pas tout de suite : l’influx ne peut pas revenir en arrière. Les fibres les plus rapides dépassent 100 mètres par seconde ; les fibres sans myéline, environ un mètre par seconde.',
   etapes: [{ nom: 'Repos', de: 0, a: 0.12, texte: 'L’intérieur de l’axone est négatif. Le sodium est surtout dehors, le potassium surtout dedans.' }, { nom: 'Déclenchement', de: 0.12, a: 0.3, texte: 'Au premier nœud, des canaux s’ouvrent et le sodium entre : la membrane s’inverse.' }, { nom: 'Propagation', de: 0.3, a: 0.85, texte: 'Le courant passe sous la myéline et déclenche le nœud suivant. Le signal semble sauter de nœud en nœud.' }, { nom: 'Retour au repos', de: 0.85, a: 1, texte: 'Le potassium sort, puis des pompes rétablissent peu à peu les réserves.' }],
@@ -111,7 +112,7 @@ export const synapse = def({
   },
 })
 export const contraction = def({
-  id: 'contraction', duree: 10, precision: 'schema', vue: cadre(P(0, 0.0), 0.86, 0.35, 1.32), sources: ['contraction', 'jonction'],
+  id: 'contraction', duree: 10, precision: 'schema', vue: cadre(P(0, 0.0), 0.86, 0.35, 1.32), large: 1.15, sources: ['contraction', 'jonction'],
   resume: 'Un muscle est fait de millions de petits moteurs, les sarcomères. Deux filaments y glissent l’un sur l’autre : ils ne raccourcissent pas, c’est leur chevauchement qui augmente.',
   approfondi: 'Le signal électrique libère du calcium dans la fibre. Il découvre sur l’actine les sites où les têtes de myosine peuvent s’accrocher. Chaque tête s’accroche, pivote en tirant l’actine vers le centre, puis se détache grâce à une molécule d’ATP, et recommence. Le relâchement consomme aussi de l’énergie : il faut repomper le calcium. Sans ATP, les têtes resteraient accrochées ; c’est ce qui explique la rigidité après la mort.',
   etapes: [{ nom: 'Repos', de: 0, a: 0.15, texte: 'Les filaments se chevauchent peu. Les têtes de myosine ne peuvent pas s’accrocher.' }, { nom: 'Calcium', de: 0.15, a: 0.3, texte: 'Le signal libère du calcium, qui découvre les points d’accroche de l’actine.' }, { nom: 'Glissement', de: 0.3, a: 0.68, texte: 'Les têtes de myosine s’accrochent, tirent et recommencent. Les disques Z se rapprochent.' }, { nom: 'Relâchement', de: 0.68, a: 1, texte: 'Le calcium est repompé. Les têtes se détachent et le sarcomère reprend sa longueur.' }],

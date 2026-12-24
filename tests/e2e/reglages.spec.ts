@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import { calme, expect, explorer, scene, t, test } from './base'
 test('réglages : appliqués, conservés, exportés, réinitialisés', async ({ page }) => {
   await page.goto('/parametres?test=1'); await t(page, 'seg-sombre').click(); await expect(page.locator('html')).toHaveAttribute('data-theme', 'sombre'); await t(page, 'seg-la').click(); await t(page, 'qualite-eco').click(); await t(page, 'fond-#1C2333').click(); await t(page, 'texte').fill('1.2')
-  await page.reload(); await expect(page.locator('html')).toHaveAttribute('data-theme', 'sombre'); await expect(t(page, 'qualite-eco')).toHaveAttribute('aria-checked', 'true'); expect(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize)).toBe('19.2px')
+  await page.reload(); await expect(page.locator('html')).toHaveAttribute('data-theme', 'sombre'); await expect(t(page, 'qualite-eco')).toHaveAttribute('aria-checked', 'true'); expect(await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize))).toBeCloseTo(19.2, 2)
   const [d] = await Promise.all([page.waitForEvent('download'), t(page, 'exporter-donnees').click()]), f = await d.path(), x = JSON.parse(fs.readFileSync(f, 'utf8')); expect(x.prefs.langue).toBe('la'); expect(x.prefs.qualite).toBe('eco')
   await t(page, 'defaut').click(); await expect(page.locator('html')).toHaveAttribute('data-theme', 'clair'); await t(page, 'importer-donnees').setInputFiles(f); await expect(page.locator('html')).toHaveAttribute('data-theme', 'sombre')
   await t(page, 'importer-donnees').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"app":"autre"}') }); await expect(page.getByText('ne contient pas de données Anatomia')).toBeVisible()

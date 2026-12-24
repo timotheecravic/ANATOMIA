@@ -32,6 +32,7 @@ export const PROCESSUS: Fiche[] = ([
   ['contraction', 'Contraction d’un muscle', 'nerveux', 'Actine et myosine glissent dans le sarcomère', 'sarcomère actine myosine calcium fibre musculaire'],
   ['lumiere', 'Voir : lumière et mise au point', 'sens', 'Pupille, cristallin, rétine et nerf optique', 'vision œil accommodation pupille rétine cristallin'],
   ['son', 'Entendre un son', 'sens', 'Tympan, osselets et cochlée', 'audition oreille marteau enclume étrier cochlée'],
+  ['peau', 'La peau en coupe', 'sens', 'Épiderme, derme, hypoderme : barrière, température et toucher', 'épiderme derme hypoderme tégument sueur transpiration poil toucher mélanine graisse sous-cutanée'],
   ['equilibre', 'Sens de l’équilibre', 'sens', 'Les canaux semi-circulaires détectent les rotations', 'vestibule canaux semi-circulaires vertige oreille interne'],
 ] as [string, string, Cat, string, string][]).map(([id, nom, cat, court, syn]) => ({ id, nom, cat, court, syn }))
 export const ficheDe = (id: string) => PROCESSUS.find((p) => p.id === id)

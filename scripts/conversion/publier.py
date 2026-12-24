@@ -1,5 +1,5 @@
 """Publie les données de l'application (public/data) depuis le catalogue et les blocs."""
-import sys, collections
+import sys, re, collections
 from common import *
 import noms
 from scipy.spatial import cKDTree
@@ -39,15 +39,41 @@ for k, x in enumerate(S):
     ss.append(e)
 import typo
 json.dump(typo.atlas(dict(v=1, sys=CAT["systemes"], reg=[[a, b, regi[c] if c else -1] for a, b, c in CAT["regions"]], g=G, c=cc, b=[[b, sysi[PK["blocs"][b]["sys"]], PK["blocs"][b]["od"]] for b in blocs], leger=PK["leger"], s=ss)), open(OUT / "atlas.json", "w"), ensure_ascii=False, separators=(",", ":"))
-# reliefs osseux : le point retenu est l'extrémité la plus proche de l'os
+# reliefs osseux : la cible du trait de légende, accrochée à la surface de l'os (scripts/blender/export_reperes.py)
+N3 = np.fromfile(WORK / "lod/nor.f32", np.float32).reshape(-1, 3)
+SENS = [(r"glutéale|acétabul|Acetabulum", "l"), (r"Fosse iliaque|auriculaire de l.ilium|sacropelvienne|interne de la crête|symphysaire", "m"), (r"postérieur|dorsal|-épineuse|Épine de la scapula", (0, 0, -1)), (r"antérieur|ventral|costale de la scapula|subscapulaire|pelvienne", (0, 0, 1)), (r"latéral", "l"), (r"médial", "m"), (r"supérieur", (0, 1, 0)), (r"inférieur", (0, -1, 0))]
+def orientation(q, b, nom):
+    """Côté d'où regarder un relief (degrés : tour du corps, hauteur) : normale moyenne de l'os autour du point."""
+    l = LOD[os_[b]["i"]]; P, M = V[l["v0"]:l["v0"] + l["vn"]], N3[l["v0"]:l["v0"] + l["vn"]]; t = trees[b]; c = (P.min(0) + P.max(0)) / 2; e = np.linalg.norm(P.max(0) - P.min(0))
+    dq, k = t.query(q); _, K = t.query(q, 14); n0 = M[K].mean(0); w = None if re.search("radius|ulna|hand|finger|metacarpal|carp", C[os_[b]["c"]]["id"]) else next((v for r, v in SENS if re.search(r, nom)), None)
+    if w in ("l", "m"): w = (float(np.sign(q[0])) * (1 if w == "l" else -1), 0, 0) if abs(q[0]) > 0.01 else None
+    if w is not None and n0 @ np.array(w) < 0 and (M[t.query_ball_point(q, min(0.012, 0.09 * e) + dq)] @ np.array(w) > 0.3).sum() > 5: n0 = np.array(w, float)  # os mince : le nom dit quelle face regarder
+    ray = min(0.012, 0.09 * e) + dq; I = np.array(t.query_ball_point(q, ray)); g = np.exp(-(np.linalg.norm(P[I] - q, axis=1) / ray) ** 2) * (M[I] @ n0 > 0) + 1e-9; u = (M[I] * g[:, None]).sum(0) / g.sum()  # l'autre face d'un os mince ne compte pas
+    if dq > 0.0015: u = u + (q - P[k]) / dq * min(1, dq / 0.006)
+    if np.linalg.norm(u) < 0.25: h = q - c; u = u + h / (np.linalg.norm(h) + 1e-9) * 0.5
+    u = u / np.linalg.norm(u); return [int(round(float(np.degrees(np.arctan2(u[0], u[2]))))), int(round(float(np.degrees(np.arccos(np.clip(u[1], -1, 1))))))]
 os_ = {GP[x["i"]]["name"]: x for x in S if x["sys"] != "attaches"}; rel = collections.defaultdict(list); n = 0; trees = {}
-for r in RAW["landmarks"]:
-    b = next((q for q in r["chain"] if q in os_), None)
+loin = []
+for r in sorted(json.load(open(WORK / "raw/reperes.json")), key=lambda r: (r["os"] or " ".join(r["chain"][1:2])).endswith(".l")):  # la droite d'abord
+    b = r["os"] if r["os"] in os_ else next((q for q in r["chain"] if q in os_), None)
     if not b: continue
     if b not in trees: l = LOD[os_[b]["i"]]; trees[b] = cKDTree(V[l["v0"]:l["v0"] + l["vn"]])
-    d, _ = trees[b].query(np.array(r["p"])); f = noms.fr(r["name"])
-    if not f: continue
-    rel[os_[b]["c"]].append([f, noms.la(r["name"]) or "", *r4(r["p"][int(np.argmin(d))]), "mrl".index(os_[b]["side"])]); n += 1
+    cid = os_[b]["c"]; f = noms.fr(r["name"]); f = f and noms.relief(f, C[cid]["fr"]); cote = "mrl".index(os_[b]["side"]); q = np.array(r["p"])
+    if not f or any(x[0] == f and x[5] == cote for x in rel[cid]): continue
+    if r["os"] != b:  # trait non accroché à l'os dans la source : on garde le bout qui touche l'os, ou le symétrique du côté droit
+        q = min((q, np.array(r["label"])), key=lambda x: trees[b].query(x)[0]); m = next((x for x in rel[cid] if x[0] == f and x[5] == 1), None)
+        if cote == 2 and m: q = np.array([-m[2], m[3], m[4]])
+        if trees[b].query(q)[0] > 0.01: loin.append(C[cid]["fr"] + " : " + f); continue
+    l = LOD[os_[b]["i"]]; Q = V[l["v0"]:l["v0"] + l["vn"]]
+    if ((q < Q.min(0) - 0.01) | (q > Q.max(0) + 0.01)).any(): loin.append(C[cid]["fr"] + " : " + f); continue
+    rel[cid].append([f, noms.la(r["name"]) or "", *r4(q), cote, *orientation(q, b, f)]); n += 1
+print("reliefs sans position fiable, écartés :", len(loin), sorted(set(loin))[:60])
+# repères dont la source a échangé les noms (vérifié par la position : écart au plan médian, hauteur)
+for cid, a, b in [("femur", "Ligne supracondylaire latérale", "Ligne supracondylaire médiale")]:
+    l = next(v for k, v in rel.items() if C[k]["id"] == cid); la = {x[0]: x[1] for x in l}
+    if len(la.keys() & {a, b}) < 2: continue
+    for x in l:
+        if x[0] in (a, b): x[0] = b if x[0] == a else a; x[1] = la[x[0]]
 json.dump({C[k]["id"]: [[typo.fr(x[0]), *x[1:]] for x in v] for k, v in rel.items()}, open(OUT / "reliefs.json", "w"), ensure_ascii=False, separators=(",", ":"))
 import gzip
 for f in ("atlas.json", "reliefs.json"): b = (OUT / f).read_bytes(); print(f, len(b) // 1024, "Ko, compressé", len(gzip.compress(b)) // 1024, "Ko")

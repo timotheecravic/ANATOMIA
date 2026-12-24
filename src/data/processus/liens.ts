@@ -1,6 +1,7 @@
 /** Processus proposés sur la fiche d'une structure, selon son système et son identifiant. */
 import { ficheDe, type Fiche } from './liste'
 const R: [systemes: string, motif: RegExp | null, processus: string][] = [
+  ['peau', /eye|lash|brow/, 'peau lumiere'], ['peau', /auric|ear/, 'peau son'], ['peau', null, 'peau voie-sensitive'],
   ['coeur', /coronary|cardiac|circumflex|interventricular/, 'coronaires coeur'], ['coeur', null, 'coeur circulation coronaires'],
   ['arteres', /renal/, 'urine nephron circulation'], ['arteres', /coronary/, 'coronaires'], ['arteres', /pulmonary/, 'respiration alveoles circulation'], ['arteres', null, 'circulation capillaires'],
   ['veines', /pulmonary|lung/, 'respiration alveoles circulation'], ['veines', /cardiac|coronary/, 'coronaires'], ['veines', /leg|foot|saphenous|popliteal|femoral|tibial|fibular|plantar|sural/, 'retour-veineux circulation'], ['veines', /renal/, 'urine circulation'], ['veines', /portal|mesenteric/, 'absorption circulation'], ['veines', null, 'circulation'],

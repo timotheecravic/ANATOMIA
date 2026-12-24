@@ -5,6 +5,7 @@ import { VUES, type Vue } from '@/engine/camera/camera'
 import { contexte, type Contexte } from '@/engine/partage'
 import { sidsRegion } from '@/engine/layers/visibilite'
 import { useLocal } from '@/state/prefs'
+import { useOutils } from './outils-etat'
 import { COUPE0, couches, exporterScene, importerScene, PRESETS, scene0, useScene, type Couche, type Scene } from '@/state/scene'
 import { dire } from '@/components/ui'
 const S = () => useScene.getState(), mod = (f: (s: Scene) => Partial<Scene>, geste = false) => S().modifier(f, { geste })
@@ -19,6 +20,8 @@ export function selectionner(l: number[], o: { ajout?: boolean; centrer?: boolea
 export const deselectionner = () => { if (selection().length) mod(() => ({ selection: [] })) }
 export function centrer(l = selection(), marge = 1.5) { avec((c) => { if (l.length) c.ctl.cadrer(l, { marge: l.length === 1 ? marge : 1.2 }); else c.ctl.cadrer() }) }
 export function isoler(l = selection(), reste = 0) { if (!l.length) return dire('Sélectionnez d’abord une structure à isoler.'); mod((s) => ({ ...montrer(s, l), isole: l, reste })); requestAnimationFrame(() => centrer(l, 1.25)) }
+/** Rend presque transparent tout ce qui n'est pas cette structure, sans bouger la caméra. */
+export const degager = (k: number) => mod((s) => ({ ...montrer(s, [k]), isole: [k], reste: 0.1 }))
 export function basculerIsolation() { const s = S().scene; if (s.isole) quitterIsolation(); else isoler() }
 export function quitterIsolation() { mod(() => ({ isole: null, reste: 0 })) }
 export function masquer(l = selection()) { if (!l.length) return dire('Sélectionnez d’abord une structure à masquer.'); mod((s) => ({ masquees: [...new Set([...s.masquees, ...l])], forcees: s.forcees.filter((x) => !l.includes(x)), selection: s.selection.filter((x) => !l.includes(x)) })); avec((c) => dire(l.length === 1 ? `${c.atlas.nom(l[0])} : structure masquée` : `${l.length} structures masquées`, { nom: 'Annuler', faire: () => S().annuler() })) }
@@ -65,7 +68,7 @@ export function ouvrir(c: Contexte, q: URLSearchParams): boolean {
     const vs: Partial<Scene> = viscere ? { couches: couches([sys, 'squelette', ...(sys === 'coeur' ? ['arteres', 'veines'] : [])], { squelette: 0.14 }) } : sys === 'muscles' ? { couches: couches(['muscles', 'tendons', 'articulations', 'squelette', 'sens'], prof ? { muscles: 0.22 } : {}), opacites: prof ? Object.fromEntries(l.map((k) => [k, 1])) : {} } : sys === 'peau' ? { couches: couches(['peau', 'sens']) } : { couches: couches(['squelette', 'articulations', 'tendons', ...(sys === 'fascias' ? ['fascias'] : [])]) }
     if (prof && sys === 'muscles') { vs.opacites = Object.fromEntries(l.map((k) => [k, 0.999])); }
     const { min, max } = atlas.bornes(l), z = (min[2] + max[2]) / 2, x = (min[0] + max[0]) / 2, dos = z < -0.045 && sys !== 'snc', angle: [number, number] = [dos ? Math.PI - x * 1.6 : x * 2.2, Math.PI / 2 - 0.06]
-    go({ ...base, ...vs, selection: l, titre: atlas.nom(l[0]) }, l, angle); if (!q.get('serre')) setTimeout(() => { const p = c.m.camera.pose; if (p.d < 0.35) c.m.camera.aller({ d: Math.max(p.d * 1.8, 0.3) }, 500) }, 60)
+    go({ ...base, ...vs, selection: l, titre: atlas.nom(l[0]) }, l, angle); useOutils.getState().regler({ reliefs: q.has('relief') ? { sid: l[0], choix: q.get('relief'), tous: false } : null }); if (!q.get('serre') && !q.has('relief')) setTimeout(() => { const p = c.m.camera.pose; if (p.d < 0.35) c.m.camera.aller({ d: Math.max(p.d * 1.8, 0.3) }, 500) }, 60)
     return true
   }
   if (q.has('g')) { const g = savoir.parId.get(q.get('g')!); if (!g) return false; const l = g.membres.flatMap((m) => atlas.concepts[m].sids).filter(parCote), un = g.type === 'articulation' && cote === 'tous' ? l.filter((k) => atlas.structures[k].cote !== 'l') : l, os = ['muscles'].includes(g.type), ctx = os ? couches(['muscles', 'tendons', 'articulations', 'squelette'], { muscles: 0.1, tendons: 0.2 }) : couches(['squelette', 'articulations', 'tendons'])

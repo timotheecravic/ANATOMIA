@@ -63,3 +63,11 @@ test('plein écran, mode sombre et configurations', async ({ page }) => {
   for (const id of ['corps', 'squelette', 'organes', 'vaisseaux', 'nerfs', 'articulations', 'muscles-os', 'muscles-tendons', 'organes-vaisseaux', 'lymphe', 'radio']) { await t(page, `preset-${id}`).click(); await expect.poll(() => page.evaluate(() => (window as any).ANATOMIA.m.stats.triangles), { message: id }).toBeGreaterThan(5000) }
   await page.evaluate(() => (window as any).ANATOMIA.usePrefs.getState().regler({ theme: 'sombre' })); await expect(page.locator('html')).toHaveAttribute('data-theme', 'sombre')
 })
+test('reliefs osseux : recherche, repère, tous les points, disparition', async ({ page }) => {
+  await page.goto('/?test=1'); await t(page, 'recherche').fill('grand trochanter'); await expect(t(page, 'resultat').first()).toContainText('Relief osseux · Fémur'); await t(page, 'recherche').press('Enter'); await expect(page).toHaveURL(/s=femur-r&relief=grand-trochanter/); await page.goto(page.url() + '&test=1')
+  await expect(page.locator('[data-pret="1"]')).toBeVisible({ timeout: 25_000 }); await expect(t(page, 'point-relief')).toHaveCount(1); await expect(t(page, 'point-relief').locator('span')).toHaveText('Grand trochanter'); await expect(t(page, 'relief').and(page.locator('[aria-pressed="true"]'))).toHaveText('Grand trochanter')
+  await calme(page); await t(page, 'reliefs-tous').click(); const n = await t(page, 'relief').count(); expect(n).toBeGreaterThan(20); await expect(t(page, 'point-relief')).toHaveCount(n); const vus = () => page.locator('[data-test="point-relief"]').evaluateAll((l) => l.filter((e) => (e as HTMLElement).style.display !== 'none').length); await expect.poll(vus).toBeGreaterThan(5); expect(await vus()).toBeLessThan(n)
+  if (process.env.CAPTURES) await page.screenshot({ path: `${process.env.CAPTURES}/reliefs.png` })
+  await t(page, 'relief').filter({ hasText: 'Ligne âpre' }).click(); await expect(page.locator('.relief[aria-pressed="true"] span')).toHaveText('Ligne âpre')
+  await page.evaluate(() => { const A = (window as any).ANATOMIA; A.useScene.getState().modifier(() => ({ selection: [A.atlas.sidParId.get('tibia-r')] })) }); await expect(t(page, 'point-relief')).toHaveCount(0)
+})

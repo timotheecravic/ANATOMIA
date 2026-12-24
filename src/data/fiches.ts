@@ -9,9 +9,6 @@ export class Savoir {
 }
 let p: Promise<Savoir> | null = null
 export const chargerSavoir = () => (p ??= fetch(`${BASE}data/fiches.json`).then((r) => { if (!r.ok) throw new Error('Fiches indisponibles'); return r.json() }).then((b) => new Savoir(b)).catch((e) => { p = null; throw e }))
-export type Reliefs = Record<string, [string, string, number, number, number, number][]>
-let q: Promise<Reliefs> | null = null
-export const chargerReliefs = () => (q ??= fetch(`${BASE}data/reliefs.json`).then((r) => r.json()).catch((e) => { q = null; throw e }))
 const net = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 export interface Relations { attaches: { o: number[]; t: number[] }; os: number[]; voisins: number[]; groupes: GroupeComp[]; nerfs: number[]; vaisseaux: number[]; muscles: number[]; parent: number; enfants: number[] }
 const cache = new Map<number, Relations>()

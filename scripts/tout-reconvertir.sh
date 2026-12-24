@@ -2,7 +2,7 @@
 # Relance toute la conversion, des fichiers sources aux données publiées (environ 1 minute).
 # --blender : relit aussi le fichier Blender d'origine. Puis, serveur de développement lancé : npm run vignettes
 set -e; cd "$(dirname "$0")/.."; P=(.venv/bin/python -W ignore)
-[[ "$1" == --blender ]] && scripts/blender/run.sh sources/zanatomy/atlas/Z-Anatomy/Startup.blend scripts/blender/export_atlas.py sources/work/raw
+[[ "$1" == --blender ]] && for k in atlas reperes; do scripts/blender/run.sh sources/zanatomy/atlas/Z-Anatomy/Startup.blend scripts/blender/export_$k.py sources/work/raw; done
 $P scripts/conversion/prepare_geometry.py
 node scripts/optimization/simplify.mjs
 $P scripts/conversion/table.py

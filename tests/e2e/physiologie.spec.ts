@@ -31,6 +31,6 @@ test('mouvement combiné : mécanismes activables, même temps, corps remis au r
   await t(page, 'avec-respiration').click(); await expect.poll(() => page.evaluate(() => (window as any).JOUEUR.ajout)).toBeNull(); await t(page, 'retour').click(); await page.goto('/explorer?test=1'); await expect(page.locator('[data-pret="1"]')).toBeVisible({ timeout: 25_000 }); expect(await page.evaluate(() => (window as any).ANATOMIA.ctl.rig)).toBeNull()
 })
 test('recherche et fiche mènent aux processus', async ({ page }) => {
-  await page.goto('/'); await t(page, 'recherche').fill('battement'); await expect(t(page, 'resultat').first()).toContainText('Battement du cœur'); await t(page, 'recherche').press('Enter'); await expect(page).toHaveURL(/physiologie\/coeur/)
+  await page.goto('/'); await t(page, 'recherche').fill('battement'); await expect(t(page, 'resultat').first()).toContainText('Battement du cœur'); await t(page, 'recherche').press('Enter'); await expect(page).toHaveURL(/physiologie\/coeur/); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 })
   await page.goto('/explorer?s=liver&test=1'); await expect(page.locator('[data-pret="1"]')).toBeVisible({ timeout: 25_000 }); await page.getByRole('button', { name: 'En action' }).click(); await t(page, 'lien-processus').first().click(); await expect(page).toHaveURL(/physiologie\/bile/)
 })
