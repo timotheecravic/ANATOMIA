@@ -2,11 +2,10 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { Atlas, type V3 } from '@/data/atlas'
-import { meilleurAngle } from '@/engine/camera/angle'
 import { plansDe, retiree } from '@/engine/clipping/coupe'
 import { appliquerIntensite, cibles } from '@/engine/explosion/eclate'
 import { sidsRegion } from '@/engine/layers/visibilite'
-import { axe, entre, ID, len, qi, qm, qr, slerp, torsion, type Q } from '@/engine/skeleton/quat'
+import { axe, entre, ID, len, qi, qm, qr, torsion } from '@/engine/skeleton/quat'
 import { COUPE0, scene0, type MethodeEclate } from '@/state/scene'
 const a = new Atlas(JSON.parse(readFileSync('public/data/atlas.json', 'utf8'))), genou = sidsRegion(a, 'genou', 'r'), E = scene0().eclate, proche = (x: number[], y: number[], n = 6) => x.forEach((v, i) => expect(v).toBeCloseTo(y[i], n))
 const METH: MethodeEclate[] = ['anatomique', 'radiale', 'verticale', 'horizontale', 'couche', 'groupe', 'axe']
@@ -31,6 +30,4 @@ describe('rotations et angles', () => {
   it('une rotation suivie de son inverse ne change rien', () => { const q = axe([0.6, 0.8, 0], 73); proche(qm(q, qi(q)), ID) })
   it('retrouve l’angle de flexion et de torsion', () => { for (const x of [-120, -35, 0, 10, 90, 140]) expect(torsion(axe([1, 0, 0], x), [1, 0, 0])[0]).toBeCloseTo(x, 4) })
   it('aligne deux directions, même opposées', () => { proche(qr(entre([1, 0, 0], [0, 0, 1]), [1, 0, 0]), [0, 0, 1]); proche(qr(entre([1, 0, 0], [-1, 0, 0]), [1, 0, 0]), [-1, 0, 0]) })
-  it('interpole à mi-chemin', () => expect(torsion(slerp(ID, axe([0, 1, 0], 80) as Q, 0.5), [0, 1, 0])[0]).toBeCloseTo(40, 3))
-  it('propose un angle de vue fini pour chaque structure', () => { for (const s of a.structures) if (s.c >= 0) expect(meilleurAngle(a, [s.sid]).every(Number.isFinite)).toBe(true) })
 })

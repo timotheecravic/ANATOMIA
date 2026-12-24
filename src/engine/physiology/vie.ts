@@ -64,8 +64,6 @@ export class Vie {
   inverse(bits: number, p: V3): V3 { let q = p; for (let i = 0; i < 4; i++) { const r = this.point(bits, q); q = [q[0] + p[0] - r[0], q[1] + p[1] - r[1], q[2] + p[2] - r[2]] } return q }
   fermer() { this.k = this.a = this.souffle = this.ventre = 0; this.bol = [-9, 0.03, 0, 0]; this.ecrire(); for (const s of this.special) this.m.etat.vivre(s, 0, 1, 1, 1); for (let i = 0; i < this.bits.length; i++) this.m.etat.vivre(i, 0, 1, 1, 1); this.m.etat.sale(); this.m.u.uVie.value = 0; this.m.demander() }
 }
-/** Phases du cycle cardiaque, en fraction de cycle. */
-export const CYCLE = { auriculaire: [0, 0.125], isoContraction: [0.125, 0.19], ejection: [0.19, 0.5], isoRelaxation: [0.5, 0.6], remplissage: [0.6, 1] } as const
 const pl = (x: number, l: [number, number][]) => { for (let i = 1; i < l.length; i++) if (x <= l[i][0]) { const [a, p] = l[i - 1], [b, q] = l[i], t = lis(a, b, x); return p + (q - p) * t } return l[l.length - 1][1] }
 /** État mécanique du cœur à un instant du cycle : contraction, valves, débits relatifs. */
 export function cycle(u: number) {

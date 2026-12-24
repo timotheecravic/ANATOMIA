@@ -18,9 +18,9 @@ const memoire = (): Storage | null => { try { return typeof localStorage === 'un
 export function lire<T extends object>(cle: string, defaut: T, st: Pick<Storage, 'getItem'> | null = memoire()): T {
   try { const b = JSON.parse(st?.getItem(cle) ?? 'null'); if (!b || typeof b !== 'object') return { ...defaut }; const o: any = { ...defaut }; for (const k of Object.keys(defaut)) { const d = (defaut as any)[k]; if (k in b && (d === null || b[k] === null ? true : Array.isArray(d) === Array.isArray(b[k]) && typeof d === typeof b[k])) o[k] = b[k] } return o } catch { return { ...defaut } }
 }
-let echec = false
-export const stockagePlein = () => echec
-const ecrire = (cle: string, v: unknown) => { try { localStorage.setItem(cle, JSON.stringify(v)); echec = false } catch { echec = true } }
+/** Vrai quand le navigateur refuse d'enregistrer (stockage bloqué ou plein) : l'application prévient une fois. */
+export const useStockage = create<{ echec: boolean }>(() => ({ echec: false }))
+const ecrire = (cle: string, v: unknown) => { try { localStorage.setItem(cle, JSON.stringify(v)); if (useStockage.getState().echec) useStockage.setState({ echec: false }) } catch { useStockage.setState({ echec: true }) } }
 interface EtatPrefs extends Prefs { regler(p: Partial<Prefs>): void }
 export const usePrefs = create<EtatPrefs>((set, get) => ({ ...lire(CP, PREFS0), regler(p) { set(p); const s = get() as any; ecrire(CP, Object.fromEntries(Object.keys(PREFS0).map((k) => [k, s[k]]))) } }))
 interface EtatLocal extends Local { noter(f: (l: Local) => Partial<Local>): void; favori(id: string): void; vu(id: string): void }

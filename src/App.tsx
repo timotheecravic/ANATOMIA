@@ -6,7 +6,7 @@ import { Attente, cx, dire, Messages, useMobile } from '@/components/ui'
 import { appliquerMaj, useHorsLigne } from '@/services/horsligne'
 import { Limite } from '@/components/Limite'
 import { Logo } from '@/components/Logo'
-import { usePrefs } from '@/state/prefs'
+import { usePrefs, useStockage } from '@/state/prefs'
 import Accueil from '@/features/accueil/Accueil'
 const Explorer = lazy(() => import('@/features/explorer/Explorer')), Parcourir = lazy(() => import('@/features/parcourir/Parcourir')), Favoris = lazy(() => import('@/features/favoris/Favoris')), Parametres = lazy(() => import('@/features/parametres/Parametres')), Seance = lazy(() => import('@/features/apprendre/Seance')), Visite = lazy(() => import('@/features/apprendre/Visite')), Reassemblage = lazy(() => import('@/features/apprendre/Reassemblage')), Associer = lazy(() => import('@/features/apprendre/Associer')), Aide = lazy(() => import('@/features/aide/Aide')), Comparer = lazy(() => import('@/features/comparer/Comparer')), Mouvements = lazy(() => import('@/features/mouvements/Mouvements')), Lecteur = lazy(() => import('@/features/mouvements/Lecteur')), Physiologie = lazy(() => import('@/features/physiologie/Physiologie')), LecteurProcessus = lazy(() => import('@/features/physiologie/Lecteur')), Apprendre = lazy(() => import('@/features/apprendre/Apprendre'))
 export const NAV = [{ a: '/', nom: 'Accueil', i: House }, { a: '/explorer', nom: 'Explorer', i: Box }, { a: '/mouvements', nom: 'Mouvements', i: Activity }, { a: '/physiologie', nom: 'Physiologie', i: HeartPulse }, { a: '/apprendre', nom: 'Apprendre', i: BookOpen }, { a: '/favoris', nom: 'Favoris', i: Star }, { a: '/parametres', nom: 'Paramètres', i: Settings }]
@@ -14,10 +14,11 @@ function useTheme() {
   const { theme, texte, etiquettes, reduit, daltonien } = usePrefs()
   useEffect(() => { const q = matchMedia('(prefers-color-scheme: dark)'), f = () => { const s = theme === 'sombre' || (theme === 'auto' && q.matches), h = document.documentElement; if (h.dataset.theme !== (s ? 'sombre' : 'clair')) { h.dataset.theme = s ? 'sombre' : 'clair'; void import('@/engine/partage').then((p) => { const c = p.contexte(); if (c) p.appliquerPrefs(c) }) } h.style.setProperty('--t', String(texte)); h.style.setProperty('--e', String(etiquettes)); h.dataset.reduit = reduit === 'oui' ? '1' : ''; h.dataset.dalto = daltonien ? '1' : '' }; f(); q.addEventListener('change', f); return () => q.removeEventListener('change', f) }, [theme, texte, etiquettes, reduit, daltonien])
 }
-/** Prévient d'une coupure de connexion ou d'une nouvelle version, sans interrompre. */
+/** Prévient d'une coupure de connexion, d'une nouvelle version ou d'un enregistrement refusé, sans interrompre. */
 function useReseau() {
   const { enLigne, maj } = useHorsLigne(), avant = useRef(enLigne)
   useEffect(() => { if (avant.current === enLigne) return; avant.current = enLigne; dire(enLigne ? 'Connexion rétablie.' : 'Hors connexion. Les contenus déjà chargés restent disponibles.') }, [enLigne])
+  const echec = useStockage((s) => s.echec); useEffect(() => { if (echec) dire('Ce navigateur refuse d’enregistrer : favoris, notes et réglages seront perdus à la fermeture.') }, [echec])
   useEffect(() => { if (maj) dire('Une nouvelle version est prête.', { nom: 'Mettre à jour', faire: appliquerMaj }) }, [maj])
 }
 export function Page({ children, large }: { children: ReactNode; large?: boolean }) { return <main id="contenu" className={cx('mx-auto w-full px-4 pt-6 pb-28 md:px-8 md:pt-10 md:pb-16', large ? 'max-w-7xl' : 'max-w-5xl')}>{children}</main> }

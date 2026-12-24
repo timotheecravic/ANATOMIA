@@ -1,10 +1,7 @@
 /** Graphe orienté des trajets : vaisseaux, nerfs, bronches et organes creux du modèle, plus quelques trajets reconstruits. */
 import { BASE, type V3 } from '@/data/atlas'
 export type Cle = 'artere' | 'coronaire' | 'veine' | 'veineC' | 'porte' | 'pulA' | 'pulV' | 'nerf' | 'bronche' | 'digestif' | 'uretere' | 'uretre' | 'salive' | 'larme' | 'bile' | 'pancreas' | 'odSup' | 'odInf' | 'remplD' | 'ejecD' | 'og' | 'remplG' | 'ejecG' | 'lymphe' | 'lcs' | 'lcsEsp' | 'lcsMoelle' | 'calice' | 'tubule'
-/** Trajets absents du modèle d'origine : reconstruits à partir des structures voisines, signalés comme schématiques. */
-export const RECONSTRUITS = new Set<Cle>(['odSup', 'odInf', 'remplD', 'ejecD', 'og', 'remplG', 'ejecG', 'lymphe', 'lcs', 'lcsEsp', 'lcsMoelle', 'calice', 'tubule'])
-/** Niveau d'oxygénation pédagogique de chaque réseau sanguin. */
-export const OXYGENE: Partial<Record<Cle, 'riche' | 'pauvre'>> = { artere: 'riche', coronaire: 'riche', pulV: 'riche', og: 'riche', remplG: 'riche', ejecG: 'riche', veine: 'pauvre', veineC: 'pauvre', porte: 'pauvre', pulA: 'pauvre', odSup: 'pauvre', odInf: 'pauvre', remplD: 'pauvre', ejecD: 'pauvre' }
+/** De « odSup » à « tubule », les trajets sont absents du modèle d'origine : reconstruits à partir des structures voisines et annoncés comme tels dans l'application. */
 export interface Segment { i: number; cle: Cle; sid: number; o: number; n: number; sens: 1 | -1; d0: number; amont: [number, number] | null; saut: boolean; lon: number }
 export class Trajets {
   seg: Segment[]; pts: Float32Array; total: number; poids: Uint8Array | null = null; private sid = new Map<number, Segment[]>()

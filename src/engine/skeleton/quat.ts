@@ -24,5 +24,4 @@ export const entre = (a: V3, b: V3): Q => { const d = dot(a, b); if (d < -0.9999
 export function torsion(q: Q, a: V3): [number, Q] { const d = q[0] * a[0] + q[1] * a[1] + q[2] * a[2]; const t = qn([a[0] * d, a[1] * d, a[2] * d, q[3]]); let ang = (2 * Math.atan2(d, q[3])) / RAD; if (ang > 180) ang -= 360; if (ang < -180) ang += 360; return [ang, qm(qi(t), q)] }
 /** Rotation envoyant le repère direct (e1, e2) sur (f1, f2). */
 export function repere(e1: V3, e2: V3, f1: V3, f2: V3): Q { const q1 = entre(e1, f1), e = qr(q1, e2), c = dot(e, f2), s = dot(cross(e, f2), f1); return qm(axe(f1, Math.atan2(s, c) / RAD), q1) }
-export const slerp = (a: Q, b: Q, t: number): Q => { const d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], s = d < 0 ? -1 : 1, k = Math.abs(d); if (k > 0.9995) return qn([0, 1, 2, 3].map((i) => a[i] + (b[i] * s - a[i]) * t) as Q); const o = Math.acos(k), x = Math.sin((1 - t) * o) / Math.sin(o), y = (Math.sin(t * o) / Math.sin(o)) * s; return [a[0] * x + b[0] * y, a[1] * x + b[1] * y, a[2] * x + b[2] * y, a[3] * x + b[3] * y] }
 export const lisse = (x: number) => { const t = borne(x, 0, 1); return t * t * (3 - 2 * t) }

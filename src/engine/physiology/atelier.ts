@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import type { V3 } from '@/data/atlas'
 import type { PoseCamera } from '../camera/camera'
 import { Flux } from '../fluids/flux'
-import { chargerTrajets, type Trajets } from '../fluids/trajets'
+import { chargerPoids, chargerTrajets, type Trajets } from '../fluids/trajets'
 import type { Lecture, Partie } from '../lecture'
 import type { Contexte } from '../partage'
 import type { Rig } from '../skeleton/rig'
@@ -41,7 +41,7 @@ export class Atelier {
   /** Coupe libre : tout ce qui est du côté de la normale est retiré. */
   couper(p: [V3, number] | null) { this.plan = p; const u = this.m.u; this.ctl.plansActifs = p ? [p] : []; u.uNbPlan.value = p ? 1 : 0; if (p) (u.uPlan.value[0] as THREE.Vector4).set(...p[0], p[1]); this.m.demander() }
   /** Active le squelette articulé (respiration, réflexes, commande motrice). */
-  async articuler(): Promise<Rig> { if (!this.rig) { const { obtenirRig } = await import('../skeleton/rig'); this.rig = await obtenirRig(this.m, this.ctl); await this.rig.activer(); const { chargerPoids } = await import('../fluids/trajets'); await chargerPoids(this.trajets).catch(() => {}); this.flux.suivreRig(true) } return this.rig }
+  async articuler(): Promise<Rig> { if (!this.rig) { const { obtenirRig } = await import('../skeleton/rig'); this.rig = await obtenirRig(this.m, this.ctl); await this.rig.activer(); await chargerPoids(this.trajets).catch(() => {}); this.flux.suivreRig(true) } return this.rig }
   /** Position affichée d'un point du corps au repos, déformations comprises. */
   point(p: V3, sid = -1, bits = 3): V3 { return sid >= 0 ? this.ctl.versCourant(sid, p) : this.vie.point(bits, p) }
   garder<T extends { dispose(): void }>(x: T): T { this.jeter.add(x); return x }

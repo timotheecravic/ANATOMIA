@@ -37,9 +37,9 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 |---|--:|--:|---|
 | Surface corporelle | 129 | 256 | Région anale, Angle de la bouche, Incisure antérieure de l’auricule |
 | Peau | 59 | 118 | Région anale, Région antérieure de la cheville, Région antérieure du bras |
-| Épiderme | 0 | 0 | **absent des sources libres retenues** |
-| Derme | 0 | 0 | **absent des sources libres retenues** |
-| Hypoderme | 0 | 0 | **absent des sources libres retenues** |
+| Épiderme | – | – | dessiné en coupe agrandie (page Physiologie, « La peau en coupe ») |
+| Derme | – | – | dessiné en coupe agrandie (page Physiologie, « La peau en coupe ») |
+| Hypoderme | – | – | dessiné en coupe agrandie (page Physiologie, « La peau en coupe ») |
 | Tissus sous-cutanés | 8 | 16 | Bourse acromiale sous-cutanée, Bourse sous-cutanée de la malléole latérale, Bourse sous-cutanée de la malléole médiale |
 | Structures associées disponibles | 7 | 12 | Sourcil, Cils, Poils de sourcil |
 
@@ -72,13 +72,13 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Humérus | 1 | 2 | Humérus |
 | Radius | 1 | 2 | Radius |
 | Ulnas | 1 | 2 | Ulna |
-| Os des mains | 12 | 24 | Capitatum, Cinquième métacarpien, Premier métacarpien |
+| Os des mains | 27 | 54 | Capitatum, Phalange distale de l’auriculaire, Phalange distale du pouce |
 | Bassin | 1 | 2 | Os coxal |
 | Fémurs | 1 | 2 | Fémur |
 | Rotules | 1 | 2 | Patella |
 | Tibias | 1 | 2 | Tibia |
 | Fibulas | 1 | 2 | Fibula |
-| Os des pieds | 12 | 24 | Calcanéus, Os cuboïde, Cinquième métatarsien |
+| Os des pieds | 27 | 54 | Calcanéus, Os cuboïde, Phalange distale du cinquième orteil |
 | Dents | 14 | 28 | Canine inférieure, Première molaire inférieure, Première prémolaire inférieure |
 
 ### Système articulaire
@@ -87,7 +87,7 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 |---|--:|--:|---|
 | Cartilages | 18 | 33 | Cartilage aryténoïde, Cartilage corniculé, Cartilage costal de la huitième côte |
 | Capsules articulaires | 16 | 32 | Capsule articulaire de l’articulation acromio-claviculaire, Capsule articulaire de l’articulation du coude, Capsule articulaire de l’articulation glénohumérale |
-| Ménisques | 6 | 12 | Ligament méniscotibial antérieur (Ménisque latéral), Ligament méniscotibial antérieur (Ménisque médial), Ménisque latéral |
+| Ménisques | 2 | 4 | Ménisque latéral, Ménisque médial |
 | Disques intervertébraux | 23 | 23 | Disque intervertébral C2-C3, Disque intervertébral C3-C4, Disque intervertébral C4-C5 |
 | Bourrelets articulaires | 2 | 4 | Bourrelet acétabulaire, Bourrelet glénoïdal |
 | Bourses synoviales disponibles | 39 | 78 | Bourse iliopectinée, Bourse ansérine, Bourse bicipitoradiale |
@@ -111,12 +111,12 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Valves | 11 | 11 | Valvule semilunaire antérieure de la valve pulmonaire, Cuspide inférieure de la valve atrioventriculaire droite, Valvule coronaire aortique gauche |
 | Aorte | 4 | 4 | Aorte abdominale, Arc aortique, Aorte ascendante |
 | Artères | 252 | 428 | Branche profonde de l’artère transverse du cou, Branche superficielle de l’artère transverse du cou, Artère récurrente ulnaire |
-| Artérioles disponibles | 0 | 0 | **absent des sources libres retenues** |
+| Artérioles disponibles | – | – | entrée et sortie du capillaire agrandi (page Physiologie, « Échanges dans un capillaire ») |
 | Veines | 150 | 232 | Veine cardiaque tributaire du sinus coronaire, Veine hémi-azygos accessoire, Veine angulaire |
-| Veinules disponibles | 0 | 0 | **absent des sources libres retenues** |
+| Veinules disponibles | – | – | entrée et sortie du capillaire agrandi (page Physiologie, « Échanges dans un capillaire ») |
 | Réseaux coronaires | 12 | 12 | Veine cardiaque tributaire du sinus coronaire, Artère interventriculaire antérieure, Sinus coronaire |
 | Circulation pulmonaire | 8 | 8 | Bifurcation du tronc pulmonaire, Veine pulmonaire inférieure gauche, Artère pulmonaire gauche |
-| Réseaux capillaires pédagogiques | – | – | capillaire agrandi (page Physiologie, « Circulation sanguine ») |
+| Réseaux capillaires pédagogiques | – | – | capillaire agrandi (page Physiologie, « Échanges dans un capillaire ») |
 
 ### Système nerveux
 
@@ -124,7 +124,7 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 |---|--:|--:|---|
 | Encéphale | 172 | 290 | Sillon collatéral transverse postérieur, Noyau accessoire du nerf oculomoteur, Adénohypophyse |
 | Hémisphères cérébraux | 54 | 108 | Sillon collatéral transverse postérieur, Gyrus angulaire, Sillon occipital antérieur |
-| Cervelet | 6 | 9 | Tractus spinocérébelleux antérieur, Lingula du cervelet, Tractus spinocérébelleux postérieur |
+| Cervelet | 4 | 7 | Lingula du cervelet, Pédoncule cérébelleux supérieur, Tente du cervelet |
 | Tronc cérébral | 8 | 15 | Aqueduc du mésencéphale, Base du pédoncule, Moelle allongée |
 | Moelle épinière | 16 | 18 | Tractus corticospinal antérieur, Corne antérieure de la moelle épinière, Canal central de la moelle |
 | Nerfs crâniens | 12 | 24 | Nerf abducens (VI), Nerf accessoire (XI), Nerf facial (VII) |
@@ -137,34 +137,34 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 
 | Élément demandé | Structures | Pièces 3D | Exemples |
 |---|--:|--:|---|
-| Fosses nasales | 9 | 16 | Muscle abaisseur du septum nasal, Cornet nasal inférieur, Muqueuse de la cavité nasale |
-| Pharynx | 12 | 21 | Artère pharyngienne ascendante, Ligament cricopharyngien, Nerf glossopharyngien (IX) |
-| Larynx | 10 | 15 | Partie ary-épiglottique du muscle aryténoïdien oblique, Cartilage aryténoïde, Cartilage cricoïde |
+| Fosses nasales | 6 | 8 | Os ethmoïde, Cornet nasal inférieur, Muqueuse de la cavité nasale |
+| Pharynx | 9 | 15 | Constricteur inférieur du pharynx, Laryngopharynx, Constricteur moyen du pharynx |
+| Larynx | 8 | 12 | Partie ary-épiglottique du muscle aryténoïdien oblique, Cartilage aryténoïde, Cartilage cricoïde |
 | Trachée | 1 | 1 | Trachée |
 | Bronches | 28 | 28 | Bronche segmentaire basale antéromédiale du poumon gauche, Bronche segmentaire basale antérieure du poumon gauche (BVIII), Bronche segmentaire basale antérieure du poumon droit (BVIII) |
 | Bronchioles disponibles | 0 | 0 | **absent des sources libres retenues** |
-| Lobes pulmonaires | 25 | 25 | Bronche segmentaire basale antéromédiale du poumon gauche, Bronche segmentaire basale antérieure du poumon gauche (BVIII), Bronche segmentaire basale antérieure du poumon droit (BVIII) |
+| Lobes pulmonaires | 5 | 5 | Lobe inférieur du poumon gauche, Lobe inférieur du poumon droit, Lobe moyen du poumon droit |
 | Diaphragme | 1 | 1 | Diaphragme |
 | Plèvres | 1 | 1 | Plèvre |
-| Alvéoles dans une représentation pédagogique adaptée | – | – | alvéole agrandie (page Physiologie, « Échanges gazeux ») |
+| Alvéoles dans une représentation pédagogique adaptée | – | – | alvéole agrandie (page Physiologie, « Échanges dans une alvéole ») |
 
 ### Système digestif
 
 | Élément demandé | Structures | Pièces 3D | Exemples |
 |---|--:|--:|---|
-| Cavité buccale | 9 | 15 | Artère buccale, Nerf buccal, Région buccale |
-| Langue | 5 | 9 | Gyrus lingual, Nerf lingual, Veine linguale |
+| Cavité buccale | 4 | 4 | Gencive, Oropharynx, Palais mou |
+| Langue | 1 | 1 | Langue |
 | Dents | 14 | 28 | Canine inférieure, Première molaire inférieure, Première prémolaire inférieure |
 | Glandes salivaires | 7 | 14 | Glande parotide accessoire, Glande parotide, Glande sublinguale |
 | Œsophage | 1 | 1 | Œsophage |
 | Estomac | 2 | 2 | Muqueuse de l’estomac, Estomac |
-| Foie | 10 | 10 | Segment antérolatéral droit du foie (VI), Segment antéromédial droit du foie (V), Veine porte du foie |
-| Vésicule biliaire | 2 | 2 | Nœud lymphatique cystique, Vésicule biliaire |
-| Pancréas | 8 | 8 | Conduit pancréatique accessoire, Artère pancréaticoduodénale antéro-inférieure, Nœuds lymphatiques pancréatiques inférieurs |
-| Duodénum | 5 | 5 | Artère pancréaticoduodénale antéro-inférieure, Duodénum, Artère gastroduodénale |
+| Foie | 9 | 9 | Segment antérolatéral droit du foie (VI), Segment antéromédial droit du foie (V), Segment antérolatéral gauche du foie (III) |
+| Vésicule biliaire | 1 | 1 | Vésicule biliaire |
+| Pancréas | 3 | 3 | Conduit pancréatique accessoire, Pancréas, Conduit pancréatique |
+| Duodénum | 1 | 1 | Duodénum |
 | Jéjunum | 1 | 1 | Jéjunum |
 | Iléon | 1 | 1 | Iléon |
-| Côlon | 6 | 6 | Artère marginale du côlon, Mésocôlon, Côlon transverse |
+| Côlon | 5 | 5 | Mésocôlon, Côlon transverse, Côlon sigmoïde |
 | Appendice | 2 | 2 | Méso-appendice, Appendice vermiforme |
 | Rectum | 1 | 1 | Rectum |
 | Conduits associés | 5 | 7 | Conduit pancréatique accessoire, Conduit cholédoque, Conduit pancréatique |
@@ -173,23 +173,23 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 
 | Élément demandé | Structures | Pièces 3D | Exemples |
 |---|--:|--:|---|
-| Reins | 18 | 28 | Branche antérieure de l’artère rénale, Freins capsulaires (rétinaculums du col fémoral), Artère surrénale inférieure |
+| Reins | 7 | 14 | Rein, Colonnes rénales, Papilles rénales |
 | Bassinets rénaux | 1 | 2 | Bassinet (pelvis rénal) |
 | Uretères | 1 | 2 | Uretère |
 | Vessie | 1 | 1 | Vessie |
 | Urètre | 1 | 1 | Urètre |
-| Néphron dans une représentation pédagogique agrandie | – | – | néphron agrandi (page Physiologie, « Formation de l’urine ») |
+| Néphron dans une représentation pédagogique agrandie | – | – | néphron agrandi (page Physiologie, « Travail d’un néphron ») |
 
 ### Système lymphatique et immunitaire
 
 | Élément demandé | Structures | Pièces 3D | Exemples |
 |---|--:|--:|---|
-| Vaisseaux lymphatiques | 105 | 158 | Nœud lymphatique tibial antérieur, Nœud lymphatique fibulaire, Nœud lymphatique inguinal profond intermédiaire |
+| Vaisseaux lymphatiques | – | – | trajets reconstruits entre les nœuds (page Physiologie, « Circulation de la lymphe ») |
 | Ganglions lymphatiques | 105 | 158 | Nœud lymphatique tibial antérieur, Nœud lymphatique fibulaire, Nœud lymphatique inguinal profond intermédiaire |
 | Rate | 1 | 1 | Rate |
 | Thymus | 2 | 2 | Lobe gauche du thymus, Lobe droit du thymus |
-| Amygdales | 2 | 4 | Tonsille palatine, Tonsille du cervelet |
-| Principaux conduits lymphatiques | 0 | 0 | **absent des sources libres retenues** |
+| Amygdales | 1 | 2 | Tonsille palatine |
+| Principaux conduits lymphatiques | – | – | conduit thoracique et conduit droit : trajets reconstruits (page Physiologie, « Circulation de la lymphe ») |
 
 ### Système endocrinien
 
@@ -199,8 +199,8 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Hypothalamus | 1 | 1 | Hypothalamus |
 | Thyroïde | 1 | 1 | Glande thyroïde |
 | Parathyroïdes | 2 | 4 | Glande parathyroïde inférieure, Glande parathyroïde supérieure |
-| Glandes surrénales | 2 | 4 | Artère surrénale inférieure, Glande surrénale |
-| Pancréas endocrine | 8 | 8 | Conduit pancréatique accessoire, Artère pancréaticoduodénale antéro-inférieure, Nœuds lymphatiques pancréatiques inférieurs |
+| Glandes surrénales | 1 | 2 | Glande surrénale |
+| Pancréas endocrine | 1 | 1 | Pancréas |
 | Glande pinéale | 1 | 1 | Glande pinéale |
 
 ### Système génital masculin
@@ -216,18 +216,18 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Yeux et structures oculaires | 7 | 14 | Chambre antérieure du globe oculaire, Cornée, Iris |
 | Oreille externe | 9 | 18 | Incisure antérieure de l’auricule, Anthélix, Apex de l’auricule |
 | Oreille moyenne | 5 | 10 | Corde du tympan, Membrane tympanique, Marteau |
-| Oreille interne et équilibre | 10 | 18 | Tractus vestibulospinal latéral, Tractus vestibulospinal médial, Nerf vestibulaire |
+| Oreille interne et équilibre | 6 | 12 | Nerf vestibulocochléaire (VIII), Cochlée, Vestibule de l’oreille interne |
 | Structures olfactives | 2 | 4 | Nerf olfactif (I), Sillon olfactif |
-| Structures gustatives disponibles | 1 | 2 | Papilles rénales |
+| Structures gustatives disponibles | 1 | 1 | Langue |
 
 ### Tissus et structures complémentaires
 
 | Élément demandé | Structures | Pièces 3D | Exemples |
 |---|--:|--:|---|
-| Tissus adipeux | 1 | 2 | Coussinet adipeux infrapatellaire |
+| Tissus adipeux | 3 | 4 | Grand omentum, Coussinet adipeux infrapatellaire, Petit omentum |
 | Fascias | 32 | 62 | Fascia antébrachial, Septum intermusculaire antérieur de la jambe, Lame antérieure du fascia thoracolombaire |
 | Membranes | 9 | 18 | Membrane intercostale externe, Membrane intercostale interne, Membrane interosseuse de l’avant-bras |
-| Cavités corporelles | 2 | 3 | Cavité de la conque, Muqueuse de la cavité nasale |
+| Cavités corporelles | 3 | 3 | Muqueuse de la cavité nasale, Sinus de l’os frontal, Sinus de l’os sphénoïdal |
 | Enveloppes et protection | 3 | 4 | Faux du cerveau, Dure-mère spinale, Tente du cervelet |
 
 ## Par région (§8)
@@ -279,6 +279,10 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | — Plante du pied | 50 |
 | — Orteils | 46 |
 
+## Reliefs, faces et parties nommés
+
+**759 noms** sur 91 structures, placés en 1088 points (droite et gauche comptées séparément). Ils s’affichent dans l’onglet Anatomie des fiches et se trouvent par la recherche.
+
 ## Origine des formes
 
 | Source | Structures |
@@ -290,11 +294,5 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 
 ## Éléments demandés mais absents
 
-- Système tégumentaire : Épiderme.
-- Système tégumentaire : Derme.
-- Système tégumentaire : Hypoderme.
 - Système articulaire : Cavités articulaires disponibles.
-- Système cardiovasculaire : Artérioles disponibles.
-- Système cardiovasculaire : Veinules disponibles.
 - Système respiratoire : Bronchioles disponibles.
-- Système lymphatique et immunitaire : Principaux conduits lymphatiques.

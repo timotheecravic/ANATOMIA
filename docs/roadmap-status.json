@@ -1,1 +1,324 @@
-{}
+{
+ "S01": "done",
+ "S02": "done",
+ "S03": "done",
+ "S04": "done",
+ "S05": "done",
+ "S06": "done",
+ "S07": "done",
+ "S08": "done",
+ "S09": "done",
+ "S10": "done",
+ "S11": "done",
+ "S12": "done",
+ "S13": "done",
+ "S14": "done",
+ "S15": "done",
+ "S16": "done",
+ "S17": "done",
+ "S18": "done",
+ "S19": "done",
+ "S20": "done",
+ "S21": "done",
+ "S22": "done",
+ "S23": "done",
+ "S24": "done",
+ "S25": "done",
+ "S26": "done",
+ "S27": "done",
+ "S28": "done",
+ "S29": "done",
+ "S30": "done",
+ "S31": "done",
+ "S32": "done",
+ "S33": "done",
+ "S34": "done",
+ "S35": "done",
+ "S36": "done",
+ "S37": "done",
+ "S38": "done",
+ "S39": "done",
+ "S40": "done",
+ "S41": "done",
+ "S42": "done",
+ "S43": "done",
+ "S44": "done",
+ "S45": "done",
+ "S46": "done",
+ "S03-019": [
+  "done",
+  "Aucune texture : les couleurs sont calculées, il n'y a donc rien à compresser"
+ ],
+ "S03-022": [
+  "done",
+  "Non nécessaire : Cache Storage pour les modèles, localStorage pour les préférences"
+ ],
+ "S03-030": [
+  "done",
+  "Non nécessaire : Cache Storage pour les modèles, localStorage pour les préférences"
+ ],
+ "S03-031": [
+  "done",
+  "Non nécessaire : 1,1 Mo de catalogue, recherche en 10 ms environ"
+ ],
+ "S04-013": [
+  "partial",
+  "Accès vérifié, aucun fichier repris : MyoSim (Apache 2.0), dérivé de leurs modèles, a suffi"
+ ],
+ "S04-014": [
+  "partial",
+  "Accès vérifié, aucun fichier repris : MyoSim (Apache 2.0), dérivé de leurs modèles, a suffi"
+ ],
+ "S04-015": [
+  "partial",
+  "Licences examinées, aucun fichier repris : MyoSim a suffi"
+ ],
+ "S04-006": [
+  "partial",
+  "Accès vérifié ; les fichiers viennent de dbarchive.biosciencedbc.jp"
+ ],
+ "S04-007": [
+  "partial",
+  "Accès et licence examinés ; aucun texte repris"
+ ],
+ "S04-008": [
+  "partial",
+  "Chapitres StatPearls cités, références vérifiées sur PubMed"
+ ],
+ "S04-011": [
+  "partial",
+  "Accès vérifié ; non repris, la Terminologia Anatomica 2 a suffi"
+ ],
+ "S04-012": [
+  "partial",
+  "Accès vérifié ; non repris, la Terminologia Anatomica 2 a suffi"
+ ],
+ "S04-019": [
+  "partial",
+  "Format utilisé et contrôlé ; dépôt non consulté directement"
+ ],
+ "S07-003": [
+  "partial",
+  "Dessinés dans le schéma « La peau en coupe » ; aucune source libre ne les fournit en pièces du corps entier"
+ ],
+ "S07-004": [
+  "partial",
+  "Dessinés dans le schéma « La peau en coupe » ; aucune source libre ne les fournit en pièces du corps entier"
+ ],
+ "S07-005": [
+  "partial",
+  "Dessinés dans le schéma « La peau en coupe » ; aucune source libre ne les fournit en pièces du corps entier"
+ ],
+ "S07-013": [
+  "partial",
+  "Séparés quand la source les distingue (deltoïde, trapèze, grand pectoral, biceps...)"
+ ],
+ "S07-137": [
+  "partial",
+  "Sinus osseux et cavité nasale présents ; pas de volume pour le thorax, l'abdomen et le bassin"
+ ],
+ "S07-136": [
+  "partial",
+  "Fascias, septums, rétinaculums et membranes ; pas de tissu conjonctif lâche"
+ ],
+ "S07-133": [
+  "partial",
+  "Omentums et corps adipeux du genou ; pas de graisse sous la peau dans le modèle"
+ ],
+ "S07-132": [
+  "partial",
+  "La langue seulement, sans papilles ni bourgeons"
+ ],
+ "S09-013": [
+  "partial",
+  "Textes propres à 1 255 structures environ ; texte générique pour les autres, signalé dans la fiche"
+ ],
+ "S09-014": [
+  "partial",
+  "Textes propres à 1 255 structures environ ; texte générique pour les autres, signalé dans la fiche"
+ ],
+ "S09-015": [
+  "partial",
+  "Textes propres à 1 255 structures environ ; texte générique pour les autres, signalé dans la fiche"
+ ],
+ "S09-028": [
+  "partial",
+  "Donnés par mouvement (moteur principal, synergiste, stabilisateur, antagoniste), pas muscle par muscle"
+ ],
+ "S09-029": [
+  "partial",
+  "Donnés par mouvement (moteur principal, synergiste, stabilisateur, antagoniste), pas muscle par muscle"
+ ],
+ "S09-030": [
+  "partial",
+  "Donnés par mouvement (moteur principal, synergiste, stabilisateur, antagoniste), pas muscle par muscle"
+ ],
+ "S09/Informations nerveuses": [
+  "partial",
+  "Rédigées pour 45 nerfs sur 128 ; tracé 3D pour tous"
+ ],
+ "S09-065": [
+  "done",
+  "Niveau de fiabilité affiché dans l'onglet Sources de chaque fiche"
+ ],
+ "S09-066": [
+  "done",
+  "Niveau de fiabilité affiché dans l'onglet Sources de chaque fiche"
+ ],
+ "S09-067": [
+  "done",
+  "Niveau de fiabilité affiché dans l'onglet Sources de chaque fiche"
+ ],
+ "S09-068": [
+  "done",
+  "Niveau de fiabilité affiché dans l'onglet Sources de chaque fiche"
+ ],
+ "S09/Informations vasculaires": [
+  "partial",
+  "Rédigées pour 57 artères sur 251 et 42 veines sur 150 ; tracé 3D et sens du flux pour tous les vaisseaux animés"
+ ],
+ "S10-029": [
+  "done",
+  "Comparé : meshopt retenu, sans texture à compresser"
+ ],
+ "S10-030": [
+  "done",
+  "Comparé : meshopt retenu, sans texture à compresser"
+ ],
+ "S10-031": [
+  "done",
+  "Comparé : meshopt retenu, sans texture à compresser"
+ ],
+ "S10-034": [
+  "done",
+  "Comparé : meshopt retenu, sans texture à compresser"
+ ],
+ "S10-033": [
+  "done",
+  "Remplacé par la lecture des identifiants dessinés hors écran, exacte au pixel"
+ ],
+ "S12-005": [
+  "partial",
+  "Non retenus : Three.js est utilisé directement, avec un moteur écrit pour des milliers de pièces (voir DECISIONS)"
+ ],
+ "S12-006": [
+  "partial",
+  "Non retenus : Three.js est utilisé directement, avec un moteur écrit pour des milliers de pièces (voir DECISIONS)"
+ ],
+ "S12-012": [
+  "partial",
+  "Option non retenue : WebGL 2 tient déjà 60 images par seconde"
+ ],
+ "S12-014": [
+  "done",
+  "Non nécessaire : Cache Storage et localStorage suffisent"
+ ],
+ "S12-013": [
+  "done",
+  "Décompression des modèles"
+ ],
+ "S26-004": [
+  "done",
+  "Équivalent calculé dans la carte graphique (contraction, cœur, respiration)"
+ ],
+ "S26-005": [
+  "done",
+  "Équivalent calculé dans la carte graphique (contraction, cœur, respiration)"
+ ],
+ "S26-007": [
+  "partial",
+  "Résolue pour garder pieds et mains en place ; pas de poignée à tirer par l'utilisateur"
+ ],
+ "S26-011": [
+  "partial",
+  "Non retenues : animations calculées en direct, plus légères et réglables"
+ ],
+ "S40-002": [
+  "check",
+  "60 images par seconde sur un téléphone simulé ; aucun appareil réel essayé"
+ ],
+ "S40-004": [
+  "partial",
+  "0,9 s en fibre, 2,4 à 4,4 s en 4G simulée"
+ ],
+ "S40-014": [
+  "done",
+  "Sans objet : aucune texture d'image"
+ ],
+ "S40-018": [
+  "done",
+  "Remplacé par la lecture des identifiants hors écran"
+ ],
+ "S41-003": [
+  "check",
+  "Contrôle automatique axe-core réussi ; aucun lecteur d'écran réel essayé"
+ ],
+ "S41-007": [
+  "check",
+  "Contrôle automatique axe-core réussi ; aucun lecteur d'écran réel essayé"
+ ],
+ "S42-007": [
+  "partial",
+  "Mentionnées dans quelques fiches ; le modèle montre un seul sujet"
+ ],
+ "S42-003": [
+  "partial",
+  "Croisement fait pour la physiologie, les mouvements et les noms ; pas pour chaque structure"
+ ],
+ "S37-001": [
+  "check",
+  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+ ],
+ "S37-002": [
+  "check",
+  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+ ],
+ "S37-003": [
+  "check",
+  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+ ],
+ "S37-004": [
+  "check",
+  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+ ],
+ "S37-005": [
+  "check",
+  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+ ],
+ "S37-006": [
+  "check",
+  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+ ],
+ "S37-011": [
+  "check",
+  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+ ],
+ "S37-012": [
+  "check",
+  "Réussi sur téléphones simulés (Android et iPhone) ; aucun appareil réel essayé"
+ ],
+ "S43-059": [
+  "blocked",
+  "La version de Firefox fournie par Playwright ne démarre pas sur macOS 27.2"
+ ],
+ "S43-060": [
+  "check",
+  "Même moteur que Chrome ; Edge n'est pas installé sur la machine de test"
+ ],
+ "S43-061": [
+  "check",
+  "Moteur WebKit testé ; l'application Safari elle-même n'a pas été automatisée"
+ ],
+ "S43-063": [
+  "check",
+  "Simulés (Pixel 7, iPhone 15)"
+ ],
+ "S44-013": [
+  "partial",
+  "Corrigées quand elles ont été trouvées ; les restantes sont dans KNOWN_LIMITATIONS"
+ ],
+ "S43-050": [
+  "partial",
+  "Quelques intersections restent aux amplitudes extrêmes (voir KNOWN_LIMITATIONS)"
+ ]
+}
