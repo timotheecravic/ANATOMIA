@@ -1,0 +1,13 @@
+/** Aucun débordement, aucun contrôle hors de l'écran ni trop petit, sur les tailles demandées. Émulation de taille, pas d'appareil physique. */
+import { expect, test } from './base'
+const TAILLES: [number, number][] = [[360, 800], [390, 844], [430, 932], [844, 390], [768, 1024], [1024, 1366], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440]]
+const PAGES = ['/', '/parcourir/muscles', '/mouvements', '/physiologie', '/apprendre', '/apprendre/associer', '/favoris', '/parametres', '/aide', '/aide/sources'], SCENES = ['/explorer?s=femur-r', '/mouvements/squat', '/physiologie/coeur', '/apprendre/quiz?theme=squelette&types=nommer', '/apprendre/visite/genou?e=5', '/apprendre/reassemblage?g=coeur']
+const controle = (tactile: boolean) => {
+  const W = innerWidth, H = innerHeight, d: string[] = [], nom = (e: Element) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 40) || e.tagName; if (document.documentElement.scrollWidth > W + 1) d.push(`page plus large que l'écran : ${document.documentElement.scrollWidth} > ${W}`)
+  for (const e of document.querySelectorAll('button,a[href],input,select')) {
+    const r = e.getBoundingClientRect(); if (!r.width || !r.height || e.closest('.sr-only,[hidden],[aria-hidden=true]') || e.classList.contains('sr-only') || getComputedStyle(e).visibility === 'hidden') continue
+    let p = e.parentElement, defile = false; while (p) { const s = getComputedStyle(p); if (/(auto|scroll|hidden)/.test(s.overflowX) && p.scrollWidth > p.clientWidth + 1) defile = true; p = p.parentElement } if (!defile && (r.left < -1 || r.right > W + 1)) d.push(`${nom(e)} sort de l'écran (${Math.round(r.left)} à ${Math.round(r.right)})`)
+    if (tactile && !e.matches('[data-boussole],.etq') && /^(BUTTON|SELECT)$/.test(e.tagName) && Math.max(r.height, r.width) >= 1 && Math.min(r.height, r.width) < 28) d.push(`${nom(e)} trop petit (${Math.round(r.width)} × ${Math.round(r.height)})`)
+  } void H; return d }
+for (const [w, h] of TAILLES) test(`pages à ${w} × ${h}`, async ({ page }) => { await page.setViewportSize({ width: w, height: h }); for (const u of PAGES) { await page.goto(u); await page.locator('main').first().waitFor(); await page.waitForTimeout(120); expect.soft(await page.evaluate(controle, w < 800), u).toEqual([]) } })
+for (const [w, h] of TAILLES.slice(0, 7)) test(`scènes 3D à ${w} × ${h}`, async ({ page }) => { test.setTimeout(90_000); await page.setViewportSize({ width: w, height: h }); for (const u of SCENES) { await page.goto(u); await page.locator('canvas').first().waitFor({ timeout: 25_000 }); await page.waitForTimeout(700); expect.soft(await page.evaluate(controle, w < 800), u).toEqual([]) } })
