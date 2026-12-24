@@ -1,0 +1,57 @@
+# id | variation anatomique courante, qui n'est pas une maladie
+palmaris-longus~ | Absent d'un côté ou des deux chez environ une personne sur sept, sans aucune gêne.
+plantaris~ | Absent chez environ une personne sur dix.
+pyramidalis~ | Absent chez environ une personne sur cinq.
+fibularis-tertius~ | Absent chez environ une personne sur dix.
+sternocostal-head-of-pectoralis-major~ | Sa taille et ses attaches varient ; il peut manquer d'un côté, ce qui est rare.
+psoas-major | Un petit psoas, placé devant lui, existe chez un peu plus d'une personne sur deux.
+long-head-of-biceps-brachii, short-head-of-biceps-brachii | Un troisième chef existe chez environ une personne sur dix.
+pectoralis-minor~ | Ses attaches varient de la deuxième à la cinquième côte.
+extensor-indicis | Il peut avoir deux tendons ou manquer.
+extensor-digiti-minimi | Son tendon est le plus souvent double.
+flexor-pollicis-longus | Un faisceau supplémentaire venu de l'humérus est fréquent.
+piriformis~ | Le nerf sciatique, ou une partie de ce nerf, traverse ou contourne le muscle chez environ une personne sur six.
+soleus~ | Un soléaire accessoire existe chez quelques personnes sur cent.
+rectus-abdominis~ | Le nombre d'intersections tendineuses varie de trois à quatre, rarement plus, et n'est pas toujours symétrique.
+scalenus-posterior~ | Il peut être fusionné avec le scalène moyen.
+zygomaticus-major~ | Divisé en deux faisceaux chez certaines personnes ; il peut alors créer une fossette.
+risorius~ | Très variable, souvent absent d'un côté ou des deux.
+procerus~, temporoparietalis~ | Son développement varie beaucoup d'une personne à l'autre.
+quadratus-plantae~ | Le nombre de ses chefs varie ; il peut manquer.
+left-renal-artery, right-renal-artery | Une artère rénale supplémentaire existe chez environ une personne sur quatre.
+left-renal-vein, right-renal-vein | Des veines rénales supplémentaires existent surtout à droite.
+common-hepatic-artery, proper-hepatic-artery | Une branche du foie naît de l'artère mésentérique supérieure ou de l'artère gastrique gauche chez environ une personne sur quatre.
+aortic-arch | Le tronc brachiocéphalique et l'artère carotide commune gauche ont une origine commune chez environ une personne sur six.
+vertebral-artery | Les deux côtés ont rarement la même taille ; la gauche est souvent la plus grosse. Elle naît parfois directement de l'aorte.
+anterior-communicating-artery, posterior-communicating-artery | Le cercle artériel du cerveau est complet et symétrique chez moins d'une personne sur deux.
+posterior-cerebral-artery | Elle vient surtout de l'artère carotide interne, par l'artère communicante postérieure, chez environ une personne sur cinq.
+right-coronary-artery | Elle donne l'artère interventriculaire inférieure chez environ quatre personnes sur cinq ; sinon, celle-ci vient de l'artère circonflexe.
+circumflex-artery-of-heart | Elle donne l'artère interventriculaire inférieure chez environ une personne sur dix.
+superficial-palmar-arch | L'arcade est complète chez une majorité de personnes seulement, avec de nombreuses variantes.
+radial-artery | Elle naît plus haut que le coude chez un peu plus d'une personne sur dix.
+dorsalis-pedis-artery | Très fine ou absente chez quelques personnes sur cent : son pouls peut manquer sans maladie.
+obturator-artery | Elle vient de l'artère épigastrique inférieure chez environ une personne sur cinq.
+appendicular-artery | Une seconde artère de l'appendice n'est pas rare.
+middle-meningeal-artery | La branche accessoire peut naître de l'artère maxillaire.
+deep-femoral-artery, medial-circumflex-femoral-artery, lateral-circumflex-femoral-artery | Les artères circonflexes naissent de l'artère fémorale elle-même chez environ une personne sur quatre.
+popliteal-artery | Elle se divise plus haut que d'habitude chez quelques personnes sur cent.
+cephalic-vein, basilic-vein, median-cubital-vein | Le dessin des veines du coude change d'une personne à l'autre, et d'un bras à l'autre.
+great-saphenous-vein | Elle est double sur une partie de son trajet chez certaines personnes.
+small-saphenous-vein | Elle peut se terminer plus haut que le genou, dans une veine de la cuisse.
+transverse-sinus | Le droit est le plus souvent plus large que le gauche.
+occipital-sinus | Absent chez de nombreuses personnes.
+azygos-vein, hemi-azygos-vein, accessory-hemi-azygos-vein | Les ponts entre les veines azygos et hémi-azygos sont très variables.
+sciatic-nerve | Il se divise parfois dès le bassin au lieu de se diviser au-dessus du genou.
+median-nerve | Il peut se diviser avant le canal carpien, ou échanger des fibres avec le nerf ulnaire dans l'avant-bras.
+musculocutaneous-nerve | Il échange souvent des fibres avec le nerf médian, et ne traverse pas toujours le coracobrachial.
+sural-nerve | La manière dont ses deux racines se rejoignent varie beaucoup.
+lateral-femoral-cutaneous-nerve | Son passage près de l'épine iliaque varie de quelques centimètres.
+superior-trunk-of-brachial-plexus, inferior-trunk-of-brachial-plexus | Le plexus reçoit parfois une branche de C4 ou de T2.
+patella | Elle peut être formée de deux parties, sans douleur, chez une à deux personnes sur cent.
+body-of-sternum | Un petit trou dans son corps existe chez environ une personne sur vingt.
+atlas-c1 | L'artère vertébrale y passe parfois dans un petit pont osseux.
+sacrum | La première vertèbre sacrale peut rester séparée, ou la dernière lombaire s'y souder.
+twelfth-rib | Sa longueur varie de 2 cm à plus de 20 cm.
+vermiform-appendix | Le plus souvent derrière le cæcum ou vers le bassin ; sa longueur varie de 2 à 20 cm.
+thyroid-gland | Un petit lobe pyramidal part de l'isthme chez environ une personne sur deux.
+spleen | Une petite rate supplémentaire existe chez environ une personne sur dix.

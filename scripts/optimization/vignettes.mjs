@@ -4,7 +4,7 @@ import { chromium } from 'playwright'
 import { writeFileSync } from 'node:fs'
 const quoi = process.argv[2] ?? 'tout', T = 112, COL = 12, LIG = 12, SUR = 3
 const ouvrir = async (w, h) => { const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 }); p.on('pageerror', (e) => console.log(e.message)); await p.goto('http://localhost:5173/explorer?p=corps'); await p.waitForSelector('[data-pret="1"]', { timeout: 30000 })
-  await p.evaluate(async () => { const A = window.ANATOMIA, { m, atlas } = A, { lireGLB } = await import('/src/services/assets/glb.ts'), L = await import('/src/engine/camera/angle.ts'); window.L = L; m.profil = { ...m.profil, tri: 0 }; m.pause = true; A.ctl.etiquettes.mode = 'aucune'
+  await p.evaluate(async () => { const A = window.ANATOMIA, { m, atlas } = A, { lireGLB } = await import('/src/services/assets/glb.ts'), L = await import('/scripts/optimization/angle.ts'); window.L = L; m.profil = { ...m.profil, tri: 0 }; m.pause = true; A.ctl.etiquettes.mode = 'aucune'
     const v = { dehors: new Float32Array(atlas.structures.length).fill(1), dedans: new Float32Array(atlas.structures.length).fill(1), capsule: null }; await m.appliquer(v, false)
     for (let i = 0; i < m.blocs.length; i += 6) await Promise.all(m.blocs.slice(i, i + 6).map(async (x) => { const [g] = await lireGLB(`/models/detail/${x.id}.glb`); x.charger(g, 2) })); m.recomposer()
     const cv = document.createElement('canvas'), W = m.canvas.width, H = m.canvas.height; cv.width = W; cv.height = H; const g = cv.getContext('2d', { willReadFrequently: true })

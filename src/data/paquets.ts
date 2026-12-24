@@ -4,7 +4,7 @@ export interface Paquet { id: string; nom: string; aide: string; prend: (p: stri
 const COMMUN = /^(images\/|vignettes\/[^/]+$|data\/reliefs\.json$)/
 /** Modèles légers et détaillés des systèmes donnés, éventuellement dans certaines zones (c tronc, t tête, bd/bg bras, jd/jg jambes). */
 const blocs = (sys: string, zones?: string) => { const l = new RegExp(`^models/leger/(${sys})\\.glb$`), d = new RegExp(`^models/detail/(${sys})${zones ? `-(${zones})` : '(-[a-z]+)?'}\\.glb$`); return (p: string) => l.test(p) || d.test(p) }
-const LOCO = 'squelette|articulations|muscles|tendons|fascias|attaches|arteres|veines|nerfs|peau'
+const LOCO = 'squelette|articulations|muscles|tendons|fascias|attaches|arteres|veines|nerfs|graisse|peau'
 const P = (id: string, nom: string, aide: string, f: (p: string) => boolean): Paquet => ({ id, nom, aide, prend: (p) => COMMUN.test(p) || f(p) })
 export const PAQUETS: Paquet[] = [
   P('corps', 'Corps complet, qualité standard', 'Tous les systèmes, sans les détails les plus fins', (p) => /^models\/leger\//.test(p)),
@@ -12,6 +12,7 @@ export const PAQUETS: Paquet[] = [
   P('muscles', 'Muscles', 'Muscles, tendons et fascias en détail', blocs('muscles|tendons|fascias|attaches|squelette')),
   P('organes', 'Organes', 'Cœur, poumons, digestion, reins, cerveau, œil', blocs('coeur|respiratoire|digestif|urinaire|endocrinien|genital|lymphatique|sens|snc|squelette')),
   P('vaisseaux', 'Vaisseaux et nerfs', 'Artères, veines et nerfs en détail', blocs('coeur|arteres|veines|nerfs|snc|squelette')),
+  P('peau', 'Peau et cavités', 'Peau, derme, tissu graisseux et cavités du corps en détail', blocs('peau|graisse|cavites|sens|muscles|squelette')),
   P('bras', 'Membres supérieurs', 'Du haut du bras aux doigts, tous les tissus', blocs(LOCO, 'bd|bg')),
   P('jambes', 'Membres inférieurs', 'De la cuisse aux orteils, tous les tissus', blocs(LOCO, 'jd|jg')),
   P('animations', 'Mouvements et physiologie', 'Corps articulé, trajets du sang et de l’air', (p) => /^(models\/(leger|rig)\/|data\/|vignettes\/)/.test(p)),

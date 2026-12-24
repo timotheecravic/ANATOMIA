@@ -31,6 +31,41 @@ for f in ("muscles-1.txt", "muscles-2.txt", "muscles-3.txt"):
 for _, (i, s, d, fo) in lire("os.txt", 4): e, g = motifs(i, {"squelette", "respiratoire"}); poser(e, g, dict(s=s, d=d, f=fo))
 for _, (i, s, d, fo, v, n) in lire("organes.txt", 6): e, g = motifs(i, {"coeur", "respiratoire", "digestif", "urinaire", "genital", "endocrinien", "sens", "lymphatique"}); poser(e, g, dict(s=s, d=d, f=fo, v=v, n=n))
 for _, (i, s, d, fo) in lire("divers.txt", 4): e, g = motifs(i, set(SY) - {"muscles", "squelette", "peau"}); poser(e, g, dict(s=s, d=d, f=fo))
+MAJ = lambda t: t[:1].upper() + t[1:]; VIDE = lambda t: "" if t in ("—", "-") else t
+def forcer(ids, d):
+    for i in ids: F[i] = {**d, "x": 1}
+# pour les fichiers dédiés, la première ligne qui nomme une structure l'emporte ; ils remplacent les textes généraux
+def dedie(f, n, sys, faire):
+    vus = set()
+    for _, p in lire(f, n):
+        e, g = motifs(p[0], sys); ids = [i for i in dict.fromkeys(e + g) if i in e or i not in vus]; vus |= set(ids)
+        for i in ids: forcer([i], faire(i, *p[1:]))
+# type de circulation : 1 générale, 2 pulmonaire, 3 coronaire, 4 cérébrale, 5 porte
+def circ(i):
+    if re.search(r"lung|pulmonary", i): return 2
+    if re.search(r"coronary|interventricular-artery|of-heart|cardiac-vein|of-left-ventricle", i): return 3
+    if re.search(r"hepatic-portal|splenic-vein|mesenteric-vein|gastro-omental-vein|colic-vein|sigmoid-veins", i): return 5
+    if re.search(r"cerebr|cerebell|basilar|pontine|striate|insular|callos|frontobasal|orbitofrontal|central-sulcus|precentral-sulcus|angular-gyrus|temporal-branch$|temporo-occipital|parieto-occipital|(lateral|medial)-occipital-artery|posterior-parietal-artery|prefrontal|postcentral|communicating-artery|sinus$|intercavernous|internal-carotid|vertebral-artery", i): return 4
+    return 1
+dedie("arteres.txt", 5, {"arteres"}, lambda i, s, o, t, z: dict(s=s, o=o, p=t, z=MAJ(z) + ".", f=f"Irrigue {z}." if circ(i) != 2 else f"Conduit le sang vers {z}.", k=circ(i)))
+dedie("veines.txt", 6, {"veines"}, lambda i, s, o, t, j, z: dict(s=s, o=o, p=t, t=j + ".", z=MAJ(z) + ".", f=f"Draine {z}.", k=circ(i)))
+def nerf(i, s, o, t, m, e):
+    m, e = VIDE(m), VIDE(e); f = "Nerf mixte : il commande des muscles ou des organes et transmet des sensations." if m and e else "Nerf moteur : il transmet des ordres." if m else "Nerf sensitif : il transmet des sensations."
+    return {k: v for k, v in dict(s=s, o=o, p=t, m=m, e=e, f=f).items() if v}
+dedie("nerfs.txt", 6, {"nerfs"}, nerf)
+dedie("complements.txt", 4, None, lambda i, s, d, f: dict(s=s, d=d, f=f))
+dedie("peau.txt", 4, {"peau"}, lambda i, s, d, f: dict(s=s, d=d, f=f))
+for _, (i, y) in lire("variations.txt", 2):
+    e, g = motifs(i)
+    for x in dict.fromkeys(e + g):
+        if x in F: F[x] = {**F[x], "y": y}
+        else: print("  variation sans fiche :", x)
+# actions musculaires : principaux, auxiliaires et action opposée ; en découlent agonistes, synergistes et antagonistes de chaque muscle
+X, xi = [], {}
+for k, (i, nom, opp, pr, ai) in lire("actions.txt", 5):
+    r = [[ID[x] for x in dict.fromkeys(sum(motifs(t, {"muscles"}), []))] for t in (pr, ai)]; xi[i] = len(X); X.append([i, nom, opp, *r])
+for x in X: x[2] = x[2][1:].strip() if x[2].startswith(":") else xi[x[2]]
+faits = {c for x in X for l in x[3:] for c in l}; print("muscles sans action :", [i for i in IDS if sysde[i] == "muscles" and ID[i] not in faits and "tarsus" not in i])
 G = []
 for _, (i, nom, typ, reg, syn, mem, s, d) in lire("groupes.txt", 8):
     e, g = motifs(mem); ids = list(dict.fromkeys(e + g))
@@ -49,4 +84,4 @@ for c in C:
 T, ti, out = [], {}, {}
 for i, d in F.items(): x = {k: v for k, v in d.items() if k != "x"}; k = json.dumps(x, ensure_ascii=False, sort_keys=True); ti.setdefault(k, len(T)); (T.append(x) if ti[k] == len(T) else None); out[ID[i]] = ti[k]
 import typo
-json.dump(typo.fiches(dict(t=T, c=[out.get(i, -1) for i in range(len(C))], g=G)), open(ROOT / "public/data/fiches.json", "w"), ensure_ascii=False, separators=(",", ":"))
+json.dump(typo.fiches(dict(t=T, c=[out.get(i, -1) for i in range(len(C))], g=G, x=X)), open(ROOT / "public/data/fiches.json", "w"), ensure_ascii=False, separators=(",", ":"))

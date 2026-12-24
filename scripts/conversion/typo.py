@@ -10,7 +10,7 @@ def atlas(a: dict) -> dict:
     for c in a["c"]: c[1] = fr(c[1]); c[5] = [fr(x) for x in c[5]]
     return a
 def fiches(f: dict) -> dict:
-    f["t"] = profond(f["t"]); f["g"] = [[g[0], fr(g[1]), g[2], g[3], [fr(x) for x in g[4]], g[5], *[fr(x) for x in g[6:]]] for g in f["g"]]; return f
+    f["t"] = profond(f["t"]); f["g"] = [[g[0], fr(g[1]), g[2], g[3], [fr(x) for x in g[4]], g[5], *[fr(x) for x in g[6:]]] for g in f["g"]]; f["x"] = [[x[0], fr(x[1]), fr(x[2]) if isinstance(x[2], str) else x[2], *x[3:]] for x in f.get("x", [])]; return f
 if __name__ == "__main__":
     R = pathlib.Path(__file__).resolve().parents[2] / "public/data"
     for n, f in (("atlas", atlas), ("fiches", fiches), ("reliefs", lambda d: {k: [[fr(x[0]), *x[1:]] for x in v] for k, v in d.items()})):

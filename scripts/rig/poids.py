@@ -91,6 +91,24 @@ def une(sid):
     if s[0] >= 0 and C[s[0]] in EVENTAIL and s[1] and not (len(s) > 23 and s[23]): W = eventail(s[0], s[1], som(sid), W, EVENTAIL[C[s[0]]])
     if s[0] >= 0 and C[s[0]] in QUAD and s[1] and not (len(s) > 23 and s[23]): W = glisser(C[s[0]], "mrl"[s[1]], som(sid), W)
     return sid, W
+def par_os(sid, v):
+    """Cartilages : chaque plage suit exactement l'os qui la porte."""
+    from scipy.sparse.csgraph import connected_components
+    # Sommets soudés par position : les arêtes vives dédoublent les sommets, et chaque morceau choisirait son os séparément.
+    t = tri(sid); inv = np.unique(np.round(v / 2e-5).astype(np.int64), axis=0, return_inverse=True)[1].ravel(); w = inv[t]; n = inv.max() + 1; k = connected_components(coo_matrix((np.ones(len(t) * 2), (np.r_[w[:, 0], w[:, 1]], np.r_[w[:, 1], w[:, 2]])), shape=(n, n)), directed=False)[1][inv]; W = np.zeros((len(v), N), np.float32)
+    for c in np.unique(k):
+        m = k == c; d = {g: np.percentile(np.minimum(ARB[g].query(v[m], distance_upper_bound=.02)[0], .02), 30) for g in ARB}; g = min(d, key=d.get); W[m, g] = 1
+        assert d[g] < .004, f"cartilage loin de tout os : pièce {sid}, {ordre[g]}, {d[g] * 1000:.1f} mm"
+    return W
+def suivre_peau(R):
+    """Le derme et la graisse suivent exactement la peau qui les recouvre."""
+    L = [s for s in R if A["s"][s][0] >= 0 and SYS[CS[A["s"][s][0]]] == "peau"]; X = np.concatenate([som(s) for s in L]); K = np.concatenate([R[s][0] for s in L]).astype(int); q = np.concatenate([R[s][1] for s in L]).astype(float); q[:, 3] = np.maximum(0, 255 - q[:, :3].sum(1)); T = cKDTree(X)
+    for s in R:
+        if A["s"][s][0] < 0 or SYS[CS[A["s"][s][0]]] != "graisse": continue
+        v = som(s); d, j = T.query(v, k=4, workers=9); p = 1 / (d + 3e-4) ** 2; p /= p.sum(1, keepdims=True); W = np.zeros((len(v), N), np.float32); r = np.arange(len(v))
+        for a in range(4):
+            for b in range(4): np.add.at(W, (r, K[j[:, a], b]), p[:, a] * q[j[:, a], b])
+        k, w = quatre(W); w[:, 3] = 255; R[s] = (k, w)
 def une_(sid):
     s = A["s"][sid]; so = SOLID.get(C[s[0]]) if s[0] >= 0 and not (len(s) > 23 and s[23]) else None
     if so: W = np.zeros((len(som(sid)), N), np.float32); W[:, ordre_ix[so if so in ordre_ix else f"{so}-{'rl'[s[1] - 1]}"]] = 1; return sid, W
@@ -100,6 +118,8 @@ def une_(sid):
         o = s[23][1]; g = next((ordre_ix[x] for k, x in OS.items() if x in ordre_ix and A["s"][k][0] == o and (A["s"][k][1] in (0, s[1]))), None) if o >= 0 else None
         if g is None: g = min(ARB, key=lambda k: np.median(ARB[k].query(v[::max(1, n // 20)])[0]))
         W = np.zeros((n, N), np.float32); W[:, g] = 1; return sid, W
+    if cid.startswith(("articular-cartilage", "cartilaginous-endplates")): return sid, par_os(sid, v)
+    if cid in ("thoracic-cavity", "abdominal-cavity", "pelvic-cavity", "pericardium", "peritoneum", "vertebral-canal", "cranial-cavity"): return sid, par_niveau(v)
     if sys_ in ("snc",) or sys_ in ("sens",) or (zone == "t" and sys_ in ("endocrinien",)): return sid, par_niveau(v)
     if sys_ in ("coeur", "respiratoire", "digestif", "urinaire", "genital", "endocrinien") and v[:, 1].max() < 1.50: return sid, par_niveau(v)
     lo, hi = v.min(0) - .15, v.max(0) + .15; proches = [g for g in ARB if (BOITE[g][0] < hi).all() and (BOITE[g][1] > lo).all()]
@@ -132,10 +152,11 @@ def une_(sid):
         for _ in range(it): x = .5 * w + .5 * (P @ w); x[isole] = w[isole]; w = x * (1 - fixe * .5) + w0 * fixe * .5
     W = np.zeros((n, N), np.float32); W[:, G] = w; return sid, W
 NOR = np.fromfile(WORK / "lod/nor.f32", np.float32).reshape(-1, 3).astype(float)
+def cid_(s): return C[s[0]] if s[0] >= 0 else ""
 def epaisseur(sid):
     """Demi-épaisseur locale : rayon de la plus grande boule intérieure tangente en chaque sommet (0,2 mm par unité ; 255 = sans objet)."""
     l = LOD[CAT["structures"][sid]["i"]]; v = som(sid); n = NOR[l["v0"]:l["v0"] + l["vn"]]; s = A["s"][sid]; sys_ = SYS[CS[s[0]]] if s[0] >= 0 else "attaches"
-    if sys_ in ("peau", "squelette", "attaches") or len(v) < 12: return np.full(len(v), 255, np.uint8)
+    if sys_ in ("peau", "graisse", "cavites", "squelette", "attaches") or cid_(s).startswith(("articular-cartilage", "cartilaginous-endplates")) or len(v) < 12: return np.full(len(v), 255, np.uint8)
     T = cKDTree(v); r = np.full(len(v), min(.05, float(np.ptp(v, axis=0).max()) / 2 + .001))
     for _ in range(9):
         c = v - n * r[:, None]; d, k = T.query(c); q = v[k]; pq = v - q; den = 2 * (n * pq).sum(1); r2 = np.where((d < r - 1e-4) & (den > 1e-7), (pq ** 2).sum(1) / np.maximum(den, 1e-7), r); fini = np.abs(r2 - r).max() < 1e-5; r = np.minimum(r, np.maximum(r2, .0002))
@@ -155,7 +176,7 @@ def harmoniser(R, alpha=.8, rayon=.010, passes=2):
     L = []
     for sid in R:
         s = A["s"][sid]
-        if s[0] < 0 or (len(s) > 23 and s[23]) or SYS[CS[s[0]]] not in ("muscles", "tendons", "articulations", "fascias") or C[s[0]] in SOLID: continue
+        if s[0] < 0 or (len(s) > 23 and s[23]) or SYS[CS[s[0]]] not in ("muscles", "tendons", "articulations", "fascias") or C[s[0]] in SOLID or C[s[0]].startswith(("articular-cartilage", "cartilaginous-endplates")): continue
         L.append(sid)
     X = np.concatenate([som(s) for s in L]); K = np.concatenate([R[s][0] for s in L]).astype(int); q = np.concatenate([R[s][1] for s in L]).astype(float); q[:, 3] = np.maximum(0, 255 - q[:, :3].sum(1)); n = len(X); dernier = np.cumsum([len(R[s][0]) for s in L]); lig = np.repeat(np.arange(n), 4)
     W = csr_matrix((q.ravel() / 255, (lig, K.ravel())), shape=(n, N)); prox = np.full(n, .05); G = np.zeros(n, int)
@@ -173,5 +194,5 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(9) as ex:
         for r in ex.map(travail, lots):
             for sid, k, q in r: R[sid] = (k, q)
-    print("poids bruts", round(time.time() - t0, 1), "s"); harmoniser(R, *map(float, sys.argv[1:3]))
+    print("poids bruts", round(time.time() - t0, 1), "s"); harmoniser(R, *map(float, sys.argv[1:3])); suivre_peau(R)
     print("poids", round(time.time() - t0, 1), "s"); np.savez(OUT / "poids.npz", **{str(s): np.concatenate(R[s], 1) for s in R})

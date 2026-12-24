@@ -28,14 +28,18 @@ export interface Scene {
   titre: string | null
 }
 export const COUPE0: Coupe = { mode: 'aucune', pos: 0.5, a: 0, b: 0, inverse: false, plan: true, double: false, epaisseur: 0.12 }
-export const SYSTEMES = ['peau', 'fascias', 'muscles', 'tendons', 'articulations', 'squelette', 'coeur', 'arteres', 'veines', 'snc', 'nerfs', 'sens', 'respiratoire', 'digestif', 'urinaire', 'genital', 'endocrinien', 'lymphatique', 'attaches'] as const
-export const couches = (vis: string[], op: Record<string, number> = {}): Record<string, Couche> => Object.fromEntries(SYSTEMES.map((s) => [s, { v: vis.includes(s), o: op[s] ?? 1, verrou: false, col: null }]))
+export const SYSTEMES = ['peau', 'graisse', 'fascias', 'muscles', 'tendons', 'articulations', 'squelette', 'coeur', 'arteres', 'veines', 'snc', 'nerfs', 'sens', 'respiratoire', 'digestif', 'urinaire', 'genital', 'endocrinien', 'lymphatique', 'cavites', 'attaches'] as const
+/** Les cavités entourent les organes : translucides d'office. */
+const OP0: Record<string, number> = { cavites: 0.38 }
+export const couches = (vis: string[], op: Record<string, number> = {}): Record<string, Couche> => Object.fromEntries(SYSTEMES.map((s) => [s, { v: vis.includes(s), o: op[s] ?? OP0[s] ?? 1, verrou: false, col: null }]))
 export const scene0 = (): Scene => ({ couches: couches(['muscles', 'tendons', 'articulations', 'squelette', 'sens']), masquees: [], forcees: [], opacites: {}, couleurs: {}, isole: null, reste: 0, selection: [], cote: 'tous', region: null, plan: 'tous', profondeur: { v: 0, portee: 'corps', cible: null, sids: [] }, eclate: { v: 0, methode: 'anatomique', axe: 'y', portee: 'corps', ampleur: 1, lignes: true }, places: {}, verrous: [], coupe: { ...COUPE0 }, etiquettes: 'selection', rayonX: false, titre: null })
 export interface Preset { id: string; nom: string; aide: string; scene: Partial<Scene> }
 const ORG = ['coeur', 'respiratoire', 'digestif', 'urinaire', 'endocrinien', 'genital']
 export const PRESETS: Preset[] = [
   { id: 'corps', nom: 'Corps complet', aide: 'La surface du corps', scene: { couches: couches(['peau', 'sens']) } },
   { id: 'muscles', nom: 'Anatomie musculaire', aide: 'Muscles, tendons et os', scene: { couches: couches(['muscles', 'tendons', 'articulations', 'squelette', 'sens']) } },
+  { id: 'sous-peau', nom: 'Sous la peau', aide: 'Derme et graisse, la peau retirée', scene: { couches: couches(['graisse', 'sens', 'muscles', 'tendons', 'squelette']) } },
+  { id: 'cavites', nom: 'Cavités du corps', aide: 'Thorax, abdomen, bassin, crâne et canal vertébral', scene: { couches: couches(['cavites', 'squelette'], { squelette: 0.22, cavites: 0.6 }) } },
   { id: 'squelette', nom: 'Squelette', aide: 'Os et cartilages', scene: { couches: couches(['squelette']) } },
   { id: 'organes', nom: 'Organes internes', aide: 'Viscères dans le squelette estompé', scene: { couches: couches([...ORG, 'squelette', 'snc'], { squelette: 0.16 }) } },
   { id: 'vaisseaux', nom: 'Vascularisation', aide: 'Cœur, artères et veines', scene: { couches: couches(['coeur', 'arteres', 'veines', 'squelette'], { squelette: 0.14 }) } },

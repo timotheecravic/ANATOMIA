@@ -11,7 +11,7 @@ const zMoelle = (y: number) => { for (let i = 1; i < MOELLE.length; i++) if (y >
 const N = (l: V3[], n = 40): Noeud[] => courbe(l, n).map((p) => ({ p }))
 /** Chemin dans les vrais nerfs du modèle, en se limitant aux branches nommées. */
 const nerfs = (a: Atelier, de: V3, vers: V3, noms: RegExp, lien = 0.016): Noeud[] => chemin(a.trajets, ['nerf'], de, vers, (s) => s >= 0 && noms.test(a.atlas.idDe(s)), lien).map((x) => ({ p: x.p, sid: x.sid }))
-const BRAS = /^(anterior-root-of-spinal-nerve|posterior-root-of-spinal-nerve|roots-of-brachial-plexus|superior-trunk-of-brachial-plexus|anterior-division-of-superior-trunk-of-brachial-plexus|median-nerve|musculocutaneous-nerve|common-palmar-digital-branches-of-median-nerve|proper-palmar-digital-branches-of-median-nerve)-r$/
+const BRAS = /^(anterior-root-of-spinal-nerve|posterior-root-of-spinal-nerve|roots-of-brachial-plexus|superior-trunk-of-brachial-plexus|anterior-division-of-superior-trunk-of-brachial-plexus|lateral-cord-of-brachial-plexus|median-nerve|musculocutaneous-nerve|common-palmar-digital-branches-of-median-nerve|proper-palmar-digital-branches-of-median-nerve)-r$/
 const nerfsDe = (l: Noeud[]) => [...new Set(l.map((x) => x.sid ?? -1).filter((x) => x >= 0))]
 const SOMBRE = { cerveau: 0.13, os: 0.13 }
 export const commande = def({
@@ -23,7 +23,7 @@ export const commande = def({
     { nom: 'Changement de côté', de: 0.33, a: 0.43, texte: 'Au bas du bulbe, la plupart des fibres passent du côté opposé.', cam: cadre([0, 1.555, -0.015], 0.27, 0.15, 1.5) }, { nom: 'Moelle épinière', de: 0.43, a: 0.57, texte: 'Le signal descend jusqu’au niveau du cou. Il passe à un second neurone, dans la corne antérieure.', cam: cadre([-0.005, 1.505, -0.02], 0.27, -0.3, 1.45) },
     { nom: 'Nerf', de: 0.57, a: 0.76, texte: 'Il sort par une racine, traverse le plexus brachial et suit le nerf musculocutané.', cam: cadre([-0.09, 1.38, 0], 0.75, -0.4, 1.45) }, { nom: 'Contraction', de: 0.76, a: 1, texte: 'Le biceps et le brachial se contractent : le coude plie. Le triceps se relâche.', cam: cadre([-0.17, 1.2, 0.05], 1.05, -0.75, 1.42) },
   ],
-  limites: 'Les nerfs, la moelle et le cerveau viennent du modèle anatomique. Le trajet entre le cortex et la moelle est reconstruit. Le faisceau latéral du plexus n’existe pas comme pièce séparée : à cet endroit, le signal longe le nerf médian. Tout est très ralenti : en réalité, le trajet prend quelques centièmes de seconde.',
+  limites: 'Les nerfs, la moelle et le cerveau viennent du modèle anatomique. Le trajet entre le cortex et la moelle est reconstruit. Le faisceau latéral du plexus a été ajouté par Anatomia, au contact des nerfs du modèle. Tout est très ralenti : en réalité, le trajet prend quelques centièmes de seconde.',
   options: [oui('cerveau', 'Cerveau transparent'), oui('os', 'Squelette'), oui('muscles', 'Muscles du bras'), oui('noms', 'Noms')], legende: [{ col: COL.signal, nom: 'Signal moteur' }, { col: '#D8403C', nom: 'Muscle qui se contracte' }],
   async creer(a) {
     const rig = await a.articuler(), y6 = 1.4935; let o: V = defauts(commande), t = 0; const G = a.sids('precentral-gyrus-l'), B = a.sids('long-head-of-biceps-brachii-r', 'short-head-of-biceps-brachii-r', 'brachialis-muscle-r'), TR = a.sids('long-head-of-triceps-brachii-r', 'lateral-head-of-triceps-brachii-r', 'medial-head-of-triceps-brachii-r'), CA = a.sids('anterior-horn-of-spinal-cord', 'lateral-corticospinal-tract')

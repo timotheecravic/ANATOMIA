@@ -8,7 +8,8 @@ import { absorption, alveoles, capillaires, contraction, influx, nephron, synaps
 import { respiration, sereuses } from './respiration'
 import { peau } from './peau'
 import { equilibre, humeur, lumiere, son } from './sens'
+import { gout, muscle } from './tissus'
 import { synovie } from './synovie'
-const TOUS: Processus[] = [circulation, coeur, respiration, sereuses, coronaires, retourVeineux, lymphe, lcs, bile, salive, sucs, urine, digestion, deglutition, estomac, absorption, alveoles, capillaires, contraction, influx, nephron, synapse, commande, sensitive, reflexe, lumiere, humeur, son, equilibre, peau, synovie]
+const TOUS: Processus[] = [circulation, coeur, respiration, sereuses, coronaires, retourVeineux, lymphe, lcs, bile, salive, sucs, urine, digestion, deglutition, estomac, absorption, alveoles, capillaires, contraction, influx, nephron, synapse, commande, sensitive, reflexe, lumiere, humeur, son, equilibre, gout, peau, muscle, synovie]
 for (const p of TOUS) { const f = PROCESSUS.find((x) => x.id === p.id)!; p.nom = f.nom; p.cat = CATS.find((c) => c[0] === f.cat)![1] }
 export const processus = (id: string) => TOUS.find((p) => p.id === id)

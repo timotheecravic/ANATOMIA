@@ -36,7 +36,7 @@ void vivre(inout vec3 p, vec3 n, vec4 d, vec3 piv, float arc) {
 }
 `
 const lis = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
-const BITS: Record<string, number> = { coeur: 3, arteres: 3, veines: 3, respiratoire: 2, digestif: 2, lymphatique: 2, endocrinien: 2, urinaire: 2, muscles: 16, fascias: 16, peau: 16, tendons: 16 }
+const BITS: Record<string, number> = { coeur: 3, arteres: 3, veines: 3, respiratoire: 2, digestif: 2, lymphatique: 2, endocrinien: 2, urinaire: 2, muscles: 16, fascias: 16, peau: 16, graisse: 16, tendons: 16 }
 export class Vie {
   k = 0; a = 0; souffle = 0; ventre = 0; temps = 0; bol: [number, number, number, number] = [-9, 0.03, 0, 0]; bits: Uint8Array; private special = new Set<number>()
   constructor(public m: Moteur) { this.bits = new Uint8Array(m.atlas.structures.length); const dia = new Set(m.atlas.structures.filter((s) => s.c >= 0 && m.atlas.concepts[s.c].id === 'diaphragm' && m.atlas.systemes[s.sys].id === 'muscles').map((s) => s.sid)); for (const s of m.atlas.structures) { this.bits[s.sid] = dia.has(s.sid) ? 2 : (BITS[m.atlas.systemes[s.sys].id] ?? 0); m.etat.vivre(s.sid, this.bits[s.sid], 1, 1, 1) } m.etat.sale(); m.u.uVie.value = 1; this.ecrire() }

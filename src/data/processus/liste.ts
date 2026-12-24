@@ -30,8 +30,10 @@ export const PROCESSUS: Fiche[] = ([
   ['influx', 'Influx nerveux', 'nerveux', 'Le signal saute d’un nœud à l’autre de l’axone', 'potentiel d’action axone myéline nœud de Ranvier neurone'],
   ['synapse', 'Jonction nerf-muscle', 'nerveux', 'Le message chimique qui déclenche la contraction', 'synapse neuromusculaire acétylcholine plaque motrice'],
   ['contraction', 'Contraction d’un muscle', 'nerveux', 'Actine et myosine glissent dans le sarcomère', 'sarcomère actine myosine calcium fibre musculaire'],
+  ['muscle', 'Un muscle de l’intérieur', 'nerveux', 'Enveloppes, faisceaux, fibres et myofibrilles', 'faisceau musculaire fascicule épimysium périmysium endomysium tissu conjonctif fibre myofibrille structure du muscle'],
   ['lumiere', 'Voir : lumière et mise au point', 'sens', 'Pupille, cristallin, rétine et nerf optique', 'vision œil accommodation pupille rétine cristallin'],
   ['son', 'Entendre un son', 'sens', 'Tympan, osselets et cochlée', 'audition oreille marteau enclume étrier cochlée'],
+  ['gout', 'Le goût', 'sens', 'Papilles, bourgeons du goût et message nerveux', 'papille gustative bourgeon goût langue salive sucré salé acide amer umami'],
   ['peau', 'La peau en coupe', 'sens', 'Épiderme, derme, hypoderme : barrière, température et toucher', 'épiderme derme hypoderme tégument sueur transpiration poil toucher mélanine graisse sous-cutanée'],
   ['equilibre', 'Sens de l’équilibre', 'sens', 'Les canaux semi-circulaires détectent les rotations', 'vestibule canaux semi-circulaires vertige oreille interne'],
 ] as [string, string, Cat, string, string][]).map(([id, nom, cat, court, syn]) => ({ id, nom, cat, court, syn }))

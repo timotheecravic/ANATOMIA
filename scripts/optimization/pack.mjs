@@ -8,7 +8,7 @@ for (const d of ['leger/', 'detail/']) fs.mkdirSync(new URL(d, PUB), { recursive
 const f32 = (f) => { const b = fs.readFileSync(new URL(f, W)); return new Float32Array(b.buffer, b.byteOffset, b.length / 4) }, u32 = (f) => { const b = fs.readFileSync(new URL(f, W)); return new Uint32Array(b.buffer, b.byteOffset, b.length / 4) }
 const cat = JSON.parse(fs.readFileSync(new URL('catalogue.json', W))), lod = JSON.parse(fs.readFileSync(new URL('lod/lod.json', W)))
 const pos = f32('lod/pos.f32'), nor = f32('lod/nor.f32'), mix = f32('lod/mix.f32'), ao = fs.readFileSync(new URL('lod/ao.u8', W)), I = { l: u32('lod/leger.u32'), d: u32('lod/detail.u32') }
-const UN = new Set(['coeur', 'respiratoire', 'digestif', 'urinaire', 'genital', 'endocrinien', 'lymphatique', 'sens', 'snc'])
+const UN = new Set(['coeur', 'respiratoire', 'digestif', 'urinaire', 'genital', 'endocrinien', 'lymphatique', 'sens', 'snc', 'cavites'])
 const blocs = new Map(); cat.structures.forEach((s, sid) => { const b = UN.has(s.sys) ? s.sys : `${s.sys}-${s.zone}`; if (!blocs.has(b)) blocs.set(b, []); blocs.get(b).push(sid); s.b = b })
 const ranges = { l: {}, d: {} }
 function build(b, sids, L) {

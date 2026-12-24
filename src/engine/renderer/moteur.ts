@@ -11,7 +11,7 @@ import { Etat, hexLin } from './etat'
 export type Qualite = 'auto' | 'eco' | 'standard' | 'haute' | 'ultra'
 const PROFIL: Record<Exclude<Qualite, 'auto'>, { px: number; tri: number; detail: number }> = { eco: { px: 1, tri: 0, detail: 0 }, standard: { px: 1.5, tri: 1.7e6, detail: 1 }, haute: { px: 2, tri: 3.4e6, detail: 1 }, ultra: { px: 2.5, tri: 9e6, detail: 1 } }
 /** Ordre de l'intérieur vers l'extérieur, pour mélanger correctement les transparences. */
-const RANG = ['snc', 'coeur', 'sens', 'squelette', 'articulations', 'attaches', 'endocrinien', 'urinaire', 'genital', 'digestif', 'respiratoire', 'lymphatique', 'arteres', 'nerfs', 'veines', 'tendons', 'muscles', 'fascias', 'peau']
+const RANG = ['snc', 'coeur', 'sens', 'squelette', 'articulations', 'attaches', 'endocrinien', 'urinaire', 'genital', 'digestif', 'respiratoire', 'lymphatique', 'cavites', 'arteres', 'nerfs', 'veines', 'tendons', 'muscles', 'fascias', 'graisse', 'peau']
 export interface Visuel { dehors: Float32Array; dedans: Float32Array }
 export interface Stats { ips: number; triangles: number; appels: number; image: number; px: number; blocs: number; detail: number }
 type Evt = { charge: { en: number; total: number }; perte: boolean; image: void; erreur: string }

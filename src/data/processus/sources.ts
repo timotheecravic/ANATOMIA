@@ -39,6 +39,9 @@ cochlee|Casale J et al. Physiology, Cochlear Function|30285378
 vestibule|Casale J et al. Physiology, Vestibular System|30422573
 humeur|Sunderland DK et al. Physiology, Aqueous Humor Circulation|31985990
 pleure|D'Agostino HP et al. Physiology, Pleural Fluid|30020725
+gout|Shaikh FH et al. Physiology, Taste|32491700
+gout2|Garg DR et al. Anatomy, Head and Neck, Tongue Taste Buds|30969518
+muscle|Dave HD et al. Anatomy, Skeletal Muscle|30725921
 peau|Yousef H et al. Anatomy, Skin (Integument), Epidermis|29262154
 peau2|Agarwal S et al. Histology, Skin|30726010
 temperature|Osilla EV et al. Physiology, Temperature Regulation|29939615

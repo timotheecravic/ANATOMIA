@@ -1,0 +1,138 @@
+# id | en simple | limites et repères | structures sous la peau, rôle
+# — tête —
+frontal-region | Le front, entre les sourcils et les cheveux. | Des sourcils à la naissance des cheveux. | Couvre l'os frontal et le muscle frontal, qui plisse la peau.
+parietal-region | Le dessus et les côtés du crâne. | Entre le front, la tempe et l'arrière de la tête. | Couvre les os pariétaux ; le cuir chevelu y est épais et riche en vaisseaux.
+occipital-region | L'arrière de la tête. | Jusqu'à la ligne où commence la nuque. | Couvre l'os occipital, dont la bosse se sent au milieu.
+temporal-region | La tempe, devant et au-dessus de l'oreille. | Au-dessus de l'arcade zygomatique, devant et au-dessus de l'oreille. | Couvre le muscle temporal, que l'on sent bouger en serrant les dents, et l'artère temporale superficielle.
+auricular-region | La zone de l'oreille. | L'auricule et la peau qui l'entoure. | L'auricule capte les sons et les dirige vers le méat acoustique.
+mastoid-region | La zone située derrière l'oreille. | Autour du processus mastoïde, facile à sentir. | Donne attache au muscle sternocléidomastoïdien.
+orbital-region | La zone de l'œil et des paupières. | Entre le sourcil et le haut de la joue. | La peau y est la plus fine du corps ; elle couvre le muscle orbiculaire de l'œil.
+infra-orbital-region | La zone sous l'œil. | Entre la paupière inférieure et la lèvre supérieure. | Le nerf infra-orbitaire y sort de l'os et donne la sensibilité à la joue.
+nasal-region | Le nez, relief central du visage. | De la racine, entre les yeux, aux narines. | Formé d'os en haut et de cartilage en bas.
+oral-region | La zone de la bouche. | Lèvres et peau qui les entoure. | Couvre le muscle orbiculaire de la bouche.
+mental-region | Le menton, au bas du visage. | Sous le sillon mentolabial. | Couvre le muscle mentonnier et la pointe de la mandibule.
+buccal-region | La joue, sur le côté de la bouche. | Entre la bouche et le masséter. | Couvre le muscle buccinateur et un coussin de graisse.
+parotideomasseteric-region | L'arrière de la joue, devant l'oreille. | De l'arcade zygomatique à l'angle de la mâchoire. | Couvre la glande parotide et le masséter, où passent les branches du nerf facial.
+zygomatic-region | La pommette, relief osseux sous l'œil. | Sous le bord externe de l'œil. | Couvre l'os zygomatique.
+eyebrow | L'arc de poils au-dessus de l'œil. | Posé sur le bord supérieur de l'orbite. | Écarte la sueur de l'œil et participe aux expressions.
+hairs-of-eyebrow | Les poils du sourcil. | Courts et couchés vers l'extérieur ; ils tombent et repoussent en quelques mois. | Écartent la sueur et participent aux expressions.
+eyelashes | Les poils au bord des paupières. | Environ 150 en haut et 75 en bas, sur deux ou trois rangs. | Protègent l'œil des poussières et déclenchent le clignement.
+hairs-of-head | Les poils du cuir chevelu. | Environ 100 000. Chacun pousse de 1 cm par mois environ, pendant plusieurs années. | Protègent du soleil et du froid.
+nasolabial-sulcus | Le pli qui va du nez au coin de la bouche. | Se creuse quand on sourit. | Marque la limite entre la joue et la lèvre supérieure.
+mentolabial-sulcus | Le pli entre la lèvre du bas et le menton. | Horizontal, au milieu. | Sépare la région orale du menton.
+philtrum | Le petit creux vertical au-dessus de la lèvre. | Entre le nez et le milieu de la lèvre supérieure. | Trace de la fusion des bourgeons du visage avant la naissance.
+tubercle-of-upper-lip | Le petit relief au milieu de la lèvre du haut. | Placé sous le philtrum. | Aide à fermer les lèvres.
+angle-of-mouth | Le coin de la bouche. | Là où les deux lèvres se rejoignent. | Plusieurs muscles du sourire s'y croisent.
+labial-commissure | La jonction des deux lèvres. | À chaque coin de la bouche. | Limite sur le côté l'ouverture de la bouche.
+# — auricule —
+helix | Le bord enroulé de l'oreille. | Commence au-dessus du méat acoustique et descend vers le lobe. | Donne sa forme à l'auricule, grâce au cartilage.
+antihelix | Le relief courbe en dedans du bord de l'oreille. | Parallèle à l'hélix ; se divise en deux branches en haut. | Renforce l'auricule et oriente les sons.
+crura-of-antihelix | Les deux branches du haut de l'anthélix. | Elles encadrent la fosse triangulaire. | Renforcent le haut de l'auricule.
+scapha | La gouttière entre le bord et le relief courbe de l'oreille. | Entre hélix et anthélix. | Participe à la forme de l'auricule.
+triangular-fossa | Un petit creux en haut de l'oreille. | Entre les deux branches de l'anthélix. | Participe à la forme de l'auricule.
+fossa-antihelica | Le creux derrière l'oreille qui répond à l'anthélix. | Sur la face de l'auricule tournée vers le crâne. | Envers du relief de l'anthélix.
+concha-of-auricle | Le grand creux au centre de l'oreille. | Conduit au méat acoustique externe. | Concentre les sons vers le méat acoustique.
+cavity-of-concha | La partie basse du creux de l'oreille. | Sous la racine de l'hélix, devant le méat acoustique. | Concentre les sons vers le méat acoustique.
+cymba-conchae | La partie haute du creux de l'oreille. | Au-dessus de la racine de l'hélix. | Seule zone de l'oreille où la peau est surtout innervée par le nerf vague.
+tragus | Le petit relief devant l'entrée de l'oreille. | Se rabat sur le méat acoustique quand on appuie. | Protège l'entrée et renvoie les sons venus de l'arrière.
+antitragus | Le petit relief en face du tragus. | Au-dessus du lobe. | Participe à la forme de l'auricule.
+intertragic-incisure | L'encoche entre tragus et antitragus. | Juste au-dessus du lobe. | Sépare les deux reliefs.
+anterior-notch-of-auricle | L'encoche entre le tragus et le bord de l'oreille. | Au-dessus du tragus. | Repère devant l'oreille.
+lobule-of-auricle | La partie molle du bas de l'oreille. | Sans cartilage, faite de peau et de graisse. | Riche en vaisseaux ; sa forme varie beaucoup.
+apex-of-auricle | Le point le plus haut de l'oreille. | Sur le bord de l'hélix. | Repère de l'auricule.
+auricular-tubercle | Un petit relief inconstant sur le bord de l'oreille. | En haut et en arrière de l'hélix ; il manque souvent. | Simple variante de forme.
+eminentia-conchae | La bosse derrière l'oreille qui répond à la conque. | Sur la face tournée vers le crâne. | Envers du creux de la conque.
+eminentia-fossae-triangularis | La bosse derrière l'oreille qui répond à la fosse triangulaire. | Sur la face tournée vers le crâne. | Envers du creux de la fosse triangulaire.
+eminentia-scaphae | La bosse derrière l'oreille qui répond à la scapha. | Sur la face tournée vers le crâne. | Envers de la gouttière de la scapha.
+posterior-auricular-groove | Le sillon derrière l'oreille. | Entre l'auricule et la région mastoïdienne. | Marque l'attache de l'auricule au crâne.
+# — cou —
+submental-triangle | La zone sous le menton. | Entre le menton, l'os hyoïde et les ventres antérieurs des digastriques. | Couvre le muscle mylohyoïdien et de petits nœuds lymphatiques.
+submandibular-triangle | La zone sous la mâchoire. | Entre la mandibule et les deux ventres du digastrique. | Contient la glande submandibulaire et l'artère faciale.
+carotid-triangle | La zone où l'on sent le pouls du cou. | Entre le sternocléidomastoïdien, le digastrique et l'omohyoïdien. | Contient la division de l'artère carotide, la veine jugulaire interne et le nerf vague.
+muscular-triangle | L'avant du cou, sous l'os hyoïde. | Entre la ligne médiane, l'omohyoïdien et le sternocléidomastoïdien. | Couvre le larynx, la trachée et la thyroïde.
+sternocleidomastoid-region | Le relief oblique du cou. | Du processus mastoïde au sternum et à la clavicule. | Couvre le muscle sternocléidomastoïdien, visible quand on tourne la tête.
+lateral-region-of-neck | Le côté du cou. | Entre le sternocléidomastoïdien, le trapèze et la clavicule. | Le nerf accessoire et le plexus brachial la traversent.
+posterior-region-of-neck | La nuque, à l'arrière du cou. | De l'arrière du crâne à la septième vertèbre cervicale. | Couvre le trapèze et les muscles qui redressent la tête.
+greater-supraclavicular-fossa | Le creux au-dessus de la clavicule. | Derrière le sternocléidomastoïdien. | Contient l'artère subclavière et le plexus brachial, au-dessus du sommet du poumon.
+lesser-supraclavicular-fossa | Le petit creux entre les deux chefs du sternocléidomastoïdien. | Juste au-dessus de l'articulation sternoclaviculaire. | La veine jugulaire interne passe derrière.
+# — thorax —
+presternal-region | Le milieu de la poitrine. | Devant le sternum. | L'os se sent juste sous la peau.
+infraclavicular-fossa | Le creux sous la clavicule. | Entre le deltoïde et le grand pectoral. | La veine céphalique y plonge vers la veine axillaire.
+deltopectoral-triangle | Un petit espace entre épaule et poitrine. | Entre la clavicule, le deltoïde et le grand pectoral. | Contient la veine céphalique ; le processus coracoïde se sent à côté.
+pectoral-region | La poitrine, à l'avant du thorax. | De la clavicule au bas du grand pectoral. | Couvre les muscles pectoraux.
+mammary-region | La zone du sein. | Devant le grand pectoral, de la deuxième à la sixième côte. | Contient la glande mammaire, peu développée chez l'homme.
+inframammary-region | La zone sous le sein. | Au bas du grand pectoral. | Couvre les côtes et l'attache haute des muscles de l'abdomen.
+lateral-region-of-thorax | Le côté du thorax. | Sous l'aisselle, jusqu'au rebord des côtes. | Couvre le dentelé antérieur et les côtes.
+# — abdomen, bassin —
+epigastric-region | Le creux de l'estomac. | En haut et au milieu du ventre. | Devant l'estomac, le lobe gauche du foie et le pancréas.
+hypochondriac-region | Le haut du ventre, sous les côtes. | De chaque côté de la région épigastrique. | À droite, le foie et la vésicule ; à gauche, la rate et l'estomac.
+umbilical-region | Le milieu du ventre. | Autour du nombril. | Devant l'intestin grêle et le côlon transverse.
+umbilicus | Le nombril, au milieu du ventre. | Cicatrice du cordon ombilical, souvent à hauteur de la troisième ou quatrième vertèbre lombaire. | Repère de la peau innervée par le nerf T10.
+lateral-region-of-abdomen | Le flanc, sur le côté du ventre. | Entre le rebord des côtes et la crête iliaque. | Couvre les muscles obliques et transverse ; à droite le côlon ascendant, à gauche le descendant.
+inguinal-region | L'aine, au pli entre ventre et cuisse. | Entre l'épine iliaque et le pubis. | Couvre le canal inguinal, où passe le cordon spermatique.
+hypogastric-region | Le bas du ventre. | Au-dessus du pubis. | Devant la vessie et l'intestin grêle.
+pubic-hairs | Les poils du pubis. | Apparaissent à la puberté, sous l'effet des hormones. | Réduisent les frottements.
+urogenital-region | L'avant du périnée. | Entre le pubis et la ligne qui joint les deux ischions. | Contient les organes génitaux externes et les muscles du périnée.
+anal-region | L'arrière du périnée. | Entre la ligne des ischions et le coccyx. | Contient l'anus et son sphincter.
+# — dos —
+vertebral-region | Le milieu du dos. | Au-dessus des processus épineux des vertèbres. | Les épines se sentent sous la peau, entre les muscles érecteurs.
+sacral-region | Le bas du dos, entre les fesses. | Devant le sacrum. | L'os est presque sous la peau.
+scapular-region | L'omoplate, à l'arrière de l'épaule. | Au-dessus de la scapula. | Couvre les muscles de la coiffe des rotateurs.
+interscapular-region | La zone entre les omoplates. | Entre les bords médiaux des deux scapulas. | Couvre le trapèze et les rhomboïdes.
+infrascapular-region | La zone sous l'omoplate. | De la pointe de la scapula aux dernières côtes. | Couvre le grand dorsal.
+triangle-of-auscultation | Un petit espace moins musclé du dos. | Entre le trapèze, le grand dorsal et le bord de la scapula. | Le son du poumon y est plus facile à entendre.
+lumbar-region | Le bas du dos. | Entre la dernière côte et la crête iliaque. | Couvre le carré des lombes et les érecteurs ; les reins sont plus en profondeur.
+# — membre supérieur —
+deltoid-region | Le moignon de l'épaule. | Au-dessus du muscle deltoïde. | Donne à l'épaule sa forme ronde.
+anterior-region-of-arm | L'avant du bras. | De l'épaule au pli du coude. | Couvre le biceps et le brachial.
+posterior-region-of-arm | L'arrière du bras. | De l'épaule au coude. | Couvre le triceps et le nerf radial.
+medial-bicipital-groove | Le sillon à l'intérieur du bras. | Entre le biceps et le triceps. | L'artère brachiale, le nerf médian et le nerf ulnaire y passent.
+lateral-bicipital-groove | Le sillon à l'extérieur du bras. | Entre le biceps et le triceps, sous le deltoïde. | La veine céphalique y monte.
+anterior-region-of-elbow | L'avant du coude. | De part et d'autre du pli de flexion. | Couvre le tendon du biceps et l'artère brachiale.
+cubital-fossa | Le creux du pli du coude. | Entre le brachioradial et le rond pronateur. | Contient le tendon du biceps, l'artère brachiale et le nerf médian ; la veine médiane du coude passe devant.
+posterior-region-of-elbow | La pointe du coude. | Autour de l'olécrâne. | L'os et sa bourse sont juste sous la peau ; le nerf ulnaire passe en dedans.
+anterior-region-of-forearm | L'avant de l'avant-bras. | Du coude au poignet, côté paume. | Couvre les muscles fléchisseurs.
+posterior-region-of-forearm | L'arrière de l'avant-bras. | Du coude au poignet, côté dos de la main. | Couvre les muscles extenseurs.
+lateral-border-of-forearm | Le bord de l'avant-bras côté pouce. | Du coude au poignet. | Couvre le brachioradial, le radius et la veine céphalique.
+medial-border-of-forearm | Le bord de l'avant-bras côté petit doigt. | Du coude au poignet. | L'ulna s'y sent sur toute sa longueur.
+anterior-region-of-wrist | L'avant du poignet. | Autour des plis de flexion. | Les tendons fléchisseurs, le nerf médian et les artères radiale et ulnaire y passent.
+posterior-region-of-wrist | Le dos du poignet. | Entre l'avant-bras et le dos de la main. | Les tendons extenseurs y passent dans des gaines.
+radial-foveola | Le petit creux à la base du pouce. | Visible quand le pouce s'écarte, entre deux tendons. | L'os scaphoïde est au fond et l'artère radiale le traverse.
+palm | L'intérieur de la main. | Du poignet à la base des doigts. | Peau épaisse, sans poils, solidement fixée pour bien saisir.
+dorsum-of-hand | Le dos de la main. | Du poignet à la base des doigts. | Peau fine et mobile ; les veines et les tendons extenseurs s'y voient.
+palmar-surfaces-of-digits-of-hand | Le dessous des doigts. | De la paume à la pulpe. | Peau couverte de crêtes, très riche en capteurs du toucher.
+dorsal-surfaces-of-digits-of-hand | Le dessus des doigts. | De la main aux ongles. | Peau fine, plissée sur les articulations.
+nail-plate | L'ongle, au bout du doigt. | Lame dure de kératine, qui pousse de 3 mm environ par mois. | Protège le bout du doigt et aide à saisir les petits objets.
+perionyx | La fine peau à la base de l'ongle. | Prolonge le repli de peau sur la lame. | Ferme l'espace entre la peau et l'ongle.
+# — membre inférieur —
+gluteal-region | La fesse, à l'arrière du bassin. | De la crête iliaque au pli fessier. | Couvre les muscles fessiers ; le nerf sciatique passe en profondeur.
+gluteal-fold | Le pli sous la fesse. | Entre la fesse et l'arrière de la cuisse. | Formé par l'attache de la peau aux fascias, non par le bord du muscle.
+hip-region | Le côté de la hanche. | Autour du grand trochanter. | Le relief de l'os se sent sous la peau.
+anterior-region-of-thigh | L'avant de la cuisse. | De l'aine au genou. | Couvre le quadriceps et le sartorius.
+femoral-triangle | La zone sous le pli de l'aine. | Entre le ligament inguinal, le sartorius et le long adducteur. | Contient le nerf, l'artère et la veine fémoraux ; le pouls fémoral s'y sent.
+posterior-region-of-thigh | L'arrière de la cuisse. | Du pli fessier au creux du genou. | Couvre les ischio-jambiers et le nerf sciatique.
+anterior-region-of-knee | L'avant du genou. | Autour de la rotule. | La patella et son ligament se sentent sous la peau.
+posterior-region-of-knee | L'arrière du genou. | De part et d'autre du pli de flexion. | Couvre la fosse poplitée.
+popliteal-fossa | Le creux derrière le genou. | Entre les tendons des ischio-jambiers et les deux chefs du mollet. | Contient l'artère et la veine poplitées, et le nerf tibial.
+anterior-region-of-leg | L'avant de la jambe. | Du genou à la cheville. | Le bord du tibia est juste sous la peau, à côté du tibial antérieur.
+posterior-region-of-leg | Le mollet, à l'arrière de la jambe. | Du genou au talon. | Couvre le gastrocnémien, le soléaire et le tendon calcanéen.
+anterior-region-of-ankle | L'avant de la cheville. | Entre les deux malléoles. | Les tendons des extenseurs et l'artère dorsale du pied y passent.
+lateral-malleolus | La bosse externe de la cheville. | Extrémité basse de la fibula, plus basse que la malléole médiale. | Retient la cheville du côté externe.
+medial-malleolus | La bosse interne de la cheville. | Extrémité basse du tibia. | Retient la cheville du côté interne ; la veine grande saphène passe devant.
+lateral-retromalleolar-region | Le creux derrière la malléole externe. | Entre la malléole latérale et le tendon calcanéen. | Les tendons fibulaires et la veine petite saphène y passent.
+medial-retromalleolar-region | Le creux derrière la malléole interne. | Entre la malléole médiale et le tendon calcanéen. | L'artère tibiale postérieure, dont le pouls se sent, et le nerf tibial y passent.
+heel-region | Le talon, à l'arrière du pied. | Autour du calcanéus. | Un épais coussin de graisse cloisonné amortit chaque pas.
+dorsum-of-foot | Le dessus du pied. | De la cheville aux orteils. | Peau fine ; les tendons, les veines et le pouls s'y voient ou s'y sentent.
+sole | La plante du pied. | Du talon aux orteils. | Peau très épaisse, sans poils, sur un coussin de graisse et l'aponévrose plantaire.
+lateral-border-of-foot | Le bord externe du pied. | Du talon au petit orteil. | Porte sur le sol ; la base du cinquième métatarsien s'y sent.
+medial-border-of-foot | Le bord interne du pied. | Du talon au gros orteil. | Décollé du sol par la voûte plantaire.
+medial-part-of-longitudinal-arch-of-foot | Le creux du pied, côté intérieur. | Du calcanéus aux trois premiers métatarsiens. | Se déforme à l'appui et rend une partie de l'énergie au pas suivant.
+lateral-part-of-longitudinal-arch-of-foot | La partie externe et basse de la voûte du pied. | Du calcanéus aux deux derniers métatarsiens. | Touche le sol et transmet le poids.
+proximal-transverse-arch-of-foot | La voûte en travers du milieu du pied. | Formée par les cunéiformes, le cuboïde et la base des métatarsiens. | Rigidifie le pied quand il pousse sur le sol.
+distal-transverse-arch-of-foot | La voûte en travers de l'avant du pied. | Au niveau de la tête des métatarsiens ; elle s'aplatit à l'appui. | Répartit le poids sur l'avant-pied.
+metatarsal-region | L'avant du pied, avant les orteils. | Au niveau des métatarsiens. | La peau y est épaisse sous les têtes des métatarsiens, qui portent le poids.
+hallucial-eminence | Le coussin sous la base du gros orteil. | Sous la tête du premier métatarsien. | Reçoit une grande part du poids quand le pied pousse.
+plantar-surfaces-of-digits-of-foot | Le dessous des orteils. | De l'avant-pied à la pulpe. | Agrippe le sol et participe à l'équilibre.
+dorsal-surfaces-of-digits-of-foot | Le dessus des orteils. | Du dos du pied aux ongles. | Peau fine ; les tendons extenseurs passent dessous.
+nail-plate-foot | L'ongle de l'orteil. | Lame de kératine qui pousse de 1 à 1,5 mm environ par mois. | Protège le bout de l'orteil.
+perionyx-foot | La fine peau à la base de l'ongle de l'orteil. | Prolonge le repli de peau sur la lame. | Ferme l'espace entre la peau et l'ongle.

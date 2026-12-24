@@ -66,6 +66,8 @@ flat in vec4 vCol; flat in vec4 vCol2; flat in vec4 vF; flat in vec3 vAxe; in ve
 out vec4 sortie;
 float h3(vec3 p) { p = fract(p * vec3(.1031, .1030, .0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
 float bruit(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
+/** Lobules de graisse : distance au bord de la cellule la plus proche. */
+vec2 lobule(vec3 x) { vec3 i = floor(x - .5); float a = 9., b = 9.; for (int k = 0; k < 8; k++) { vec3 c = i + vec3(k & 1, (k >> 1) & 1, k >> 2), r = c + .5 + (vec3(h3(c), h3(c + 17.3), h3(c + 41.7)) - .5) * .8 - x; float d = dot(r, r); if (d < a) { b = a; a = d; } else b = min(b, d); } return vec2(sqrt(a), sqrt(b)); }
 void main() {
   if (coupe(vW)) discard;
   float op = vCol.a; if (uMasqueA.w > 0.) op = mix(vCol.a, vF.y, dansMasque(vL));
@@ -91,7 +93,8 @@ void main() {
     N = normalize(N + (e * s1 + g * s2) * .35 * k1 * m); rug = .5; sp = .26;
   } else if (!tranche && mat == 1) { if (uDetail > .5) { float k = 1. - smoothstep(.0012, .004, px); float s = bruit(vL * 260.) - .5, s2 = bruit(vL * 1300.) - .5; base *= 1. + (s * .10 + s2 * .10 * (1. - smoothstep(.0003, .001, px))) * k; } rug = .7; sp = .14; }
   else if (mat == 3) { rug = .42; sp = .3; if (uDetail > .5 && !tranche) { vec3 a = vAxe, e = normalize(abs(a.y) < .9 ? cross(a, vec3(0, 1, 0)) : cross(a, vec3(1, 0, 0))), g = cross(a, e); float s = bruit(vec3(dot(vL, e) * 1300., dot(vL, g) * 1300., dot(vL, a) * 30.)) - .5; base *= 1. + s * .2 * (1. - smoothstep(.0003, .0012, px)); } }
-  else if (mat == 4) { rug = .32; sp = .42; } else if (mat == 5) { rug = .3; sp = .4; } else if (mat == 6) { rug = .62; sp = .16; } else if (mat == 7) { rug = .12; sp = .7; } else if (mat == 8) { rug = .45; sp = .25; } else if (mat == 9) { rug = .4; sp = .3; ao *= ao; }
+  else if (mat == 4) { rug = .32; sp = .42; } else if (mat == 5) { rug = .3; sp = .4; } else if (mat == 6) { rug = .62; sp = .16; } else if (mat == 7) { rug = .12; sp = .7; } else if (mat == 8) { rug = .45; sp = .25; } else if (mat == 10) { rug = .5; sp = .2; if (uDetail > .5) { float k = 1. - smoothstep(.0011, .0042, px); if (k > 0.) { vec3 q = vL * 190. + (bruit(vL * 150.) - .5) * 1.1; vec2 l = lobule(q); float g = smoothstep(.0, .75, l.y - l.x), t2 = bruit(vL * 60.); base *= mix(1., .88 + .15 * g, k) * (.95 + .1 * t2); base = mix(base, base * vec3(1.02, .95, .82), (1. - g) * k * .5); vec3 dx = dFdx(vW), dy = dFdy(vW); vec3 r1 = cross(dy, N), r2 = cross(N, dx); float det = dot(dx, r1); if (!tranche && abs(det) > 1e-14) { float hx = dFdx(g), hy = dFdy(g); vec3 gr = sign(det) * (hx * r1 + hy * r2); N = normalize(abs(det) * N - gr * .0008 * k); } } } }
+  else if (mat == 9) { rug = .4; sp = .3; ao *= ao; }
   if (tranche) { sp = .05; float r = bruit(vL * 900.) - .5; base *= 1. + r * .08; }
   float nv = clamp(dot(N, V), 0., 1.), w = .28, d = clamp((dot(N, uLum) + w) / (1. + w), 0., 1.), hs = dot(N, uHaut) * .5 + .5;
   float a2 = mix(ao, 1., .12); vec3 hemi = mix(uSol, uCiel, hs) * a2 * a2;

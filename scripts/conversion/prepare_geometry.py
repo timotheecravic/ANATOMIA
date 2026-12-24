@@ -1,5 +1,6 @@
 """Nettoie, corrige et complète les géométries brutes -> sources/work/geo (tableaux) + pieces.json.
 Relançable : python scripts/conversion/prepare_geometry.py"""
+import os
 import sys, collections
 from common import *
 import formes
@@ -176,6 +177,10 @@ for ven, centre, nom_, vois, pap, lon in (("Left ventricle", (.0235, 1.2857, -.0
 for cote in "lr":
     s_, n_ = by[f"Sclera.{cote}"]["v"], next(p for p in P if p["name"] == f"Optic nerve (II).{cote}"); arr = s_[s_[:, 2] < s_[:, 2].mean()]; c_ = np.linalg.lstsq(np.c_[2 * arr, np.ones(len(arr))], (arr ** 2).sum(1), rcond=None)[0]; r_ = np.sqrt(c_[3] + (c_[:3] ** 2).sum()); d_ = n_["v"] - c_[:3]; l_ = np.linalg.norm(d_, axis=1); k_ = l_ < r_
     n_["v"] = np.where(k_[:, None], c_[:3] + d_ / np.maximum(l_, 1e-6)[:, None] * r_, n_["v"]); print("nerf optique", cote, int(k_.sum()), "sommets ramenés, rayon", round(float(r_), 4))
+# --- compléments : ce que le modèle d'origine ne contient pas
+import complements
+if os.environ.get("ANATOMIA_ETAT"): import pickle; pickle.dump((P, by), open(os.environ["ANATOMIA_ETAT"], "wb"), -1) # mise au point des compléments sans refaire ce qui précède
+complements.completer(P, by, add, {s["name"]: s for s in R["structures"]})
 # --- fragments égarés : îlots minuscules très loin du reste de la pièce, et sommets inutilisés
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
@@ -188,7 +193,7 @@ def epurer(p):
     if jeter.any(): print("fragment égaré retiré :", p["name"], int(jeter.sum()), "triangles")
     if jeter.any() or len(np.unique(t)) < len(v): p["v"], p["t"], p["m"] = garde(p, ~jeter)
 for p in P:
-    if p["kind"] == "s": epurer(p)
+    if p["kind"] == "s" and p.get("derive") != "construit": epurer(p)
 # --- orientation, normales, mesures, export
 def finish(p):
     v, t = p["v"], p["t"]
