@@ -151,13 +151,15 @@ export class Squelette {
   private ikBras(s: Cote, cible: Cible) {
     const o = lire(cible)
     const S = s === 'd' ? 'r' : 'l', H = this.c(`humerus-${S}`), E = this.c(`ulna-${S}`), W = this.c(`carpe-${S}`), R = this.c(`radius-${S}`), th = this.ix.get('sternum')!, i0 = this.ix.get(`clavicule-${S}`)!, pt = o.point ?? this.prise(s).p, a = this.ax('ulna', 'flex', s), ra = mul(this.ax('radius', 'axe', s), -1)
-    let pr = this.val('prono', s), T: V3 | null = null, corr: V3 = [0, 0, 0]; const qLibre = !o.q
+    let pr = this.val('prono', s), T: V3 | null = null, corr: V3 = [0, 0, 0], qm1 = o.q; const qLibre = !o.q
     for (let n = 0; n < 9; n++) {
-      const W1 = add(R, qr(axe(ra, pr), sub(W, R))), qh = o.q ?? this.q[this.ix.get(`carpe-${S}`)!]; T = add(add(o.p, qr(qh, sub(W, pt))), corr)
+      const W1 = add(R, qr(axe(ra, pr), sub(W, R))), qh = o.q ?? this.q[this.ix.get(`carpe-${S}`)!]; T = add(add(o.p, qr(qm1 ?? qh, sub(W, pt))), corr)
       const A = this.point(`scapula-${S}`, H), [q, x] = this.deuxOs(H, E, (g) => add(E, qr(axe(a, g), sub(W1, E))), a, -this.coude0, 150 - this.coude0, A, T, o.pole), qu = qm(q, axe(a, x))
       if (!qLibre) { const [tw] = torsion(qm(qi(qu), qh), ra); pr = borne(tw < -60 ? tw + 360 : tw, -5, 165) }
       const e = this.epauleDe(qm(qi(this.q[th]), q), s); this.P[`epaule.plan.${s}`] = e[0]; this.P[`epaule.elev.${s}`] = e[1]; this.P[`epaule.rot.${s}`] = e[2]; this.P[`coude.${s}`] = x + this.coude0; this.P[`prono.${s}`] = pr; this.bras(s)
-      if (!qLibre) { const l = qm(qi(qm(qu, axe(ra, pr))), qh); this.poignet(l, S); const [f, r2] = torsion(l, this.ax('carpe', 'flex', s)); this.P[`poignet.flex.${s}`] = f; this.P[`poignet.dev.${s}`] = -torsion(r2, this.ax('carpe', 'paume', s))[0] }
+      if (!qLibre) { // le poignet reste dans son amplitude : au-delà, c'est l'orientation de la main qui cède
+        const av = qm(qu, axe(ra, pr)), fx = this.ax('carpe', 'flex', s), pm = this.ax('carpe', 'paume', s), [f0, r2] = torsion(qm(qi(av), qh), fx), [d0, r3] = torsion(r2, pm), f = borne(f0, -88, 78), d = borne(d0, -31, 34), l = qm(axe(fx, f), qm(axe(pm, d), r3))
+        this.poignet(l, S); qm1 = qm(av, l); this.P[`poignet.flex.${s}`] = f; this.P[`poignet.dev.${s}`] = -d }
       this.global(i0); const err = sub(o.p, this.point(`carpe-${S}`, pt)); if (n > 2 && len(err) < 0.0008) break; if (n > 1) corr = add(corr, mul(err, 0.7))
     }
   }

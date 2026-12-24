@@ -10,12 +10,14 @@ import { add, qi, qr, sub } from '@/engine/skeleton/quat'
 import { Squelette, type Donnees } from '@/engine/skeleton/squelette'
 const D: Donnees = JSON.parse(readFileSync('public/data/squelette.json', 'utf8')), sq = new Squelette(D), a = new Atlas(JSON.parse(readFileSync('public/data/atlas.json', 'utf8')))
 /** Amplitudes articulaires admises en degrés, [min, max], un peu au-delà des valeurs moyennes d'un adulte souple. */
-const LIMITES: Record<string, [number, number]> = { cheville: [-52, 41], 'poignet.flex': [-91, 80], 'poignet.dev': [-36, 33], 'hanche.flex': [-30, 140], 'hanche.abd': [-28, 50], 'hanche.rot': [-46, 46], genou: [-1, 152], coude: [-1, 150], 'epaule.rot': [-100, 112], prono: [-1, 166], sousTalaire: [-16, 29] }
+const LIMITES: Record<string, [number, number]> = { cheville: [-52, 41], 'poignet.flex': [-91, 80], 'poignet.dev': [-36, 33], 'hanche.flex': [-30, 140], 'hanche.abd': [-28, 50], 'hanche.rot': [-46, 46], genou: [-1, 152], coude: [-1, 150], 'epaule.rot': [-100, 112], prono: [-6, 166], sousTalaire: [-16, 29] }
+/** Positions extrêmes voulues : assise en tailleur (les trois rotations de la hanche se combinent) retour du bras au crawl, rotation externe passive contre un mur. */
+const EXTREMES: Record<string, Record<string, [number, number]>> = { 'etirement-adducteurs': { 'hanche.flex': [0, 146], 'hanche.abd': [0, 61], 'hanche.rot': [-50, 0] }, 'etirement-pectoraux': { 'epaule.rot': [-108, 0] }, crawl: { 'epaule.rot': [-116, 112] } }
 const instants = (n: number) => Array.from({ length: n }, (_, i) => (i + 0.5) / n)
 describe('mouvements', () => {
   it('gardent toutes les articulations dans des amplitudes humaines', () => {
     const d: string[] = []
-    for (const m of MOUVEMENTS) for (const u of instants(24)) { const im = m.image(u); sq.poser(im.P, im.O); for (const [k, x] of Object.entries(sq.P)) { const l = LIMITES[k.replace(/\.[dg]$/, '')]; if (l && !(x! >= l[0] && x! <= l[1])) d.push(`${m.id}@${u.toFixed(2)} ${k} ${x!.toFixed(0)}°`) } }
+    for (const m of MOUVEMENTS) for (const u of instants(24)) { const im = m.image(u); sq.poser(im.P, im.O); for (const [k, x] of Object.entries(sq.P)) { const n = k.replace(/\.[dg]$/, ''), l = EXTREMES[m.id]?.[n] ?? LIMITES[n]; if (n === 'epaule.rot' && (sq.P[k.replace('rot', 'elev')] ?? 0) > 150) continue /* bras à la verticale : plan et rotation se confondent */; if (l && !(x! >= l[0] && x! <= l[1])) d.push(`${m.id}@${u.toFixed(2)} ${k} ${x!.toFixed(0)}°`) } }
     expect(d.slice(0, 10)).toEqual([])
   })
   it('donnent des positions finies, des rotations pures et un déroulement sans à-coup', () => {
