@@ -2,44 +2,97 @@
 
 Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans compte, directement dans le navigateur.
 
-![Accueil](docs/images/accueil.webp)
+![Corps entier, muscles](docs/captures/muscles-tous.webp)
 
 ## Ce qu'on peut faire
 
-- Explorer le corps couche par couche : peau, muscles, os, organes, vaisseaux, nerfs.
-- Chercher une structure par son nom courant ou savant.
-- Isoler, masquer, rendre transparent, couper, éclater, mesurer, annoter.
-- Lire une fiche par structure, en version simple ou approfondie.
+- **Explorer** 1 830 structures, couche par couche : peau, muscles, os, organes, vaisseaux, nerfs.
+- **Chercher** par nom courant ou savant, même avec une faute de frappe.
+- **Manipuler** : isoler, masquer, rendre transparent, couper, éclater, mesurer, annoter, comparer deux vues.
+- **Voir bouger** 88 mouvements et exercices, avec le rôle de chaque muscle.
+- **Comprendre** 31 processus : battement du cœur, respiration, digestion, influx nerveux...
+- **Apprendre** avec des visites guidées, des quiz sur le modèle et des reconstructions.
+- **Emporter** : l'application s'installe et fonctionne hors connexion pour les parties téléchargées.
 
-Le projet est en construction. L'avancement réel est suivi dans [docs/ROADMAP.md](docs/ROADMAP.md).
+| Vue éclatée du genou | Coupe | Mouvement | Physiologie |
+|---|---|---|---|
+| ![Genou éclaté](docs/captures/vue-eclatee.webp) | ![Coupe sagittale](docs/captures/coupe.webp) | ![Squat](docs/captures/animation-squat.webp) | ![Cœur](docs/captures/physiologie-coeur.webp) |
+
+Toutes les captures : [docs/captures](docs/captures).
 
 ## Lancer en local
 
-Il faut Node 22 ou plus récent.
+Il faut [Node 22](https://nodejs.org/) ou plus récent. Les modèles sont déjà dans le dépôt.
 
 ```bash
 npm install
 npm run dev
 ```
 
-L'application s'ouvre sur http://localhost:5173. Les modèles sont déjà dans le dépôt.
+L'application s'ouvre sur http://localhost:5173.
+
+## Mettre en ligne
 
 ```bash
 npm run build
 ```
 
-Le site prêt à publier se trouve alors dans `dist/`.
+Le site complet se trouve dans `dist/` (32 Mo, 450 fichiers, aucun serveur nécessaire). Trois possibilités :
+
+1. **Netlify relié à GitHub** : choisir ce dépôt. `netlify.toml` contient déjà les réglages.
+2. **Netlify sans GitHub** : déposer le dossier `dist/` sur la page de dépôt manuel.
+3. **Autre hébergeur statique** : servir `dist/` et renvoyer toute adresse inconnue vers `index.html`. Les en-têtes conseillés sont dans `public/_headers`.
+
+Pour essayer la version compilée avec les mêmes en-têtes que l'hébergeur :
+
+```bash
+node scripts/servir.mjs
+```
+
+## Tester
+
+```bash
+npx vitest run
+```
+
+```bash
+npx playwright test --project=chrome
+```
+
+Résultats : [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
+
+## Mettre à jour les modèles et les données
+
+Inutile pour lancer l'application. Pour refaire les modèles à partir des sources :
+
+1. Télécharger les fichiers listés dans [docs/SOURCES.md](docs/SOURCES.md) (environ 2 Go) dans `sources/`, et Blender dans `tools/`.
+2. Créer l'environnement Python : `python3 -m venv .venv && .venv/bin/pip install numpy scipy pillow`.
+3. Lancer la conversion. L'option `--blender` relit aussi le fichier Blender d'origine.
+
+```bash
+./scripts/tout-reconvertir.sh --blender && ./scripts/rig/tout.sh
+```
+
+| Pour changer | Modifier | Puis lancer |
+|---|---|---|
+| Un nom, un synonyme | `scripts/conversion/noms.py` | `scripts/suite-conversion.sh` |
+| Une fiche | `scripts/conversion/contenu/` | `.venv/bin/python scripts/conversion/fiches.py` |
+| Un mouvement | `src/data/mouvements/` | rien, l'application se recharge |
+| La feuille de route | `docs/roadmap-status.json` | `python3 scripts/validation/roadmap.py` |
+| La couverture anatomique | – | `python3 scripts/validation/couverture.py` |
 
 ## Organisation
 
 | Dossier | Contenu |
 |---|---|
-| `src/engine` | Moteur 3D : rendu, caméra, sélection, coupes, vue éclatée |
+| `src/engine` | Moteur 3D : rendu, caméra, sélection, coupes, vue éclatée, squelette, fluides |
 | `src/features` | Pages : accueil, explorateur, mouvements, physiologie, apprentissage |
-| `src/data`, `src/state` | Données et état |
+| `src/data`, `src/state` | Contenus et état |
 | `scripts` | Conversion des modèles, contrôles, miniatures |
 | `public` | Modèles, données et images publiés |
-| `docs` | Cahier des charges, décisions, sources, licences, tests |
+| `docs` | Cahier des charges, décisions, sources, licences, rapports |
+
+Documents utiles : [avancement](docs/PROGRESS.md), [couverture anatomique](docs/ANATOMY_COVERAGE.md), [validation](docs/ANATOMY_VALIDATION.md), [performances](docs/PERFORMANCE_REPORT.md), [limites connues](docs/KNOWN_LIMITATIONS.md).
 
 ## Avertissement
 

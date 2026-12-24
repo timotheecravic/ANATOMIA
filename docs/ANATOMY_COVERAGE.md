@@ -128,7 +128,7 @@ Fichier généré par `scripts/validation/couverture.py` à partir de `public/da
 | Tronc cérébral | 8 | 15 | Aqueduc du mésencéphale, Base du pédoncule, Moelle allongée |
 | Moelle épinière | 16 | 18 | Tractus corticospinal antérieur, Corne antérieure de la moelle épinière, Canal central de la moelle |
 | Nerfs crâniens | 12 | 24 | Nerf abducens (VI), Nerf accessoire (XI), Nerf facial (VII) |
-| Nerfs périphériques | 112 | 224 | Branche communiquante du nerf médian avec le nerf ulnaire, Nerf abducens (VI), Nerf accessoire (XI) |
+| Nerfs périphériques | 112 | 224 | Branche communicante du nerf médian avec le nerf ulnaire, Nerf abducens (VI), Nerf accessoire (XI) |
 | Plexus nerveux | 11 | 22 | Division antérieure du tronc inférieur du plexus brachial, Division antérieure du tronc moyen du plexus brachial, Division antérieure du tronc supérieur du plexus brachial |
 | Ganglions | 2 | 4 | Ganglions du tronc sympathique, Ganglion spinal |
 | Système nerveux autonome disponible | 3 | 6 | Ganglions du tronc sympathique, Nerfs sympathiques, Tronc sympathique |

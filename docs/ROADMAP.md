@@ -7,8 +7,8 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | À réaliser | 0 |
 | En cours | 0 |
 | À vérifier | 14 |
-| Terminée et vérifiée | 1377 |
-| Partiellement réalisée | 46 |
+| Terminée et vérifiée | 1376 |
+| Partiellement réalisée | 47 |
 | Bloquée par une dépendance identifiée | 1 |
 | **Total** | **1438** |
 
@@ -828,7 +828,7 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S20-029 | Exemple obligatoire de référence : le genou › Rotule | Terminée et vérifiée |  |
 | S20-030 | Exemple obligatoire de référence : le genou › Ménisque médial | Terminée et vérifiée |  |
 | S20-031 | Exemple obligatoire de référence : le genou › Ménisque latéral | Terminée et vérifiée |  |
-| S20-032 | Exemple obligatoire de référence : le genou › Cartilages | Terminée et vérifiée |  |
+| S20-032 | Exemple obligatoire de référence : le genou › Cartilages | Partiellement réalisée | Zone colorée sur l'os, pas une pièce séparée |
 | S20-033 | Exemple obligatoire de référence : le genou › Ligament croisé antérieur | Terminée et vérifiée |  |
 | S20-034 | Exemple obligatoire de référence : le genou › Ligament croisé postérieur | Terminée et vérifiée |  |
 | S20-035 | Exemple obligatoire de référence : le genou › Ligament collatéral tibial | Terminée et vérifiée |  |

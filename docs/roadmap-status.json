@@ -320,5 +320,9 @@
  "S43-050": [
   "partial",
   "Quelques intersections restent aux amplitudes extrêmes (voir KNOWN_LIMITATIONS)"
+ ],
+ "S20-032": [
+  "partial",
+  "Zone colorée sur l'os, pas une pièce séparée"
  ]
 }

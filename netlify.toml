@@ -1,0 +1,8 @@
+# Publication sur Netlify : site statique, sans fonction ni service payant.
+# Les en-têtes et les redirections sont dans public/_headers et public/_redirects, pour servir aussi au dépôt manuel de dist/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+[build.environment]
+  NODE_VERSION = "22"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"

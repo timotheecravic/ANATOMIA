@@ -27,11 +27,14 @@ Le résultat est publié en **CC BY-SA 4.0**, comme l'exige Z-Anatomy.
 ## Textes et nomenclature
 
 - Noms français, latins et anglais : table de Z-Anatomy et [Terminologia Anatomica 2](https://fipat.library.dal.ca/ta2/) (FIPAT).
+- Wikidata (CC0) : contrôle des noms français.
 - Les fiches ont été rédigées pour ce projet, en CC BY-SA 4.0. Aucun texte n'est copié d'un manuel.
 
 ## Logiciels
 
 React, React Router, Three.js, Zustand, Motion, Vite, Tailwind CSS, meshoptimizer : MIT. Lucide : ISC. TypeScript, Playwright : Apache 2.0. Vitest : MIT. Police Inter : SIL Open Font License 1.1.
+
+axe-core (MPL 2.0) sert uniquement aux tests : il n'est pas publié avec le site.
 
 ## Code d'Anatomia
 

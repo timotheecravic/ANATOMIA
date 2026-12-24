@@ -1,0 +1,55 @@
+# Validation anatomique
+
+**Aucun professionnel de santé n'a relu ce projet.** Ce document décrit les contrôles réellement faits, et ce qu'ils ne prouvent pas.
+
+## Contrôles automatiques
+
+Relancés à chaque modification avec `npx vitest run`.
+
+| Contrôle | Portée |
+|---|---|
+| Chaque pièce a des triangles, un nom français, un système, une fiche | 3 196 pièces, 1 830 structures |
+| Droite et gauche vont par deux et sont du bon côté du corps | toutes les pièces paires |
+| Dimensions du catalogue identiques à celles des modèles | 69 blocs |
+| Aucun triangle orphelin, aucune pièce perdue par la simplification | deux niveaux de détail |
+| Voisins et attaches renvoient à des structures réelles | 705 zones d'attache |
+| Reliefs posés sur leur structure et du bon côté | 1 088 points |
+| « Latéral » plus loin du milieu que « médial », « supérieur » au-dessus d'« inférieur » | reliefs nommés par paires |
+| Structures citées par les visites, quiz, mouvements et processus | toutes |
+
+## Contrôles croisés
+
+| Sujet | Référence | Résultat |
+|---|---|---|
+| Noms français | Wikidata (CC0) | 909 comparés, 709 concordants, 200 relus, 6 corrigés |
+| Nomenclature | Terminologia Anatomica 2 | numéro d'entrée affiché dans la fiche quand il existe |
+| Amplitudes des articulations | études mesurées, citées dans chaque mouvement | valeurs et sources affichées |
+| Couplages du genou | MyoSim (modèle biomécanique publié) | rotule, glissement et rotation du tibia |
+| Physiologie | chapitres StatPearls | références affichées dans chaque processus |
+
+## Contrôles visuels
+
+Captures relues une à une pendant la construction : corps entier par système, 88 mouvements à plusieurs instants, 31 processus, vues éclatées et coupes. Ils ont fait corriger, entre autres :
+
+- « rectum » et « côlon sigmoïde » inversés ;
+- un fragment d'hypothalamus placé dans le thorax ;
+- des pièces en double ou attribuées au mauvais côté ;
+- des vaisseaux et un follicule mal placés dans le schéma de la peau.
+
+## Niveau de fiabilité affiché
+
+Chaque fiche indique dans son onglet Sources l'un de ces niveaux :
+
+| Niveau | Sens |
+|---|---|
+| Modèle identifié, texte rédigé | forme d'une source connue ; texte fondé sur les connaissances courantes, sans validation médicale |
+| Modèle identifié, texte générique | texte à compléter |
+| Forme construite ou découpée | illustration pédagogique, limites indicatives |
+
+Les mouvements et les processus annoncent leur précision de la même façon : trajets du modèle, en partie reconstruits, ou schéma.
+
+## Ce qui reste à faire par un spécialiste
+
+1. Relire les fiches rédigées, en priorité les muscles et les nerfs.
+2. Contrôler les trajets reconstruits (lymphe, liquide cérébro-spinal, voies nerveuses).
+3. Vérifier les rôles des muscles dans les 34 exercices et 9 gestes du quotidien.
