@@ -1,6 +1,6 @@
 /** Téléphone émulé (Pixel 7, tactile) : gestes, panneaux et navigation. Ce n'est pas un appareil physique. */
 import type { CDPSession, Page } from '@playwright/test'
-import { calme, expect, explorer, pointDe, scene, t, test } from './base'
+import { calme, expect, explorer, scene, t, test } from './base'
 type P = { x: number; y: number }
 const pose = (page: Page) => page.evaluate(() => { const p = (window as any).ANATOMIA.m.camera.pose; return { t: p.t, p: p.p, d: p.d, c: [...p.c] } })
 async function doigts(c: CDPSession, de: P[], a: P[], pas = 10, tenir = 0) { const pts = (k: number) => de.map((d, i) => ({ x: d.x + (a[i].x - d.x) * k, y: d.y + (a[i].y - d.y) * k, id: i })); await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pts(0) }); if (tenir) await new Promise((r) => setTimeout(r, tenir)); for (let i = 1; i <= pas; i++) { await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pts(i / pas) }); await new Promise((r) => setTimeout(r, 12)) } await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }) }
@@ -14,10 +14,10 @@ test('un doigt tourne, deux doigts zooment et déplacent', async ({ page, browse
 })
 test('toucher, toucher deux fois, appui long', async ({ page, browserName }) => {
   gestes(browserName)
-  await explorer(page, 'p=muscles'); await calme(page); const q = await page.evaluate(async () => { const { m, atlas } = (window as any).ANATOMIA; for (let y = 330; y < 520; y += 8) { const x = innerWidth / 2 - 24, k = await m.pointage.pointer(x, y); if (k) return { x, y, nom: atlas.nom(k.sid) } } return null }); expect(q).not.toBeNull()
+  await explorer(page, 'p=muscles'); await calme(page); const viser = () => page.evaluate(async () => { const { m, atlas } = (window as any).ANATOMIA; for (let y = 330; y < 520; y += 8) { const x = innerWidth / 2 - 24, k = await m.pointage.pointer(x, y); if (k) return { x, y, nom: atlas.nom(k.sid) as string } } return null }), q = await viser(); expect(q).not.toBeNull()
   await page.touchscreen.tap(q!.x, q!.y); await expect(t(page, 'fiche-titre')).toContainText(q!.nom); const boite = (await page.locator('[data-panneau=droite]').boundingBox())!; expect(boite.y).toBeGreaterThan(300); expect(boite.width).toBeGreaterThan(400)
   await page.getByRole('button', { name: /^Fermer :/ }).click(); await expect.poll(async () => (await scene(page)).selection.length).toBe(0); await calme(page); await page.waitForTimeout(400); const a = await pose(page)
-  const r = await pointDe(page, 'rectus-abdominis-muscle-r').catch(() => q!); await page.touchscreen.tap(r.x, r.y); await page.waitForTimeout(90); await page.touchscreen.tap(r.x, r.y); await expect.poll(async () => (await pose(page)).d, { timeout: 5000 }).toBeLessThan(a.d * 0.8)
+  for (const pause of [40, 170]) { const r = (await viser())!; await page.touchscreen.tap(r.x, r.y); await page.waitForTimeout(pause); await page.touchscreen.tap(r.x, r.y); await expect.poll(async () => (await pose(page)).d, { timeout: 5000 }).toBeLessThan(a.d * 0.8); await expect(t(page, 'fiche-titre')).toContainText(r.nom); await page.evaluate(() => { const A = (window as any).ANATOMIA; A.useScene.getState().modifier(() => ({ selection: [] })); A.ctl.cadrer() }); await page.waitForTimeout(500); await calme(page) }
   await page.goto('/explorer?p=muscles&test=1'); await expect(page.locator('[data-pret="1"]')).toBeVisible(); await calme(page); const c = await page.context().newCDPSession(page); await doigts(c, [q!], [q!], 1, 750); await expect(t(page, 'menu-contexte')).toBeVisible(); await t(page, 'menu-contexte').getByText('Masquer', { exact: true }).click(); expect((await scene(page)).masquees.length).toBe(1)
 })
 test('panneau des couches : ouvrir, agrandir, filtrer, fermer', async ({ page }) => {

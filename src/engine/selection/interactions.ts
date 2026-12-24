@@ -13,7 +13,7 @@ export function brancher(el: HTMLElement, cam: Camera, g: Gestes, outil: () => O
     if (e.target !== el && !(e.target as HTMLElement).dataset.scene) return
     el.setPointerCapture?.(e.pointerId); const p = pos(e); pts.set(e.pointerId, { ...p, b: e.button }); cam.stopInertie(); clearTimeout(long)
     if (pts.size === 1) {
-      debut = { ...p, t: performance.now() }; glisse = false; ignore = false; const o = outil()
+      debut = { ...p, t: e.timeStamp }; glisse = false; ignore = false; const o = outil()
       mode = e.button === 2 || e.button === 1 || e.shiftKey && o !== 'selection' ? 'deplacer' : o === 'deplacer' ? 'deplacer' : o === 'zoomer' ? 'zoomer' : o === 'dessin' ? 'dessin' : o === 'piece' && g.pieceDebut?.(p.x, p.y) ? (e.altKey ? 'piece-rot' : 'piece') : 'pivoter'
       if (mode === 'dessin') g.trait?.(p.x, p.y, 0)
       if (e.pointerType !== 'mouse') long = window.setTimeout(() => { if (!glisse && pts.size === 1) { ignore = true; navigator.vibrate?.(12); g.contexte(p.x, p.y) } }, 520)
@@ -35,7 +35,7 @@ export function brancher(el: HTMLElement, cam: Camera, g: Gestes, outil: () => O
     if (glisse || ignore) return
     if (a.b === 2) { g.contexte(p.x, p.y); return }
     if (a.b !== 0) return
-    const t = performance.now(); if (t - dernier.t < 320 && Math.hypot(p.x - dernier.x, p.y - dernier.y) < 24) { dernier.t = 0; g.double(p.x, p.y) } else { dernier = { t, ...p }; g.clic(p.x, p.y, { ajout: e.shiftKey || e.metaKey || e.ctrlKey, tactile: e.pointerType !== 'mouse' }) }
+    const t = e.timeStamp; if (t - dernier.t < 320 && Math.hypot(p.x - dernier.x, p.y - dernier.y) < 24) { dernier.t = 0; g.double(p.x, p.y) } else { dernier = { t, ...p }; g.clic(p.x, p.y, { ajout: e.shiftKey || e.metaKey || e.ctrlKey, tactile: e.pointerType !== 'mouse' }) }
   }
   const annule = (e: PointerEvent) => { pts.delete(e.pointerId); clearTimeout(long); bouge(false) }
   const wheel = (e: WheelEvent) => { e.preventDefault(); const p = pos(e); if (e.ctrlKey || Math.abs(e.deltaY) >= Math.abs(e.deltaX) || e.deltaMode) { const k = e.deltaMode === 1 ? 18 : 1; cam.zoomer(Math.exp(Math.max(-90, Math.min(90, e.deltaY * k)) * (e.ctrlKey ? 0.011 : 0.0021) * cam.sensZoom), p.x, p.y) } else cam.deplacer(-e.deltaX * 0.8, 0) }
