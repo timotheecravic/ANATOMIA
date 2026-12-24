@@ -76,6 +76,8 @@ export class Moteur {
     const b = best, ab = new AbortController(); this.enDetail.set(b.i, ab)
     lireGLB(`${BASE}models/detail/${b.id}.glb`, ab.signal).then(async ([m]) => { if (this.mort) return; b.charger(m, 2); if (this.animation) await this.rigUrl?.(b); this.composer(b); this.demander() }).catch((e) => { if (e?.name !== 'AbortError') this.echecs.add(b.i) }).finally(() => { this.enDetail.delete(b.i); this.demander() })
   }
+  /** Demande tout de suite la version détaillée d'une pièce que l'on va regarder de près. */
+  async detailler(sids: number[]) { await Promise.all([...new Set(sids.map((s) => this.atlas.structures[s].bloc))].map(async (i) => { const b = this.blocs[i]; if (b.niveau === 2) return; try { const [m] = await lireGLB(`${BASE}models/detail/${b.id}.glb`); if (this.mort) return; b.charger(m, 2); if (this.animation) await this.rigUrl?.(b); this.composer(b); this.demander() } catch { /* la version légère suffit */ } })) }
   get chargementDetail() { return this.enDetail.size }
   // --- visibilité
   appliquer(v: Visuel, masque: boolean) {
@@ -122,9 +124,14 @@ export class Moteur {
   }
   /** Résolution adaptative : baisse pendant le mouvement si les images prennent trop de temps, remonte au repos. */
   private adapter(ms: number) { if (ms > 26) { this.lent++; this.rapide = 0 } else { this.rapide++; if (this.rapide > 20) this.lent = 0 } if (this.lent > 7 && this.px > (this.mobile ? 0.85 : 1)) { this.lent = 0; this.appliquerPx(Math.max(this.mobile ? 0.85 : 1, this.px - 0.25)) } }
+  /** Deux vues dans la même scène : la fonction prépare chaque moitié juste avant son dessin (0 : témoin, 1 : scène lue). */
+  deux: ((cote: 0 | 1) => void) | null = null
   rendre(now = performance.now()) {
     const { x, y, z } = this.camera.axes(), L = this.u.uLum.value as THREE.Vector3; L.set(0, 0, 0); for (const [v, k] of [[x, -0.42], [y, 0.62], [z, 0.72]] as [V3, number][]) { L.x += v[0] * k; L.y += v[1] * k; L.z += v[2] * k } L.normalize(); (this.u.uHaut.value as THREE.Vector3).set(y[0] * 0.75, y[1] * 0.75 + 0.25, y[2] * 0.75).normalize(); this.u.uTemps.value = now / 1000
-    const r = this.renderer; r.info.reset(); this.aides.updateMatrixWorld(); r.setRenderTarget(null); r.clear(true, true, false); r.render(this.scene, this.camera.cam); if (!this.capture) this.rendreContour(); this.emettre('image', undefined)
+    const r = this.renderer; r.info.reset(); r.setRenderTarget(null); r.clear(true, true, false)
+    if (this.deux) { const k = this.camera, zones = k.moities(); r.setScissorTest(true); zones.forEach((q, i) => { this.deux!(i as 0 | 1); k.partage!.cote = i ? 1 : -1; k.projeter(); this.aides.updateMatrixWorld(); r.setScissor(...q); r.render(this.scene, k.cam) }); r.setScissorTest(false) }
+    else { this.aides.updateMatrixWorld(); r.render(this.scene, this.camera.cam); if (!this.capture) this.rendreContour() }
+    this.emettre('image', undefined)
   }
   get stats(): Stats { const d = [...this.durees].sort((a, b) => a - b), m = d[d.length >> 1] || 0; let t = 0, n = 0, det = 0; for (const b of this.blocs) if (b.actif) { t += b.triangles; n++; if (b.niveau === 2) det++ } return { ips: m ? Math.round(1000 / m) : 0, triangles: Math.round(t), appels: this.renderer.info.render.calls, image: m, px: this.px, blocs: n, detail: det } }
   /** Teinte des structures sélectionnées : 0 = contour seul, pour ne pas masquer une couleur qui a un sens. */

@@ -13,7 +13,13 @@ export class Camera {
   private va = { t: 0, p: 0 }; private vers: { a: PoseCamera; b: PoseCamera; t0: number; ms: number; fin?: () => void } | null = null
   constructor(private demander: () => void) {}
   taille(w: number, h: number) { this.w = w; this.h = h; this.cam.aspect = w / h; this.projeter() }
-  projeter() { const m = this.marges; this.cam.setViewOffset(this.w, this.h, (m.d - m.g) / 2, (m.b - m.h) / 2, this.w, this.h); this.cam.updateProjectionMatrix() }
+  /** Écran partagé en deux moitiés, gauche et droite, ou haut et bas sur un écran étroit. */
+  partage: { cote: -1 | 1; haut: boolean } | null = null
+  projeter() { const m = this.marges, q = this.partage, L = q && !q.haut ? (q.cote * (this.w - m.g - m.d)) / 4 : 0, H = q?.haut ? (q.cote * (this.h - m.h - m.b)) / 4 : 0; this.cam.setViewOffset(this.w, this.h, (m.d - m.g) / 2 - L, (m.b - m.h) / 2 - H, this.w, this.h); this.cam.updateProjectionMatrix() }
+  /** Rectangles des deux moitiés, en pixels, origine en bas à gauche. */
+  moities(): [number, number, number, number][] { const m = this.marges; if (this.partage?.haut) { const y = this.h - (m.h + (this.h - m.h - m.b) / 2); return [[0, y, this.w, this.h - y], [0, 0, this.w, y]] } const x = m.g + (this.w - m.g - m.d) / 2; return [[0, 0, x, this.h], [x, 0, this.w - x, this.h]] }
+  /** Marges de la zone où placer les noms : la moitié qui montre la scène lue. */
+  zone() { const m = this.margesVers ?? this.marges, q = this.partage; return !q ? m : q.haut ? { ...m, h: m.h + (this.h - m.h - m.b) / 2 } : { ...m, g: m.g + (this.w - m.g - m.d) / 2 } }
   rotation(dx: number, dy: number) { this.vers = null; const s = (this.inverse ? -1 : 1) * this.sensRot * 0.0062; this.va = { t: -dx * s, p: -dy * s }; this.pose.t += this.va.t; this.pose.p += this.va.p; this.borner(); this.demander() }
   stopInertie() { this.va = { t: 0, p: 0 }; this.vers = null }
   deplacer(dx: number, dy: number) { this.vers = null; const k = this.unitesParPixel(), { x, y } = this.axes(); for (let i = 0; i < 3; i++) this.pose.c[i] += (-x[i] * dx + y[i] * dy) * k; this.demander() }

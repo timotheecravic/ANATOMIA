@@ -3152,3 +3152,35 @@ Chacun doit trouver un contenu à son niveau, du plus simple au plus poussé, sa
 - Chaque contenu cite ses sources, relues avant publication, et signale ce qui est simplifié.
 - Aucun chiffre inventé, aucun diagnostic, aucun conseil médical personnalisé.
 - Une notion par écran, des phrases courtes, un vocabulaire expliqué.
+
+# 50. SVT COLLÈGE-LYCÉE, BLESSURES ET MALADIES
+
+Demande du 24 décembre 2026. Elle prolonge la section 49.
+
+## 50.1 Un espace dédié à la SVT
+
+- Une page à part entière pour le collège et le lycée, rangée comme les programmes officiels en vigueur : cycle 4, seconde, première et terminale de spécialité.
+- Chaque chapitre réunit l'essentiel à retenir, le vocabulaire, les animations 3D, les cours et un quiz corrigé.
+- Les thèmes qui manquaient : puberté, contraception, infections sexuellement transmissibles, grossesse, accouchement, digestion chimique, microbiote, bactéries et virus, antibiotiques et résistance, vaccination, méiose, copie de l'ADN, mutations, enzymes, sommeil, apprentissage, addictions.
+- Les sujets de reproduction et de sexualité restent sobres, neutres et schématiques.
+
+## 50.2 Blessures et maladies
+
+- Une page qui explique les blessures et les maladies courantes, avec une animation 3D étape par étape pour chacune.
+- Montrer ce qui se passe concrètement dans le corps : le tissu sain, ce qui l'abîme, les cellules en jeu, puis la réparation ou l'évolution.
+- Couvrir les os, les articulations, les muscles et tendons, le dos, le cœur et les vaisseaux, le cerveau et les nerfs, les poumons, la digestion, les reins, les hormones, les infections, le sang, les cancers, les sens et la peau.
+- Comparer à tout moment le corps sain et le corps atteint, côte à côte.
+- Pour chaque sujet : signes, causes, évolution, examens, grands principes de prise en charge, prévention, et quand demander un avis ou une aide urgente.
+- Un complément pour les professionnels et les étudiants : classifications, tests, vocabulaire.
+
+## 50.3 Montrer à une classe ou à un patient
+
+- Un mode présentation : la scène en grand, une étape à la fois, un texte lisible de loin.
+- Un lien direct vers chaque sujet.
+
+## 50.4 Exigences
+
+- Le contenu doit pouvoir être montré par un médecin, un kinésithérapeute ou un enseignant : précis, clair, professionnel.
+- Chaque sujet cite ses sources. Aucun chiffre inventé, aucun diagnostic, aucun conseil personnalisé, aucune dose de médicament.
+- Les simplifications et les limites du modèle masculin sont écrites sur chaque sujet.
+- Les situations d'urgence sont signalées clairement, avec les numéros d'appel en France et en Europe.

@@ -19,7 +19,8 @@ export type Precision = 'modele' | 'reconstruit' | 'schema'
 export interface Legende { col: string; nom: string }
 /** Ce que fait un processus une fois construit. */
 export interface Film { image(u: number, dt: number): void; options?(v: Valeurs): void | Promise<void>; reperes?(u: number): Repere[]; mesures?(u: number): [string, string][]; suivre?(u: number): Cadre | null; choisir?(sid: number): void; fermer?(): void }
-export interface Processus { id: string; nom: string; cat: string; syn?: string[]; resume: string; approfondi: string; duree: number; etapes: Etape[]; precision: Precision; limites: string; sources: string[]; vue: Cadre; /** largeur du sujet rapportée à sa hauteur : sert à reculer la caméra sur un écran étroit */ large?: number; options?: Option[]; legende?: Legende[]; /** l'étape choisie déplace la caméra */ visite?: boolean; /** vitesse de départ */ vitesse?: number; mouvement?: string; structures?: string[]; creer(a: Atelier): Film | Promise<Film> }
+export interface Processus { id: string; nom: string; cat: string; syn?: string[]; resume: string; approfondi: string; duree: number; etapes: Etape[]; precision: Precision; limites: string; sources: string[]; vue: Cadre; /** largeur du sujet rapportée à sa hauteur : sert à reculer la caméra sur un écran étroit */ large?: number; options?: Option[]; legende?: Legende[]; /** l'étape choisie déplace la caméra */ visite?: boolean; /** vitesse de départ */ vitesse?: number; mouvement?: string; structures?: string[]; /** instant où tout est sain : active la comparaison côte à côte */ sain?: number; /** plusieurs façons de voir le même sujet : dans le corps, au microscope */ vues?: Vue[]; creer(a: Atelier): Film | Promise<Film> }
+export interface Vue { id: string; nom: string; vue: Cadre; large?: number; /** cadrage de certaines étapes dans cette vue */ cams?: Record<number, Cadre> }
 export interface Montre { sys?: Record<string, number>; ids?: [string[], number][]; col?: [string[], string][]; etiquettes?: Scene['etiquettes'] }
 export class Atelier {
   vie: Vie; flux!: Flux; trajets!: Trajets; schema = new THREE.Group(); m; ctl; atlas; private rig: Rig | null = null; private plan: [V3, number] | null = null; private jeter = new Set<{ dispose(): void }>(); sombre = false; selection: number[] = []; O = new Map<number, number>(); C = new Map<number, string>(); private scene: Scene = scene0()
@@ -53,7 +54,7 @@ export class Atelier {
   }
 }
 /** Cadrage d'un processus dans la zone laissée libre par les panneaux. */
-export function vueDe(cam: Camera, p: Processus, etape = -1): Cadre { const v = { ...p.vue, ...(etape >= 0 ? p.etapes[etape].cam : {}) }, L = cam.margesVers ?? cam.marges, H = Math.max(140, cam.h - L.h - L.b), W = Math.max(140, cam.w - L.g - L.d); return { ...v, d: (v.d ?? 1) * Math.max(cam.h / H, (cam.h / W) * (p.large ?? 0.78)) * 0.86 } }
+export function vueDe(cam: Camera, p: Processus, etape = -1): Cadre { const v = { ...p.vue, ...(etape >= 0 ? p.etapes[etape].cam : {}) }, L = cam.margesVers ?? cam.marges, q = cam.partage, H = Math.max(140, cam.h - L.h - L.b) / (q?.haut ? 2 : 1), W = Math.max(140, cam.w - L.g - L.d) / (q && !q.haut ? 2 : 1); return { ...v, d: (v.d ?? 1) * Math.max(cam.h / H, (cam.h / W) * (p.large ?? 0.78)) * 0.86 } }
 /** Horloge d'un processus. */
 export class Projecteur implements Lecture {
   u = 0; vitesse = 1; sens: 1 | -1 = 1; boucle = true; lecture = false; private ecoute = new Set<() => void>()

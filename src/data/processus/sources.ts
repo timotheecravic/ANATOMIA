@@ -1,4 +1,5 @@
 /** Références de physiologie (chapitres StatPearls, NCBI Bookshelf), relevées sur PubMed le 24 décembre 2026. */
+import { SANTE, SANTE_ARTICLES } from './sources-sante'
 export const REFS: Record<string, { ref: string; pmid: string; url?: string }> = Object.fromEntries((`cycle|Pollock JD et al. Physiology, Cardiac Cycle|29083687
 cardio|Chaudhry R et al. Physiology, Cardiovascular|29630249
 hemo|Pollock JD et al. Physiology, Cardiovascular Hemodynamics|29261894
@@ -95,10 +96,11 @@ ldl|Venugopal SK et al. Biochemistry, Low Density Lipoprotein|29763186
 disque|Waxenbaum JA et al. Anatomy, Back, Intervertebral Discs|29262063
 hernie|Al Qaraghli MI et al. Lumbar Disc Herniation|32809713
 retrait|Derderian C et al. Physiology, Withdrawal Response|31335012
-orthostatisme|Ringer M et al. Orthostatic Hypotension|28846238`).split('\n').map((l) => { const [k, ref, pmid] = l.split('|'); return [k, { ref: `${ref}. StatPearls`, pmid }] }))
+orthostatisme|Ringer M et al. Orthostatic Hypotension|28846238
+` + SANTE).split('\n').map((l) => { const [k, ref, pmid] = l.split('|'); return [k, { ref: `${ref}. StatPearls`, pmid }] }))
 /** Articles de synthèse, hors StatPearls. */
 const ARTICLES = { hypertrophie: ['Roberts MD et al. Mechanisms of mechanical overload-induced skeletal muscle hypertrophy. Physiological Reviews, 2023', '37382939'], fluideDisque: ['Schmidt H et al. Review of the fluid flow within intervertebral discs. J Biomech, 2016', '27651134'], resorption: ['Zou T et al. Incidence of Spontaneous Resorption of Lumbar Disc Herniation: A Meta-analysis. Clin Spine Surg, 2024', '37559207'] }
-for (const [k, [ref, pmid]] of Object.entries(ARTICLES)) REFS[k] = { ref, pmid }
+for (const [k, [ref, pmid]] of Object.entries({ ...ARTICLES, ...SANTE_ARTICLES })) REFS[k] = { ref, pmid }
 /** Chapitre de manuel : adresse complète au lieu d’un numéro PubMed. */
 REFS.openstaxDebit = { ref: 'Betts JG et al. Anatomy and Physiology 2e, chapitre 20.4, tableau 20.3. OpenStax, 2022', pmid: '', url: 'https://openstax.org/books/anatomy-and-physiology-2e/pages/20-4-homeostatic-regulation-of-the-vascular-system' }
 export const lienRef = (k: string) => REFS[k].url ?? `https://pubmed.ncbi.nlm.nih.gov/${REFS[k].pmid}/`

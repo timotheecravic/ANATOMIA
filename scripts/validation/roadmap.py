@@ -14,7 +14,7 @@ for line in spec:
         sec, title, sub, n = int(m[1]), m[2].strip(), "", 0
         if sec: rows.append(f"\n## S{sec:02d} — {title.capitalize()}\n\n| Id | Exigence | État | Note |\n|---|---|---|---|")
         continue
-    if not sec or sec in (45, 47, 48): 
+    if not sec or sec in (45, 47, 48):
         continue
     h = re.match(r"^#{2,3} (.+)", line)
     if h: sub = h[1].strip(); continue

@@ -75,7 +75,7 @@ export class Metteur {
   }
   private async plonger(x: Pas, t: number) {
     const { c } = this, f = x.e.film!; this.dire({ film: null, voile: true, pret: false }); if (!mouvementReduit()) { const k = c.m.camera; k.aller({ d: k.pose.d * 0.35 }, 420); await attendre(380) }
-    const [{ processus }, { Atelier, Projecteur, vueDe }] = await Promise.all([import('@/features/physiologie/films'), import('@/engine/physiology/atelier')]), p = processus(f.id); if (!p || t !== this.tour || this.fini) return
+    const [p, { Atelier, Projecteur, vueDe }] = await Promise.all([import('@/features/physiologie/films').then((x) => x.charger(f.id)), import('@/engine/physiology/atelier')]); if (!p || t !== this.tour || this.fini) return
     const a = new Atelier(c), clore = () => { a.fermer(true); c.ctl.extraC = c.ctl.extraO = null; c.ctl.scene = null }; let j: Projecteur | null = null; this.fermer_ = () => { j?.fermer(); clore() }
     await a.preparer(); if (t !== this.tour || this.fini) return; const film = await p.creer(a); if (t !== this.tour || this.fini) { film.fermer?.(); return } j = new Projecteur(a, p, film); j.u = f.de; j.montrer()
     // la lecture reste dans l'extrait choisi

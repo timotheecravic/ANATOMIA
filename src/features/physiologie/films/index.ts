@@ -1,21 +1,14 @@
+/** Animations chargées par paquets : ouvrir un sujet ne télécharge que sa famille. */
 import type { Processus } from '@/engine/physiology/atelier'
 import { CATS, PROCESSUS } from '@/data/processus/liste'
-import { division, energie, hemoglobine, proteine } from './cellule'
-import { circulation, coeur } from './circulation'
-import { atherosclerose, effort, electricite, tension } from './coeurplus'
-import { anticorps, coagulation, fracture, immunite, osVivant } from './defense'
-import { deglutition, digestion, estomac } from './digestion'
-import { bile, coronaires, lcs, lymphe, retourVeineux, salive, sucs, urine } from './fluides'
-import { disqueInter, glycemie, hypertrophie } from './locomoteur'
-import { douleur, odorat, stress } from './nerveuxplus'
-import { cycleMenstruel, fecondation, spermatozoides } from './reproduction'
-import { commande, reflexe, sensitive } from './nerveux'
-import { absorption, alveoles, capillaires, contraction, influx, nephron, synapse } from './schemas'
-import { respiration, sereuses } from './respiration'
-import { peau } from './peau'
-import { equilibre, humeur, lumiere, son } from './sens'
-import { gout, muscle } from './tissus'
-import { synovie } from './synovie'
-const TOUS: Processus[] = [circulation, coeur, respiration, sereuses, coronaires, retourVeineux, lymphe, lcs, bile, salive, sucs, urine, digestion, deglutition, estomac, absorption, alveoles, capillaires, contraction, influx, nephron, synapse, commande, sensitive, reflexe, lumiere, humeur, son, equilibre, gout, peau, muscle, synovie, division, proteine, energie, hemoglobine, immunite, anticorps, coagulation, fracture, osVivant, electricite, tension, effort, atherosclerose, douleur, odorat, stress, glycemie, hypertrophie, disqueInter, spermatozoides, cycleMenstruel, fecondation]
-for (const p of TOUS) { const f = PROCESSUS.find((x) => x.id === p.id)!; p.nom = f.nom; p.cat = CATS.find((c) => c[0] === f.cat)![1] }
-export const processus = (id: string) => TOUS.find((p) => p.id === id)
+type Paquet = () => Promise<{ FILMS: Processus[] }>
+const PAQUETS: [string, Paquet][] = [
+  ['entorse-cheville ligament-croise ligament-lateral-genou menisque luxation-epaule', () => import('./maladies/ligaments')],
+]
+const memo = new Map<string, Processus>()
+/** Animation d'un identifiant, avec son nom et sa catégorie. */
+export async function charger(id: string): Promise<Processus | undefined> {
+  if (!memo.has(id)) { const q = PAQUETS.find(([l]) => l.split(' ').includes(id))?.[1] ?? (() => import('./tous')); for (const p of (await q()).FILMS) { const f = PROCESSUS.find((x) => x.id === p.id); if (f) { p.nom = f.nom; p.cat = CATS.find((c) => c[0] === f.cat)![1] } memo.set(p.id, p) } }
+  return memo.get(id)
+}
+export const IDS_PAQUETS = PAQUETS.flatMap(([l]) => l.split(' '))
