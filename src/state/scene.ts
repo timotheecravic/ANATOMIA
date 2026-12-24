@@ -92,7 +92,7 @@ export function importerScene(e: unknown, ids: Ids): { scene: Scene; camera?: Po
   if (b.profondeur) s.profondeur = { v: num(b.profondeur.v, 0, 0, 1), portee: ['corps', 'systeme', 'region', 'selection'].includes(b.profondeur.portee) ? b.profondeur.portee : 'corps', cible: typeof b.profondeur.cible === 'string' ? b.profondeur.cible : null, sids: l(b.profondeur.sids) }
   if (b.eclate) s.eclate = { ...s.eclate, ...Object.fromEntries(Object.entries(b.eclate).filter(([k, v]) => k in s.eclate && typeof v === typeof (s.eclate as any)[k])), v: num(b.eclate.v, 0, 0, 1), ampleur: num(b.eclate.ampleur, 1, 0.3, 2) }
   if (b.coupe) s.coupe = { ...s.coupe, ...Object.fromEntries(Object.entries(b.coupe).filter(([k, v]) => k in s.coupe && typeof v === typeof (s.coupe as any)[k])), pos: num(b.coupe.pos, 0.5, 0, 1) }
-  if (typeof b.etiquettes === 'string') s.etiquettes = b.etiquettes as ModeEtiquettes
+  if (['aucune', 'selection', 'principales', 'toutes', 'muscles', 'os', 'organes', 'nerfs', 'vaisseaux', 'pointeur'].includes(b.etiquettes)) s.etiquettes = b.etiquettes as ModeEtiquettes
   s.rayonX = !!b.rayonX; if (typeof b.titre === 'string') s.titre = b.titre.slice(0, 80)
   const c = x.camera as any, camera = c && Array.isArray(c.c) ? { c: [0, 1, 2].map((i) => num(c.c[i], 0, -3, 3)) as V3, d: num(c.d, 4, 0.018, 12), t: num(c.t, 0), p: num(c.p, 1.57, 0, Math.PI) } : undefined
   return { scene: s, camera }

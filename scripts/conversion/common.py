@@ -12,6 +12,16 @@ def split_side(name):
     m = re.match(r"^(.*)\.([lr])$", name)
     return (m[1].strip(), m[2]) if m else (name.strip(), "m")
 
+# Erreurs de nommage du fichier d'origine : suffixe de côté oublié, inversé, ou deux écritures pour une même structure.
+ECRITURES = {"Middle cerebral artery (M3 segment)": "Middle cerebral artery (M3-segment)", "Insular branches of middle cerebral artery (M2)": "Insular branches of middle cerebral artery (M2-segment)"}
+ORPHELINS = {"Cochlear nerve", "Common plantar digital branches of medial plantar nerve", "Descending branch of lateral circumflex femoral artery", "Iliocostalis colli muscle", "Intra-articular ligament of head of rib", "Ulnopisiform ligament"}
+INVERSES = {"Eyelashes", "Lateral temporomandibular ligament"}
+def nom_corrige(name, x=None):
+    """Nom corrigé ; x : abscisse du centre (droite du corps en x négatif)."""
+    n, c = split_side(name); n = ECRITURES.get(n, n)
+    if x is not None and (n in INVERSES or (c == "m" and n in ORPHELINS)): c = "r" if x < 0 else "l"
+    return n + ("" if c == "m" else "." + c)
+
 CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NC = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}
 

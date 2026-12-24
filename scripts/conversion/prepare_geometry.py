@@ -175,6 +175,7 @@ def finish(p):
 out = WORK / "geo"; out.mkdir(exist_ok=True); V, N, X, T, meta = [], [], [], [], []; nv = nt = 0
 for p in P:
     finish(p); v = p["v"]
+    if p["kind"] != "a": p["name"] = nom_corrige(p["name"], float(v[:, 0].mean())); p["chain"] = [q if q.endswith(".g") else nom_corrige(q) for q in p["chain"]]
     meta.append(dict(name=p["name"], kind=p["kind"], chain=p["chain"], cols=p["cols"], prim=p["prim"], sec=p["sec"], src=p["src"], derive=p.get("derive"), v0=nv, vn=len(v), t0=nt, tn=len(p["t"]), open=p["open"], area=p["area"], vol=p["vol"], c=v.mean(0).round(5).tolist(), min=v.min(0).round(5).tolist(), max=v.max(0).round(5).tolist(), lines=p["lines"], **({k: p[k] for k in ("muscle", "end", "n", "side", "bone")} if p["kind"] == "a" and "bone" in p else {})))
     if p["kind"] == "a": meta[-1]["n"] = ""
     V.append(v.astype(np.float32)); N.append(p["n"].astype(np.float32)); X.append(p["x"].astype(np.float32)); T.append(p["t"].astype(np.uint32)); nv += len(v); nt += len(p["t"])

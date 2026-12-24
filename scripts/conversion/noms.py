@@ -45,10 +45,13 @@ def fr(en):
     s = s.replace("du premier doigt de la main", "du pouce")
     for k, v in list(DOIGT.items())[1:]: s = s.replace("du " + k, v)
     s = s.replace("premier orteil", "gros orteil"); s = re.sub(r"\s+", " ", s)
+    s = re.sub(r"\((Segment|Partie|Branche|Portion) ", lambda m: "(" + m[1].lower() + " ", s)
     return s[:1].upper() + s[1:]
 def la(en):
     if en in LA: return LA[en]
-    t = ta2.find(T, en); return re.sub(r"\s+", " ", t["la"].strip("() ")) if t and t["la"] else None
+    t = ta2.find(T, en); 
+    if not t or not t["la"]: return None
+    s = re.sub(r"\s+", " ", t["la"].strip()); return s[1:-1].strip() if s.startswith("(") and s.endswith(")") and s.find(")") == len(s) - 1 else s
 def en_(en):
     s = EN.get(en, en).strip("*' "); s = s[1:-1] if s.startswith("(") and s.endswith(")") else s
     return re.sub(r"\s+", " ", s.replace("*", "")).rstrip(".")

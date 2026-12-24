@@ -27,14 +27,14 @@ for x in S:
     if x["sys"] == "attaches" and x["c"] >= 0: att[(x["c"], x["side"])][x["end"]].append(GP[x["i"]]["c"])
 ss = []
 for k, x in enumerate(S):
-    p, l = GP[x["i"]], LOD[x["i"]]; ax = None
+    p, l = GP[x["i"]], LOD[x["i"]]; ax = None; vv = V[l["v0"]:l["v0"] + l["vn"]]  # dimensions de la forme publiée
     if x["sys"] in ("muscles", "tendons", "coeur", "fascias"):
         v = V[l["v0"]:l["v0"] + l["vn"]]; w = v - v.mean(0); e, U = np.linalg.eigh(w.T @ w); ax = U[:, 2]; a = att.get((x["c"], x["side"]))
         if a and a["o"] and a["e"]:
             d = np.mean(a["e"], 0) - np.mean(a["o"], 0); n = np.linalg.norm(d)
             if n > .02 and abs(np.dot(d / n, ax)) > .55: ax = d / n
         ax = [round(float(q), 3) for q in ax]
-    e = [x["c"], "mrl".index(x["side"]), bi[PK["b"][k]], x["col"][1:], (x["col2"] or "")[1:], CAT["matieres"][CAT["tissus"][x["t"]][1]], *r4(p["c"]), *r4(p["min"]), *r4(p["max"]), x["d"], {"superficiel": 1, "intermédiaire": 2, "profond": 3}.get(x.get("prof"), 0), round(p["vol"] * 1e6, 3) if p["open"] == 0 else 0, PK["l"][str(k)], PK["d"][str(k)], int(p["open"] == 0), x["vois"], ax or 0]
+    e = [x["c"], "mrl".index(x["side"]), bi[PK["b"][k]], x["col"][1:], (x["col2"] or "")[1:], CAT["matieres"][CAT["tissus"][x["t"]][1]], *r4(p["c"]), *r4(vv.min(0)), *r4(vv.max(0)), x["d"], {"superficiel": 1, "intermédiaire": 2, "profond": 3}.get(x.get("prof"), 0), round(p["vol"] * 1e6, 3) if p["open"] == 0 else 0, PK["l"][str(k)], PK["d"][str(k)], int(p["open"] == 0), x["vois"], ax or 0]
     if x["sys"] == "attaches": e.append([x["end"], ci.get(noms.en_(x["bone"]), base.get(noms.en_(x["bone"]).lower(), -1)), x["mu"]])
     ss.append(e)
 import typo

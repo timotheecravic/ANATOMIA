@@ -34,7 +34,10 @@ if (isMainThread) {
     const lim = (e, k) => { let x = Math.min(e, j.d * k); if (j.r) x = Math.min(x, j.r * (k > .008 ? .55 : .28)); return Math.max(x, 1e-6) }
     const run = (I, e, w) => S.simplifyWithAttributes(I, pos, 3, at, 4, [w, w, w, j.sec ? w * 1.5 : 0], null, 0, e, ['ErrorAbsolute', ...(j.kind === 'a' ? ['LockBorder'] : [])])[0]
     const ed = lim(.00022, .003), el = j.fin ? lim(.00035, .006) : lim(.0011, .014) // cœur : parois fines, le niveau léger reste précis
-    let d = run(idx, ed, ed * .9), l = run(d, el, el * .55)
+    // la simplification ne doit pas raccourcir une pièce fine : on resserre l'erreur tant que l'encombrement change trop
+    const boite = (I) => { const b = [9, 9, 9, -9, -9, -9]; for (const v of I) for (let c = 0; c < 3; c++) { const x = pos[v * 3 + c]; if (x < b[c]) b[c] = x; if (x > b[c + 3]) b[c + 3] = x } return b }, B = boite(idx)
+    const fidele = (I, e, w, tol) => { for (let k = 0; k < 5; k++) { const r = run(I, e, w); if (r.length && boite(r).every((x, c) => Math.abs(x - B[c]) <= tol)) return r; e /= 3; w /= 3 } return I }
+    let d = fidele(idx, ed, ed * .9, .001), l = fidele(d, el, el * .55, Math.max(.004, Math.min(.012, j.d * .04)))
     if (!d.length) d = idx; if (!l.length) l = d
     const map = new Int32Array(j.vn).fill(-1), use = []; const re = (I) => I.map((v) => (map[v] < 0 ? ((map[v] = use.length), use.push(v), map[v]) : map[v]))
     d = re(new Uint32Array(d)); l = re(new Uint32Array(l)); parentPort.postMessage({ i: j.i, d, l, use: new Uint32Array(use) })
