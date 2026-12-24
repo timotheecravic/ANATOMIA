@@ -3,7 +3,7 @@ import { Activity, Box, Eye, EyeOff, Hand, MessageSquarePlus, MousePointer2, Pen
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Bouton, BoutonIcone, Choix, Curseur, cx, Interrupteur, Segments } from '@/components/ui'
+import { Bouton, BoutonIcone, Choix, Curseur, cx, Interrupteur, Segments, useLargeur } from '@/components/ui'
 import type { Contexte } from '@/engine/partage'
 import type { Outil } from '@/engine/selection/interactions'
 import { useLocal } from '@/state/prefs'
@@ -12,7 +12,7 @@ import * as A from './actions'
 import { useOutils } from './outils-etat'
 const mod = (f: (s: Scene) => Partial<Scene>, geste = false) => useScene.getState().modifier(f, { geste }), fin = () => useScene.getState().finGeste()
 export type Volet = 'camera' | 'transparence' | 'eclate' | 'coupe' | 'mesure' | 'annotation' | 'etiquettes' | 'plus' | null
-export function Barre({ c, mobile, volet, setVolet, gauche = 12 }: { c: Contexte; mobile: boolean; volet: Volet; setVolet: (v: Volet) => void; gauche?: number }) {
+export function Barre({ c, mobile, volet, setVolet, gauche = 12, droite = 12 }: { droite?: number; c: Contexte; mobile: boolean; volet: Volet; setVolet: (v: Volet) => void; gauche?: number }) {
   const outil = useScene((s) => s.outil), choisir = useScene((s) => s.choisirOutil), sc = useScene((s) => s.scene), nav = useNavigate(), bascule = (v: Volet) => setVolet(volet === v ? null : v)
   const o = (id: Outil) => { choisir(id); setVolet(null) }
   type B = { i: LucideIcon; nom: string; f: () => void; actif?: boolean; test: string; sec?: boolean }
@@ -22,8 +22,8 @@ export function Barre({ c, mobile, volet, setVolet, gauche = 12 }: { c: Contexte
     [{ i: Box, nom: 'Vue éclatée', f: () => bascule('eclate'), actif: volet === 'eclate' || sc.eclate.v > 0, test: 'eclate' }, { i: Slice, nom: 'Coupe', f: () => { if (sc.coupe.mode === 'aucune') A.coupe({ mode: 'transversal' }); bascule('coupe') }, actif: volet === 'coupe' || sc.coupe.mode !== 'aucune', test: 'coupe' }, { i: Tag, nom: 'Étiquettes', f: () => bascule('etiquettes'), actif: volet === 'etiquettes', test: 'etiquettes', sec: true }, { i: Activity, nom: 'Animation', f: () => nav('/mouvements'), test: 'animation', sec: true }],
     [{ i: Ruler, nom: 'Mesure', f: () => { bascule('mesure'); choisir(volet === 'mesure' ? 'selection' : 'mesure') }, actif: volet === 'mesure', test: 'mesure', sec: true }, { i: MessageSquarePlus, nom: 'Annotation', f: () => { bascule('annotation'); choisir(volet === 'annotation' ? 'selection' : 'annotation') }, actif: volet === 'annotation', test: 'annotation', sec: true }, { i: RotateCcw, nom: 'Réinitialiser', f: () => { A.reinitTout(); setVolet(null) }, test: 'reinitialiser', sec: true }],
   ]
-  const pr = mobile ? G.map((g) => g.filter((b) => !b.sec)).filter((g) => g.length) : G
-  return <><VoletOutil gauche={gauche} c={c} volet={volet} setVolet={setVolet} mobile={mobile} plus={volet === 'plus' ? G.flat().filter((b) => b.sec) : []} /><nav aria-label="Outils de la scène" className={cx('verre absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-0.5 rounded-2xl p-1 shadow-flotte', mobile && 'bottom-[max(12px,env(safe-area-inset-bottom))]')}>{pr.map((g, i) => <div key={i} className={cx('flex gap-0.5', i > 0 && 'border-l border-bord pl-0.5')}>{g.map((b) => <BoutonIcone key={b.nom} i={b.i} nom={b.nom} test={b.test} onClick={b.f} actif={b.actif} cote="haut" taille={mobile ? 46 : 40} />)}</div>)}{mobile && <BoutonIcone i={Ellipsis} nom="Plus d’outils" test="plus" actif={volet === 'plus'} onClick={() => bascule('plus')} cote="haut" taille={46} />}</nav></>
+  const serre = useLargeur() - gauche - droite < 660, court = mobile || serre, pr = court ? G.map((g) => g.filter((b) => !b.sec)).filter((g) => g.length) : G
+  return <><VoletOutil gauche={gauche} c={c} volet={volet} setVolet={setVolet} mobile={mobile} plus={volet === 'plus' ? G.flat().filter((b) => b.sec) : []} /><nav aria-label="Outils de la scène" style={mobile ? undefined : { left: `calc(50% + ${(gauche - droite) / 2}px)` }} className={cx('verre absolute bottom-3 left-1/2 z-20 flex transition-[left] duration-300 -translate-x-1/2 items-center gap-0.5 rounded-2xl p-1 shadow-flotte', mobile && 'bottom-[max(12px,env(safe-area-inset-bottom))]')}>{pr.map((g, i) => <div key={i} className={cx('flex gap-0.5', i > 0 && 'border-l border-bord pl-0.5')}>{g.map((b) => <BoutonIcone key={b.nom} i={b.i} nom={b.nom} test={b.test} onClick={b.f} actif={b.actif} cote="haut" taille={mobile ? 46 : 40} />)}</div>)}{court && <BoutonIcone i={Ellipsis} nom="Plus d’outils" test="plus" actif={volet === 'plus'} onClick={() => bascule('plus')} cote="haut" taille={mobile ? 46 : 40} />}</nav></>
 }
 const METH: { id: MethodeEclate; nom: string }[] = [{ id: 'anatomique', nom: 'Anatomique' }, { id: 'radiale', nom: 'Radiale' }, { id: 'couche', nom: 'Par couche' }, { id: 'groupe', nom: 'Par groupe' }, { id: 'verticale', nom: 'Verticale' }, { id: 'horizontale', nom: 'Horizontale' }, { id: 'axe', nom: 'Selon un axe' }]
 const ETQ: { id: ModeEtiquettes; nom: string }[] = [{ id: 'aucune', nom: 'Aucun nom' }, { id: 'selection', nom: 'Sélection' }, { id: 'principales', nom: 'Principales' }, { id: 'toutes', nom: 'Toutes' }, { id: 'muscles', nom: 'Muscles' }, { id: 'os', nom: 'Os' }, { id: 'organes', nom: 'Organes' }, { id: 'nerfs', nom: 'Nerfs' }, { id: 'vaisseaux', nom: 'Vaisseaux' }, { id: 'pointeur', nom: 'Sous le pointeur' }]

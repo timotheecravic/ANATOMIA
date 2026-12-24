@@ -3,7 +3,7 @@ import { ArrowLeft, Camera, Info, Maximize, Minimize, PanelRight, RotateCcw, Sli
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { Transport, useLecture } from '@/components/Transport'
-import { Attente, Bouton, BoutonIcone, Curseur, dire, espaceLibre, Interrupteur, Liste, Panneau, Section, Segments, useMobile } from '@/components/ui'
+import { Attente, Bouton, BoutonIcone, Curseur, dire, espaceLibre, Interrupteur, Liste, Panneau, Section, Segments, useMobile, usePaysage } from '@/components/ui'
 import { ficheDe, PROCESSUS } from '@/data/processus/liste'
 import { lienRef, REFS } from '@/data/processus/sources'
 import { VUES } from '@/engine/camera/camera'
@@ -43,11 +43,11 @@ function Preparer({ c, p }: { c: Contexte; p: Processus }) {
   return j ? <Scene c={c} j={j} p={p} /> : <Chargement />
 }
 function Scene({ c, j, p }: { c: Contexte; j: Projecteur; p: Processus }) {
-  const mobile = useMobile(), nav = useNavigate(), { m } = c, [droite, setD] = useState(!mobile), [gauche, setG] = useState(false), [onglet, setO] = useState<'etapes' | 'comprendre' | 'sources'>('etapes'), [val, setVal] = useState<Valeurs>(() => Object.fromEntries((p.options ?? []).map((o) => [o.id, o.v]))), [plein, setPlein] = useState(false), [choisi, setC] = useState<number | null>(null)
+  const mobile = useMobile(), couche = usePaysage() && mobile, nav = useNavigate(), { m } = c, [droite, setD] = useState(!mobile), [gauche, setG] = useState(false), [onglet, setO] = useState<'etapes' | 'comprendre' | 'sources'>('etapes'), [val, setVal] = useState<Valeurs>(() => Object.fromEntries((p.options ?? []).map((o) => [o.id, o.v]))), [plein, setPlein] = useState(false), [choisi, setC] = useState<number | null>(null)
   const cadrer = useCallback((ms = 700, i = -1) => { const v = { ...p.vue, ...(i >= 0 ? p.etapes[i].cam : {}) }, L = m.camera.margesVers ?? m.camera.marges, H = Math.max(140, m.camera.h - L.h - L.b), W = Math.max(140, m.camera.w - L.g - L.d); m.camera.aller({ ...v, d: (v.d ?? 1) * Math.max(m.camera.h / H, (m.camera.h / W) * 0.78) * 0.86 }, ms) }, [m, p])
   const regler = (o: Partial<Valeurs>) => setVal((v) => ({ ...v, ...o }) as Valeurs), init = useRef(true)
   useEffect(() => { if (init.current) { init.current = false; return } void Promise.resolve(j.film.options?.(val)).then(() => { if (!j.lecture) j.montrer(); else m.demander() }) }, [val, j, m])
-  useEffect(() => { const n = mobile ? { g: 0, d: 0, h: 60, b: droite || gauche ? Math.min(innerHeight * 0.46, 420) + 64 : 170 } : { g: gauche ? 330 : 0, d: droite ? 372 : 0, h: 62, b: 150 }; m.camera.margesVers = n; Object.assign(m.camera.marges, n); m.camera.projeter(); m.demander(); return () => { m.camera.margesVers = null; Object.assign(m.camera.marges, { g: 0, d: 0, h: 0, b: 0 }); m.camera.projeter() } }, [m, mobile, droite, gauche])
+  useEffect(() => { const n = couche ? { g: 0, d: droite || gauche ? Math.min(340, innerWidth * 0.46) + 12 : 0, h: 54, b: 70 } : mobile ? { g: 0, d: 0, h: 60, b: droite || gauche ? Math.min(innerHeight * 0.46, 420) + 64 : 170 } : { g: gauche ? 330 : 0, d: droite ? 372 : 0, h: 62, b: 150 }; m.camera.margesVers = n; Object.assign(m.camera.marges, n); m.camera.projeter(); m.demander(); return () => { m.camera.margesVers = null; Object.assign(m.camera.marges, { g: 0, d: 0, h: 0, b: 0 }); m.camera.projeter() } }, [m, mobile, couche, droite, gauche])
   const [pret, setPret] = useState(false); useEffect(() => { let v = true; void m.preparer().then(() => { if (v) { j.montrer(); setPret(true) } }); return () => { v = false } }, [m, j])
   const deja = useRef(false); useEffect(() => { cadrer(deja.current ? 420 : 0); deja.current = true; return () => {} }, [cadrer, mobile, mobile && (droite || gauche)]) // eslint-disable-line
   // la caméra suit la particule en douceur
