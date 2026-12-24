@@ -41,7 +41,9 @@ void main() {
   if (uRig > .5) {
     vec4 w = vec4(aBw.xyz, max(0., 1. - aBw.x - aBw.y - aBw.z)); if (w.w < .002) w.w = 0.; vec4 ref = texelFetch(uOs, ivec2(int(aBi.x + .5) * 2, 0), 0), r = vec4(0.), d = vec4(0.); ajouter(r, d, ref, aBi.x, w.x); if (w.y > 0.) ajouter(r, d, ref, aBi.y, w.y); if (w.z > 0.) ajouter(r, d, ref, aBi.z, w.z); if (w.w > 0.) ajouter(r, d, ref, aBi.w, w.w); float l = length(r); r /= l; d /= l;
     if (aBw.w > .998 || w.y == 0. && fx.w == 0.) p = tourner(r, p) + 2. * (r.w * d.xyz - d.w * r.xyz + cross(r.xyz, d.xyz));
-    else { /* Tissus allongés : l'axe suit la corde entre les os, l'épaisseur est conservée. */ float h = aBw.w * .051; vec3 c = p - n * h, s = segm(aBi.x, c) * w.x; if (w.y > 0.) s += segm(aBi.y, c) * w.y; if (w.z > 0.) s += segm(aBi.z, c) * w.z; if (w.w > 0.) s += segm(aBi.w, c) * w.w; p = s + tourner(r, n) * h * (1. + fx.w * (1. - floor(aEtat.y / 256.) / 255.)); }
+    else { /* Tissus allongés : l'axe suit la corde entre les os, l'épaisseur est conservée. */ float h = aBw.w * .051; vec3 c = p - n * h, s = segm(aBi.x, c) * w.x; if (w.y > 0.) s += segm(aBi.y, c) * w.y; if (w.z > 0.) s += segm(aBi.z, c) * w.z; if (w.w > 0.) s += segm(aBi.w, c) * w.w; vec3 g = tourner(r, n) * h * fx.w * (1. - floor(aEtat.y / 256.) / 255.), y = s + tourner(r, n) * h + g;
+      /* Coude, poignet, cheville : dans la zone de passage, la corde couperait à travers l'articulation ; on suit la rotation autour d'elle. */
+      float ro = 0.; for (int i = 0; i < 4; i++) ro += w[i] * texelFetch(uOs, ivec2(int(aBi[i] + .5) * 2 + 1, 2), 0).x; ro = min(1., 4. * min(ro, 1. - ro)); if (ro > .001) y = mix(y, tourner(r, p) + 2. * (r.w * d.xyz - d.w * r.xyz + cross(r.xyz, d.xyz)) + g, ro); p = y; }
     if (aBw.w < .998) for (int i = 0; i < 4; i++) clair += w[i] * texelFetch(uOs, ivec2(int(aBi[i] + .5) * 2, 2), 0).w;
     n = tourner(r, n); if (uPousse > .5 && aBw.w < .998) p = repousser(x0, p);
   }

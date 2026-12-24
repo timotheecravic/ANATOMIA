@@ -21,9 +21,11 @@ export class Rig implements RigCourant {
     this.ecrire()
   }
   /** Lignes 2 et 3 de la texture des os : place du champ de distance de chaque os ; le côté gauche relit le droit en miroir. */
-  private champs: (number[] | null)[] = []; private dist: Uint8Array | null = null
+  /** Segments dont les tissus tournent autour de l'articulation au lieu de couper au plus court. */
+  private ronds: number[] = []; private champs: (number[] | null)[] = []; private dist: Uint8Array | null = null
   private obstacles() {
     const { ordre, o } = this.sq.d, L = ordre.length * 8; this.champs = ordre.map((k) => { const c = o?.s[k.replace(/-l$/, '-r')]; return c ? [...c, +k.endsWith('-l')] : null })
+    ordre.forEach((k, i) => { this.ronds[i] = +/^(ulna|radius|talus|pied)-/.test(k); this.dq[2 * L + i * 8 + 4] = this.ronds[i] })
     this.champs.forEach((c, i) => { if (c) { this.dq.set([c[0], c[1], c[2], c[9], c[6], c[7], c[8], 1], L + i * 8); this.dq.set([c[3], c[4], c[5]], 2 * L + i * 8) } })
   }
   private async chargerObstacles() {
@@ -81,8 +83,13 @@ export class Rig implements RigCourant {
     const D = this.dq; let r = [0, 0, 0, 0], d = [0, 0, 0, 0]; const o0 = w[0] * 8
     for (let k = 0; k < 4; k++) { const x = w[4 + k]; if (!x) continue; const o = w[k] * 8, s = D[o] * D[o0] + D[o + 1] * D[o0 + 1] + D[o + 2] * D[o0 + 2] + D[o + 3] * D[o0 + 3] < 0 ? -x : x; for (let i = 0; i < 4; i++) { r[i] += D[o + i] * s; d[i] += D[o + 4 + i] * s } }
     const l = Math.hypot(...r), q = r.map((x) => x / l) as [number, number, number, number]; let t: V3
-    if (w[8] > 0.0509) { d = d.map((x) => x / l); t = [2 * (q[3] * d[0] - d[3] * q[0] + q[1] * d[2] - q[2] * d[1]), 2 * (q[3] * d[1] - d[3] * q[1] + q[2] * d[0] - q[0] * d[2]), 2 * (q[3] * d[2] - d[3] * q[2] + q[0] * d[1] - q[1] * d[0])] }
-    else { const c: V3 = [w[9], w[10], w[11]], a = qr(q, c); t = [-a[0], -a[1], -a[2]]; for (let k = 0; k < 4; k++) { const x = w[4 + k]; if (!x) continue; const y = add(qr(this.sq.q[w[k]], c), this.sq.t[w[k]]); t = [t[0] + y[0] * x, t[1] + y[1] * x, t[2] + y[2] * x] } }
+    d = d.map((x) => x / l); const td: V3 = [2 * (q[3] * d[0] - d[3] * q[0] + q[1] * d[2] - q[2] * d[1]), 2 * (q[3] * d[1] - d[3] * q[1] + q[2] * d[0] - q[0] * d[2]), 2 * (q[3] * d[2] - d[3] * q[2] + q[0] * d[1] - q[1] * d[0])]
+    if (w[8] > 0.0509) t = td
+    else {
+      const c: V3 = [w[9], w[10], w[11]], a = qr(q, c); t = [-a[0], -a[1], -a[2]]; let ro = 0
+      for (let k = 0; k < 4; k++) { const x = w[4 + k]; if (!x) continue; const y = add(qr(this.sq.q[w[k]], c), this.sq.t[w[k]]); t = [t[0] + y[0] * x, t[1] + y[1] * x, t[2] + y[2] * x]; ro += x * this.ronds[w[k]] }
+      ro = Math.min(1, 4 * Math.min(ro, 1 - ro)); if (ro > 0.001) t = [0, 1, 2].map((i) => t[i] + (td[i] - t[i]) * ro) as V3
+    }
     return inverse ? qr([-q[0], -q[1], -q[2], q[3]], [p[0] - t[0], p[1] - t[1], p[2] - t[2]]) : add(qr(q, p), t)
   }
   private sommets(sid: number) { const s = this.m.atlas.structures[sid], b = this.m.blocs[s.bloc]; if (!b.maille || !b.donneesRig) return null; const p = b.niveau === 2 ? s.h : s.l; return { m: b.maille, w: b.donneesRig, v0: p[2], n: p[3], niveau: b.niveau } }
