@@ -3,7 +3,7 @@ export default `
 @2-cellules
 I Un neurone et un muscle ont le même ADN, mais ni la même forme, ni le même travail. Voyons pourquoi, du plus grand au plus petit.
 # D’abord, on zoome
-* g:femur ; squelette=1 | Un organe | Le fémur est un organe : une partie du corps avec un rôle précis. Il porte notre poids.
+* femur ; squelette=.14 ; .5 1.5 | Un organe | Le fémur est un organe : une partie du corps avec un rôle précis. Il porte notre poids.
 = Organe : partie du corps qui assure une fonction.
 os-vivant 0 .54 | Un tissu | De près, l’os est plein de cellules, entourées d’une matière dure. Des cellules semblables, réunies, forment un tissu.
 = Tissu : ensemble de cellules spécialisées dans le même travail.

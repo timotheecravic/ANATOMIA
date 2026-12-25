@@ -40,7 +40,7 @@ export interface Serie { nom: string; col: string; f: (u: number) => number; /**
 export class Graphe {
   private c; private b; private pts
   constructor(S: Schema, private x: number, private y: number, private l: number, private h: number, private s: Serie[], fond = '#C9CED8', z = 0, e = 1, n = 160) {
-    this.z = z; S.boite(P(x + l / 2, y - 0.0015 * e, z), [l + 0.004 * e, 0.0016 * e, 0.0016 * e], fond); S.boite(P(x - 0.0015 * e, y + h / 2, z), [0.0016 * e, h, 0.0016 * e], fond)
+    this.z = z; for (const b of [S.boite(P(x + l / 2, y - 0.0015 * e, z), [l + 0.004 * e, 0.0016 * e, 0.0016 * e], fond), S.boite(P(x - 0.0015 * e, y + h / 2, z), [0.0016 * e, h, 0.0016 * e], fond)]) b.obj.userData.cadre = true
     for (const q of s) S.tube(Array.from({ length: n + 1 }, (_, i) => this.p(q, i / n)), 0.0017 * e, q.col, 1, false, Math.round(n * 1.5))
     this.c = S.boite(P(x, y + h / 2, z), [0.0012 * e, h * 1.04, 0.0012 * e], '#6B7280'); this.pts = s.map((q) => S.sphere(this.p(q, 0), 0.0046 * e, q.col)); this.b = P(x, y + h / 2, z)
   }

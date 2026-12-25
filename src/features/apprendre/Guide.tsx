@@ -79,7 +79,8 @@ function Grand(o: Outils & { c: Contexte; film: Projecteur | null; voir: string 
   // les reliefs n'apparaissent qu'à partir du niveau lycée, où ils sont au programme
   const noms = useMemo(() => (x && !film ? x.noms.filter((k) => !k.relief || niveau !== 'essentiel') : []), [x, film, niveau])
   return <>{x && !x.e.film && <Fleches key={i} c={c} noms={noms} titre={fin} cible={cible} cadre={cadre} />}
-    <section aria-label="Étape" className="pointer-events-none absolute inset-y-0 left-0 z-20" style={{ width: 'min(45vw, 860px)' }}>{x && (x.e.film || x.e.mvt) && <div aria-hidden className="cours-fond absolute inset-y-0 -z-10" />}
+    {x && (x.e.film || x.e.mvt) && <div aria-hidden className="cours-fond pointer-events-none absolute inset-y-0 left-0 z-[5]" />}
+    <section aria-label="Étape" className="pointer-events-none absolute inset-y-0 left-0 z-20" style={{ width: 'min(45vw, 860px)' }}>
       <div className="absolute inset-x-0 top-[76px] flex flex-col justify-center" style={{ bottom: BAS + 8 }}><div className="defile sans-barre max-h-full pr-[clamp(20px,3vw,56px)] pl-[clamp(24px,4vw,84px)]" aria-live="polite" key={i}>
         {chap && <p data-test="chapitre" className="monte mb-3 text-[clamp(0.95rem,1.1vw,1.25rem)] font-semibold text-accent-texte">{chap.nom}</p>}
         <h2 data-test="etape-nom" lang="fr" data-long={nom.length > 48 ? '2' : nom.length > 26 ? '1' : undefined} className="cours-titre monte">{nom}<span ref={fin} aria-hidden className="inline-block h-[0.62em] w-0 align-baseline" /></h2>

@@ -59,6 +59,15 @@ export function vueDe(cam: Camera, p: Processus, etape = -1): Cadre { const v = 
 export function vueInstant(cam: Camera, p: Processus, vue: string | undefined, u: number): Cadre {
   const v = p.vues?.find((x) => x.id === vue), q = v ? { ...p, vue: v.vue, large: v.large ?? p.large, etapes: p.etapes.map((e, i) => ({ ...e, cam: v.cams?.[i] })) } : p; let i = -1; if (p.visite) q.etapes.forEach((e, k) => { if (u >= e.de - 1e-6 && e.cam) i = k; else if (u >= e.de - 1e-6) i = -1 }); return vueDe(cam, q, i)
 }
+/** Recule la caméra, juste assez, pour que les noms et les graphiques montrés entre deux instants tiennent dans la zone libre. Un point très éloigné du cadre est hors sujet : on l'ignore. */
+export function tenir(j: Projecteur, v: Cadre, U: number[]): Cadre {
+  const { a, film } = j, k = a.m.camera, L = k.margesVers ?? k.marges, W = Math.max(140, k.w - L.g - L.d) / 2, H = Math.max(140, k.h - L.h - L.b) / 2, garde = k.pose, foc = k.h / 2 / Math.tan((k.cam.fov * Math.PI) / 360), P: V3[] = [], u0 = j.u
+  for (const u of U) { film.image(u, 0); for (const r of film.reperes?.(u) ?? []) P.push(r.p ? (r.fixe ? r.p : r.sid !== undefined ? a.ctl.versCourant(r.sid, r.p) : a.point(r.p)) : a.ctl.versCourant(r.sid!, a.atlas.structures[r.sid!].ctr)) } film.image(u0, 0)
+  a.schema.updateWorldMatrix(true, true); a.schema.traverse((o) => { if (!o.userData.cadre || !o.visible) return; const b = new THREE.Box3().setFromObject(o); P.push([b.min.x, b.min.y, b.min.z], [b.max.x, b.max.y, b.max.z]) })
+  k.pose = { ...garde, ...v }; const { x, y, z } = k.axes(), c = k.pose.c, d = k.pose.d; k.pose = garde; let f = 1
+  for (const p of P) { const q = p.map((n, i) => n - c[i]) as V3, s = (e: V3) => e[0] * q[0] + e[1] * q[1] + e[2] * q[2], prof = d - s(z); if (prof <= 0) continue; const h = (Math.abs(s(x)) * foc) / prof / (W - 14), t = (Math.abs(s(y)) * foc) / prof / (H - 10); if (h < 1.45 && t < 1.45) f = Math.max(f, h, t) }
+  return { ...v, d: d * Math.min(1.35, f) }
+}
 /** Extrait lu par une leçon. `une` : joué une fois, puis tenu sur sa dernière image pendant que les flux continuent ; sinon en boucle. */
 export interface Borne { de: number; a: number; une?: boolean }
 /** Horloge d'un processus. */

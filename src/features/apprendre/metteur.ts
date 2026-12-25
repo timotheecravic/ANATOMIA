@@ -93,9 +93,9 @@ export class Metteur {
   private async installer(f: Extrait, ms: number) {
     const { m } = this.c, o = this.ouvert!, j = this.film!, p = o.p, v = f.vue && p.vues?.some((k) => k.id === f.vue) ? f.vue : o.vue; if (v !== o.vue || (f.une && p.vues)) { if (v !== o.vue) await j.film.options?.({ vue: v! }); o.vue = v } o.f = f; this.comparer(f.deux ? p : null)
     // un extrait court est ralenti : on doit pouvoir le suivre en lisant
-    const s = (f.a - f.de) * p.duree, V = p.vitesse ?? 1; j.vitesse = f.une ? Math.max(V * 0.4, Math.min(V, (V * s) / 7)) : V; const { vueDe, vueInstant } = await import('@/engine/physiology/atelier')
+    const s = (f.a - f.de) * p.duree, V = p.vitesse ?? 1; j.vitesse = f.une ? Math.max(V * 0.4, Math.min(V, (V * s) / 7)) : V; const { tenir, vueDe, vueInstant } = await import('@/engine/physiology/atelier')
     this.vueFilm = f.une !== undefined ? vueInstant(m.camera, p, v, f.a - f.de > 0.5 ? -1 : (f.de + f.a) / 2) : vueDe(m.camera, p, p.visite && f.a - f.de < 0.35 ? p.etapes.findIndex((e) => e.de >= f.de - 1e-3) : -1)
-    this.vueFilm = { ...this.vueFilm, ...(f.t !== undefined && { t: f.t }), ...(f.c && { c: [f.c[0], 1 + f.c[1], f.c[2]] as V3 }), d: this.vueFilm.d! * (f.d ?? (p.precision === 'schema' || v === 'micro' ? 1.12 : 1)) }; m.camera.aller(this.vueFilm, ms); j.extraire({ de: f.de, a: f.a, une: f.une }, !mouvementReduit())
+    this.vueFilm = { ...this.vueFilm, ...(f.t !== undefined && { t: f.t }), ...(f.c && { c: [f.c[0], 1 + f.c[1], f.c[2]] as V3 }), d: this.vueFilm.d! * (f.d ?? (p.precision === 'schema' || v === 'micro' ? 1.12 : 1)) }; if (f.une !== undefined && !f.deux) this.vueFilm = tenir(j, this.vueFilm, [f.de + (f.a - f.de) * 0.1, (f.de + f.a) / 2, Math.max(f.de, f.a - 1e-3)]); m.camera.aller(this.vueFilm, ms); j.extraire({ de: f.de, a: f.a, une: f.une }, !mouvementReduit())
   }
   /** Corps sain à côté du corps atteint. */
   private comparer(p: Processus | null) { const { m } = this.c, j = this.film; if (!p || !j || p.sain === undefined) { if (m.deux) { m.deux = null; m.camera.partage = null; m.camera.projeter() } return } m.camera.partage = { cote: 1, haut: this.haut }; m.deux = (k) => j.film.image(k ? j.u : p.sain!, 0); m.camera.projeter(); m.demander() }

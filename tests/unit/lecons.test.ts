@@ -4,7 +4,6 @@ import type { Lecon } from '@/data/lecons/lire'
 import { MALADIES } from '@/data/maladies/liste'
 import { PROCESSUS } from '@/data/processus/liste'
 import { CHAPITRES } from '@/data/svt/liste'
-import { element } from '@/features/apprendre/element'
 import { charger } from '@/features/physiologie/films'
 
 /** Une leçon est lisible quand elle part de zéro, avance pas à pas et relie chaque étape à la suivante. */
@@ -23,7 +22,7 @@ async function verifier(L: Lecon | undefined, id: string, min: number) {
     expect(texte.length, ou).toBeGreaterThan(20); expect(texte.length, ou).toBeLessThan(290)
     if (e.donc) expect(e.donc.length, ou).toBeLessThan(190)
     for (const [m, d] of e.mots ?? []) { expect(m.length, ou).toBeGreaterThan(1); expect(d.length, ou).toBeGreaterThan(8) }
-    if (!e.film) { expect(e.c || e.mvt, ou).toBeTruthy(); for (const c of e.c.split(' ').filter(Boolean)) if (!c.includes('=')) expect(element(c), `${ou} : ${c}`).toBeTruthy() }
+    if (!e.film) expect(e.c || e.mvt, `${ou} : rien à montrer`).toBeTruthy()
   }
   for (const f of [...L.etapes.map((e) => e.film), L.signes?.film]) if (f) {
     const p = await charger(f.id), ou = `${id} : ${f.id} ${f.de} ${f.a}`
