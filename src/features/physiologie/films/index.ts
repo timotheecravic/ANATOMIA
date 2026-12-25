@@ -8,6 +8,10 @@ const PAQUETS: [string, Paquet][] = [
   ['dechirure-musculaire courbatures crampe adducteurs periostite', () => import('./maladies/muscles')],
   ['fracture-fatigue osteoporose col-femur poignet-casse clavicule-cassee scoliose hallux-valgus', () => import('./maladies/os')],
   ['arthrose polyarthrite goutte', () => import('./maladies/articulations')],
+  ['infarctus insuffisance-cardiaque fibrillation hypertension phlebite varices anevrisme arterite', () => import('./maladies/coeur')],
+  ['asthme bpco pneumonie pneumothorax apnee-sommeil embolie-pulmonaire', () => import('./maladies/poumons')],
+  ['lombalgie sciatique canal-etroit torticolis nevralgie-cervicale canal-carpien', () => import('./maladies/dos')],
+  ['avc-ischemique avc-hemorragique commotion epilepsie parkinson alzheimer sclerose-en-plaques migraine lesion-moelle sla depression', () => import('./maladies/cerveau')],
 ]
 const memo = new Map<string, Processus>()
 /** Animation d'un identifiant, avec son nom et sa catégorie. */

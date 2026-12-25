@@ -36,6 +36,38 @@ aponevrosite|Aponévrosite plantaire|muscles|bl|La bande sous le pied fait mal p
 bursite|Bursite du genou|muscles|bl|Un coussin glissant se remplit de liquide.|hygroma bourse séreuse genou coude rotule carreleur
 syndrome-rotulien|Syndrome fémoro-patellaire|muscles|bl|La rotule appuie trop sur le fémur.|rotulien rotule douleur avant genou escaliers adolescent
 essuie-glace|Syndrome de l’essuie-glace|muscles|bl|Une bande fibreuse irrite le côté du genou.|TFL bandelette ilio-tibiale course à pied tractus genou
+lombalgie|Mal de dos aigu (lumbago)|dos|mc|Les muscles du bas du dos se bloquent.|lumbago lombalgie tour de rein mal de dos dos bloqué
+sciatique|Sciatique et hernie discale|dos|ml|Une hernie irrite un nerf et la douleur descend dans la jambe.|hernie discale L5 S1 nerf sciatique disque jambe
+canal-etroit|Canal lombaire étroit|dos|ml|Le canal des nerfs se rétrécit avec l’âge.|sténose lombaire arthrose claudication
+torticolis|Torticolis|dos|mc|Les muscles du cou se contractent d’un côté.|cou bloqué cervicales nuque
+nevralgie-cervicale|Névralgie du bras (cou)|dos|ml|Un nerf serré dans le cou fait mal jusqu’aux doigts.|névralgie cervico-brachiale NCB hernie cervicale bras
+canal-carpien|Syndrome du canal carpien|dos|ml|Un nerf écrasé au poignet endort les doigts.|main engourdie fourmillements nerf médian poignet
+infarctus|Infarctus du myocarde|coeur|mc|Une artère du cœur se bouche : le muscle manque d’oxygène.|crise cardiaque coronaire stent cœur attaque syndrome coronarien
+atherosclerose|Plaques dans les artères (athérosclérose)|coeur|ml|Du cholestérol s’accumule dans la paroi des artères.|athérome cholestérol LDL artère bouchée|atherosclerose
+hypertension|Hypertension artérielle|coeur|mc|Le sang appuie trop fort sur les artères.|tension élevée pression sel HTA
+insuffisance-cardiaque|Insuffisance cardiaque|coeur|ml|Le cœur s’affaiblit et l’eau s’accumule.|décompensation œdème poumon essoufflement cœur fatigué
+fibrillation|Fibrillation auriculaire|coeur|ml|Les oreillettes tremblent, le pouls devient irrégulier.|arythmie FA trouble du rythme palpitations
+phlebite|Phlébite (thrombose veineuse)|coeur|ml|Un caillot bouche une veine profonde de la jambe.|thrombose veineuse profonde caillot mollet voyage
+varices|Varices|coeur|mc|Les valvules fuient et la veine se dilate.|insuffisance veineuse jambes lourdes saphène valvule
+anevrisme|Anévrisme de l’aorte|coeur|ml|La paroi de l’aorte se gonfle comme un ballon.|aorte abdominale rupture prothèse
+arterite|Artérite des jambes|coeur|ml|Les muscles des jambes manquent de sang à la marche.|artériopathie claudication tabac pontage
+avc-ischemique|AVC : artère bouchée|cerveau|mc|Un caillot prive de sang une partie du cerveau.|accident vasculaire cérébral attaque cérébrale infarctus cérébral paralysie AIT
+avc-hemorragique|AVC : hémorragie cérébrale|cerveau|ml|Une artère se rompt et le sang comprime le cerveau.|accident vasculaire cérébral hématome saignement hypertension
+commotion|Commotion cérébrale|cerveau|bc|Un choc étire les neurones, même sans perte de connaissance.|traumatisme crânien rugby choc tête protocole
+epilepsie|Épilepsie|cerveau|mc|Des neurones déchargent tous en même temps.|crise convulsion absence
+migraine|Migraine|cerveau|mc|Le nerf trijumeau enflamme les vaisseaux des méninges.|mal de tête céphalée aura CGRP
+parkinson|Maladie de Parkinson|cerveau|ml|Le cerveau manque de dopamine, les gestes ralentissent.|dopamine tremblement substance noire Lewy
+alzheimer|Maladie d’Alzheimer|cerveau|mc|Des protéines s’accumulent et la mémoire s’efface.|démence mémoire amyloïde tau hippocampe
+sclerose-en-plaques|Sclérose en plaques|cerveau|ml|L’immunité détruit la gaine des fibres nerveuses.|SEP myéline auto-immune poussée
+lesion-moelle|Lésion de la moelle épinière|cerveau|bl|Les messages sont coupés sous la blessure.|paraplégie tétraplégie paralysie accident colonne
+sla|Maladie de Charcot (SLA)|cerveau|ms|Les neurones moteurs meurent et les muscles fondent.|sclérose latérale amyotrophique motoneurone
+depression|Dépression|cerveau|mc|Des réseaux du cerveau fonctionnent au ralenti, et cela se soigne.|santé mentale tristesse 3114 humeur
+asthme|Asthme|poumons|mc|Les bronches se resserrent et se remplissent de mucus.|crise sifflement ventoline bronchodilatateur allergie bronches
+bpco|BPCO et emphysème|poumons|ml|Le tabac détruit peu à peu les parois des alvéoles.|bronchite chronique emphysème tabac fumeur essoufflement
+pneumonie|Pneumonie|poumons|mc|Des alvéoles se remplissent de liquide et de pus.|infection pulmonaire pneumocoque fièvre toux
+embolie-pulmonaire|Embolie pulmonaire|poumons|ml|Un caillot venu de la jambe bouche une artère du poumon.|caillot phlébite essoufflement urgence
+pneumothorax|Pneumothorax|poumons|ml|De l’air s’échappe autour du poumon, qui se rétracte.|poumon décollé plèvre drain
+apnee-sommeil|Apnée du sommeil|poumons|ml|La gorge se ferme pendant la nuit.|ronflement SAOS sommeil PPC fatigue
 `.trim().split('\n').filter(Boolean).map((l) => { const [id, nom, fam, g, court, syn, film] = l.split('|'); return { id, nom, fam: fam as Famille, genre: g[0] as 'b' | 'm', niveau: N[g[1] as 'c'], court, syn, ...(film && { film }) } })
 export const maladieDe = (id: string) => MALADIES.find((m) => m.id === id)
 export const familleDe = (f: Famille) => FAMILLES.find((x) => x[0] === f)![1]
