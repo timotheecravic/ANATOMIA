@@ -3,6 +3,7 @@ import { COURS_MUSCLES } from './cours-muscles'
 import { COURS_NERFS, COURS_ORGANES } from './cours-organes'
 import { COURS_ARTICULATIONS, COURS_OS } from './cours-os'
 import { COURS_VIVANT } from './cours-vivant'
+import { LIENS } from './liens'
 /** Visites guidées. Chaque étape montre une ou plusieurs structures ; le texte vient de la fiche quand il n'est pas écrit ici. */
 export interface Etape {
   /** structures visées */ c: string; nom?: string; texte?: string; /** angle horizontal et vertical de la caméra */ vue?: [number, number]; marge?: number
@@ -25,7 +26,9 @@ const BASES: Visite[] = [
   { id: 'muscles', groupe: 'muscles', nom: 'Découvrir les muscles', desc: 'Les grands muscles, de face puis de dos', minutes: 5, montre: MU, intro: 'Le corps compte plus de 600 muscles. Voici ceux que l’on voit et que l’on utilise le plus.', etapes: [e('sternocleidomastoid-muscle', [TQ, 1.5]), e('g:deltoide', [TQ, 1.45], 'Deltoïde'), e('g:grand-pectoral', [F, 1.5], 'Grand pectoral'), e('g:biceps', [F, 1.5], 'Biceps brachial'), e('rectus-abdominis-muscle', [F, 1.5]), e('external-abdominal-oblique-muscle', [TQ, 1.5]), e('g:quadriceps', [F, 1.5], 'Quadriceps'), e('sartorius-muscle', [F, 1.5]), e('tibialis-anterior-muscle', [F, 1.5]), e('g:trapeze', [A, 1.5], 'Trapèze'), e('latissimus-dorsi-muscle', [A, 1.5]), e('g:triceps', [A - TQ, 1.5], 'Triceps brachial'), e('gluteus-maximus-muscle', [A, 1.5]), e('g:ischio-jambiers', [A, 1.5], 'Ischio-jambiers'), e('g:gastrocnemien', [A, 1.5], 'Gastrocnémien')] },
   { id: 'organes', groupe: 'organes', nom: 'Découvrir les organes', desc: 'Respirer, digérer, filtrer : qui fait quoi', minutes: 4, montre: VI, intro: 'Les organes du thorax et de l’abdomen, dans leur position réelle. Le squelette est estompé pour garder des repères.', etapes: [e('g:coeur', [F, 1.5], 'Cœur'), e('g:poumons', [F, 1.5], 'Poumons'), e('trachea', [F, 1.5]), e('oesophagus', [TQ, 1.5]), e('stomach', [F, 1.5]), e('g:foie', [F, 1.5], 'Foie'), e('gallbladder', [F, 1.7]), e('pancreas', [F, 1.45]), e('spleen', [2.3, 1.5]), e('g:intestin-grele', [F, 1.5], 'Intestin grêle'), e('g:colon', [F, 1.5], 'Côlon'), e('kidney', [A, 1.5]), e('ureter urinary-bladder', [F, 1.5], 'Uretères et vessie', 'Les uretères poussent l’urine des reins vers la vessie, qui la garde jusqu’à la miction.')] },
 ]
-export const VISITES: Visite[] = [...BASES, ...COURS_OS, ...COURS_ARTICULATIONS, ...COURS_MUSCLES, ...COURS_ORGANES, ...COURS_NERFS, ...COURS_VIVANT]
+/** Ajoute à un cours ses liens de cause à effet et, à la fin, l'enchaînement à retenir. */
+const relier = (v: Visite): Visite => { const l = LIENS[v.id]; if (!l) return v; const E = v.etapes, d = E[E.length - 1]; return { ...v, etapes: [...E.map((x) => { const t = x.donc ?? l.donc[x.nom ?? x.c]; return t ? { ...x, donc: t } : x }), ...(l.chaine ? [{ c: '', chap: 'À retenir', nom: 'L’essentiel', texte: '', chaine: l.chaine, ...(d.film ? { film: d.film } : d.mvt ? { ...d, plus: undefined, chap: 'À retenir', nom: 'L’essentiel', texte: '', donc: undefined, chaine: l.chaine } : { vue: d.vue, marge: d.marge }) }] : [])] } }
+export const VISITES: Visite[] = [...BASES, ...COURS_OS, ...COURS_ARTICULATIONS, ...COURS_MUSCLES, ...COURS_ORGANES, ...COURS_NERFS, ...COURS_VIVANT].map(relier)
 export const GROUPES_VISITE: [GroupeVisite, string][] = [['os', 'Os'], ['articulations', 'Articulations'], ['muscles', 'Muscles'], ['organes', 'Organes'], ['nerfs', 'Nerfs et sens'], ['cellules', 'Cellules et défenses']]
 export const visite = (id: string) => VISITES.find((v) => v.id === id)
 /** Reconstructions proposées : pièces à remettre en place, la première reste fixe. */

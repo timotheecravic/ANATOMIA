@@ -4,7 +4,8 @@ import { Atlas } from '@/data/atlas'
 import { Savoir } from '@/data/fiches'
 import { accorder, avecArticle, cibleDe, creerPaires, creerQuestions, hasard, questionDe, vivier } from '@/data/apprendre/questions'
 import { disperser, seuil } from '@/data/apprendre/puzzle'
-import { vues } from '@/data/apprendre/cours'
+import { preparer, vues } from '@/data/apprendre/cours'
+import { LIENS } from '@/data/apprendre/liens'
 import { cleRelief } from '@/data/reliefs'
 import { MOUVEMENTS } from '@/data/mouvements'
 import { PROCESSUS } from '@/data/processus/liste'
@@ -14,7 +15,7 @@ import { PUZZLES, VISITES } from '@/data/apprendre/visites'
 const lire = (f: string) => JSON.parse(fs.readFileSync(`public/data/${f}.json`, 'utf8')), atlas = new Atlas(lire('atlas')), sv = new Savoir(lire('fiches'))
 describe('contenus', () => {
   it('chaque identifiant cité existe dans le modèle', () => {
-    const l = [...THEMES.flatMap((t) => t.essentiels.split(' ')), ...SAVOIRS.flatMap((s) => [s[1], ...s[3].split(' ')]), ...VISITES.flatMap((v) => v.etapes.flatMap((e) => e.c.split(' '))), ...PUZZLES.flatMap((p) => p.pieces.split(' '))]
+    const l = [...THEMES.flatMap((t) => t.essentiels.split(' ')), ...SAVOIRS.flatMap((s) => [s[1], ...s[3].split(' ')]), ...VISITES.flatMap((v) => v.etapes.flatMap((e) => e.c.split(' ').filter(Boolean))), ...PUZZLES.flatMap((p) => p.pieces.split(' '))]
     expect([...new Set(l)].filter((id) => !cibleDe(atlas, sv, id))).toEqual([])
   })
   it('chaque visite cite des pièces, reliefs, mouvements et extraits qui existent', async () => {
@@ -26,7 +27,17 @@ describe('contenus', () => {
     expect(faux).toEqual([])
   })
   it('chaque question de compréhension a un thème et trois leurres au moins deux à deux différents de la réponse', () => { for (const s of SAVOIRS) { expect(THEMES.some((t) => t.id === s[2]), s[0]).toBe(true); expect(s[3].split(' ').includes(s[1]), s[0]).toBe(false); expect(new Set(s[3].split(' ')).size, s[0]).toBeGreaterThanOrEqual(3) } })
-  it('chaque étape de visite a un texte', () => { for (const v of VISITES) for (const e of v.etapes) if (!e.texte) expect(cibleDe(atlas, sv, e.c.split(' ')[0])!.texte.length, `${v.id} ${e.c}`).toBeGreaterThan(20) })
+  it('chaque étape de visite a un texte', () => { for (const v of VISITES) for (const e of v.etapes) if (!e.texte && !e.chaine) expect(cibleDe(atlas, sv, e.c.split(' ')[0])!.texte.length, `${v.id} ${e.c}`).toBeGreaterThan(20) })
+})
+describe('liens et lexique des cours', () => {
+  it('chaque lien vise une étape de son cours, et chaque cours construit finit par un enchaînement', () => {
+    for (const [id, l] of Object.entries(LIENS)) { const v = VISITES.find((x) => x.id === id)!; expect(v, id).toBeTruthy(); for (const [k, t] of Object.entries(l.donc)) { expect(v.etapes.some((e) => (e.nom ?? e.c) === k), `${id} : ${k}`).toBe(true); expect(t, `${id} : ${k}`).toMatch(/^[^'|]{18,120}[.]$/) } expect(l.chaine!.length, id).toBeGreaterThanOrEqual(3); expect(v.etapes.at(-1)!.chaine, id).toEqual(l.chaine) }
+    expect(VISITES.filter((v) => !LIENS[v.id]).map((v) => v.id)).toEqual(['squelette', 'muscles', 'organes'])
+  })
+  it('un mot savant est défini une seule fois, à sa première apparition', () => {
+    for (const v of VISITES) { const P = preparer(atlas, sv, v), M = P.flatMap((p) => (p.e.mots ?? []).map((m) => m[0])); expect(new Set(M).size, v.id).toBe(M.length); for (const p of P) expect(p.e.mots?.length ?? 0).toBeLessThanOrEqual(2) }
+    const g = preparer(atlas, sv, VISITES.find((v) => v.id === 'genou')!); expect(g.flatMap((p) => p.e.mots ?? []).map((m) => m[0])).toEqual(expect.arrayContaining(['Cartilage', 'Condyle']))
+  })
 })
 describe('questions', () => {
   const types = ['trouver', 'nommer', 'savoir', 'action', 'nerf'] as const

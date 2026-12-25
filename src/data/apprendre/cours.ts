@@ -1,6 +1,7 @@
 /** Prépare une visite : pour chaque étape, les structures visées, celles déjà posées, le texte de chaque niveau et les noms à relier par une flèche. */
 import type { Atlas } from '../atlas'
 import type { Fiche, Savoir } from '../fiches'
+import { lexique } from './lexique'
 import { cibleDe, vivier } from './questions'
 import { theme } from './themes'
 import type { Etape, Visite } from './visites'
@@ -22,10 +23,12 @@ export function preparer(atlas: Atlas, sv: Savoir, v: Visite): Pas[] {
   const fond = liste(v.fond).flatMap((id) => cibleDe(atlas, sv, id, null)?.sids ?? [])
   // un cours latéralisé garde les pièces médianes et celles du bon côté ; les noms ne répètent pas « droit » à chaque ligne
   const court = (id: string) => { const x = cible(id); if (!x) return ''; return id.startsWith('g:') ? x.nom.replace(/ (droite?s?|gauches?)$/, '') : (atlas.parId.get(id)?.fr ?? x.nom) }
-  return v.etapes.map((e) => {
-    if (e.chap) chap++; const ids = liste(e.c), l = ids.map(cible).filter((x) => !!x), p = l[0], f = p?.fiche ?? null, c = ids.length === 1 && !ids[0].startsWith('g:') ? atlas.parId.get(ids[0]) : undefined, avant = [...pose], neuf = v.construit ? liste(e.pose ?? (e.mvt || e.film ? '' : e.c)).flatMap((id) => cible(id)?.sids ?? []).filter((s) => !avant.includes(s)) : []; pose.push(...neuf)
+  const definir = v.propre ? null : lexique(v.groupe)
+  return v.etapes.map((e0) => {
+    let e = e0; if (e.chap) chap++; const ids = liste(e.c), l = ids.map(cible).filter((x) => !!x), p = l[0], f = p?.fiche ?? null, c = ids.length === 1 && !ids[0].startsWith('g:') ? atlas.parId.get(ids[0]) : undefined, avant = [...pose], neuf = v.construit ? liste(e.pose ?? (e.mvt || e.film ? '' : e.c)).flatMap((id) => cible(id)?.sids ?? []).filter((s) => !avant.includes(s)) : []; pose.push(...neuf)
     const noms: Nom[] = [...(ids.length > 1 && !e.noms && !e.film ? ids : liste(e.noms)).flatMap((k) => { const [id, n] = k.split('='), x = cible(id); return x ? [{ texte: n ? n.replace(/_/g, ' ') : court(id), sids: x.sids }] : [] }), ...liste(e.reperes).flatMap((k) => { const [id, r] = k.includes('/') ? k.split('/') : [ids[0], k], x = cible(id); return x ? [{ texte: '', sids: x.sids, relief: r }] : [] })]
-    return { e, nom: e.nom ?? (l.length === 1 ? (co ? court(ids[0]) : p!.cote === 'm' ? (c?.fr ?? p!.nom) : p!.nom) : (p?.nom ?? '')), texte: e.texte ?? p?.texte ?? '', plus: e.plus ?? (e.texte ? undefined : f?.d), faits: ids.length === 1 && !e.mvt && !e.film ? faits(f) : [], latin: c?.la || undefined, sids: l.flatMap((x) => x!.sids), avant, neuf, noms, seul: ids.length === 1 && !e.film && !e.mvt, cadre: (e.pres === '*' ? ids : liste(e.pres ?? v.autour)).flatMap((id) => cible(id)?.sids ?? []), voile: liste(e.voile).flatMap((id) => cible(id)?.sids ?? []), fond, lien: v.propre ? null : e.film ? `/physiologie/${e.film.id}` : e.mvt ? `/mouvements/${e.mvt}` : p ? (p.id.startsWith('g:') ? `/explorer?g=${p.id.slice(2)}` : `/explorer?s=${atlas.idDe(p.sids[0])}`) : null, montre: e.montre ?? v.montre, chap }
+    const nom = e.nom ?? (l.length === 1 ? (co ? court(ids[0]) : p!.cote === 'm' ? (c?.fr ?? p!.nom) : p!.nom) : (p?.nom ?? '')), texte = e.texte ?? p?.texte ?? ''; if (definir && !e.mots) { const m = definir(nom, `${texte} ${e.donc ?? ''}`); if (m.length) e = { ...e, mots: m } }
+    return { e, nom, texte, plus: e.plus ?? (e.texte ? undefined : f?.d), faits: ids.length === 1 && !e.mvt && !e.film ? faits(f) : [], latin: c?.la || undefined, sids: l.flatMap((x) => x!.sids), avant, neuf, noms, seul: ids.length === 1 && !e.film && !e.mvt, cadre: (e.pres === '*' ? ids : liste(e.pres ?? v.autour)).flatMap((id) => cible(id)?.sids ?? []), voile: liste(e.voile).flatMap((id) => cible(id)?.sids ?? []), fond, lien: v.propre ? null : e.film ? `/physiologie/${e.film.id}` : e.mvt ? `/mouvements/${e.mvt}` : p ? (p.id.startsWith('g:') ? `/explorer?g=${p.id.slice(2)}` : `/explorer?s=${atlas.idDe(p.sids[0])}`) : null, montre: e.montre ?? v.montre, chap }
   })
 }
 /** Structures vues pendant un cours, pour fabriquer son quiz. */
