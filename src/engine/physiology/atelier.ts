@@ -76,8 +76,11 @@ export class Projecteur implements Lecture {
   constructor(public a: Atelier, public p: Processus, public film: Film) { this.vitesse = p.vitesse ?? 1; a.m.surImage.add(this.avancer) }
   on(f: () => void) { this.ecoute.add(f); return () => { this.ecoute.delete(f) } }
   dire() { this.ecoute.forEach((f) => f()) }
-  montrer(dt = 0) { this.film.image(this.u, dt); this.a.m.demander(); this.a.ctl.etiquettes?.placer(); this.dire() }
-  aller(u: number) { const v = Math.min(1, Math.max(0, u)), d = v - this.u; this.u = v; this.film.image(this.u, d * this.p.duree); this.a.m.demander(); this.dire() }
+  private temps = 0
+  /** Les particules suivent un temps qui s'additionne d'image en image. Un retour en arrière ne doit pas le rendre négatif : elles sortiraient de leur trajet. On avance alors d'une minute entière. */
+  private image(dt: number) { const t = this.temps + dt, d = t < 0 ? dt + Math.ceil(-t / 60) * 60 : dt; this.temps += d; this.film.image(this.u, d) }
+  montrer(dt = 0) { this.image(dt); this.a.m.demander(); this.a.ctl.etiquettes?.placer(); this.dire() }
+  aller(u: number) { const v = Math.min(1, Math.max(0, u)), d = v - this.u; this.u = v; this.image(d * this.p.duree); this.a.m.demander(); this.dire() }
   image_(pas: 1 | -1) { this.lecture = false; const n = Math.max(12, Math.round(this.p.duree * 30)); let u = Math.round(this.u * n + pas) / n; if (u > 1) u = this.boucle ? 0 : 1; if (u < 0) u = this.boucle ? 1 : 0; const d = pas / 30; this.u = u; this.montrer(d) }
   /** Se place au début d'un extrait et le joue. */
   extraire(b: Borne, jouer: boolean) { this.borne = b; this.tenu = 0; this.aller(jouer || !b.une ? b.de : Math.max(b.de, b.a - 1e-3)); if (jouer) this.jouer(); else this.pause() }

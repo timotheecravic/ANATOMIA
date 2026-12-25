@@ -28,3 +28,11 @@ describe('parcours par public', () => {
 describe('cadrage sur téléphone', () => {
   it('le corps entier tient en largeur pendant tout le mouvement (sinon relancer scripts/rig/largeurs.mjs)', () => { const sq = new Squelette(JSON.parse(fs.readFileSync('public/data/squelette.json', 'utf8'))), local = CATEGORIES.filter((c) => c[2] === 'articulaire').map((c) => c[0]); for (const m of MOUVEMENTS) if (!local.includes(m.cat) && (m.vue.d ?? 4) >= 3) expect(largeur(sq, m), m.id).toBeLessThanOrEqual((LARGEURS[m.id] ?? 0.72) + 0.001) })
 })
+describe('projecteur', () => {
+  it('ne donne jamais de temps négatif aux particules, même en revenant en arrière ou en lisant à l’envers', async () => {
+    const { Projecteur } = await import('@/engine/physiology/atelier'); const images = new Set<(dt: number) => boolean>(); let t = 0, min = 0, n = 0
+    const a = { m: { surImage: images, demander() {} }, ctl: {} } as any, p = { duree: 40, etapes: [{ de: 0, a: 1 }] } as any, j = new Projecteur(a, p, { image: (_u: number, dt: number) => { t += dt; min = Math.min(min, t); n++ } } as any)
+    j.u = 0.8; j.montrer(); j.aller(0.1); j.extraire({ de: 0.5, a: 0.6, une: true }, true); j.extraire({ de: 0, a: 0.2 }, true); j.borne = null; j.sens = -1; j.jouer(); for (let i = 0; i < 400; i++) images.forEach((f) => f(0.4)); for (let i = 0; i < 50; i++) j.image_(-1); j.arreter()
+    expect(n).toBeGreaterThan(400); expect(min).toBe(0)
+  })
+})

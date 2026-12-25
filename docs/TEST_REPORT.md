@@ -7,9 +7,9 @@ Derniers lancements : 25 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 | Série | Commande | Résultat |
 |---|---|---|
 | Types et compilation | `npm run build` | Aucune erreur |
-| Tests unitaires et d'intégration | `npx vitest run` | 930 réussis sur 930 |
-| Chrome (ordinateur) | `npx playwright test --project=chrome` | 120 réussis sur 120 |
-| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 70 réussis sur 70 |
+| Tests unitaires et d'intégration | `npx vitest run` | 931 réussis sur 931 |
+| Chrome (ordinateur) | `npx playwright test --project=chrome` | 128 réussis sur 128 |
+| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 78 réussis sur 78 |
 | Android simulé (Pixel 7) | `npx playwright test --project=mobile` | 7 réussis sur 7 |
 | iPhone 15 simulé | `npx playwright test --project=iphone` | 4 réussis, 3 ignorés (gestes à plusieurs doigts simulables dans Chrome seulement) |
 | Stabilité | `npx playwright test --project=stabilite` | 2 réussis sur 2 |
@@ -60,6 +60,7 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 | « infarctus » proposait l'AVC avant l'infarctus, « rotule » un réflexe avant l'os | Un mot-clé pèse moins qu'un nom |
 | Un double appui sur « Continuer » pouvait fermer la leçon à la dernière étape | « Terminer » ignore l'appui qui suit de trop près |
 | Au téléphone, « Continuer » passait sous le bord de l'écran quand le texte était long | Le texte défile, les boutons restent fixes |
+| Dans la leçon sur l'ouïe, revenir de l'étape 2 à l'étape 1 figeait l'animation ; dans d'autres, des particules pouvaient sortir de leur trajet | Le temps des animations ne devient plus jamais négatif ; les 192 leçons animées sont ouvertes au milieu puis remontées jusqu'au début |
 | Hors connexion, une leçon non téléchargée laissait une scène vide | Message clair et bouton « Réessayer » |
 | Une animation ouverte depuis une fiche de SVT revenait à la leçon, et non à la fiche | Retour corrigé |
 | Bouton du repère d'orientation à moitié caché, trop petit à toucher | Il s'efface dès qu'il passe derrière un autre |
