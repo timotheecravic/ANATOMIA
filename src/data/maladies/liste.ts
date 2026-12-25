@@ -99,6 +99,21 @@ cancer|Comment naît un cancer|cancers|mc|Une cellule n’obéit plus et se mult
 cancer-colon|Cancer du côlon|cancers|ml|Un polype se transforme lentement.|colorectal polype coloscopie dépistage
 cancer-poumon|Cancer du poumon|cancers|mc|La fumée abîme l’ADN des bronches.|tabac cigarette bronches tumeur
 cancer-sein|Cancer du sein|cancers|ml|Il naît dans un canal du lait.|mammographie BRCA in situ dépistage
+myopie|Myopie, hypermétropie, presbytie|sens|mc|L’image ne se forme pas sur la rétine.|lunettes vue floue astigmatisme lentille cristallin
+cataracte|Cataracte|sens|mc|Le cristallin devient trouble et voile la vue.|cristallin opaque implant opération œil
+glaucome|Glaucome|sens|ml|La pression abîme le nerf optique en silence.|pression œil nerf optique champ visuel
+dmla|DMLA|sens|ml|Le centre de la rétine s’abîme avec l’âge.|dégénérescence maculaire macula drusen rétine
+surdite-bruit|Bruit et perte d’audition|sens|mc|Un son trop fort casse les cils de l’oreille.|surdité acouphènes décibels concert casque cochlée
+otite|Otite moyenne|sens|mc|Du liquide s’infecte derrière le tympan.|oreille tympan enfant trompe d’Eustache
+vertige-positionnel|Vertige des positions (VPPB)|sens|ml|Des cristaux égarés trompent l’équilibre.|vertige paroxystique bénin cristaux oreille interne manœuvre Epley
+brulure|Brûlure|peau|bc|De la rougeur à la destruction de toute la peau.|coup de soleil cloque ampoule degré greffe
+cicatrisation|Plaie et cicatrisation|peau|bc|Comment la peau se referme, jour après jour.|coupure croûte cicatrice caillot écorchure
+acne|Acné|peau|mc|Un pore se bouche, s’infecte et s’enflamme.|bouton point noir comédon sébum puberté
+eczema|Eczéma|peau|mc|La barrière de la peau laisse passer les irritants.|dermatite atopique démangeaison peau sèche allergie
+psoriasis|Psoriasis|peau|ml|La peau se renouvelle beaucoup trop vite.|plaques squames coude auto-immune
+melanome|Mélanome|peau|ml|Un cancer de la peau, à repérer tôt.|grain de beauté cancer peau soleil UV
+escarre|Escarre|peau|bs|La peau meurt sous la pression.|alitement plaie de pression sacrum talon
+carie|Carie et gencives|peau|mc|L’acide creuse la dent jusqu’au nerf.|dent gingivite parodontite plaque dentaire abcès
 `.trim().split('\n').filter(Boolean).map((l) => { const [id, nom, fam, g, court, syn, film] = l.split('|'); return { id, nom, fam: fam as Famille, genre: g[0] as 'b' | 'm', niveau: N[g[1] as 'c'], court, syn, ...(film && { film }) } })
 export const maladieDe = (id: string) => MALADIES.find((m) => m.id === id)
 export const familleDe = (f: Famille) => FAMILLES.find((x) => x[0] === f)![1]
