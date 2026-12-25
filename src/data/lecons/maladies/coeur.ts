@@ -55,6 +55,7 @@ Q Pourquoi une plaque devient-elle soudain dangereuse ? | Elle se déchire et un
 I L’hypertension, c’est un sang qui appuie trop fort sur les artères, tout le temps. On ne sent rien, mais les organes s’abîment.
 # D’abord, une tension normale
 0 .08 c | Le cœur pousse, l’artère encaisse | À chaque battement, le cœur envoie une vague de sang. Elle appuie sur la paroi des artères : c’est la tension.
+= Tension : force avec laquelle le sang appuie sur la paroi des artères.
 .08 .16 m | Une paroi élastique | L’artère se gonfle un peu, puis revient. Elle amortit la vague, comme un ballon.
 > D’où les deux chiffres : le plus haut quand le cœur pousse, le plus bas quand il se remplit.
 # La pression monte

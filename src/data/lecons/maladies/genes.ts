@@ -53,6 +53,7 @@ I Dans cette maladie, il manque un amortisseur aux muscles. Chaque mouvement les
 > Il est sur le chromosome X : les garçons, qui n’en ont qu’un, sont les plus touchés.
 .36 .56 m | Réparer sans arrêt | Des cellules de secours réparent, d’autres nettoient. Au début, cela suffit.
 .56 .78 m | Le muscle s’épuise | La réparation ne suit plus. De la graisse et du tissu dur remplacent les fibres.
+> Il reste gros, parfois, mais il n’a plus de force.
 .56 .78 c | Marcher devient difficile | Vers 2 à 5 ans, l’enfant tombe souvent et peine dans les escaliers. La marche se perd en général avant 13 ans.
 + Dans un tiers des cas environ, la mutation est nouvelle. Le cœur et les muscles de la respiration sont atteints plus tard.
 # Accompagner

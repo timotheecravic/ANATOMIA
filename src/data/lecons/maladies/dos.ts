@@ -76,6 +76,7 @@ I Un torticolis, c’est un cou qui se bloque d’un côté. Les muscles se cont
 # Le blocage
 .2 .42 | L’alerte | Au réveil ou après un faux mouvement, une petite articulation ou un muscle est irrité. Le corps réagit aussitôt.
 > Les muscles d’un seul côté se contractent.
+= Torticolis : contraction douloureuse des muscles d’un côté du cou.
 .42 .64 | La tête penche | Le côté contracté tire plus fort que l’autre. La tête se fige dans la position la moins douloureuse.
 > Essayer de la tourner dans l’autre sens étire le muscle bloqué : ça fait très mal.
 + Souvent l’élévateur de la scapula, le trapèze ou le sterno-cléido-mastoïdien.

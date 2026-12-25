@@ -23,7 +23,7 @@ I Un AVC, c’est une partie du cerveau qui ne reçoit plus de sang. Quatre fois
 + Le choix dépend de l’heure de début et des images. On vérifie toujours d’abord qu’il ne s’agit pas d’un saignement.
 .88 1 m | Le cerveau se réorganise | Les neurones morts ne sont pas remplacés. Mais d’autres apprennent peu à peu à faire leur travail.
 > C’est le rôle de la rééducation, commencée tôt.
-S .42 .6 c | On ne sent pas la douleur, car le cerveau n’en ressent pas lui-même. Ce qui manque, c’est la fonction de la zone éteinte : bouger, parler, voir.
+S .42 .6 c | Le plus souvent, cela ne fait pas mal : le cerveau ne sent pas sa propre douleur. Ce qui manque, c’est la fonction de la zone éteinte : bouger, parler, voir.
 R Un caillot se forme > Il bouche une artère du cerveau > Les neurones manquent d’oxygène > La zone s’éteint > Un côté du corps ne répond plus > Rouvrir vite sauve ce qui vit encore
 Q Le bras droit retombe d’un coup. Quel côté du cerveau est touché ? | Le gauche | Le droit | Les deux | Chaque moitié du cerveau commande le côté opposé du corps.
 Q Les signes disparaissent seuls en dix minutes. Que faire ? | Appeler le 15 quand même | Attendre le lendemain | Rien, c’est fini | C’est souvent l’annonce d’un AVC plus grave.
@@ -166,6 +166,7 @@ I Dans la sclérose en plaques, les défenses du corps se trompent de cible. Ell
 # L’attaque
 .18 .36 m | Des défenseurs se trompent | Des globules blancs, chargés de nous protéger, entrent dans le cerveau. Ils prennent la gaine pour un ennemi.
 .36 .56 m | Le fil est mis à nu | La gaine est détruite par endroits. Le message ralentit, ou s’arrête.
+> Le cerveau envoie bien l’ordre, mais il arrive mal.
 .36 .56 c | Une poussée | Selon le fil touché, un œil voit flou, une jambe est faible, une main fourmille.
 > Le signe dépend de l’endroit abîmé.
 = Poussée : signes nouveaux qui apparaissent en quelques jours et durent.
@@ -227,6 +228,7 @@ I La dépression est une maladie, pas un manque de volonté. Des réseaux du cer
 > Ensemble, elles règlent l’humeur et l’envie d’agir.
 + Le cortex préfrontal, l’hippocampe et l’amygdale.
 .1 .2 m | Des contacts bien vivants | Les neurones se touchent par des milliers de petites branches. Les messages passent facilement.
+= Neurone : cellule nerveuse, qui transmet les messages.
 # Le stress s’installe
 .2 .4 c | Une alarme qui ne s’éteint plus | Deuil, isolement, maladie, manque de sommeil, gènes : plusieurs causes s’ajoutent. Le corps reste en alerte.
 .4 .58 m | Les contacts s’affaiblissent | À force, des branches raccourcissent. Les neurones échangent moins.

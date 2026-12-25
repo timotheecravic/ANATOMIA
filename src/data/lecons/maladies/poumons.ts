@@ -97,6 +97,7 @@ I Le poumon est collé à la cage thoracique, comme une ventouse. Si de l’air 
 .18 .34 | Une fuite | Une petite bulle éclate à la surface du poumon, ou une côte cassée le perce. L’air s’échappe entre les deux couches.
 > La ventouse ne tient plus.
 .34 .56 | Il se rétracte | L’air prend la place, le poumon se dégonfle. La douleur est brutale, d’un seul côté, et le souffle court.
+> Moins de poumon ouvert, donc moins d’oxygène : on s’essouffle.
 + La forme spontanée touche surtout de jeunes hommes grands et minces, plus souvent fumeurs. Si l’air entre sans pouvoir ressortir, le cœur est comprimé : urgence vitale.
 # Le recoller
 .56 .76 | Enlever l’air | Un petit pneumothorax se surveille. Un plus grand se vide avec une aiguille ou un petit tuyau, entre deux côtes.

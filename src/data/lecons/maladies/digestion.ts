@@ -153,6 +153,7 @@ I Chez certaines personnes, le gluten déclenche une attaque de l’intestin par
 = Villosité : petit repli de l’intestin, en forme de doigt, qui absorbe les nutriments.
 # L’attaque
 .16 .34 m | Le gluten pris pour un danger | Le gluten est une protéine du blé, de l’orge et du seigle. Chez les personnes prédisposées, des fragments traversent la paroi et déclenchent l’alarme.
+> À chaque repas qui en contient, l’alarme recommence.
 .34 .5 m | Les défenses se trompent | Des globules blancs et des anticorps s’en prennent à la paroi elle-même.
 = Maladie auto-immune : maladie où les défenses attaquent le corps.
 .5 .72 m | Le tapis s’aplatit | Les replis disparaissent. Il ne reste presque plus de surface.
@@ -170,6 +171,7 @@ I Dans ce syndrome, l’intestin n’est pas abîmé. Il est trop sensible, et s
 # D’abord, un intestin en bonne santé
 0 .2 | Des vagues régulières | Le gros intestin fait avancer son contenu par des contractions lentes. Il a ses propres neurones, reliés au cerveau.
 > En temps normal, ce travail ne se sent pas.
+= Côlon : autre nom du gros intestin.
 # Le dialogue se dérègle
 .2 .4 | Le volume est trop fort | Un peu de gaz ou une contraction banale est ressenti comme une douleur.
 > C’est comme une alarme réglée trop sensible.

@@ -260,6 +260,7 @@ I Ce nom vient du mouvement du genou qui plie et se tend sans cesse. Une bande d
 .16 .4 | Elle passe sur une bosse | Quand le genou est un peu plié, juste au moment où le pied se pose, la bande appuie sur un relief du fémur.
 > Dessous, un peu de graisse sensible est écrasée.
 .4 .6 | Des milliers de fois | Une foulée ne fait rien. Des milliers de foulées, surtout en descente, finissent par irriter cette zone.
+> C’est une blessure de répétition, pas un choc.
 + On parlait d’un frottement. On pense aujourd’hui surtout à une compression répétée des tissus situés sous la bande.
 .6 .8 | Toujours à la même distance | La brûlure arrive au bout du même nombre de kilomètres et oblige à s’arrêter. Elle se calme ensuite.
 # Reprendre par étapes

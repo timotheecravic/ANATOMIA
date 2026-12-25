@@ -32,6 +32,7 @@ I À l’intérieur de l’œil, une lentille transparente devient trouble avec 
 = Cristallin : lentille souple, à l’intérieur de l’œil.
 # Elle se trouble
 .18 .4 m | Comme un blanc d’œuf qui cuit | Avec les années, ses protéines s’agglutinent. De transparente, la lentille devient jaune, puis opaque.
+> La lumière passe de moins en moins bien.
 .4 .62 m | La vue se voile | La lumière s’éparpille au lieu d’avancer droit.
 > Couleurs ternes, halos autour des phares, gêne la nuit. Mais aucune douleur.
 + Diabète, corticoïdes au long cours, tabac et soleil l’accélèrent. C’est la première cause de cécité dans le monde, alors qu’elle se soigne.

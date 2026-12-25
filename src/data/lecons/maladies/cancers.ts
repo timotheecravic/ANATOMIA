@@ -35,6 +35,7 @@ I Ce cancer naît presque toujours d’une petite excroissance, le polype. Il me
 = Polype : petite excroissance, le plus souvent bénigne.
 .38 .56 m | Il change | En cinq à dix ans, de nouvelles erreurs s’ajoutent. Une petite partie des polypes devient un cancer.
 .56 .76 m | Il s’enfonce | Il traverse la paroi et atteint des vaisseaux. Des cellules peuvent partir vers les ganglions ou le foie.
+> Plus on le trouve tôt, moins il a eu le temps de voyager.
 # Le trouver avant
 .76 1 c | Un test, à la maison | Tous les deux ans, de 50 à 74 ans, il cherche du sang invisible dans les selles. S’il est positif, une caméra repère les polypes et les retire.
 > Un polype enlevé ne deviendra jamais un cancer.
@@ -76,6 +77,7 @@ I Le plus souvent, il naît dans un des petits canaux qui transportent le lait. 
 > À ce stade, on en guérit presque toujours.
 = In situ : qui est resté à sa place, sans traverser la paroi.
 .56 .74 | La paroi est percée | Elles gagnent le tissu voisin, puis parfois les ganglions sous le bras.
+> Par ces ganglions, elles peuvent voyager : d’où l’intérêt de le trouver avant.
 = Ganglion : petit filtre sur le trajet de la lymphe.
 # Le trouver tôt
 .74 .84 | Regarder, palper, dépister | Une mammographie tous les deux ans, de 50 à 74 ans. Et montrer toute boule ou tout changement, à tout âge.

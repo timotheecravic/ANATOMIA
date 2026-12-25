@@ -54,10 +54,12 @@ I La thyroïde est le bouton de réglage du corps. Trop bas, tout ralentit. Trop
 + L’hypophyse, sous le cerveau, règle la thyroïde avec une hormone : la TSH.
 # Trop lente
 .16 .36 m | Les défenses l’abîment | Des globules blancs attaquent la glande. Elle produit de moins en moins.
+> Moins d’hormones dans le sang : toutes les cellules ralentissent.
 .36 .5 c | Le corps au ralenti | Fatigue, froid, peau sèche, cœur lent, quelques kilos en plus, moral en baisse.
 = Hypothyroïdie : thyroïde qui ne produit pas assez.
 # Trop rapide
 .5 .68 m | On appuie sans arrêt sur l’accélérateur | Cette fois, des anticorps stimulent la glande. Elle grossit et produit trop.
+> Trop d’hormones : toutes les cellules accélèrent.
 .68 .84 c | Le corps s’emballe | Cœur rapide, tremblements, chaleur, nervosité, amaigrissement, mauvais sommeil.
 = Hyperthyroïdie : thyroïde qui produit trop.
 # Retrouver le bon réglage

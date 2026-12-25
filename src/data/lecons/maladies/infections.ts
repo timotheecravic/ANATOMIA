@@ -7,7 +7,7 @@ I La grippe est due à un virus. Il entre dans nos cellules et les transforme en
 .07 .14 m | Un tapis collant | Les cellules du nez et des bronches sont couvertes de mucus. Il piège ce qui arrive.
 > Mais un virus de la grippe arrive parfois à passer.
 # L’invasion
-.14 .3 m | Le virus entre | Il est mille fois plus petit qu’un grain de sable. Il se colle à une cellule et s’y glisse.
+.14 .3 m | Le virus entre | Il est des milliers de fois plus petit qu’un grain de sable. Il se colle à une cellule et s’y glisse.
 = Virus : microbe minuscule, qui ne peut se multiplier que dans une cellule.
 .3 .48 m | La cellule est piratée | Le virus apporte son mode d’emploi. La cellule le lit et fabrique des virus, au lieu de faire son travail.
 .48 .62 m | Des centaines de copies | Les nouveaux virus sortent et entrent dans les cellules voisines.

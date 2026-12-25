@@ -70,6 +70,7 @@ I Dans l’eczéma, la peau ne fait plus bien barrière. Les irritants entrent, 
 0 .18 m | Un mur bien étanche | Les cellules de surface sont serrées comme des briques, avec du ciment entre elles. L’eau reste dedans, les irritants restent dehors.
 # Le mur se fissure
 .18 .38 m | Des brèches | Chez certaines personnes, souvent de famille, le ciment est de mauvaise qualité. La peau sèche et laisse passer poussières et allergènes.
+= Allergène : substance inoffensive qui déclenche une allergie, comme le pollen.
 + Une protéine, la filaggrine, est souvent déficiente.
 .38 .56 m | Les défenses s’en mêlent | Des globules blancs réagissent à ces intrus. La plaque rougit et démange.
 .56 .76 m | Le piège du grattage | Se gratter soulage une seconde, mais ouvre d’autres brèches.
@@ -88,6 +89,7 @@ I Dans le psoriasis, la peau se renouvelle presque dix fois trop vite. Les cellu
 = Épiderme : couche de surface de la peau.
 # Tout s’accélère
 .2 .4 m | Un ordre de trop | Des globules blancs envoient sans raison un message : « fabriquez ! » Les cellules du fond se divisent sans arrêt.
+> Le tapis roulant tourne beaucoup trop vite.
 + Un des messagers principaux est l’interleukine 17. Des traitements récents le bloquent.
 .4 .6 m | La plaque s’épaissit | Les cellules arrivent en quelques jours, encore jeunes. Pour les nourrir, les vaisseaux s’élargissent.
 > La peau est rouge et épaisse.
@@ -127,6 +129,7 @@ I Une escarre est une plaie causée par une pression trop longue. La peau, écra
 # La pression
 .16 .34 m | Les tissus sont écrasés | Quand on ne peut plus bouger, le poids appuie toujours au même endroit, contre l’os. Les vaisseaux se ferment.
 > Talons, bas du dos et hanches sont les plus exposés.
+= Escarre : plaie causée par une pression trop longue au même endroit.
 .34 .5 m | Une rougeur qui reste | On appuie dessus avec le doigt : elle ne blanchit pas.
 > C’est l’alerte. À ce stade, tout peut encore s’arranger.
 .5 .7 m | Les cellules meurent | Sans oxygène, la peau noircit et s’ouvre. Les dégâts sont souvent plus larges en profondeur.
