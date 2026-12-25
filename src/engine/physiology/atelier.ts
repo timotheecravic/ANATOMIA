@@ -55,20 +55,28 @@ export class Atelier {
 }
 /** Cadrage d'un processus dans la zone laissée libre par les panneaux. */
 export function vueDe(cam: Camera, p: Processus, etape = -1): Cadre { const v = { ...p.vue, ...(etape >= 0 ? p.etapes[etape].cam : {}) }, L = cam.margesVers ?? cam.marges, q = cam.partage, H = Math.max(140, cam.h - L.h - L.b) / (q?.haut ? 2 : 1), W = Math.max(140, cam.w - L.g - L.d) / (q && !q.haut ? 2 : 1); return { ...v, d: (v.d ?? 1) * Math.max(cam.h / H, (cam.h / W) * (p.large ?? 0.78)) * 0.86 } }
+/** Cadrage d'un instant du processus, dans la vue demandée (dans le corps, au microscope). */
+export function vueInstant(cam: Camera, p: Processus, vue: string | undefined, u: number): Cadre {
+  const v = p.vues?.find((x) => x.id === vue), q = v ? { ...p, vue: v.vue, large: v.large ?? p.large, etapes: p.etapes.map((e, i) => ({ ...e, cam: v.cams?.[i] })) } : p; let i = -1; if (p.visite) q.etapes.forEach((e, k) => { if (u >= e.de - 1e-6 && e.cam) i = k; else if (u >= e.de - 1e-6) i = -1 }); return vueDe(cam, q, i)
+}
+/** Extrait lu par une leçon. `une` : joué une fois, puis tenu sur sa dernière image pendant que les flux continuent ; sinon en boucle. */
+export interface Borne { de: number; a: number; une?: boolean }
 /** Horloge d'un processus. */
 export class Projecteur implements Lecture {
-  u = 0; vitesse = 1; sens: 1 | -1 = 1; boucle = true; lecture = false; private ecoute = new Set<() => void>()
+  u = 0; vitesse = 1; sens: 1 | -1 = 1; boucle = true; lecture = false; borne: Borne | null = null; private tenu = 0; private ecoute = new Set<() => void>()
   constructor(public a: Atelier, public p: Processus, public film: Film) { this.vitesse = p.vitesse ?? 1; a.m.surImage.add(this.avancer) }
   on(f: () => void) { this.ecoute.add(f); return () => { this.ecoute.delete(f) } }
   dire() { this.ecoute.forEach((f) => f()) }
   montrer(dt = 0) { this.film.image(this.u, dt); this.a.m.demander(); this.a.ctl.etiquettes?.placer(); this.dire() }
   aller(u: number) { const v = Math.min(1, Math.max(0, u)), d = v - this.u; this.u = v; this.film.image(this.u, d * this.p.duree); this.a.m.demander(); this.dire() }
   image_(pas: 1 | -1) { this.lecture = false; const n = Math.max(12, Math.round(this.p.duree * 30)); let u = Math.round(this.u * n + pas) / n; if (u > 1) u = this.boucle ? 0 : 1; if (u < 0) u = this.boucle ? 1 : 0; const d = pas / 30; this.u = u; this.montrer(d) }
-  jouer() { if (!this.boucle && ((this.sens > 0 && this.u >= 1) || (this.sens < 0 && this.u <= 0))) this.u = this.sens > 0 ? 0 : 1; this.lecture = true; this.a.m.demander(); this.dire() }
+  /** Se place au début d'un extrait et le joue. */
+  extraire(b: Borne, jouer: boolean) { this.borne = b; this.tenu = 0; this.aller(jouer || !b.une ? b.de : Math.max(b.de, b.a - 1e-3)); if (jouer) this.jouer(); else this.pause() }
+  jouer() { this.tenu = 0; if (!this.boucle && ((this.sens > 0 && this.u >= 1) || (this.sens < 0 && this.u <= 0))) this.u = this.sens > 0 ? 0 : 1; this.lecture = true; this.a.m.demander(); this.dire() }
   pause() { this.lecture = false; this.dire() }
   arreter() { this.lecture = false; this.u = 0; this.montrer() }
   basculer() { if (this.lecture) this.pause(); else this.jouer() }
   get phase() { const e = this.p.etapes; for (let i = e.length - 1; i >= 0; i--) if (this.u >= e[i].de - 1e-6) return i; return 0 }
-  private avancer = (dt: number) => { if (!this.lecture) return false; const d = dt * this.vitesse * this.sens; let u = this.u + d / this.p.duree; if (u > 1 || u < 0) { if (this.boucle) u = ((u % 1) + 1) % 1; else { u = u > 1 ? 1 : 0; this.lecture = false } } this.u = u; this.montrer(d); return true }
+  private avancer = (dt: number) => { if (!this.lecture) return false; const d = dt * this.vitesse * this.sens; let u = this.u + d / this.p.duree; const b = this.borne; if (b) { if (b.une) { const fin = Math.max(b.de, b.a - 1e-3); if (u >= fin) { u = fin; this.tenu += dt; if (this.tenu > 45) { this.lecture = false; this.dire() } } } else if (u >= b.a - 1e-4 || u < b.de - 1e-3) u = b.de; this.u = u; this.montrer(d); return true } if (u > 1 || u < 0) { if (this.boucle) u = ((u % 1) + 1) % 1; else { u = u > 1 ? 1 : 0; this.lecture = false } } this.u = u; this.montrer(d); return true }
   fermer() { this.lecture = false; this.a.m.surImage.delete(this.avancer); this.ecoute.clear(); this.film.fermer?.() }
 }

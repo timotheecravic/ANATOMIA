@@ -1,10 +1,10 @@
 /** Met en scène une visite : structures visées, pièces qui s'assemblent, mouvements et plongées à l'intérieur. Une étape attend toujours que la précédente ait tout rendu. */
 import type { V3 } from '@/data/atlas'
 import type { Pas } from '@/data/apprendre/cours'
-import type { Visite } from '@/data/apprendre/visites'
+import type { Extrait, Visite } from '@/data/apprendre/visites'
 import type { Joueur } from '@/engine/biomechanics/joueur'
 import type { Contexte } from '@/engine/partage'
-import type { Projecteur } from '@/engine/physiology/atelier'
+import type { Processus, Projecteur } from '@/engine/physiology/atelier'
 import { mouvementReduit } from '@/state/prefs'
 import { couches, scene0, type Scene } from '@/state/scene'
 import { ACCENT, afficher, angle, DISCRET, recul } from './scene'
@@ -17,16 +17,21 @@ export class Metteur {
   film: Projecteur | null = null; joueur: Joueur | null = null; private file: Promise<void> = Promise.resolve(); private tour = 0; private fermer_: (() => void) | null = null; private vol = 0; private fini = false
   /** Prévient l'interface : film ouvert ou fermé, voile de transition, étape installée. */
   dire: (e: { film: Projecteur | null; voile: boolean; pret: boolean }) => void = () => {}
+  /** Téléphone tenu droit : le corps sain se place au-dessus, et non à gauche. */
+  haut = false
   constructor(private c: Contexte, private v: Visite, private pas: Pas[]) {}
+  private etape(i: number): Pas | null { return i >= 0 ? this.pas[i] : this.v.accueil ? ({ e: { c: '', film: this.v.accueil }, sids: [], avant: [], neuf: [] } as unknown as Pas) : null }
   aller(i: number, avant = true) {
-    const t = ++this.tour, x = i >= 0 ? this.pas[i] : null; cancelAnimationFrame(this.vol)
-    this.file = this.file.then(async () => { if (this.fini || t !== this.tour) return; this.rendre(); try { if (!x) await this.accueil(t); else if (x.e.film) await this.plonger(x, t); else if (x.e.mvt) await this.bouger(x, t); else if (this.v.construit) await this.construire(x, t, avant); else await this.montrer(x) } catch (e) { console.error(e) } if (t === this.tour && !this.fini) this.dire({ film: this.film, voile: false, pret: true }) })
+    const t = ++this.tour, x = this.etape(i), suite = () => !!x?.e.film && !!this.film && this.ouvert?.f.id === x.e.film.id; cancelAnimationFrame(this.vol); if (!suite()) this.dire({ film: null, voile: false, pret: false })
+    this.file = this.file.then(async () => { if (this.fini || t !== this.tour) return; if (suite()) { try { await this.enchainer(x!.e.film!, t, avant) } catch (e) { console.error(e) } if (t === this.tour && !this.fini) this.dire({ film: this.film, voile: false, pret: true }); return } this.rendre(); try { if (!x) await this.accueil(t); else if (x.e.film) await this.plonger(x, t); else if (x.e.mvt) await this.bouger(x, t); else if (this.v.construit) await this.construire(x, t, avant); else await this.montrer(x) } catch (e) { console.error(e) } if (t === this.tour && !this.fini) this.dire({ film: this.film, voile: false, pret: true }) })
     return this.file
   }
   /** Ferme ce que l'étape précédente avait ouvert. */
-  private rendre() { this.fermer_?.(); this.fermer_ = null; this.film = null; this.joueur = null; this.vueMvt = null }
+  private rendre() { this.fermer_?.(); this.fermer_ = null; this.film = null; this.ouvert = null; this.joueur = null; this.vueMvt = null }
   fermer() { this.fini = true; this.tour++; cancelAnimationFrame(this.vol); this.file = this.file.then(() => this.rendre()); return this.file }
-  recentrer(i: number) { const x = i >= 0 ? this.pas[i] : null; if (!x) { this.cadrerTout(700); return } if (this.film) { this.c.m.camera.aller(this.vueFilm!, 700); return } if (x.e.mvt) { this.cadrerMouvement(x, 700); return } this.cadrer(x, 700) }
+  /** Rejoue l'extrait ou le mouvement de l'étape. */
+  revoir() { const o = this.ouvert; if (this.film && o) this.film.extraire(o.f, true); else if (this.joueur) { this.joueur.aller(0); this.joueur.jouer() } }
+  recentrer(i: number) { const x = this.etape(i); if (!x) { this.cadrerTout(700); return } if (this.film) { this.c.m.camera.aller(this.vueFilm!, 700); return } if (x.e.mvt) { this.cadrerMouvement(x, 700); return } this.cadrer(x, 700) }
   private vueFilm: Parameters<Contexte['m']['camera']['aller']>[0] | null = null
   private async accueil(t: number) { const { v, c } = this; if (v.construit) { const tout = this.pas.flatMap((p) => p.neuf).filter((s) => c.atlas.systemes[c.atlas.structures[s].sys].id === 'squelette'); await this.poser(tout.length ? tout : this.pas.flatMap((p) => p.neuf), [], v.montre) } else await afficher(c, { montre: v.montre }); if (t === this.tour) this.cadrerTout(700) }
   private cadrerTout(ms: number) {
@@ -73,13 +78,26 @@ export class Metteur {
     if (t !== this.tour) return; const S = (x.cadre.length ? x.cadre : v.construit ? x.avant.filter((s) => !this.long(s, x)) : x.sids).filter((s) => c.atlas.structures[s]), lo: V3 = [9, 9, 9], hi: V3 = [-9, -9, -9]
     for (const u of [0, 0.25, 0.5, 0.75]) { j.aller(u); const b = c.ctl.boite(S.length ? S : undefined); for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], b.min[i]); hi[i] = Math.max(hi[i], b.max[i]) } } const mini = v.mini ?? 0.03; for (let i = 0; i < 3; i++) { const q = (lo[i] + hi[i]) / 2, e = Math.max(mini, (hi[i] - lo[i]) / 2); lo[i] = q - e; hi[i] = q + e } this.zone = { min: lo, max: hi }; j.aller(0); this.cadrerMouvement(x, 800); if (!mouvementReduit()) j.jouer()
   }
+  private ouvert: { f: Extrait; p: Processus; vue?: string } | null = null
   private async plonger(x: Pas, t: number) {
-    const { c } = this, f = x.e.film!; this.dire({ film: null, voile: true, pret: false }); if (!mouvementReduit()) { const k = c.m.camera; k.aller({ d: k.pose.d * 0.35 }, 420); await attendre(380) }
-    const [p, { Atelier, Projecteur, vueDe }] = await Promise.all([import('@/features/physiologie/films').then((x) => x.charger(f.id)), import('@/engine/physiology/atelier')]); if (!p || t !== this.tour || this.fini) return
-    const a = new Atelier(c), clore = () => { a.fermer(true); c.ctl.extraC = c.ctl.extraO = null; c.ctl.scene = null }; let j: Projecteur | null = null; this.fermer_ = () => { j?.fermer(); clore() }
-    await a.preparer(); if (t !== this.tour || this.fini) return; const film = await p.creer(a); if (t !== this.tour || this.fini) { film.fermer?.(); return } j = new Projecteur(a, p, film); j.u = f.de; j.montrer()
-    // la lecture reste dans l'extrait choisi
-    j.on(() => { if (j!.lecture && (j!.u >= f.a - 1e-4 || j!.u < f.de - 1e-3)) j!.u = f.de }); this.film = j; this.vueFilm = vueDe(c.m.camera, p, p.visite && f.a - f.de < 0.35 ? p.etapes.findIndex((e) => e.de >= f.de - 1e-3) : -1); this.vueFilm = { ...this.vueFilm, ...(f.t !== undefined && { t: f.t }), ...(f.c && { c: [f.c[0], 1 + f.c[1], f.c[2]] as V3 }), d: this.vueFilm.d! * (f.d ?? (p.precision === 'schema' ? 1.16 : 1)) }; c.m.camera.aller(this.vueFilm, 0); if (!mouvementReduit()) j.jouer()
+    const { c } = this, f = x.e.film!; this.dire({ film: null, voile: true, pret: false }); if (!mouvementReduit() && x.sids.length) { const k = c.m.camera; k.aller({ d: k.pose.d * 0.35 }, 420); await attendre(380) }
+    const [p, { Atelier, Projecteur }] = await Promise.all([import('@/features/physiologie/films').then((x) => x.charger(f.id)), import('@/engine/physiology/atelier')]); if (!p || t !== this.tour || this.fini) return
+    const a = new Atelier(c), clore = () => { this.comparer(null); a.fermer(true); c.ctl.extraC = c.ctl.extraO = null; c.ctl.scene = null }; let j: Projecteur | null = null; this.fermer_ = () => { j?.fermer(); clore() }
+    await a.preparer(); if (t !== this.tour || this.fini) return; const film = await p.creer(a); if (t !== this.tour || this.fini) { film.fermer?.(); return } j = new Projecteur(a, p, film); j.u = f.de; j.montrer(); this.film = j; this.ouvert = { f, p, vue: p.vues?.[0].id }; await this.installer(f, 0)
   }
+  /** Même animation à l'étape suivante : elle continue sans se recharger ; un saut ou un changement de vue passe par un fondu. */
+  private async enchainer(f: Extrait, t: number, avant: boolean) {
+    const o = this.ouvert!, j = this.film!, saut = !avant || Math.abs(j.u - f.de) > 0.03 || !!f.deux !== !!o.f.deux || (!!f.vue && !!o.p.vues && f.vue !== o.vue); if (saut) { this.dire({ film: j, voile: true, pret: false }); await attendre(mouvementReduit() ? 0 : 240); if (t !== this.tour || this.fini) return }
+    await this.installer(f, saut ? 0 : 1100)
+  }
+  private async installer(f: Extrait, ms: number) {
+    const { m } = this.c, o = this.ouvert!, j = this.film!, p = o.p, v = f.vue && p.vues?.some((k) => k.id === f.vue) ? f.vue : o.vue; if (v !== o.vue || (f.une && p.vues)) { if (v !== o.vue) await j.film.options?.({ vue: v! }); o.vue = v } o.f = f; this.comparer(f.deux ? p : null)
+    // un extrait court est ralenti : on doit pouvoir le suivre en lisant
+    const s = (f.a - f.de) * p.duree, V = p.vitesse ?? 1; j.vitesse = f.une ? Math.max(V * 0.4, Math.min(V, (V * s) / 7)) : V; const { vueDe, vueInstant } = await import('@/engine/physiology/atelier')
+    this.vueFilm = f.une !== undefined ? vueInstant(m.camera, p, v, f.a - f.de > 0.5 ? -1 : (f.de + f.a) / 2) : vueDe(m.camera, p, p.visite && f.a - f.de < 0.35 ? p.etapes.findIndex((e) => e.de >= f.de - 1e-3) : -1)
+    this.vueFilm = { ...this.vueFilm, ...(f.t !== undefined && { t: f.t }), ...(f.c && { c: [f.c[0], 1 + f.c[1], f.c[2]] as V3 }), d: this.vueFilm.d! * (f.d ?? (p.precision === 'schema' || v === 'micro' ? 1.12 : 1)) }; m.camera.aller(this.vueFilm, ms); j.extraire({ de: f.de, a: f.a, une: f.une }, !mouvementReduit())
+  }
+  /** Corps sain à côté du corps atteint. */
+  private comparer(p: Processus | null) { const { m } = this.c, j = this.film; if (!p || !j || p.sain === undefined) { if (m.deux) { m.deux = null; m.camera.partage = null; m.camera.projeter() } return } m.camera.partage = { cote: 1, haut: this.haut }; m.deux = (k) => j.film.image(k ? j.u : p.sain!, 0); m.camera.projeter(); m.demander() }
 }
 export { ACCENT }

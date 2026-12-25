@@ -1,0 +1,37 @@
+/** Leçon guidée d'une maladie, d'un phénomène du corps ou d'un chapitre de SVT : mêmes grands écrans que les cours. */
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router'
+import { Attente } from '@/components/ui'
+import type { Visite } from '@/data/apprendre/visites'
+import { filmDe, maladieDe, MALADIES } from '@/data/maladies/liste'
+import { ficheDe, PROCESSUS } from '@/data/processus/liste'
+import { chapitre, CHAPITRES, NIVEAUX } from '@/data/svt/liste'
+import { useScene3D } from '@/engine/partage'
+import { charger } from '@/features/physiologie/films'
+import { panne as messagePanne } from '@/services/reseau'
+import { Guide, type Sujet } from './Guide'
+export type Genre = 'maladie' | 'processus' | 'svt'
+const MOTS: Record<Genre, { base: string; liste: string; absent: string }> = { maladie: { base: '/maladies', liste: 'Voir toutes les blessures et maladies', absent: 'Cette fiche n’existe pas' }, processus: { base: '/physiologie', liste: 'Voir tous les processus', absent: 'Ce processus n’existe pas' }, svt: { base: '/svt', liste: 'Voir tous les chapitres', absent: 'Ce chapitre n’existe pas' } }
+type Prete = { v: Visite; sujet: Sujet }
+async function preparer(genre: Genre, id: string): Promise<Prete | null> {
+  const L = await import('@/data/lecons')
+  if (genre === 'maladie') {
+    const m = maladieDe(id); if (!m) return null; const [l, D, p, { FicheMaladie }] = await Promise.all([L.leconMaladie(m), import('@/data/maladies/dossiers'), charger(filmDe(m)), import('@/features/maladies/Dossier')]); if (!l || !p) return null
+    const F = MALADIES.filter((x) => x.fam === m.fam), s = F[(F.indexOf(m) + 1) % F.length]
+    return { v: L.monterMaladie(m, l, D.DOSSIERS[id], p), sujet: { cle: `b-${id}`, retour: '/maladies', quitter: 'Toutes les blessures et maladies', niveaux: l.etapes.some((e) => e.plus), alerte: D.DOSSIERS[id].urgence, fiche: { nom: 'Fiche', contenu: <FicheMaladie m={m} p={p} /> }, video: `/maladies/${id}?video=1`, suite: s && s !== m ? { nom: s.nom, a: `/maladies/${s.id}` } : undefined } }
+  }
+  if (genre === 'processus') {
+    const f = ficheDe(id); if (!f) return null; const [l, p, { FicheProcessus }] = await Promise.all([L.leconProcessus(f), charger(id), import('@/features/physiologie/FicheProcessus')]); if (!l || !p) return null
+    const F = PROCESSUS.filter((x) => x.cat === f.cat), s = F[(F.indexOf(f) + 1) % F.length]
+    return { v: L.monterProcessus(f, l, p), sujet: { cle: `f-${id}`, retour: '/physiologie', quitter: 'Tous les processus', niveaux: l.etapes.some((e) => e.plus), fiche: { nom: 'Fiche', contenu: <FicheProcessus p={p} /> }, video: `/physiologie/${id}?video=1`, suite: s && s !== f ? { nom: s.nom, a: `/physiologie/${s.id}` } : undefined } }
+  }
+  const c = chapitre(id); if (!c) return null; const [l, x] = await Promise.all([L.leconSvt(c), import('@/data/svt').then((k) => k.chargerNiveau(c.niveau))]); if (!l) return null
+  const F = CHAPITRES.filter((k) => k.niveau === c.niveau), s = F[F.indexOf(c) + 1]
+  return { v: L.monterSvt(c, l, x[id]), sujet: { cle: `svt-${id}`, retour: `/svt?n=${c.niveau}`, quitter: `SVT, ${NIVEAUX.find((n) => n.id === c.niveau)!.nom}`, fiche: { nom: 'Fiche et vidéos', a: `/svt/${id}/fiche` }, suite: s && { nom: s.titre, a: `/svt/${s.id}` } } }
+}
+export default function Lecon({ genre }: { genre: Genre }) {
+  const { id = '' } = useParams(), hote = useRef<HTMLDivElement>(null), { c, erreur } = useScene3D(hote), [x, setX] = useState<{ cle: string; r?: Prete | null; panne?: string } | null>(null), cle = `${genre}:${id}`, M = MOTS[genre]
+  useEffect(() => { let v = true; preparer(genre, id).then((r) => v && setX({ cle, r })).catch((e) => { console.error(e); if (v) setX({ cle, panne: messagePanne('cette leçon') }) }); return () => { v = false } }, [genre, id, cle])
+  const y = x?.cle === cle ? x : null, panne = erreur ?? y?.panne, vide = !!y && y.r === null, titre = useMemo(() => (genre === 'maladie' ? maladieDe(id)?.nom : genre === 'processus' ? ficheDe(id)?.nom : chapitre(id)?.titre), [genre, id])
+  return <main className="fixed inset-0 overflow-hidden supports-[overflow:clip]:overflow-clip bg-fond"><div ref={hote} className="absolute inset-0" />{panne || vide ? <div className="absolute inset-0 grid place-items-center p-6 text-center"><div>{vide ? <h1 className="text-xl font-semibold">{M.absent}</h1> : <><h1 className="sr-only">{titre}</h1><p className="max-w-sm text-doux">{panne}</p></>}<Link to={M.base} className="mt-4 inline-block font-medium text-accent-texte">{vide ? M.liste : 'Revenir à la liste'}</Link></div></div> : c && y?.r ? <Guide key={cle} c={c} {...y.r} /> : <div className="absolute inset-0 grid place-items-center"><Attente texte="Préparation de la leçon…" /></div>}</main>
+}
