@@ -20,6 +20,8 @@ export class Schema {
   sphere(p: V3, r: number, col: string, o = 1, e: V3 = [1, 1, 1]) { const f = this.forme(new THREE.SphereGeometry(r, 40, 28), col, o); f.obj.position.set(...p); f.obj.scale.set(...e); return f }
   boite(p: V3, t: V3, col: string, o = 1) { const f = this.forme(new THREE.BoxGeometry(...t), col, o); f.obj.position.set(...p); return f }
   revolution(profil: [number, number][], col: string, o = 1, seg = 56) { return this.forme(new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(Math.max(1e-6, r), y)), seg), col, o) }
+  /** Surface souple redessinée à chaque image : paroi, membrane, couche de tissu. */
+  nappe(nu: number, nv: number, col = '#ffffff', o = 1) { const n = new Nappe(this.a.m, nu, nv, col, o); this.mettre(n.obj); return n }
   /** Câbles souples redessinés à chaque image : fibres, axones, petits vaisseaux. */
   cables(n: number, seg: number, K = 9, o = 1) { const c = new Cables(this.a.m, n, seg, K, o); this.mettre(c.obj); return c }
   /** Beaucoup de petites formes identiques, repositionnées à chaque image. */
@@ -27,6 +29,13 @@ export class Schema {
     const mat = matiere(this.a.m, '#ffffff', o, 0.25, true), im = new THREE.InstancedMesh(g, mat, n), C = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3); g.setAttribute('aCol', C); im.frustumCulled = false; this.mettre(im); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), t = new THREE.Vector3()
     return { im, n, poser(i: number, p: V3, e: number | V3 = 1, rot?: THREE.Quaternion) { t.set(...p); if (typeof e === 'number') s.setScalar(r * e); else s.set(r * e[0], r * e[1], r * e[2]); im.setMatrixAt(i, M.compose(t, rot ?? q, s)) }, teinter(i: number, h: string) { C.setXYZ(i, ...rgb(h)); C.needsUpdate = true }, fini() { im.instanceMatrix.needsUpdate = true } }
   }
+}
+/** Grille de points dont la place et la couleur dépendent de (u, v), entre 0 et 1. */
+export class Nappe {
+  obj: THREE.Mesh; mat; private p: Float32Array; private c: Float32Array; private co = new Map<string, V3>()
+  constructor(m: Moteur, private nu: number, private nv: number, private col: string, o: number) { const v = (nu + 1) * (nv + 1), I: number[] = []; this.p = new Float32Array(v * 3); this.c = new Float32Array(v * 3).fill(1); for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = i * (nv + 1) + j, b = a + nv + 1; I.push(a, b, a + 1, b, b + 1, a + 1) } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); g.setAttribute('aCol', new THREE.BufferAttribute(this.c, 3)); g.setIndex(I); this.mat = matiere(m, '#ffffff', o, 0.14, 'sommets'); this.obj = new THREE.Mesh(g, this.mat); this.obj.frustumCulled = false; if (o < 0.99) this.obj.renderOrder = 500 }
+  poser(f: (u: number, v: number) => V3, col?: string | ((u: number, v: number) => string)) { const { nu, nv } = this, h0 = typeof col === 'string' ? col : this.col; let q = 0; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++, q += 3) { const u = i / nu, v = j / nv, p = f(u, v), h = typeof col === 'function' ? col(u, v) : h0; let C = this.co.get(h); if (!C) { if (this.co.size > 600) this.co.clear(); this.co.set(h, (C = rgb(h))) } this.p[q] = p[0]; this.p[q + 1] = p[1]; this.p[q + 2] = p[2]; this.c[q] = C[0]; this.c[q + 1] = C[1]; this.c[q + 2] = C[2] } const g = this.obj.geometry; g.attributes.position.needsUpdate = g.attributes.aCol.needsUpdate = true; g.computeVertexNormals() }
+  opacite(o: number) { this.mat.uniforms.uO.value = o; this.mat.transparent = o < 0.99; this.mat.depthWrite = o >= 0.6; this.obj.renderOrder = o < 0.99 ? 500 : 0; this.obj.visible = o > 0.004 }
 }
 /** Tubes lisses dont la forme, l'épaisseur et la couleur changent pendant l'animation, réunis en un seul objet. */
 export class Cables {

@@ -5,7 +5,7 @@ import { useLecture } from '@/components/Transport'
 import type { Processus, Projecteur } from '@/engine/physiology/atelier'
 export function Presentation({ j, p, visiter, quitter }: { j: Projecteur; p: Processus; visiter: (i: number) => void; quitter: () => void }) {
   const k = useLecture(j, () => j.phase), lit = useLecture(j, () => j.lecture), n = p.etapes.length, e = p.etapes[k]
-  const aller = (i: number) => { if (i < 0 || i >= n) return; j.aller(p.etapes[i].de + 1e-4); visiter(i); j.jouer() }
+  const aller = (i: number) => { if (i < 0 || i >= n) return; j.pause(); j.aller(p.etapes[i].de + 1e-4); visiter(i); j.jouer() }
   // la lecture s'arrête à la fin de chaque étape : c'est la personne qui présente qui avance
   useEffect(() => { let i = j.phase; return j.on(() => { if (!j.lecture) { i = j.phase; return } const x = p.etapes[i]; if (x && j.sens > 0 && (j.u >= x.a - 0.004 || j.u < x.de - 0.004)) { j.pause(); j.aller(x.a - 0.003) } }) }, [j, p])
   useEffect(() => { const f = (ev: KeyboardEvent) => { const m: Record<string, () => void> = { ArrowRight: () => aller(j.phase + 1), PageDown: () => aller(j.phase + 1), ArrowLeft: () => aller(j.phase - 1), PageUp: () => aller(j.phase - 1), Escape: quitter }; if (m[ev.key]) { ev.preventDefault(); ev.stopImmediatePropagation(); m[ev.key]() } }; addEventListener('keydown', f, true); return () => removeEventListener('keydown', f, true) })
