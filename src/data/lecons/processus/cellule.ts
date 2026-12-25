@@ -33,6 +33,7 @@ I Un gène est une recette. La cellule la recopie, la lit, et fabrique une prot�
 # La photocopie
 .12 .4 | 1. On recopie | Une enzyme ouvre l’ADN et recopie la recette. Cette copie s’appelle l’ARN messager.
 = ARN messager : copie d’un gène, qui peut sortir du noyau.
+= Enzyme : molécule qui en découpe ou en transforme une autre.
 .4 .54 | 2. Elle sort | La copie passe par un petit trou du noyau et rejoint la cuisine de la cellule.
 # La cuisine
 .54 .88 | 3. On lit trois lettres à la fois | Une machine lit la copie. Trois lettres, un ingrédient : elle l’ajoute à la chaîne.

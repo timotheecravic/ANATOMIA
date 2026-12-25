@@ -71,7 +71,7 @@ R La tête reçoit un choc > Le cerveau se tord dans le crâne > Les fils des ne
 Q Faut-il perdre connaissance pour avoir une commotion ? | Non, c’est même rare | Oui, toujours | Oui, au moins une minute | Cela arrive dans moins d’une commotion sur dix.
 Q Un joueur est sonné après un choc. Que faire ? | Le sortir du terrain pour la journée | Le laisser finir le match | Lui donner à boire et le renvoyer jouer | Un second choc avant la guérison peut être bien plus grave.
 @epilepsie
-I Une crise d’épilepsie, ce sont des milliers de neurones qui se déclenchent tous en même temps, comme une foule qui crie d’un coup.
+I Pendant une crise d’épilepsie, des milliers de neurones se déclenchent en même temps. C’est comme une foule qui crie d’un coup.
 # D’abord, un cerveau en bonne santé
 0 .09 c | Une conversation permanente | Le cerveau est toujours actif. Chaque zone a son travail : bouger, voir, parler, se souvenir.
 .09 .18 m | Un accélérateur et un frein | Des signaux excitent les neurones, d’autres les freinent. Chacun s’active à son tour.

@@ -89,6 +89,7 @@ I Le col du fémur est la partie étroite qui porte la hanche. Quand l’os est 
 # Réparer et se relever
 .62 .8 c | Visser ou remplacer | Si la boule est bien nourrie, on la refixe avec des vis. Sinon, on la remplace par une prothèse.
 + L’opération a lieu le plus souvent dans les 24 à 48 heures. Le choix dépend du déplacement de la fracture, de l’âge et de l’autonomie.
+= Prothèse : pièce artificielle qui remplace une partie du corps.
 .8 1 c | Se lever tôt | Rester au lit fait fondre les muscles et favorise les caillots, les escarres et les infections.
 > On marche dès les premiers jours, avec de l’aide.
 S .27 .46 c | Le poids ne peut plus passer du bassin à la jambe : on ne tient plus debout. La jambe est plus courte, car les muscles ont fait glisser les deux morceaux.

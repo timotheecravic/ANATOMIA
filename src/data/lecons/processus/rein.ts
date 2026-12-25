@@ -32,7 +32,7 @@ I Le néphron est la petite usine du rein. Chacun en a environ un million par re
 > Du sang ou des protéines dans l’urine signalent donc un problème.
 = Glomérule : petite pelote de vaisseaux qui filtre le sang dans le rein.
 # Ranger
-.22 .45 | On reprend l’utile | Le premier morceau de tube rend au sang tout le sucre, et la plus grande partie de l’eau et du sel.
+.22 .45 | On reprend l’utile | Le premier morceau de tube rend au sang tout le sucre. Il rend aussi la plus grande partie de l’eau et du sel.
 .45 .65 | Un grand virage | Le tube plonge, puis remonte. Il rend le fond du rein très salé.
 > Ce sel servira à attirer l’eau, plus loin.
 .65 .8 | On ajoute des déchets | Le sang se débarrasse encore de quelques produits : acides, potassium, médicaments.

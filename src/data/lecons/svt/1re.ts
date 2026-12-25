@@ -23,6 +23,7 @@ meiose 0 .38 | Les paires se rejoignent | Le chromosome du père et celui de la 
 .62 .86 | Seconde division : on sépare les jumelles | Cette fois, ce sont les chromatides, comme dans une mitose. Mais il n’y a pas eu de nouvelle copie.
 .86 1 | Quatre cellules haploïdes | Toutes différentes. Elles deviendront des gamètes.
 = Haploïde : qui possède un seul exemplaire de chaque chromosome.
+= Gamète : cellule reproductrice, ovule ou spermatozoïde.
 # Quand la séparation rate
 trisomie-21 .34 .84 m | Une paire reste collée | Un gamète reçoit deux chromosomes 21. Après la fécondation, il y en a trois.
 R L’ADN est copié une fois > Mitose : on sépare les chromatides, deux cellules identiques > Méiose 1 : on sépare les paires > Méiose 2 : on sépare les chromatides > Quatre cellules haploïdes différentes
@@ -91,6 +92,7 @@ fecondation .34 .46 | Des rencontres anciennes | Notre espèce est née en Afriq
 > Les populations non africaines gardent environ 1 à 2 % de cet ADN.
 # Pourquoi certains allèles sont fréquents
 drepanocytose .16 .5 m | Un allèle qui rend malade… | Une seule lettre change dans l’hémoglobine. Reçu de ses deux parents, cet allèle déforme les globules rouges.
+= Allèle : version d’un gène.
 paludisme .34 .52 m | …mais qui protège aussi | Reçu d’un seul parent, il gêne le parasite du paludisme. Là où cette maladie est fréquente, il est donc un avantage.
 = Sélection naturelle : tri par le milieu. Ce qui aide à survivre et à se reproduire devient plus fréquent.
 > Même histoire pour la digestion du lait à l’âge adulte.
@@ -120,6 +122,7 @@ proteine 0 .12 | Un gène est une recette | Il est écrit avec quatre lettres. L
 drepanocytose .16 .5 m | Du gène à la personne | Une lettre change, donc un acide aminé change, donc l’hémoglobine s’accroche à elle-même. Le globule rouge se déforme.
 > Gène, protéine, cellule, organe, personne : tout s’enchaîne.
 = Phénotype : ensemble des caractères observables, de la molécule à la personne.
+= Hémoglobine : protéine des globules rouges, qui transporte le dioxygène.
 hypertrophie .18 .76 | L’environnement compte aussi | Porter des charges fait lire davantage certains gènes : le muscle grossit.
 R Le gène est transcrit en ARN > L’ARN est épissé > Il sort du noyau > Le ribosome le traduit par codons > La chaîne se plie en protéine > La protéine donne le phénotype
 @1-enzymes
@@ -268,6 +271,7 @@ I Comment fabriquer une arme contre un microbe que l’on n’a jamais vu ? Rép
 auto-immunite 0 .2 m | Des millions de modèles | Avant toute rencontre, le corps fabrique au hasard des lymphocytes. Chacun a un récepteur différent.
 = Lymphocyte : globule blanc capable de reconnaître une cible précise.
 > Ceux qui viseraient notre propre corps sont presque tous éliminés.
+= Récepteur : molécule qui reconnaît une forme précise, comme une serrure reconnaît sa clé.
 # La rencontre
 anticorps 0 .18 | On montre le suspect | Une cellule dendritique apporte un morceau du microbe dans le ganglion.
 = Antigène : morceau que les lymphocytes reconnaissent.

@@ -108,7 +108,7 @@ export const COURS_NERFS: Visite[] = [
     { c: 'thalamus', texte: 'Le grand relais. Presque toutes les sensations y passent avant d’arriver au cortex.', montre: { snc: 0.22, squelette: 0.04 }, vue: [1.2, 1.3] },
     { chap: 'En bas', c: 'g:cervelet', nom: 'Cervelet', texte: 'Il ajuste l’équilibre et la précision des gestes. Il contient à lui seul plus de la moitié des neurones de l’encéphale.', vue: [2.6, 1.6] },
     { c: 'g:tronc-cerebral', nom: 'Tronc cérébral', texte: 'Il relie le cerveau à la moelle et commande la respiration, le rythme du cœur et l’éveil.', montre: { snc: 0.35, squelette: 0.04 }, noms: 'midbrain pons medulla-oblongata', vue: [1.57, 1.6] },
-    { chap: 'En action', c: 'g:encephale', film: { id: 'commande-motrice', de: 0, a: 1 }, nom: 'De l’idée au geste', texte: 'La décision naît dans le cortex, change de côté dans le tronc cérébral, puis rejoint le muscle en une fraction de seconde.' },
+    { chap: 'En action', c: 'g:encephale', film: { id: 'commande-motrice', de: 0, a: 1 }, nom: 'De l’idée au geste', texte: 'La décision naît dans le cortex. Elle change de côté dans le tronc cérébral, puis rejoint le muscle en une fraction de seconde.' },
   ] },
   { id: 'nerfs-bras', groupe: 'nerfs', nom: 'Les nerfs du bras', desc: 'Du cou au bout des doigts', minutes: 5, suite: 'nerfs-jambe', cote: 'r', montre: { nerfs: 1, squelette: 0.34, snc: 0.4 }, intro: 'Cinq racines sortent du cou, se mélangent sous la clavicule, puis repartent en cinq nerfs principaux.', etapes: [
     { chap: 'Le départ', c: 'g:plexus-brachial', nom: 'Le plexus brachial', texte: 'Les racines C5 à T1 s’y croisent et se redistribuent, comme les voies d’une gare.', vue: [-0.2, 1.4] },

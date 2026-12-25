@@ -83,6 +83,7 @@ I Un caillot né dans une jambe voyage avec le sang et se coince dans le poumon.
 + Si le caillot est gros, le ventricule droit s’épuise à pousser contre l’obstacle, et la tension s’effondre.
 # Traiter
 .82 1 m | Empêcher d’autres caillots | Un anticoagulant bloque leur formation. Le corps dissout celui-ci en quelques semaines ou quelques mois.
+= Anticoagulant : médicament qui empêche le sang de former des caillots.
 S .62 .82 c | On respire, mais l’oxygène n’entre pas assez : le corps accélère le souffle et le cœur pour compenser.
 R Un caillot se forme dans la jambe > Il se détache > Il traverse le cœur > Il bouche une artère du poumon > L’oxygène ne passe plus dans cette zone > Un anticoagulant arrête la suite
 Q D’où vient le caillot le plus souvent ? | D’une veine de la jambe | Du cerveau | De l’estomac | Il suit le sang, traverse le cœur et se bloque dans le poumon.

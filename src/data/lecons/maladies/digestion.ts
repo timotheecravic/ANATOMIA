@@ -119,7 +119,7 @@ I Un foie agressé pendant des années s’engraisse, puis se couvre de cicatric
 > Peau jaune, ventre gonflé, saignements peuvent apparaître.
 + Le sang bloqué cherche d’autres chemins : des veines se dilatent dans l’œsophage et peuvent saigner. Le risque de cancer du foie augmente.
 # Agir tôt
-.88 1 m | Le foie sait se réparer | Sans alcool, avec moins de poids et plus de mouvement, il peut récupérer en grande partie, tant que les cicatrices n’ont pas tout envahi.
+.88 1 m | Le foie sait se réparer | Sans alcool, avec moins de poids et plus de mouvement, il peut récupérer en grande partie. Mais il faut agir avant que les cicatrices aient tout envahi.
 S .72 .88 c | Le foie ne fait pas mal et compense longtemps. Quand les signes apparaissent, la maladie est déjà avancée : c’est pour cela qu’une prise de sang est utile.
 R Le foie est agressé > Il se remplit de graisse > Il s’enflamme > Il se couvre de cicatrices > Le sang passe mal : c’est la cirrhose > Agir tôt permet de revenir en arrière
 Q À quel moment peut-on tout récupérer ? | Au stade du foie gras | Au stade de la cirrhose | Jamais | La graisse peut disparaître entièrement si la cause s’arrête.

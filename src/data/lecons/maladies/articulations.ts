@@ -69,6 +69,7 @@ I Le ligament interne du genou est une large bande, du côté de l’autre jambe
 + On l’appelle ligament collatéral tibial, ou ligament latéral interne. Le mouvement qu’il retient est le valgus.
 0 .12 m | Des fibres bien rangées | De près, ce sont des fils de collagène parallèles, comme dans une corde. Entre eux passent de petits vaisseaux sanguins.
 > Ces vaisseaux seront très utiles pour guérir.
+= Collagène : protéine solide, en forme de corde.
 # L’accident
 .12 .26 c | Un choc du côté externe | Un joueur tombe sur le genou, ou un ski part sur le côté. Le genou est poussé vers l’intérieur et s’ouvre du côté interne.
 > Le ligament interne s’étire.

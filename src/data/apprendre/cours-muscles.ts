@@ -87,7 +87,7 @@ export const COURS_MUSCLES: Visite[] = [
     { c: 'infraspinatus-muscle', nom: 'La coiffe', texte: 'Sur la scapula, les muscles de la coiffe centrent la tête de l’humérus.', pose: 'g:coiffe teres-major-muscle', noms: 'supraspinatus-muscle infraspinatus-muscle teres-major-muscle', vue: [2.8, 1.5] },
     { chap: 'En surface', c: 'latissimus-dorsi-muscle', texte: 'Le plus large muscle du corps. Il tire le bras vers le bas et l’arrière : c’est le moteur des tractions.', vue: [A, 1.5] },
     { c: 'g:trapeze', nom: 'Trapèze', texte: 'Il va du crâne au milieu du dos. Ses fibres hautes lèvent l’épaule, les moyennes serrent les scapulas, les basses les abaissent.', noms: 'descending-part-of-trapezius-muscle transverse-part-of-trapezius-muscle ascending-part-of-trapezius-muscle', vue: [A, 1.5] },
-    { chap: 'En mouvement', c: 'latissimus-dorsi-muscle', mvt: 'tractions', nom: 'Tirer', texte: 'Pour tirer son corps vers une barre, le grand dorsal et le grand rond ramènent les bras le long du tronc.', vue: [2.8, 1.5] },
+    { chap: 'En mouvement', c: 'latissimus-dorsi-muscle', mvt: 'tractions', nom: 'Tirer', texte: 'On se tire vers une barre. Le grand dorsal et le grand rond ramènent les bras le long du tronc.', vue: [2.8, 1.5] },
     { c: 'g:erecteurs', mvt: 'souleve-de-terre', nom: 'Porter', texte: 'Les érecteurs gardent le dos stable pendant que les hanches et les genoux font le travail.', vue: [-1.9, 1.5] },
   ] },
   { id: 'abdos', groupe: 'muscles', construit: true, maxi: 9, mini: 0.1, nom: 'Les abdominaux', desc: 'Une ceinture à quatre couches', minutes: 4, suite: 'respirer', montre: M, intro: 'Les abdominaux ne servent pas qu’à plier le tronc. Ils forment une ceinture qui stabilise le dos, aide à souffler et protège les organes.', etapes: [

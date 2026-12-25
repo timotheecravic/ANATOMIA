@@ -287,7 +287,7 @@ fecondation .2 .46 | 23 + 23 = 46 | Un spermatozoïde parmi des millions rencont
 > Chaque enfant est donc une combinaison jamais vue.
 + Seuls les vrais jumeaux ont le même ADN, car ils viennent de la même cellule-œuf.
 # Un exemple
-groupes-sanguins .26 .6 | Quatre enfants possibles | Une mère du groupe A et un père du groupe B peuvent avoir un enfant A, B, AB ou O, si chacun porte un O caché.
+groupes-sanguins .26 .6 | Quatre enfants possibles | Une mère est du groupe A, un père du groupe B. Si chacun porte un O caché, leur enfant peut être A, B, AB ou O.
 > Un caractère peut sauter une génération.
 # D’où viennent les nouveautés ?
 mutation .14 .74 | Une lettre change | Parfois, une erreur se glisse dans l’ADN. Le plus souvent, elle est réparée ou sans effet.

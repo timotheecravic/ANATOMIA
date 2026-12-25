@@ -139,6 +139,7 @@ I Une phlébite, c’est un caillot qui bouche une veine profonde, souvent dans 
 # Traiter
 .82 1 m | Empêcher le caillot de grandir | Un anticoagulant bloque sa croissance. Le corps le dissout ensuite, petit à petit.
 > Marcher tôt remet la pompe du mollet en route.
+= Anticoagulant : médicament qui empêche le sang de former des caillots.
 S .5 .66 c | La jambe est gonflée, car le sang s’y accumule. Un seul côté est touché, puisque seule une veine est bouchée : c’est un indice important.
 R Le mollet ne bouge plus > Le sang stagne dans la veine > Un caillot se forme > La jambe gonfle > Un morceau peut partir vers les poumons > Un anticoagulant arrête le caillot
 Q Quel est le rôle du mollet dans la circulation ? | Il presse les veines et fait remonter le sang | Il fabrique le sang | Il filtre le sang | C’est pour cela que marcher protège des phlébites.
@@ -179,6 +180,7 @@ I Un anévrisme, c’est une artère dont la paroi s’affaiblit et gonfle comme
 # Agir avant
 .8 1 c | Surveiller, puis renforcer | Un petit anévrisme se surveille. Quand il devient trop large, on double la paroi avec une prothèse.
 + On propose en général de réparer vers 5 à 5,5 cm de diamètre, selon la personne.
+= Prothèse : pièce artificielle qui remplace ou renforce une partie du corps. Ici, un tube.
 S .4 .6 c | Le ballon grandit sans douleur. Les signes n’apparaissent que s’il comprime un voisin ou s’il commence à se fissurer : c’est alors une urgence.
 R La paroi perd ses fibres élastiques > Elle s’amincit > Le sang la fait gonfler > Le ballon grandit en silence > Il peut se rompre > On le renforce avant
 Q Comment découvre-t-on le plus souvent un anévrisme ? | Par hasard, sur une échographie | Grâce à la douleur | En prenant sa température | Il ne donne presque jamais de signe avant de se compliquer.

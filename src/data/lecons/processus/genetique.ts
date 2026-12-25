@@ -68,6 +68,7 @@ I Une seule lettre change dans l’ADN. Parfois rien ne se passe. Parfois, tout 
 > Le mot n’est plus le même : la brique risque de changer.
 = Mutation : changement dans le texte de l’ADN.
 .36 .56 | Le plus souvent, on corrige | Des enzymes surveillent l’ADN. Elles réparent des milliers de défauts par jour dans chaque cellule.
+= Enzyme : molécule qui en découpe ou en transforme une autre.
 .56 .74 | Parfois, elle reste | Si la cellule se divise avant la réparation, la faute est copiée. Elle est installée.
 # Et après ?
 .74 1 | Trois possibilités | Rien ne change : deux mots peuvent vouloir dire la même brique. Une brique est différente. Ou toute la suite est décalée.

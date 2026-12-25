@@ -14,6 +14,7 @@ meiose .12 .38 | On échange des morceaux | En prophase de première division, l
 .38 .62 | On tire au sort le côté | En anaphase de première division, chaque paire se sépare. Le côté où part chacun est dû au hasard.
 > 23 paires, deux choix pour chacune : 2 puissance 23, plus de 8 millions de gamètes.
 = Brassage interchromosomique : répartition au hasard des chromosomes de chaque paire.
+= Gamète : cellule reproductrice, ovule ou spermatozoïde.
 .86 1 | Des gamètes tous différents | En ajoutant les échanges, le nombre devient pratiquement infini.
 # Troisième mélange : la rencontre
 fecondation 0 .46 | Un parmi des millions | 8 millions de possibilités d’un côté, 8 millions de l’autre : plus de 70 000 milliards de combinaisons.
@@ -87,6 +88,7 @@ influx 0 .85 | Des neurones et leurs aides | Les neurones transmettent. Autour, 
 = Myéline : gaine isolante des fibres nerveuses, fabriquée par des cellules gliales.
 # Trois maladies, trois cibles
 parkinson .1 .6 m | Perdre un messager | Dans la maladie de Parkinson, les neurones à dopamine meurent. Les gestes deviennent lents et raides.
+= Dopamine : messager chimique du cerveau, utile au mouvement et à la motivation.
 alzheimer .16 .68 m | Perdre des contacts | Dans la maladie d’Alzheimer, des dépôts abîment les neurones. Les souvenirs récents s’effacent d’abord.
 sclerose-en-plaques .18 .56 m | Perdre l’isolant | Dans la sclérose en plaques, les défenses attaquent la myéline. Le message ralentit.
 > Dans les trois cas, les signes dépendent de l’endroit touché.
@@ -96,6 +98,7 @@ recompense 0 .42 m | Un circuit détourné | Alcool, nicotine, cannabis, cocaïn
 = Système de récompense : circuit du cerveau qui pousse à répéter une expérience.
 .42 .78 m | L’addiction | Le cerveau retire des récepteurs. Il en faut plus pour le même effet, et le manque s’installe.
 > Avant 25 ans environ, le cerveau n’a pas fini de mûrir : le risque est plus grand.
+= Récepteur : molécule qui reçoit le messager chimique, comme une serrure reçoit sa clé.
 .78 1 m | On peut s’en sortir | Les récepteurs reviennent. L’aide d’un professionnel compte beaucoup.
 # Protéger
 commotion .16 .72 m | Des chocs | Un coup à la tête étire les fils du cerveau. Casque, ceinture, et repos après un choc.
@@ -165,6 +168,7 @@ glycemie 0 .2 | Environ 1 gramme par litre | C’est la glycémie à jeun. Aprè
 = Îlots de Langerhans : petits groupes de cellules du pancréas qui fabriquent insuline et glucagon.
 diabete-2 .1 .2 m | Elle ouvre des portes | Elle se fixe sur un récepteur. Des transporteurs montent à la surface de la cellule, et le glucose entre.
 = GLUT4 : transporteur de glucose des muscles et de la graisse, commandé par l’insuline.
+= Récepteur : molécule qui reconnaît une hormone précise, comme une serrure reconnaît sa clé.
 glycemie .36 .58 | On stocke | Le muscle et le foie attachent les glucoses en longues chaînes.
 = Glycogène : réserve de glucose, dans le foie et les muscles.
 # Entre les repas : libérer

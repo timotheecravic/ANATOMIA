@@ -89,6 +89,7 @@ I Le nerf ne touche pas tout à fait le muscle. Pour franchir ce petit vide, le 
 .72 1 | 4. On nettoie | Une enzyme détruit le messager aussitôt.
 > Sans cela, le muscle resterait contracté.
 + Ici, le messager est l’acétylcholine. Le curare bloque ses serrures : le muscle est paralysé.
+= Enzyme : molécule qui en découpe ou en transforme une autre.
 R Le signal arrive au bout du nerf > Des sacs libèrent un messager > Il traverse le vide > Le muscle le reçoit > Il se contracte > Le messager est détruit
 Q Comment le message franchit-il le vide ? | Grâce à un messager chimique | En sautant | Par le sang | L’électricité devient chimie, puis de nouveau électricité.
 Q Pourquoi détruire le messager ? | Pour que le muscle puisse se relâcher | Pour faire de la place | Il est dangereux | Sinon, l’ordre ne s’arrêterait jamais.

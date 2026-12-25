@@ -18,6 +18,7 @@ I Dans la mucoviscidose, une petite porte manque à la surface des cellules. Le 
 # Rouvrir le passage
 .76 1 m | Remettre la porte en place | Kinésithérapie, antibiotiques et enzymes aident chaque jour. Des médicaments récents ramènent le canal à la surface.
 > Ils ont transformé la vie de beaucoup de patients.
+= Enzymes : molécules qui découpent les aliments. Ici, elles sont prises en gélules.
 S .54 .76 c | Une même porte manque partout : poumons, pancréas, peau. C’est pourquoi une seule erreur donne des signes si différents.
 R Un gène est abîmé > Le canal du sel manque > L’eau ne suit plus > Le mucus colle > Les microbes s’installent > Des médicaments remettent le canal en place
 Q Pourquoi le mucus est-il épais ? | Il manque d’eau, car le sel ne sort plus | Il y a trop de poussière | Le malade boit trop peu | L’eau suit toujours le sel.

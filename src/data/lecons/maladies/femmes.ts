@@ -36,6 +36,7 @@ I Dans le SOPK, les ovaires commencent beaucoup d’ovules, mais n’en terminen
 .58 .76 | Un cercle d’hormones | L’ovaire fabrique trop d’hormones dites masculines : acné, poils. L’insuline agit moins bien et le pousse à en faire encore plus.
 = Androgène : hormone présente chez tout le monde, en plus grande quantité chez l’homme.
 + Le diagnostic demande deux critères sur trois : cycles longs, signes d’androgènes, aspect des ovaires ou hormone anti-müllérienne élevée.
+= Insuline : hormone qui fait baisser le sucre du sang.
 # Agir
 .76 1 | Casser le cercle | Bouger et bien manger aident l’insuline à mieux agir. Un traitement règle les cycles ou relance l’ovulation.
 > Une grossesse est le plus souvent possible.

@@ -137,6 +137,7 @@ I Le tendon d’Achille relie le mollet au talon. C’est le plus gros tendon du
 0 .12 c | Le moteur de la marche | Quand le mollet se contracte, il tire sur ce tendon. Le talon monte et le corps avance.
 = Tendon : corde solide qui attache un muscle à un os.
 0 .12 m | Une corde très serrée | Des millions de fibres de collagène, toutes dans le même sens. Elles supportent plusieurs fois le poids du corps.
+= Collagène : protéine solide, en forme de corde.
 # L’accident
 .12 .27 c | Un démarrage brusque | On pousse sur le pied au moment où la cheville plie. Le muscle tire, alors que le tendon est déjà étiré.
 > La tension est énorme.
@@ -257,7 +258,7 @@ I Ce nom vient du mouvement du genou qui plie et se tend sans cesse. Une bande d
 0 .16 | Une longue bande sur le côté | Du bassin au tibia, une bande solide descend le long de la cuisse. Elle stabilise le genou.
 = Tractus ilio-tibial : longue bande de fibres, sur le côté externe de la cuisse.
 # L’irritation
-.16 .4 | Elle passe sur une bosse | Quand le genou est un peu plié, juste au moment où le pied se pose, la bande appuie sur un relief du fémur.
+.16 .4 | Elle passe sur une bosse | Le pied se pose, le genou est un peu plié. À ce moment précis, la bande appuie sur un relief du fémur.
 > Dessous, un peu de graisse sensible est écrasée.
 .4 .6 | Des milliers de fois | Une foulée ne fait rien. Des milliers de foulées, surtout en descente, finissent par irriter cette zone.
 > C’est une blessure de répétition, pas un choc.
