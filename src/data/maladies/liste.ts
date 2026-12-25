@@ -1,11 +1,17 @@
 /** Blessures et maladies : liste légère pour les cartes, la recherche et la navigation. Les textes détaillés sont dans dossiers/. */
 import type { NiveauFilm } from '../processus/liste'
-export const FAMILLES = [['os', 'Os et fractures'], ['articulations', 'Articulations'], ['muscles', 'Muscles et tendons'], ['dos', 'Dos et nerfs coincés'], ['coeur', 'Cœur et vaisseaux'], ['cerveau', 'Cerveau et nerfs'], ['poumons', 'Poumons'], ['digestion', 'Digestion'], ['reins', 'Reins et vessie'], ['hormones', 'Hormones et sucre'], ['infections', 'Infections et immunité'], ['sang', 'Sang'], ['cancers', 'Cancers'], ['sens', 'Yeux et oreilles'], ['peau', 'Peau et dents'], ['femmes', 'Gynécologie'], ['genes', 'Maladies génétiques']] as const
+export const FAMILLES = [['urgences', 'Urgences et gestes qui sauvent'], ['os', 'Os et fractures'], ['articulations', 'Articulations'], ['muscles', 'Muscles et tendons'], ['dos', 'Dos et nerfs coincés'], ['coeur', 'Cœur et vaisseaux'], ['cerveau', 'Cerveau et nerfs'], ['mental', 'Santé mentale'], ['poumons', 'Poumons'], ['digestion', 'Digestion'], ['reins', 'Reins et vessie'], ['hormones', 'Hormones et sucre'], ['infections', 'Infections et immunité'], ['sang', 'Sang'], ['cancers', 'Cancers'], ['sens', 'Yeux et oreilles'], ['peau', 'Peau et dents'], ['femmes', 'Gynécologie'], ['genes', 'Maladies génétiques']] as const
 export type Famille = (typeof FAMILLES)[number][0]
 export interface Maladie { id: string; nom: string; fam: Famille; court: string; syn: string; /** b : blessure, m : maladie */ genre: 'b' | 'm'; niveau: NiveauFilm; /** animation déjà présente dans la physiologie */ film?: string }
 const N = { c: 'college', l: 'lycee', s: 'sup' } as const
 /** id | nom | famille | genre et niveau | phrase courte | mots de recherche */
 export const MALADIES: Maladie[] = `
+arret-cardiaque|Arrêt cardiaque : masser et défibriller|urgences|mc|Le cœur ne pompe plus : appeler, masser, défibriller.|massage cardiaque défibrillateur DAE réanimation secours RCP inconscient mort subite premiers secours
+etouffement|Étouffement|urgences|bc|Un morceau bloque l’air : claques dans le dos, puis pressions.|Heimlich fausse route corps étranger avaler de travers gorge premiers secours
+hemorragie|Hémorragie : arrêter le sang|urgences|bc|Appuyer fort et tout de suite sur la plaie.|saignement plaie coupure garrot artère pansement compressif premiers secours
+choc-allergique|Choc allergique (anaphylaxie)|urgences|mc|Tout le corps réagit : l’adrénaline sauve la vie.|anaphylaxie Quincke stylo adrénaline piqûre guêpe cacahuète arachide allergie grave
+malaise|Malaise et perte de connaissance|urgences|mc|Le cerveau manque de sang quelques secondes.|évanouissement syncope malaise vagal tomber dans les pommes PLS position latérale de sécurité premiers secours
+coup-chaleur|Coup de chaleur|urgences|mc|Le corps dépasse 40 °C : refroidir sans attendre.|canicule hyperthermie insolation déshydratation effort chaleur
 fracture-os|Fracture : comment l’os se répare|os|bc|Caillot, cal mou, cal osseux, puis remodelage.|os cassé plâtre consolidation cal fracture jambe bras|fracture
 fracture-fatigue|Fracture de fatigue|os|bl|L’os se fissure à force d’impacts répétés.|stress fracture métatarsien tibia course marathon
 osteoporose|Ostéoporose|os|ml|L’os devient poreux et casse pour un rien.|os fragile ménopause tassement vertébral densité calcium vitamine D
@@ -68,6 +74,7 @@ pneumonie|Pneumonie|poumons|mc|Des alvéoles se remplissent de liquide et de pus
 embolie-pulmonaire|Embolie pulmonaire|poumons|ml|Un caillot venu de la jambe bouche une artère du poumon.|caillot phlébite essoufflement urgence
 pneumothorax|Pneumothorax|poumons|ml|De l’air s’échappe autour du poumon, qui se rétracte.|poumon décollé plèvre drain
 apnee-sommeil|Apnée du sommeil|poumons|ml|La gorge se ferme pendant la nuit.|ronflement SAOS sommeil PPC fatigue
+bronchite|Bronchite et bronchiolite|poumons|mc|La paroi des bronches gonfle et fabrique du mucus.|toux grasse bronches VRS bébé nourrisson bronchiolite expectoration kiné respiratoire
 reflux|Reflux gastro-œsophagien|digestion|mc|L’acide de l’estomac remonte et brûle l’œsophage.|RGO brûlures estomac remontées acides hernie hiatale œsophagite
 ulcere|Ulcère de l’estomac|digestion|ml|Une plaie se creuse dans la paroi de l’estomac.|Helicobacter pylori anti-inflammatoires duodénum gastrite
 gastro-enterite|Gastro-entérite|digestion|mc|Un virus abîme l’intestin et l’eau s’échappe.|gastro diarrhée vomissements norovirus rotavirus déshydratation
@@ -77,6 +84,9 @@ cirrhose|Foie gras et cirrhose|digestion|ml|Le foie s’engraisse, s’enflamme 
 crohn|Maladie de Crohn|digestion|ml|Les défenses creusent des plaies dans l’intestin.|MICI rectocolite hémorragique inflammation intestin
 coeliaque|Maladie cœliaque|digestion|ml|Le gluten déclenche une attaque de l’intestin.|gluten intolérance villosités blé
 intestin-irritable|Syndrome de l’intestin irritable|digestion|ml|Un intestin trop sensible, sans lésion.|colopathie côlon irritable ballonnements SII
+hemorroides|Hémorroïdes|digestion|mc|Des coussinets de veines gonflent autour de l’anus.|hémorroïde saignement anus veines constipation boule fissure
+hernie-inguinale|Hernie de l’aine|digestion|bc|Un morceau d’intestin sort par un point faible du ventre.|hernie inguinale boule aine filet étranglement paroi abdominale ombilicale
+constipation|Constipation|digestion|mc|Les selles traînent, sèchent et deviennent dures.|transit selles dures fibres laxatif ballonnement ventre
 calcul-renal|Calcul rénal|reins|mc|Un petit caillou bloque l’uretère : colique néphrétique.|colique néphrétique caillou rein lithiase oxalate
 insuffisance-renale|Insuffisance rénale chronique|reins|ml|Les filtres des reins disparaissent en silence.|dialyse greffe créatinine néphropathie rein
 cystite|Cystite|reins|mc|Une bactérie s’accroche à la vessie.|infection urinaire Escherichia coli brûlures uriner pyélonéphrite
@@ -92,6 +102,12 @@ paludisme|Paludisme|infections|ml|Un parasite du moustique fait éclater les glo
 tuberculose|Tuberculose|infections|ml|Les défenses emmurent une bactérie dans le poumon.|bacille de Koch granulome BCG caverne
 allergie|Allergie|infections|mc|Les défenses réagissent à une substance banale.|rhume des foins pollen histamine anaphylaxie IgE asthme acariens arachide
 auto-immunite|Maladies auto-immunes|infections|ml|Les défenses attaquent le corps lui-même.|lupus auto-immun polyarthrite Hashimoto immunité
+rhume|Rhume et sinusite|infections|mc|Un virus s’installe dans le nez, qui gonfle et coule.|nez bouché nez qui coule rhinovirus sinus rhinopharyngite éternuement coup de froid
+angine|Angine|infections|mc|Les amygdales gonflent : virus le plus souvent, streptocoque parfois.|mal de gorge amygdales streptocoque test rapide TROD pharyngite antibiotique points blancs
+hepatites|Hépatites virales|infections|ml|Un virus enflamme le foie : A, B ou C.|jaunisse ictère foie hépatite A B C vaccin virus transaminases
+meningite|Méningite|infections|mc|Les enveloppes du cerveau s’infectent : vite, le 15.|méningocoque purpura nuque raide fièvre vaccin ponction lombaire urgence
+zona|Zona et varicelle|infections|mc|Un virus endormi dans un nerf se réveille des années plus tard.|varicelle herpès zoster boutons nerf douleur vaccin éruption cloques
+lyme|Maladie de Lyme|infections|ml|Une tique, une tache rouge qui s’étend, un antibiotique.|tique borréliose érythème migrant borrelia forêt piqûre morsure
 anemie|Anémie par manque de fer|sang|mc|Le sang transporte moins d’oxygène.|fer ferritine hémoglobine fatigue pâleur
 drepanocytose|Drépanocytose|sang|ml|Une lettre changée dans un gène déforme les globules rouges.|globules en faucille hémoglobine S mutation génétique
 leucemie|Leucémie|sang|ml|Des cellules immatures envahissent la moelle des os.|cancer du sang blastes moelle osseuse greffe
@@ -106,6 +122,7 @@ dmla|DMLA|sens|ml|Le centre de la rétine s’abîme avec l’âge.|dégénéres
 surdite-bruit|Bruit et perte d’audition|sens|mc|Un son trop fort casse les cils de l’oreille.|surdité acouphènes décibels concert casque cochlée
 otite|Otite moyenne|sens|mc|Du liquide s’infecte derrière le tympan.|oreille tympan enfant trompe d’Eustache
 vertige-positionnel|Vertige des positions (VPPB)|sens|ml|Des cristaux égarés trompent l’équilibre.|vertige paroxystique bénin cristaux oreille interne manœuvre Epley
+conjonctivite|Conjonctivite|sens|mc|Le blanc de l’œil rougit, gratte et coule.|œil rouge yeux collés larmes allergie virus bactérie paupière
 brulure|Brûlure|peau|bc|De la rougeur à la destruction de toute la peau.|coup de soleil cloque ampoule degré greffe
 cicatrisation|Plaie et cicatrisation|peau|bc|Comment la peau se referme, jour après jour.|coupure croûte cicatrice caillot écorchure
 acne|Acné|peau|mc|Un pore se bouche, s’infecte et s’enflamme.|bouton point noir comédon sébum puberté
@@ -114,6 +131,9 @@ psoriasis|Psoriasis|peau|ml|La peau se renouvelle beaucoup trop vite.|plaques sq
 melanome|Mélanome|peau|ml|Un cancer de la peau, à repérer tôt.|grain de beauté cancer peau soleil UV
 escarre|Escarre|peau|bs|La peau meurt sous la pression.|alitement plaie de pression sacrum talon
 carie|Carie et gencives|peau|mc|L’acide creuse la dent jusqu’au nerf.|dent gingivite parodontite plaque dentaire abcès
+urticaire|Urticaire|peau|mc|Des plaques qui grattent, apparaissent et disparaissent en moins d’un jour.|plaques boutons démangeaison histamine allergie ortie antihistaminique
+mycose|Mycoses de la peau|peau|mc|Un champignon microscopique vit de la couche morte de la peau.|champignon pied d’athlète candida muguet ongle dermatophyte démangeaison orteils
+herpes|Herpès|peau|mc|Un virus dort dans un nerf et revient en petites cloques.|bouton de fièvre herpès labial génital IST HSV cloques lèvre
 endometriose|Endométriose|femmes|mc|Un tissu mal placé s’enflamme à chaque cycle.|règles douloureuses utérus ovaire kyste adhérences
 sopk|SOPK (ovaires polykystiques)|femmes|ml|Les follicules s’arrêtent, l’ovulation devient rare.|syndrome ovaires polykystiques follicules androgènes règles irrégulières syndrome ovarien métabolique polyendocrinien
 fibrome|Fibrome de l’utérus|femmes|ml|Une boule de muscle bénigne dans la paroi.|myome utérus règles abondantes hémorragique

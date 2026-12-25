@@ -1,4 +1,4 @@
-/** Références des blessures, des maladies et des thèmes de SVT (chapitres StatPearls, NCBI Bookshelf), relevées sur PubMed les 24 et 25 décembre 2026. */
+/** Références des blessures, des maladies et des thèmes de SVT (chapitres StatPearls, NCBI Bookshelf), relevées sur PubMed du 24 au 26 décembre 2026. */
 export const SANTE = `arthrose|Sen R et al. Osteoarthritis|29493951
 gonarthrose|Hsu H et al. Knee Osteoarthritis|29939661
 polyarthrite|Chauhan K et al. Rheumatoid Arthritis|28723028
@@ -161,9 +161,99 @@ phlebite|Kimyaghalam A et al. Deep Venous Thrombosis|29939530
 insuffisanceVeineuse|Patel SK et al. Venous Insufficiency|28613694
 ait|Lui F et al. Transient Ischemic Attack|29083778
 rhinite|Akhouri S et al. Allergic Rhinitis|30844213
-sopk|Shukla A et al. Polyendocrine Metabolic Ovarian Syndrome|29083730`
+sopk|Shukla A et al. Polyendocrine Metabolic Ovarian Syndrome|29083730
+arretCardiaque|Patel K et al. Cardiac Arrest (Archived)|30521287
+rcp|Goyal A et al. Cardiopulmonary Resuscitation|29261985
+defibrillation|Goyal A et al. Defibrillation|29763074
+etouffement|Duckett SA et al. Choking (Archived)|29763116
+hemorragie|Donley ER et al. Hemorrhage Control|30571014
+chocHemorragique|Hooper N et al. Hemorrhagic Shock|29262047
+anaphylaxie|McLendon K et al. Anaphylaxis|29489197
+syncope|Grossman SA et al. Syncope|28723035
+vagal|Jeanmonod R et al. Vasovagal Episode|29262088
+coupChaleur|Morris A et al. Heat Stroke (Archived)|30725820
+hypoglycemie|Mathew P et al. Hypoglycemia|30521262
+rhume|Tobin EH et al. Upper Respiratory Tract Infections With Focus on The Common Cold|30422556
+sinusite|Kwon E et al. Acute Sinusitis|31613481
+angine|Goldin J et al. Acute Pharyngitis|32644433
+angineStrepto|Ashurst JV et al. Streptococcal Pharyngitis|30252253
+bronchite|Singh A et al. Acute Bronchitis|28846312
+bronchiolite|Erickson EN et al. Pediatric Bronchiolitis|30137791
+hepatiteA|Girish V et al. Hepatitis A|29083664
+hepatiteB|Tripathi N et al. Hepatitis B|32310405
+hepatiteC|Basit H et al. Hepatitis C|28613647
+meningite|Runde TJ et al. Bacterial Meningitis (Archived)|29261975
+meningocoque|Yadav S et al. Meningococcal Meningitis (Archived)|32809426
+zona|Nair PA et al. Herpes Zoster|28722854
+varicelle|Saleh HM et al. Varicella-Zoster Virus (Chickenpox)|28846365
+conjonctiviteVirale|Solano D et al. Viral Conjunctivitis|29262100
+conjonctiviteBact|Hyde MR et al. Bacterial Conjunctivitis|31536289
+urticaire|Sathe NC et al. Urticaria|32310370
+mycosePied|Nigam PK et al. Tinea Pedis|29262247
+candidose|Jenks JD et al. Candidiasis|32809459
+hemorroideInterne|Fontem RF et al. Internal Hemorrhoid|30725867
+hemorroideExterne|Lawrence A et al. External Hemorrhoid|29763185
+hernieInguinale|Hammoud M et al. Inguinal Hernia (Archived)|30020704
+constipation|Palkamsetti S et al. Constipation|30020663
+lyme|Skar GL et al. Lyme Disease|28613720
+herpes|Saleh D et al. Herpes Simplex Type 1 Infection|29489260
+tnm|Rosen RD et al. TNM Classification|31985980
+metaFoie|Griscom JT et al. Liver Metastasis|31971757
+metaOs|Jayarangaiah A et al. Bone Metastasis|29939688
+depistage|Moleyar-Narayana P et al. Cancer Screening|33085285
+radiotherapie|Maani EV et al. Radiation Therapy|30725721
+chimio|Amjad MT et al. Cancer Chemotherapy (Archived)|33232037
+immunotherapie|Patel P et al. Immunotherapy|30085588
+cible|Thomson RJ et al. Tyrosine Kinase Inhibitors|33090752
+anticorpsTraitants|Malik B et al. Monoclonal Antibodies in Clinical Practice|34283484
+cancerProstate|Leslie SW et al. Prostate Cancer|29261872
+depistageProstate|Jain MA et al. Prostate Cancer Screening|32310541
+cancerCol|Fowler JR et al. Cervical Cancer|28613745
+hpv|Luria L et al. Human Papillomavirus|28846281
+cancerEndometre|Mahdy H et al. Endometrial Cancer|30252237
+cancerOvaire|Arora T et al. Epithelial Ovarian Cancer|33620837
+cancerPancreas|Puckett Y et al. Pancreatic Cancer|30085538
+cancerVessie|Leslie SW et al. Bladder Cancer|30725608
+cancerRein|Pandey J et al. Renal Cancer|32644401
+cancerFoie|Asafo-Agyei KO et al. Hepatocellular Carcinoma|32644603
+cancerEstomac|Menon G et al. Gastric Cancer|29083746
+cancerGorge|Winters R et al. Oropharyngeal Squamous Cell Carcinoma|33085415
+cancerLarynx|Winters R et al. Laryngeal Cancer|30252332
+cancerThyroide|Menon G et al. Thyroid Cancer Overview|29083690
+basocellulaire|Puckett Y et al. Basal Cell Carcinoma|29494046
+epidermoide|Hadian Y et al. Cutaneous Squamous Cell Carcinoma|28722968
+glioblastome|Kanderi T et al. Glioblastoma Multiforme|32644380
+meningiome|Alruwaili AA et al. Meningioma|32809373
+hodgkin|Kaseb H et al. Hodgkin Lymphoma|29763144
+lymphomeNh|Niraula S et al. Non-Hodgkin Lymphoma|32644754
+myelome|Albagoush SA et al. Multiple Myeloma|30521185
+cancerTesticule|Gaddam SJ et al. Testicular Cancer|33085306
+anxiete|Munir S et al. Generalized Anxiety Disorder|28722900
+panique|Cackovic C et al. Panic Disorder|28613692
+anorexie|Moore CA et al. Anorexia Nervosa|29083743
+boulimie|Jain A et al. Bulimia Nervosa|32965849
+hyperphagie|Mars JA et al. Binge Eating Disorder|31869164
+bipolaire|Iyer V et al. Bipolar Disorder|32644424
+schizophrenie|Hany M et al. Schizophrenia|30969686
+tdah|Magnus W et al. Attention Deficit Hyperactivity Disorder|28722868
+autisme|Hodis B et al. Autism Spectrum Disorder|30247851
+trauma|Torrico TJ et al. Posttraumatic Stress Disorder|32644555
+insomnie|McNamara S et al. Chronic Insomnia|30252392
+toc|Brock H et al. Obsessive-Compulsive Disorder|31985955
+cannabis|Nimmana BK et al. Cannabis Use Disorder|30844158
+sevrageAlcool|Canver BR et al. Alcohol Withdrawal Syndrome|28722912
+suicide|Pal S et al. Suicide: Assessment and Management|40811601
+coteCassee|Alahmadi MH et al. Rib Fracture|31082064
+luxationDoigt|Beutel BG et al. Finger Dislocation|31855352
+scaphoide|Hayat Z et al. Scaphoid Wrist Fracture|30725592
+entorseCervicale|Lehman A et al. Cervical Sprain|31082060
+tassementVertebral|Donnally III CJ et al. Vertebral Compression Fractures|28846351
+coudeGolf|Li D et al. Medial Epicondylitis (Golfer’s Elbow)|30085542`
 /** Articles de revues, relevés de la même façon. */
 export const SANTE_ARTICLES: Record<string, [string, string]> = {
+  erc2025: ['Greif R et al. European Resuscitation Council Guidelines 2025 Executive Summary. Resuscitation, 2025', '41117573'],
+  metastase: ['Welch DR et al. Defining the Hallmarks of Metastasis. Cancer Res, 2019', '31053634'],
+  burnout: ['Salvagioni DAJ et al. Physical, psychological and occupational consequences of job burnout: A systematic review of prospective studies. PLoS One, 2017', '28977041'],
   cicatriceLigament: ['Leong NL et al. Tendon and Ligament Healing and Current Approaches to Tendon and Ligament Regeneration. J Orthop Res, 2020', '31529731'],
   courbatures: ['Hotfiel T et al. Advances in Delayed-Onset Muscle Soreness (DOMS): Part I: Pathogenesis and Diagnostics. Sportverletz Sportschaden, 2018', '30537791'],
   dechirure: ['Järvinen TA et al. Muscle strain injuries. Curr Opin Rheumatol, 2000', '10751019'],

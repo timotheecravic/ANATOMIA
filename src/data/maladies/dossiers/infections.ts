@@ -75,4 +75,70 @@ A Fatigue et douleurs articulaires qui durent, avec rougeurs ou fièvre sans cau
 U Fièvre sous traitement qui baisse les défenses : avis le jour même.
 R Tolérance = Centrale (thymus, moelle) et périphérique (Treg, FOXP3) | Exemples = Lupus, thyroïdite, diabète 1, SEP, polyarthrite, cœliaque | Spécificité = D’organe ou systémique | Anticorps = AAN, anti-ADN natif, anti-CCP ; un AAN isolé faible est fréquent et banal
 I Il faut booster son immunité = Ici, elle est déjà trop active ou mal dirigée.
+@rhume
+S Nez bouché ou qui coule | Éternuements, gorge irritée | Toux légère, fatigue | Fièvre faible ou absente chez l’adulte
+C Plus de deux cents virus, surtout les rhinovirus | Transmission par les mains et les gouttelettes | Vie en collectivité, crèche, lieux fermés en hiver
+E Les signes sont au plus fort vers le deuxième ou troisième jour et disparaissent en 7 à 14 jours. Une sinusite peut suivre : elle guérit souvent seule elle aussi.
+X Aucun examen n’est nécessaire. On cherche une bactérie seulement si les signes durent plus de dix jours ou s’aggravent après une amélioration.
+T Se moucher et rincer le nez au sérum salé | Boire et se reposer | Paracétamol en cas de gêne, en respectant la dose | Pas d’antibiotique : il n’agit pas sur les virus
+P Se laver les mains souvent | Tousser dans son coude | Aérer les pièces | Porter un masque près d’une personne fragile
+A Fièvre plus de trois jours, douleur forte du visage d’un seul côté, signes au-delà de dix jours, bébé de moins de trois mois avec de la fièvre.
+U Œil gonflé, mal de tête violent, nuque raide ou gêne pour respirer : appelez le 15 ou le 112.
+R Sinusite bactérienne = Plus de 10 jours, ou reprise après amélioration | Vasoconstricteurs = À éviter : risques cardiaques et cérébraux rares mais graves | Couleur du mucus = Ne distingue pas virus et bactérie | Durée de la toux = Jusqu’à 3 semaines
+I Un nez jaune ou vert demande un antibiotique = Non. La couleur vient des globules blancs, même avec un virus.
+@angine
+S Mal de gorge, surtout en avalant | Fièvre | Amygdales rouges et gonflées, parfois avec des points blancs | Ganglions sensibles dans le cou
+C Un virus dans la majorité des cas | Le streptocoque du groupe A, surtout entre 3 et 15 ans | Le virus de la mononucléose chez l’adolescent
+E La douleur dure trois à sept jours. Sans antibiotique, un streptocoque peut, rarement, provoquer un abcès ou une atteinte du cœur et des articulations.
+X Un test rapide de la gorge, chez le médecin ou le pharmacien, donne la réponse en quelques minutes. L’œil seul ne suffit pas.
+T Paracétamol, boissons fraîches, aliments mous | Antibiotique seulement si le test montre un streptocoque | Prendre l’antibiotique jusqu’au bout | Repos à la maison tant qu’il y a de la fièvre
+P Se laver les mains | Ne pas partager verres et couverts | Aérer les pièces
+A Fièvre plus de trois jours, douleur d’un seul côté, éruption sur la peau, angines très fréquentes.
+U Impossible d’avaler sa salive, d’ouvrir la bouche ou de bien respirer : urgence, appelez le 15 ou le 112.
+R Score de Mac Isaac = Oriente le test chez l’adulte ; test chez tout enfant de plus de 3 ans | Amoxicilline = 6 jours si streptocoque confirmé | Mononucléose = Éruption fréquente sous amoxicilline ; pas de sport de contact si grosse rate | Trismus = Rechercher un phlegmon
+I Des points blancs prouvent une bactérie = Non, un virus peut en donner aussi. Seul le test tranche.
+@hepatites
+S Souvent aucun signe | Fatigue, nausées, perte d’appétit | Peau et yeux jaunes, urines foncées | Douleur sous les côtes à droite
+C Hépatite A : eau, aliments ou mains souillés | Hépatite B : sang, rapports sexuels, de la mère au bébé | Hépatite C : sang, surtout matériel d’injection ou de tatouage partagé
+E L’hépatite A guérit toujours sans devenir chronique. La B guérit neuf fois sur dix chez l’adulte. La C reste dans la majorité des cas si on ne la traite pas, et peut mener à la cirrhose.
+X Une prise de sang mesure l’état du foie et cherche le virus. Un examen sans piqûre, l’élastographie, mesure la dureté du foie.
+T Hépatite A : repos, sans alcool | Hépatite B chronique : un comprimé par jour qui endort le virus | Hépatite C : 8 à 12 semaines de comprimés, guérison dans plus de 95 % des cas | Arrêter l’alcool
+P Vaccins contre l’hépatite A et l’hépatite B | Se laver les mains, eau sûre en voyage | Préservatif, matériel à usage unique | Dépistage au moins une fois dans sa vie
+A Peau jaune, urines foncées, grande fatigue, ou contact possible avec du sang infecté : consultez rapidement.
+U Confusion, somnolence, saignements avec une peau jaune : le foie lâche, appelez le 15 ou le 112.
+R Antigène HBs = Positif plus de 6 mois : infection chronique par le VHB | ARN du VHC = Affirme l’infection active ; à 12 semaines après traitement, confirme la guérison | Hépatite D = Uniquement en présence du VHB | Surveillance = Échographie semestrielle en cas de cirrhose
+I On guérit mal de l’hépatite C = C’était vrai avant 2014. Aujourd’hui, des comprimés la guérissent presque toujours.
+@meningite
+S Fièvre et mal de tête violent | Vomissements, lumière insupportable | Nuque raide | Taches rouges ou violettes qui ne s’effacent pas sous un verre
+C Un virus le plus souvent, en général bénin | Une bactérie : méningocoque, pneumocoque | Transmission par la salive et les gouttelettes, dans un contact proche
+E Une méningite virale guérit seule en quelques jours. Une méningite bactérienne peut tuer en quelques heures ou laisser une surdité ; traitée tôt, on en guérit le plus souvent.
+X À l’hôpital, une aiguille fine prélève dans le bas du dos un peu du liquide qui entoure la moelle. On y cherche le microbe.
+T Antibiotique dans la veine immédiatement si une bactérie est suspectée | Surveillance à l’hôpital | Antidouleur et repos si le virus est confirmé | Antibiotique préventif pour les contacts proches d’un méningocoque
+P Vaccins du nourrisson, obligatoires : méningocoques ACWY et B, pneumocoque, Haemophilus | Rappel ACWY recommandé entre 11 et 14 ans | Ne pas partager verres et cigarettes
+A Toute fièvre avec mal de tête inhabituel demande un avis médical le jour même. Chez le bébé : pleurs, somnolence, refus de boire.
+U Fièvre avec nuque raide, somnolence ou taches qui ne s’effacent pas : appelez le 15 ou le 112 immédiatement.
+R Purpura fulminans = Ceftriaxone avant même le transfert | Liquide céphalorachidien = Trouble, polynucléaires, sucre bas : bactérie | Dexaméthasone = Associée à la première dose d’antibiotique selon le germe | Signes chez le nourrisson = Fontanelle bombée, hypotonie, teint gris
+I Sans nuque raide, ce n’est pas une méningite = Faux. Ce signe peut manquer, surtout chez le bébé et la personne âgée.
+@zona
+S Varicelle : boutons qui grattent sur tout le corps, fièvre | Zona : brûlure ou décharges d’un seul côté | Puis groupes de petites cloques en bande | Fatigue
+C Le virus varicelle-zona | Le réveil est favorisé par l’âge, la fatigue ou une baisse des défenses | La varicelle s’attrape par l’air et les boutons
+E La varicelle dure une dizaine de jours. Le zona guérit en deux à quatre semaines ; la douleur peut durer des mois, surtout après 60 ans.
+X L’aspect suffit le plus souvent : des cloques en bande, d’un seul côté.
+T Antiviral dans les 72 heures, surtout après 50 ans ou au visage | Antidouleurs adaptés au nerf | Laver à l’eau et au savon, ne pas gratter | Pas d’aspirine ni d’ibuprofène pendant une varicelle
+P Vaccin contre le zona recommandé dès 65 ans, et dès 18 ans si les défenses sont affaiblies | Vaccin contre la varicelle pour les adolescents et adultes qui ne l’ont pas eue, selon l’avis médical | Éviter les femmes enceintes et les bébés tant que les cloques ne sont pas sèches
+A Brûlure en bande suivie de boutons : consultez dans les trois jours. Même chose pour une varicelle chez l’adulte ou la femme enceinte.
+U Boutons autour de l’œil ou sur le nez, visage paralysé, mal de tête violent, confusion : urgence le jour même.
+R Dermatome = Territoire de peau d’un nerf spinal ; le zona ne dépasse pas la ligne médiane | Algies post-zostériennes = Au-delà de 3 mois | Zona ophtalmique = Avis spécialisé en urgence | Vaccin recombinant = Deux doses à 2 mois d’intervalle, non vivant
+I On attrape le zona de quelqu’un d’autre = Non. Mais ses cloques peuvent donner la varicelle à une personne qui ne l’a jamais eue.
+@lyme
+S Tache rouge qui s’étend autour de la piqûre, trois à trente jours après | Pas de douleur, peu de démangeaison | Parfois fatigue, fièvre légère | Plus tard : douleurs de nerfs, visage paralysé, gros genou
+C Une bactérie, la borrélie, transmise par une tique infectée | Promenade en forêt, herbes hautes, jardinage, du printemps à l’automne | Tique laissée longtemps en place
+E Traitée au stade de la tache, elle guérit presque toujours. Sans traitement, la bactérie peut toucher les nerfs, les articulations ou, plus rarement, le cœur.
+X La tache suffit : pas de prise de sang à ce stade, elle serait souvent négative. Plus tard, une prise de sang en deux temps aide.
+T Retirer la tique avec un tire-tique, en tournant | Désinfecter, noter la date, surveiller un mois | Antibiotique 14 jours si la tache apparaît | Antibiotique 14 à 28 jours pour les formes plus tardives
+P Vêtements longs et couvrants, chaussettes par-dessus le pantalon | Répulsif | S’inspecter au retour : plis, cheveux, derrière les genoux | Retirer la tique le jour même
+A Tache rouge de plus de 5 cm qui grandit, ou fièvre dans le mois qui suit une piqûre de tique.
+U Moitié du visage paralysée, mal de tête avec nuque raide, malaise ou cœur très lent : avis en urgence le jour même, ou le 15.
+R Érythème migrant = Diagnostic clinique, sans sérologie | Doxycycline = 14 jours, traitement de première intention chez l’adulte | Neuroborréliose = Radiculite, paralysie faciale ; ponction lombaire | Sérologie positive isolée = Trace d’un contact ancien, pas une preuve de maladie
+I Toute piqûre de tique demande un antibiotique = Non. On retire la tique et on surveille la peau pendant un mois.
 `

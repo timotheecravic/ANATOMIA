@@ -126,4 +126,28 @@ S .54 .74 | Le sommeil est coupé des dizaines de fois : on se lève épuisé, a
 R On s’endort > Les muscles de la gorge se relâchent > Le passage se ferme > L’oxygène baisse > Le cerveau réveille le corps > Et cela recommence toute la nuit
 Q Pourquoi est-on fatigué malgré une longue nuit ? | Le cerveau est réveillé des dizaines de fois | On a trop dormi | La chambre est trop chaude | Ces réveils d’une seconde cassent le sommeil sans laisser de souvenir.
 Q Que fait la machine ? | Elle garde la gorge ouverte avec de l’air | Elle endort plus fort | Elle donne un médicament | L’air sous pression empêche la gorge de se fermer.
+@bronchite
+I Après un rhume, le virus descend parfois dans les bronches. On tousse pendant des semaines, et c’est normal. Chez un bébé, il faut être plus attentif.
+# D’abord, des bronches en bonne santé
+0 .16 c | L’arbre de l’air | L’air passe par la trachée, puis par des tuyaux de plus en plus fins : les bronches.
+= Bronche : tuyau qui amène l’air dans le poumon.
+0 .16 m | Un tuyau bien ouvert | La paroi est mince, l’air passe librement. Un film de mucus piège les poussières.
+# Le virus descend
+.16 .32 c | Du nez aux bronches | Le virus du rhume glisse vers la trachée, puis dans les bronches.
+.32 .48 m | La paroi gonfle | Elle rougit, s’épaissit et fabrique du mucus.
+> Le tuyau se rétrécit : l’air siffle et le souffle est plus court.
+= Inflammation : réaction du corps qui fait rougir, gonfler et chauffer.
+.48 .64 c | On tousse | Les petits poils qui remontaient le mucus sont abîmés. La toux prend le relais.
+> Chaque quinte est un coup d’air qui décolle le mucus. Il ne faut pas chercher à la bloquer à tout prix.
+# Pourquoi c’est plus sérieux chez un bébé
+.64 .84 m | De minuscules tuyaux | Les bronches d’un bébé sont très fines. Le même gonflement les bouche presque.
+> Il respire vite, se fatigue et boit moins : c’est la bronchiolite.
+= Bronchiolite : infection des plus petites bronches, avant deux ans.
++ La résistance d’un tuyau dépend de son rayon à la puissance quatre. Si le rayon est divisé par deux, l’air passe environ seize fois moins bien.
+.84 1 c | La réparation | Le virus part en quelques jours. La paroi se répare lentement.
+> La toux dure deux à trois semaines, même quand on n’est plus malade.
+S .34 .5 m | Le mucus et la paroi gonflée rétrécissent le tuyau : l’air siffle. La toux chasse le mucus. La brûlure derrière le sternum vient de la trachée irritée.
+R Le virus descend dans les bronches > La paroi gonfle > Le mucus s’accumule > On tousse pour le chasser > La paroi se répare en trois semaines
+Q Pourquoi tousse-t-on encore trois semaines après ? | La paroi des bronches se répare lentement | Le virus est toujours là | L’antibiotique a échoué | L’infection dure quelques jours, mais la muqueuse abîmée reste sensible plus longtemps.
+Q Pourquoi le même virus gêne-t-il plus un bébé ? | Ses bronches sont très étroites | Il a plus de mucus | Son cœur bat trop vite | Un petit gonflement suffit à boucher un tuyau très fin.
 `

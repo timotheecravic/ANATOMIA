@@ -85,4 +85,37 @@ A Douleur, sensibilité ou tache : consulter avant que la douleur s’installe.
 U Joue gonflée, fièvre, difficulté à ouvrir la bouche, à avaler ou à respirer : urgences, 15.
 R Seuil = Déminéralisation de l’émail sous pH 5,5 | Germes = Streptococcus mutans, lactobacilles | Classification = ICDAS 0 à 6 | Pulpite = Réversible ou irréversible | Risque = Cellulite cervico-faciale : éviter les anti-inflammatoires sans avis | Fluor = 1 000 à 1 450 ppm selon l’âge
 I Ce sont les dents de lait, ce n’est pas grave = Une carie sur une dent de lait fait mal et peut abîmer la dent définitive.
+@urticaire
+S Plaques rouges ou roses en relief | Démangeaison forte | Chaque plaque disparaît en moins de 24 heures | Parfois paupières ou lèvres gonflées
+C Infection virale, très souvent chez l’enfant | Médicament, aliment, piqûre d’insecte | Froid, chaleur, pression, effort | Souvent, aucune cause retrouvée
+E Une poussée dure de quelques heures à quelques jours. Au-delà de six semaines, elle est dite chronique : elle finit par disparaître, parfois après des années.
+X L’examen suffit. On ne fait des tests d’allergie que si une cause précise est suspectée.
+T Antihistaminique, qui bloque le signal de l’histamine | Compresses fraîches | Éviter la cause si elle est connue | Forme chronique : dose augmentée ou injection, avec un spécialiste
+P Noter ce qui précède une poussée | Signaler toute réaction à un médicament | Éviter chaleur, alcool et anti-inflammatoires pendant une poussée
+A Urticaire de plus de quelques jours, plaques douloureuses ou qui restent plus de 24 heures, fièvre associée.
+U Langue ou gorge qui gonfle, voix qui change, souffle court, malaise : appelez le 15 ou le 112 et utilisez le stylo d’adrénaline s’il y en a un.
+R Lésion fixe plus de 24 h = Penser à une vascularite urticarienne | Chronique = Plus de 6 semaines ; bilan limité | Omalizumab = Anticorps anti-IgE dans les formes résistantes | Corticoïdes = À éviter : rebond fréquent
+I L’urticaire, c’est une allergie alimentaire = Rarement. Un virus banal ou aucune cause retrouvée sont bien plus fréquents.
+@mycose
+S Peau blanche et fissurée entre les orteils | Démangeaison, odeur | Rond rouge qui pèle sur les bords | Ongle épais et jaune
+C Champignon attrapé à la piscine, dans une douche ou sur un animal | Humidité : chaussures fermées, plis, sueur | Diabète, antibiotiques ou baisse des défenses pour les levures
+E Une crème guérit la peau en deux à quatre semaines. Un ongle demande six à douze mois. Sans traitement, elle s’étend ou revient.
+X L’aspect suffit pour la peau. Pour un ongle ou les cheveux, on prélève avant de traiter.
+T Crème antifongique une à deux fois par jour | Continuer une à deux semaines après la guérison visible | Vernis ou comprimés pour un ongle | Bien sécher entre les orteils
+P Tongs à la piscine | Chaussettes en coton changées chaque jour | Laisser sécher les chaussures | Traiter toute la famille si nécessaire
+A Ongle atteint, plaque du cuir chevelu, diabète, pas d’amélioration après deux semaines de crème.
+U Pied rouge, chaud, douloureux, avec fièvre : une bactérie est entrée, consultez en urgence le jour même.
+R Dermatophyte = Trichophyton rubrum le plus souvent | Teigne = Traitement oral obligatoire chez l’enfant | Candidose des plis = Fond du pli rouge vif, bord émietté | Terbinafine orale = Bilan du foie si traitement long
+I Une mycose vient d’un manque d’hygiène = Non. Trop laver ou mal sécher peut même la favoriser.
+@herpes
+S Picotements ou brûlure, puis petites cloques en bouquet | Souvent au bord des lèvres | Ou sur les parties génitales | Première fois parfois avec fièvre et ganglions
+C Contact direct avec une cloque, la salive ou la peau d’une personne porteuse | Réveil par le soleil, la fièvre, la fatigue, le stress ou les règles
+E Une poussée guérit en une à deux semaines sans cicatrice. Le virus reste toute la vie ; les poussées s’espacent avec le temps.
+X L’aspect suffit. Un prélèvement confirme en cas de doute, surtout pour l’herpès génital.
+T Ne pas toucher, laver à l’eau et au savon | Crème ou comprimé antiviral dès les premiers picotements | Traitement quotidien si les poussées sont fréquentes | Antidouleur si besoin
+P Pas de baiser ni de rapport pendant une poussée | Crème solaire sur les lèvres | Préservatif, qui réduit le risque sans l’annuler | Ne jamais embrasser un bébé avec un bouton de fièvre
+A Première poussée génitale, plus de six poussées par an, grossesse, eczéma étendu.
+U Œil rouge et douloureux, bébé de moins d’un mois, fièvre avec confusion : urgence, appelez le 15 ou le 112.
+R HSV-1 et HSV-2 = Les deux touchent visage et zone génitale | Aciclovir IV = Dès la suspicion d’encéphalite | Grossesse = Poussée au moment du travail : césarienne discutée | Excrétion asymptomatique = Transmission possible sans lésion visible
+I On n’est contagieux que s’il y a un bouton = Le risque est bien plus fort à ce moment, mais il existe aussi entre les poussées.
 `

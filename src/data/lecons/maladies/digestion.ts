@@ -184,4 +184,73 @@ S .4 .62 | La douleur se calme souvent après être allé aux toilettes : l’in
 R L’intestin et le cerveau se parlent > Les messages sont amplifiés > Une contraction normale fait mal > Le rythme se dérègle > L’intestin reste intact > De petits réglages espacent les crises
 Q Les examens sont normaux : la douleur est-elle imaginaire ? | Non, l’hypersensibilité est réelle | Oui | Oui, le plus souvent | Elle se mesure : l’intestin réagit plus fort que la normale.
 Q Ce syndrome abîme-t-il l’intestin ? | Non | Oui, peu à peu | Oui, il donne le cancer | Il est gênant, mais sans gravité.
+@hemorroides
+I Tout le monde a des hémorroïdes : ce sont des coussinets utiles. On en parle seulement quand ils gonflent, saignent ou font mal.
+# D’abord, à quoi elles servent
+0 .16 c | La fin du tube digestif | Le rectum garde les selles. Un muscle en anneau ferme la sortie.
+0 .16 m | Des coussinets de veines | Juste au-dessus de ce muscle, de petits coussinets remplis de sang ferment le passage comme un joint.
+= Hémorroïdes : coussinets de veines qui aident à fermer l’anus. Le mot sert aussi à parler de leur maladie.
+# Ce qui les abîme
+.16 .32 m | On pousse, elles gonflent | Quand les selles sont dures, on pousse. La pression monte et le sang reste dans ces veines.
+> Répété pendant des mois, cet effort les étire et les fait descendre.
+.32 .5 m | Elles saignent | Les selles frottent sur ces veines gonflées.
+> Un sang rouge vif apparaît, sans douleur : à cet endroit, il n’y a pas de nerfs de la douleur.
+.5 .76 m | La boule douloureuse | À l’extérieur, la peau est très sensible. Si un caillot se forme dans une veine, une boule dure apparaît et fait très mal.
+= Thrombose : caillot de sang formé dans un vaisseau.
++ La frontière entre la zone insensible et la zone sensible est une ligne précise, à deux centimètres de la sortie. Elle sépare les hémorroïdes internes et externes.
+# Les calmer
+.76 1 m | Des selles molles | Avec des fibres et de l’eau, les selles glissent. On ne pousse plus, les coussinets dégonflent.
+.76 1 c | Ne pas se tromper | Un polype ou un cancer peut saigner de la même façon.
+> Un saignement doit toujours être montré à un médecin, sans honte : il en voit tous les jours.
+S .34 .5 m | Le sang est rouge vif, car il sort tout près de la fin. À l’intérieur, cela ne fait pas mal. À l’extérieur, la peau a beaucoup de nerfs : un caillot y est très douloureux.
+R Les selles sont dures > On pousse longtemps > Les veines se remplissent et gonflent > Les selles les frottent, elles saignent > Fibres et eau les laissent guérir
+Q Pourquoi une hémorroïde interne saigne-t-elle sans faire mal ? | Il n’y a pas de nerfs de la douleur à cet endroit | Le sang coule trop vite | Elle est trop petite | La paroi interne est insensible, contrairement à la peau du bord de l’anus.
+Q Quel est le premier traitement ? | Des selles molles, avec fibres et eau | Une opération | Un antibiotique | Moins on pousse, moins les veines gonflent. Une opération est rarement nécessaire.
+@hernie-inguinale
+I Une boule apparaît à l’aine quand on tousse et rentre quand on s’allonge. C’est un bout d’intestin qui passe par un trou de la paroi du ventre.
+# D’abord, ce qui retient les intestins
+0 .16 m | Une paroi en couches | De dehors vers dedans : la peau, un peu de graisse, des muscles, une membrane. Derrière, les intestins.
+0 .16 c | Un passage à l’aine | À cet endroit, la paroi a une petite ouverture naturelle. Chez l’homme, elle laisse passer le cordon du testicule.
+> C’est un point faible, dès la naissance.
+= Aine : pli entre le ventre et la cuisse.
+# La boule
+.16 .34 m | L’ouverture s’élargit | Avec l’âge, la toux ou les efforts, les tissus se relâchent.
+.34 .52 m | L’intestin s’y glisse | La pression du ventre pousse une anse d’intestin dans l’ouverture.
+> Une boule soulève la peau. Couché, la pression baisse et elle rentre.
+= Hernie : organe qui sort de sa place par une ouverture.
+.52 .58 c | Elle sort et rentre | Debout, en toussant ou en portant, elle ressort. Elle tire plus qu’elle ne fait mal.
+# Le danger : l’étranglement
+.58 .76 m | L’anse est coincée | Parfois, le bord de l’ouverture serre l’intestin comme un nœud. Le sang ne passe plus.
+> La boule devient dure et très douloureuse. Il faut opérer dans les heures qui suivent, avant que l’intestin meure.
++ Moins de deux à trois hernies sur cent s’étranglent chaque année. C’est pourquoi on peut parfois attendre, mais jamais ignorer une boule qui durcit.
+# Réparer
+.76 1 m | Refermer avec un filet | Le chirurgien remet l’intestin dans le ventre et pose un filet souple sur l’ouverture.
+> Les tissus poussent à travers les mailles et renforcent la paroi.
+S .4 .56 c | La boule apparaît debout, car la pression du ventre pousse vers le bas. Elle disparaît couché, car l’intestin glisse en arrière. La lourdeur vient des tissus étirés.
+R La paroi a un point faible > Il s’élargit avec les efforts et l’âge > L’intestin sort sous la peau > S’il se coince, le sang ne passe plus > Le chirurgien le remet en place et ferme
+Q Quel signe est une urgence ? | Une boule dure qui ne rentre plus et fait mal | Une boule qui sort en toussant | Une lourdeur en fin de journée | L’intestin est étranglé et manque de sang : il faut opérer vite.
+Q Pourquoi la boule disparaît-elle en position allongée ? | L’intestin retourne dans le ventre | Elle a guéri | Le muscle la digère | Couché, plus rien ne pousse l’intestin vers l’aine.
+@constipation
+I Tout se passe dans le côlon, un long tuyau qui pousse les restes du repas et reprend leur eau. S’ils traînent, ils sèchent. C’est toute l’histoire de la constipation.
+# D’abord, un transit normal
+0 .18 c | Un long tapis roulant | Après l’intestin grêle, les restes du repas parcourent le côlon en un à trois jours.
+= Côlon : dernière partie de l’intestin, longue d’environ un mètre et demi.
+0 .18 m | Il pousse et il boit | La paroi pousse par des vagues lentes. En même temps, elle reprend l’eau des restes.
+> Au départ, c’est liquide. À l’arrivée, c’est mou et moulé.
+# Le transit ralentit
+.18 .34 m | Les vagues s’espacent | Trop peu de fibres : les selles sont petites et la paroi ne les sent pas. Sans mouvement, elle ralentit aussi.
+= Fibres : partie des végétaux que l’on ne digère pas.
+.34 .52 m | Elles sèchent | Plus les selles traînent, plus le côlon leur prend de l’eau.
+> Elles deviennent dures et petites, donc encore plus difficiles à pousser. C’est un cercle vicieux.
+.52 .68 c | On force | Les selles s’accumulent à la fin du côlon. Le ventre gonfle et il faut pousser.
+> Pousser souvent abîme les veines de l’anus : ce sont les hémorroïdes.
+# Relancer
+.68 1 m | Les fibres gardent l’eau | Elles se gorgent d’eau comme une éponge et font du volume. La paroi les sent et se remet à pousser.
+> Les selles redeviennent molles et glissent.
++ Les laxatifs doux fonctionnent de la même façon : ils retiennent l’eau dans l’intestin. Ceux qui irritent la paroi ne doivent pas être pris longtemps sans avis.
+.68 1 c | Écouter l’envie | Après un repas, le côlon se contracte naturellement. C’est le bon moment pour aller aux toilettes, pieds surélevés.
+S .4 .66 c | Les selles sont dures car elles ont perdu leur eau. Le ventre gonfle car les gaz sont retenus. L’impression de ne pas avoir fini vient des selles qui restent en haut.
+R Le côlon ralentit > Il reprend trop d’eau > Les selles durcissent > Il faut forcer > Fibres, eau et mouvement relancent la machine
+Q Pourquoi les selles deviennent-elles dures ? | Le côlon reprend trop d’eau | On mange trop de légumes | L’estomac les écrase | Plus elles restent longtemps dans le côlon, plus elles sèchent.
+Q À quoi servent les fibres ? | À garder l’eau et faire du volume | À tuer les bactéries | À nourrir les muscles | Non digérées, elles se gorgent d’eau et stimulent la paroi.
 `

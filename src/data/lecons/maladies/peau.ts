@@ -166,4 +166,70 @@ S .42 .72 c | Pas de douleur dans l’émail, un peu dans la dentine, beaucoup d
 R Des bactéries mangent le sucre > Elles rejettent de l’acide > L’émail se perce sans douleur > La dentine se creuse : ça devient sensible > Le nerf s’enflamme : ça fait mal > On soigne avant
 Q Qui creuse la dent ? | L’acide fabriqué par les bactéries | Le sucre directement | Le froid | Sans bactéries ou sans sucre, pas d’acide.
 Q Grignoter toute la journée, est-ce pire qu’un dessert ? | Oui, la bouche reste acide tout le temps | Non | Non, si c’est salé | La salive n’a plus le temps de réparer l’émail.
+@urticaire
+I Des plaques qui grattent apparaissent, puis disparaissent, puis reviennent ailleurs. C’est comme si la peau touchait des orties. Le responsable s’appelle l’histamine.
+# D’abord, ce que cache la peau
+0 .18 c | Une peau calme | Sous la surface de la peau vivent des cellules de garde : les mastocytes.
+= Mastocyte : cellule de défense remplie de grains d’histamine.
+0 .18 m | Des grains prêts à sortir | Chaque mastocyte est rempli de petits grains. Ils contiennent un signal d’alarme, l’histamine.
+= Histamine : messager qui ouvre les vaisseaux et fait gratter.
+# L’alarme se déclenche
+.18 .36 m | Un déclencheur | Un virus, un médicament, le froid, une pression, parfois un aliment. Le mastocyte s’ouvre et libère ses grains.
+.36 .54 m | L’eau sort des vaisseaux | L’histamine élargit les petits vaisseaux et les rend poreux. L’eau passe dans la peau.
+> La peau se soulève : c’est la plaque. L’histamine excite aussi les nerfs : ça gratte.
+.4 .54 c | Des plaques en relief | Elles ont un bord net et la forme d’une carte. Quand on appuie, elles blanchissent.
+# Elles bougent
+.54 .76 c | Jamais au même endroit | L’eau est vite reprise par le corps. Une plaque s’efface en moins d’un jour, une autre naît ailleurs.
+> C’est ce qui permet de reconnaître l’urticaire.
++ Si une même plaque reste plus de 24 heures, fait mal ou laisse une marque, ce n’est probablement pas une urticaire simple : un médecin doit la voir.
+# Calmer la peau
+.76 1 m | Bloquer le signal | Un antihistaminique prend la place de l’histamine sur sa serrure. La peau n’entend plus l’alarme.
+> Bouche qui gonfle, voix qui change ou souffle court : ce n’est plus une simple urticaire, appelez le 15.
+S .4 .54 m | Le relief vient de l’eau sortie des vaisseaux. La couleur vient des vaisseaux ouverts. La démangeaison vient des nerfs réveillés par l’histamine.
+R Un déclencheur réveille le mastocyte > L’histamine sort > Les vaisseaux s’ouvrent et fuient > La peau se soulève et gratte > L’eau est reprise, la plaque disparaît
+Q Qu’est-ce qui permet de reconnaître une urticaire ? | Chaque plaque disparaît en moins de 24 heures | Les plaques sont toujours sur le ventre | Il y a toujours de la fièvre | Les plaques changent de place d’heure en heure.
+Q Comment agit un antihistaminique ? | Il empêche l’histamine de passer son message | Il détruit les mastocytes | Il refroidit la peau | Il occupe la serrure de l’histamine, qui ne peut plus agir.
+@mycose
+I Un champignon peut vivre sur la peau. Il est minuscule, il aime les endroits chauds et humides, et il se nourrit de peau morte.
+# D’abord, la surface de la peau
+0 .18 m | Une couche morte qui protège | Tout en haut, la peau est faite de cellules mortes et sèches. Elles partent et sont remplacées sans arrêt.
+= Kératine : matière dure de la peau morte, des ongles et des cheveux.
+0 .18 c | Un coin chaud et humide | Entre les orteils, la sueur ne sèche pas bien. Cette couche se ramollit.
+> C’est l’endroit rêvé pour un champignon.
+# Le champignon s’installe
+.18 .36 m | Une graine se pose | À la piscine ou sous une douche partagée, des spores se collent à la peau.
+= Spore : graine de champignon, invisible à l’œil nu.
+.36 .56 m | Il pousse en filaments | La spore germe. De longs filaments avancent entre les cellules mortes et les digèrent.
+> La peau pèle, blanchit et se fend. Le champignon ne descend pas plus bas : il ne trouve rien à manger dans la peau vivante.
+.56 .76 c | Ça gratte | Les défenses réagissent à ces filaments. La peau rougit et démange.
+> En grattant, on transporte le champignon ailleurs : un ongle, une main, un pli.
++ Une autre famille, les levures, vit déjà sur nous sans gêner. Après un antibiotique ou avec un diabète, elles se multiplient trop : c’est le muguet dans la bouche, ou la mycose vaginale.
+# S’en débarrasser
+.76 1 m | Une crème, longtemps | Elle perce l’enveloppe du champignon. Il faut continuer après la disparition des signes.
+> S’il reste quelques filaments, il repousse.
+S .5 .76 c | La peau pèle car sa couche morte est digérée. Elle gratte car les défenses attaquent. L’odeur vient des bactéries qui profitent de l’humidité.
+R La peau reste humide > Une spore s’y pose > Des filaments mangent la couche morte > Les défenses réagissent, ça gratte > Une crème et une peau sèche l’éliminent
+Q Pourquoi le champignon reste-t-il en surface ? | Il se nourrit de peau morte | Il a peur du sang | Il est trop gros | La kératine n’existe que dans la couche morte, les ongles et les cheveux.
+Q Pourquoi continuer la crème quand la peau semble guérie ? | Il reste des filaments invisibles | Pour adoucir la peau | Pour éviter une allergie | Quelques filaments suffisent à faire repartir la mycose.
+@herpes
+I Le bouton de fièvre revient toujours au même endroit. Ce n’est pas un hasard : le virus habite dans le nerf qui mène à cet endroit.
+# La première rencontre
+0 .18 c | Un simple contact | Un baiser suffit. Le virus passe par la peau des lèvres, souvent dans l’enfance. Le plus souvent, on ne sent rien.
+# Il se cache
+.18 .36 c | Il remonte le nerf | Le virus entre dans le bout d’un nerf. Il remonte jusqu’à un petit renflement près du cerveau, le ganglion.
+= Ganglion nerveux : petit renflement où sont rangées les cellules d’un nerf.
+.36 .52 m | Il s’endort dans le noyau | Il s’installe à côté de l’ADN de la cellule et se tait.
+> Les défenses ne voient rien : il reste là toute la vie.
+= Virus latent : virus présent mais endormi.
+# Il se réveille
+.52 .68 c | Soleil, fièvre, fatigue | Quand le corps est fragilisé, le virus se remet à se copier. Il redescend par le même nerf.
+> Il arrive toujours au même endroit : c’est pour cela que le bouton revient à la même place.
+.68 .86 c | Le bouquet de cloques | Ça picote, puis de petites cloques apparaissent. Elles sont pleines de virus.
+> C’est le moment le plus contagieux : pas de baiser, on se lave les mains.
++ Un antiviral ressemble à une brique de l’ADN, mais elle est fausse. Le virus l’utilise pour se copier, et la copie s’arrête.
+.86 1 c | Une croûte, puis plus rien | Les défenses reprennent la main. La peau guérit sans cicatrice en une à deux semaines. Le virus se rendort.
+S .68 .84 c | Les picotements viennent du virus qui arrive au bout du nerf. Les cloques viennent des cellules de la peau qu’il détruit. La peau guérit vite, car sa couche profonde n’est pas touchée.
+R Le virus entre par la peau > Il remonte un nerf > Il s’endort dans le ganglion > Il se réveille et redescend > Des cloques sortent au même endroit
+Q Pourquoi le bouton de fièvre revient-il au même endroit ? | Le virus redescend toujours le même nerf | La peau y est plus fine | On se touche souvent là | Le virus vit dans le ganglion de ce nerf et suit toujours le même chemin.
+Q Peut-on faire disparaître le virus pour toujours ? | Non, mais on espace les poussées | Oui, avec un antibiotique | Oui, avec une crème | Endormi dans le nerf, il échappe aux médicaments. Les antiviraux freinent seulement ses réveils.
 `

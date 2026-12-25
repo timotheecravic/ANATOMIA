@@ -3,6 +3,9 @@ import type { Processus } from '@/engine/physiology/atelier'
 import { CATS, PROCESSUS } from '@/data/processus/liste'
 type Paquet = () => Promise<{ FILMS: Processus[] }>
 const PAQUETS: [string, Paquet][] = [
+  ['arret-cardiaque etouffement hemorragie choc-allergique malaise coup-chaleur', () => import('./maladies/urgences')],
+  ['rhume angine bronchite hepatites meningite zona lyme', () => import('./maladies/courantes')],
+  ['conjonctivite urticaire mycose herpes hemorroides hernie-inguinale constipation', () => import('./maladies/courantes2')],
   ['entorse-cheville ligament-croise ligament-lateral-genou menisque luxation-epaule', () => import('./maladies/ligaments')],
   ['tendinopathie rupture-achille coiffe coude-tennis aponevrosite capsulite bursite syndrome-rotulien essuie-glace', () => import('./maladies/tendons')],
   ['dechirure-musculaire courbatures crampe adducteurs periostite', () => import('./maladies/muscles')],

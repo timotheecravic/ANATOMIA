@@ -1,5 +1,7 @@
 import { lire } from './lire'
 import type { Dossier } from './lire'
+import urgences from './urgences'
+import mental from './mental'
 import os from './os'
 import articulations from './articulations'
 import muscles from './muscles'
@@ -21,5 +23,5 @@ import genes from './genes'
 /** Une fiche par maladie : signes, causes, évolution, soins, prévention, urgence, repères pour les professionnels. */
 export const DOSSIERS: Record<string, Dossier> = Object.assign(
   {},
-  ...[os, articulations, muscles, dos, coeur, cerveau, poumons, digestion, reins, hormones, infections, sang, cancers, sens, peau, femmes, genes].map(lire),
+  ...[urgences, mental, os, articulations, muscles, dos, coeur, cerveau, poumons, digestion, reins, hormones, infections, sang, cancers, sens, peau, femmes, genes].map(lire),
 )

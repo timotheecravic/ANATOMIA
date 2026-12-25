@@ -64,4 +64,15 @@ P Poids stable, activité physique | Pas d’alcool ni de somnifère le soir
 A Somnolence au volant ou pauses vues par l’entourage : consulter, et ne pas conduire si l’on s’endort.
 R Définition = Index d’apnées-hypopnées ≥ 5/h avec signes, sévère ≥ 30/h | Dépistage = STOP-BANG, échelle d’Epworth | Conséquences = HTA résistante, fibrillation, diabète | Traitement = PPC si IAH ≥ 15 avec symptômes ; observance ≥ 4 h par nuit | Réglementation = Aptitude à la conduite à évaluer
 I Ronfler, c’est bien dormir = Ronfler avec des pauses, c’est manquer d’oxygène toute la nuit.
+@bronchite
+S Toux, sèche puis grasse | Fatigue, petite fièvre | Brûlure derrière le sternum en toussant | Chez le bébé : respiration rapide, sifflement, biberons difficiles
+C Un virus dans plus de neuf cas sur dix | Le virus respiratoire syncytial (VRS) pour la bronchiolite | Tabac, y compris celui des autres, et pollution
+E L’infection dure quelques jours, mais la toux deux à trois semaines. La bronchiolite est la plus forte vers le deuxième ou troisième jour, puis s’améliore en une dizaine de jours.
+X L’écoute des poumons suffit. Une radio sert à chercher une pneumonie si la fièvre dure ou si la personne est essoufflée.
+T Repos et boissons | Paracétamol en cas de fièvre gênante | Pas d’antibiotique dans la forme habituelle | Bébé : laver le nez avant les repas, fractionner les biberons, le coucher sur le dos
+P Se laver les mains avant de toucher un bébé | Ne pas fumer près d’un enfant | Vaccin de la future mère ou anticorps au nouveau-né contre le VRS | Masque si l’on tousse
+A Fièvre plus de trois jours, crachats avec du sang, toux de plus de trois semaines, maladie des poumons ou du cœur connue.
+U Lèvres bleues, bébé qui creuse le ventre en respirant, qui boit moins de la moitié ou a moins de six semaines : appelez le 15 ou le 112.
+R Auscultation = Ronchi diffus ; foyer localisé : penser pneumonie | Nirsévimab = Anticorps à longue durée d’action contre le VRS chez le nourrisson | Bronchodilatateurs = Non recommandés dans la première bronchiolite | Signes de gravité = Moins de 6 semaines, saturation basse, alimentation inférieure à la moitié
+I Tousser gras impose un antibiotique = Non. La toux grasse vient du mucus, que l’infection soit virale ou non.
 `

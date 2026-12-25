@@ -96,4 +96,37 @@ P Repérer ses déclencheurs | Dormir assez, réduire le stress
 A Sang dans les selles, amaigrissement, fièvre, ou début après 50 ans : consulter.
 R Critères = Rome IV : douleur ≥ 1 jour par semaine depuis 3 mois, liée au transit | Alarmes = Rectorragie, anémie, antécédent familial de cancer ou de MICI | Bilan = NFS, CRP, sérologie cœliaque, calprotectine | FODMAP = Éviction 4 à 6 semaines puis réintroduction
 I C’est imaginaire = Les douleurs sont réelles et l’hypersensibilité de l’intestin se mesure.
+@hemorroides
+S Sang rouge vif sur le papier, sans douleur | Gêne, démangeaison | Boule qui sort en poussant | Boule bleutée très douloureuse si un caillot se forme
+C Constipation et efforts de poussée | Longues minutes assis aux toilettes | Grossesse et accouchement | Âge, diarrhée répétée
+E Une crise dure quelques jours. Un caillot externe se résorbe en une à trois semaines. Sans changer le transit, les crises reviennent.
+X Un examen simple, avec un petit tube, permet de voir. Une coloscopie est discutée selon l’âge et les signes, pour ne pas manquer un polype ou un cancer.
+T Fibres et eau pour des selles molles | Ne pas pousser longtemps | Crème, bain tiède et antidouleur pendant la crise | Gestes au cabinet (élastique) ou chirurgie si cela persiste
+P Fruits, légumes, céréales complètes | Boire et bouger | Aller aux toilettes dès l’envie, sans téléphone | Pieds surélevés
+A Tout saignement par l’anus doit être montré à un médecin, même si vous pensez à des hémorroïdes.
+U Saignement abondant, malaise ou douleur insupportable avec fièvre : consultez en urgence.
+R Grade 1 à 4 = Saignement ; sort et rentre seule ; à réintégrer ; permanente | Thrombose externe = Incision possible dans les 72 premières heures | Ligature élastique = Hémorroïdes internes de grade 2 | Saignement après 45 ans = Coloscopie à discuter
+I Le sang rouge vif vient forcément des hémorroïdes = Non. Un polype ou un cancer peut saigner de la même façon.
+@hernie-inguinale
+S Boule à l’aine, debout ou en toussant | Elle rentre en position allongée | Lourdeur, tiraillement | Dure, douloureuse, avec vomissements : étranglement
+C Passage naturel de l’aine plus large chez l’homme | Âge et fragilité des tissus | Toux chronique, constipation, efforts répétés | Présente dès la naissance chez certains bébés
+E Elle ne guérit pas seule chez l’adulte et grossit lentement. Le risque d’étranglement est faible chaque année, mais il augmente si elle fait mal.
+X L’examen debout, en toussant, suffit. Une échographie aide si la boule n’est pas nette.
+T Surveillance possible si elle ne gêne pas | Opération programmée, souvent avec un filet | Sortie le jour même le plus souvent | Reprise des efforts en quelques semaines
+P Éviter de forcer aux toilettes | Soigner une toux chronique, arrêter de fumer | Soulever avec les jambes, en expirant
+A Toute boule de l’aine doit être montrée à un médecin, surtout chez un bébé ou une femme.
+U Boule dure qui ne rentre plus, douleur forte, vomissements : appelez le 15 ou allez aux urgences.
+R Indirecte = Par l’anneau profond, en dehors des vaisseaux épigastriques | Directe = Au travers de la paroi, en dedans | Hernie crurale = Plus fréquente chez la femme, risque d’étranglement élevé | Femme = Chirurgie conseillée d’emblée, en raison du risque de hernie crurale
+I Une hernie se soigne avec une ceinture = Non. Un bandage la retient, mais ne ferme pas le trou.
+@constipation
+S Moins de trois selles par semaine | Selles dures, en billes | Efforts, impression de ne pas avoir fini | Ventre gonflé
+C Peu de fibres, peu d’eau, peu de mouvement | Se retenir souvent | Grossesse, voyage, âge | Médicaments : opioïdes, fer, certains antidépresseurs
+E Elle s’améliore le plus souvent en quelques semaines avec des changements simples. Elle peut entraîner hémorroïdes et fissures.
+X Aucun examen dans la forme habituelle. On cherche une cause si elle est récente, inexpliquée ou accompagnée de signes d’alerte.
+T 25 à 30 g de fibres par jour, ajoutées peu à peu | Boire davantage si l’on boit peu | Bouger chaque jour | Laxatif doux, qui garde l’eau dans les selles, si besoin
+P Aller aux toilettes à heure fixe, après un repas | Pieds sur un petit tabouret | Ne pas se retenir | Pruneaux, kiwis, légumes secs, pain complet
+A Constipation nouvelle après 45 ans, sang, amaigrissement, alternance avec des diarrhées, enfant qui se retient.
+U Plus de gaz ni de selles, ventre dur, vomissements : l’intestin est peut-être bouché, appelez le 15 ou le 112.
+R Critères de Rome IV = Au moins 2 signes, depuis plus de 3 mois | Macrogol = Laxatif osmotique de première intention | Opioïdes = Prescrire un laxatif d’emblée | Fécalome = Fausse diarrhée chez la personne âgée
+I Il faut aller à la selle tous les jours = Non. Entre trois fois par jour et trois fois par semaine, tout est normal si c’est confortable.
 `

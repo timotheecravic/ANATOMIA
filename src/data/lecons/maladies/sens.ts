@@ -145,4 +145,26 @@ S .5 .68 c | Le vertige ne dure que le temps où les cristaux roulent. S’il es
 R Des cristaux se décollent > Ils tombent dans un tuyau de l’oreille > On se couche : ils roulent > Le liquide bouge sans raison > Le cerveau croit que l’on tourne > Une manœuvre les fait ressortir
 Q Pourquoi le vertige arrive-t-il en se couchant ? | Les cristaux roulent dans le tuyau | Le sang monte à la tête | Le lit bouge | La position de la tête change, et ils tombent plus bas.
 Q Combien de temps dure chaque vertige ? | Moins d’une minute | Toute la journée | Une semaine | Il s’arrête dès que les cristaux ne bougent plus.
+@conjonctivite
+I L’œil devient rouge, il pique et il coule. Dans la plupart des cas, c’est sans gravité. Voici pourquoi il rougit, et les deux signes qui doivent faire consulter vite.
+# D’abord, un œil en bonne santé
+0 .18 c | Une peau transparente | Le blanc de l’œil est couvert d’une peau très fine et transparente : la conjonctive.
+= Conjonctive : fine peau transparente qui couvre le blanc de l’œil et l’intérieur des paupières.
+0 .18 m | De minuscules vaisseaux | Elle contient des vaisseaux si fins qu’on ne les voit presque pas.
+> Tant qu’ils sont fermés, l’œil paraît blanc.
+# Quelque chose l’irrite
+.18 .36 c | Un doigt, un pollen, un microbe | On se frotte l’œil, et un virus ou une bactérie s’y dépose. Un pollen peut faire la même chose.
+.36 .54 m | Les vaisseaux s’ouvrent | Ils s’élargissent pour amener des globules blancs.
+> Plus de sang passe : le blanc de l’œil devient rouge.
+# Pourquoi il coule
+.54 .74 c | L’œil se lave | Les larmes emportent l’intrus. Claires, elles font penser à un virus ou à une allergie. Épaisses et jaunes, à une bactérie.
+> La nuit, ce liquide sèche : au réveil, les paupières sont collées.
++ L’allergie touche les deux yeux et gratte beaucoup. Le virus commence souvent d’un côté, puis passe à l’autre par les mains.
+# Guérir
+.74 1 c | Rincer et patienter | On nettoie avec du sérum, du coin interne vers l’extérieur, et on se lave les mains. L’œil redevient blanc en une à deux semaines.
+> Une douleur forte ou une vue qui baisse n’est pas normale : il faut consulter le jour même.
+S .4 .72 c | La rougeur vient des vaisseaux ouverts. Le « sable » vient de la surface irritée. La vue reste normale, car la partie transparente du centre n’est pas touchée.
+R Un microbe ou un pollen se pose > Les vaisseaux s’ouvrent > L’œil devient rouge > Les larmes le lavent > Il guérit en une à deux semaines
+Q Pourquoi l’œil devient-il rouge ? | De petits vaisseaux s’ouvrent | Du sang a coulé dans l’œil | Le blanc de l’œil change de couleur | Les vaisseaux existent déjà : ils s’élargissent pour amener des défenses.
+Q Quel signe doit faire consulter le jour même ? | Une baisse de la vue | Les paupières collées | Un œil qui gratte | La conjonctivite ne fait pas baisser la vue. Si elle baisse, une autre partie de l’œil est touchée.
 `

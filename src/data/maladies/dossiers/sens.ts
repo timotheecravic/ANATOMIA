@@ -76,4 +76,15 @@ A Vertige qui revient : consulter pour confirmer et traiter en quelques minutes.
 U Vertige continu avec trouble de la parole, vision double, faiblesse ou mal de tête brutal : 15.
 R Test = Dix-Hallpike : nystagmus vertical supérieur et torsionnel, latence, épuisement | Canal = Postérieur dans 80 à 90 % des cas | Traitement = Epley ou Sémont ; barbecue pour le canal latéral | Central = HINTS : impulsion normale, nystagmus changeant, déviation verticale
 I Il faut rester allongé et ne pas bouger = Bouger aide le cerveau à s’adapter et évite les récidives.
+@conjonctivite
+S Œil rouge | Sensation de sable, démangeaison | Larmes claires ou écoulement épais | Paupières collées le matin
+C Un virus, souvent après un rhume | Une bactérie, surtout chez l’enfant | Une allergie : pollen, poils, acariens | Un produit irritant, une lentille mal entretenue
+E Elle guérit seule en une à deux semaines. La forme allergique dure tant que l’allergène est là.
+X L’examen de l’œil suffit. Un prélèvement est rare.
+T Rincer l’œil au sérum physiologique, plusieurs fois par jour | Arrêter les lentilles | Collyre antibiotique dans certaines formes bactériennes seulement | Collyre antiallergique si l’allergie est en cause
+P Se laver les mains, ne pas se frotter les yeux | Serviette personnelle | Jeter le maquillage ouvert pendant l’infection | Ne jamais dormir avec ses lentilles
+A Écoulement épais qui dure plus de trois jours, nouveau-né, porteur de lentilles, signes au-delà de deux semaines.
+U Douleur forte, baisse de la vue, gêne intense à la lumière ou produit chimique dans l’œil : rincer longuement et consulter en urgence le jour même.
+R Virale = Suintement clair, ganglion devant l’oreille, bilatérale en quelques jours | Bactérienne = Sécrétions purulentes, paupières collées | Allergique = Prurit au premier plan, saison | Kératite = Douleur, photophobie, baisse d’acuité : avis ophtalmologique
+I Un œil rouge est toujours une conjonctivite = Non. Avec une douleur ou une baisse de vue, il faut penser à une maladie plus grave.
 `
