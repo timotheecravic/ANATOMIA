@@ -32,4 +32,9 @@
 | Parcours par public | Listes de liens vers les cours, films, mouvements et quiz existants | Aucun contenu en double, un lien à partager, progression gardée sur l'appareil |
 | Appareil féminin | Schémas 3D originaux, annoncés comme tels | Le modèle libre est masculin ; aucun modèle féminin libre n'a été intégré |
 | Rééducation | Le geste est expliqué, jamais prescrit : ni dose, ni durée | Ce choix revient au professionnel de santé |
+| Blessures et maladies | Le lecteur de la physiologie, avec une vue dans le corps, une vue agrandie et une même chronologie | Un seul moteur à maintenir ; on passe du corps aux cellules sans perdre l'étape |
+| Sain et atteint | Deux rendus du même film, l'un figé à l'état sain, caméra commune | La différence se voit d'un coup d'œil, sous le même angle |
+| Fiches de maladies | Signes, causes, examens, grands principes de soin, quand demander un avis ; ni dose, ni diagnostic, ni conseil personnalisé | Reste un outil d'explication, utilisable par un soignant |
+| Espace SVT | Rangé par niveau puis par thème, d'après les programmes en vigueur | Un professeur retrouve son chapitre ; les animations servent aussi au reste du site |
+| Reproduction, contraception, IST | Schémas sobres et neutres | Conviennent à une classe de collège |
 | Image de partage | Un même corps en trois couches, rendu depuis les vrais modèles | Montre ce que fait le site sans l'expliquer ; le script refuse une étiquette posée à côté de sa structure |

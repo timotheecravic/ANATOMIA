@@ -7,6 +7,7 @@
 - Dimensions comparées à des valeurs publiées pour 15 mesures seulement ([MESURES.md](MESURES.md)). L’œsophage y mesure 28 cm, contre 23 à 25 habituellement.
 - Les animations sont pédagogiques. Les trajectoires suivent des études publiées ; ce ne sont pas des enregistrements ni des simulations de forces.
 - Pose à la main : le bras, la jambe et le tronc suivent les limites des articulations, pas l'équilibre du corps ni la force des muscles.
+- Blessures et maladies : informations générales tirées de sources publiées, sans relecture médicale. Aucune ne remplace un examen.
 - Vitesses des fluides et tailles des particules : ajustées pour être visibles.
 - Les couleurs sont des conventions de dessin.
 
@@ -34,6 +35,9 @@ Aucun modèle libre n'existait. Ces pièces sont calculées à partir de leurs v
 
 ## Contenu pédagogique
 
+- Blessures et maladies : chaque film montre un déroulement typique. La gravité, la vitesse et les signes varient d'une personne à l'autre. Le corps reste celui d'un homme adulte ; endométriose, cancer du sein et autres sujets féminins sont des schémas.
+- Vues agrandies : tailles, couleurs et nombre de cellules adaptés pour être lisibles.
+- Chapitres de SVT : écrits d'après les programmes de cycle 4, de seconde et de première. Pour la terminale, le texte officiel n'a pas pu être lu directement : les thèmes viennent d'une ressource Éduscol. Un nouveau programme de cycle 4 était en projet en 2025 ; il faudra vérifier.
 - Appareil reproducteur féminin, cycle, fécondation et grossesse : schémas, car le modèle 3D est masculin.
 - Niveaux Collège, Lycée et Supérieur : repères choisis pour ce projet. Ils suivent les grands thèmes des programmes, sans les remplacer.
 - Courbes des processus (hormones, glycémie, tension, effort) : allures simplifiées, sans valeur de mesure.

@@ -7,10 +7,10 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | À réaliser | 0 |
 | En cours | 0 |
 | À vérifier | 14 |
-| Terminée et vérifiée | 1433 |
+| Terminée et vérifiée | 1449 |
 | Partiellement réalisée | 14 |
 | Bloquée par une dépendance identifiée | 1 |
-| **Total** | **1462** |
+| **Total** | **1478** |
 
 ## S01 — Organisation autonome et mémoire persistante
 
@@ -1718,3 +1718,24 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S49-022 | 49.5 Exigences › Chaque contenu cite ses sources, relues avant publication, et signale ce qui est simplifié | Terminée et vérifiée | Sources relevées et vérifiées sur PubMed et OpenStax ; aucun relecteur extérieur |
 | S49-023 | 49.5 Exigences › Aucun chiffre inventé, aucun diagnostic, aucun conseil médical personnalisé | Terminée et vérifiée |  |
 | S49-024 | 49.5 Exigences › Une notion par écran, des phrases courtes, un vocabulaire expliqué | Terminée et vérifiée |  |
+
+## S50 — Svt collège-lycée, blessures et maladies
+
+| Id | Exigence | État | Note |
+|---|---|---|---|
+| S50-001 | 50.1 Un espace dédié à la SVT › Une page à part entière pour le collège et le lycée, rangée comme les programmes officiels en vigueur : cycle 4, seconde, première et terminale de spécialité | Terminée et vérifiée |  |
+| S50-002 | 50.1 Un espace dédié à la SVT › Chaque chapitre réunit l'essentiel à retenir, le vocabulaire, les animations 3D, les cours et un quiz corrigé | Terminée et vérifiée |  |
+| S50-003 | 50.1 Un espace dédié à la SVT › Les thèmes qui manquaient : puberté, contraception, infections sexuellement transmissibles, grossesse, accouchement, digestion chimique, microbiote, bactéries et virus, antibiotiques et résistance, vaccination, méiose, copie de l'ADN, mutations, enzymes, sommeil, apprentissage, addictions | Terminée et vérifiée |  |
+| S50-004 | 50.1 Un espace dédié à la SVT › Les sujets de reproduction et de sexualité restent sobres, neutres et schématiques | Terminée et vérifiée |  |
+| S50-005 | 50.2 Blessures et maladies › Une page qui explique les blessures et les maladies courantes, avec une animation 3D étape par étape pour chacune | Terminée et vérifiée |  |
+| S50-006 | 50.2 Blessures et maladies › Montrer ce qui se passe concrètement dans le corps : le tissu sain, ce qui l'abîme, les cellules en jeu, puis la réparation ou l'évolution | Terminée et vérifiée |  |
+| S50-007 | 50.2 Blessures et maladies › Couvrir les os, les articulations, les muscles et tendons, le dos, le cœur et les vaisseaux, le cerveau et les nerfs, les poumons, la digestion, les reins, les hormones, les infections, le sang, les cancers, les sens et la peau | Terminée et vérifiée |  |
+| S50-008 | 50.2 Blessures et maladies › Comparer à tout moment le corps sain et le corps atteint, côte à côte | Terminée et vérifiée |  |
+| S50-009 | 50.2 Blessures et maladies › Pour chaque sujet : signes, causes, évolution, examens, grands principes de prise en charge, prévention, et quand demander un avis ou une aide urgente | Terminée et vérifiée |  |
+| S50-010 | 50.2 Blessures et maladies › Un complément pour les professionnels et les étudiants : classifications, tests, vocabulaire | Terminée et vérifiée |  |
+| S50-011 | 50.3 Montrer à une classe ou à un patient › Un mode présentation : la scène en grand, une étape à la fois, un texte lisible de loin | Terminée et vérifiée |  |
+| S50-012 | 50.3 Montrer à une classe ou à un patient › Un lien direct vers chaque sujet | Terminée et vérifiée |  |
+| S50-013 | 50.4 Exigences › Le contenu doit pouvoir être montré par un médecin, un kinésithérapeute ou un enseignant : précis, clair, professionnel | Terminée et vérifiée |  |
+| S50-014 | 50.4 Exigences › Chaque sujet cite ses sources. Aucun chiffre inventé, aucun diagnostic, aucun conseil personnalisé, aucune dose de médicament | Terminée et vérifiée |  |
+| S50-015 | 50.4 Exigences › Les simplifications et les limites du modèle masculin sont écrites sur chaque sujet | Terminée et vérifiée |  |
+| S50-016 | 50.4 Exigences › Les situations d'urgence sont signalées clairement, avec les numéros d'appel en France et en Europe | Terminée et vérifiée |  |

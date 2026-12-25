@@ -13,7 +13,10 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 - **Manipuler** : isoler, masquer, rendre transparent, couper, éclater, mesurer, annoter, comparer deux vues.
 - **Voir bouger** 160 mouvements, dont 115 exercices, étirements et gestes, avec le rôle de chaque muscle. Conseils, erreurs fréquentes, matériel et difficulté pour 106 d'entre eux.
 - **Poser le corps à la main** : tirer une main ou un pied, les articulations suivent sans dépasser leurs limites.
-- **Comprendre** 55 processus animés, du collège aux études supérieures : cœur, respiration, digestion, hormones, défenses, reproduction, effort, douleur...
+- **Comprendre** 78 processus animés, du collège aux études supérieures : cœur, respiration, digestion, hormones, défenses, reproduction, gènes, microbes, effort, douleur...
+- **Voir une blessure ou une maladie** : 114 sujets animés étape par étape, comparés au corps sain, avec signes, causes, examens, prise en charge et moment de demander un avis.
+- **Enseigner la SVT** : 43 chapitres rangés du collège à la terminale, avec l'essentiel, le vocabulaire, les animations et 258 questions corrigées.
+- **Présenter** : une étape à la fois, en grand, pour une classe ou un patient.
 - **Apprendre** avec 47 cours en grand format, écrits à trois niveaux, où le corps se construit pièce par pièce ; puis des quiz et des reconstructions.
 - **Suivre un parcours** : collège, lycée, études de santé, kinés, sport. Chacun a un lien à partager avec une classe ou un patient.
 - **Emporter** : l'application s'installe et fonctionne hors connexion pour les parties téléchargées.
@@ -21,6 +24,10 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 | Vue éclatée du genou | Coupe | Mouvement | Physiologie |
 |---|---|---|---|
 | ![Genou éclaté](docs/captures/vue-eclatee.webp) | ![Coupe sagittale](docs/captures/coupe.webp) | ![Squat](docs/captures/animation-squat.webp) | ![Cœur](docs/captures/physiologie-coeur.webp) |
+
+| Arthrose comparée | AVC | Espace SVT | Présentation |
+|---|---|---|---|
+| ![Genou sain et genou atteint](docs/captures/maladie-arthrose.webp) | ![AVC](docs/captures/maladie-avc.webp) | ![Chapitres de SVT](docs/captures/svt.webp) | ![Fracture en présentation](docs/captures/presentation.webp) |
 
 | Peau et regard | Pose à la main | Cours : construire la main | Fécondation |
 |---|---|---|---|
@@ -45,7 +52,7 @@ L'application s'ouvre sur http://localhost:5173.
 npm run build
 ```
 
-Le site complet se trouve dans `dist/` (45 Mo, 628 fichiers, aucun serveur nécessaire). Trois possibilités :
+Le site complet se trouve dans `dist/` (51 Mo, 815 fichiers, aucun serveur nécessaire). Trois possibilités :
 
 1. **Netlify relié à GitHub** : choisir ce dépôt. `netlify.toml` contient déjà les réglages.
 2. **Netlify sans GitHub** : déposer le dossier `dist/` sur la page de dépôt manuel.
@@ -96,8 +103,10 @@ Inutile pour lancer l'application. Pour refaire les modèles à partir des sourc
 | Une fiche | `scripts/conversion/contenu/` | `.venv/bin/python scripts/conversion/fiches.py` |
 | Un mouvement | `src/data/mouvements/` | `node scripts/rig/largeurs.mjs`, puis `node scripts/optimization/vignettes-mouvements.mjs <id>` |
 | Un processus | `src/features/physiologie/films/` et `src/data/processus/liste.ts` | `node scripts/optimization/vignettes-processus.mjs <id>` |
+| Une blessure, une maladie | `src/features/physiologie/films/maladies/`, `src/data/maladies/liste.ts` et `src/data/maladies/dossiers/` | `node scripts/optimization/vignettes-processus.mjs <id>` |
+| Un chapitre de SVT | `src/data/svt/` | – |
 | Un cours, un parcours | `src/data/apprendre/` | `node scripts/optimization/vignettes-cours.mjs <id>` pour un nouveau cours |
-| Une source scientifique | `src/data/mouvements/sources.ts`, `src/data/processus/sources.ts` | `node scripts/validation/sources.mjs "Études sur les mouvements"` |
+| Une source scientifique | `src/data/mouvements/sources.ts`, `src/data/processus/sources.ts`, `src/data/processus/sources-sante.ts` | `node scripts/validation/sources.mjs "Études sur les mouvements"` |
 | Le logo | `public/icone.svg` et `src/components/Logo.tsx` (même tracé) | `node scripts/optimization/icones.mjs` |
 | L'image de partage | `scripts/optimization/partage.mjs` | ce script, serveur de développement lancé |
 | L'adresse du site | `og:image` dans `index.html` | `npm run build` |
@@ -110,7 +119,7 @@ Inutile pour lancer l'application. Pour refaire les modèles à partir des sourc
 | Dossier | Contenu |
 |---|---|
 | `src/engine` | Moteur 3D : rendu, caméra, sélection, coupes, vue éclatée, squelette, fluides |
-| `src/features` | Pages : accueil, explorateur, mouvements, physiologie, apprentissage |
+| `src/features` | Pages : accueil, explorateur, mouvements, physiologie, maladies, SVT, apprentissage |
 | `src/data`, `src/state` | Contenus et état |
 | `scripts` | Conversion des modèles, contrôles, miniatures |
 | `public` | Modèles, données et images publiés |

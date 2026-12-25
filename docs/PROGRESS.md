@@ -1,10 +1,10 @@
 # Avancement
 
-Mis à jour le 24 décembre 2026.
+Mis à jour le 25 décembre 2026.
 
 ## Phase actuelle
 
-Les phases du cahier des charges sont construites et contrôlées, y compris le cap pédagogique (section 49, ajoutée le 24 décembre 2026) : plus d'exercices, plus de physiologie, de vrais cours et des parcours par public. Le propriétaire du projet met lui-même le site en ligne.
+Les phases du cahier des charges sont construites et contrôlées, y compris le cap pédagogique (section 49) et la section 50, ajoutée le 24 décembre 2026 : un espace SVT pour le collège et le lycée, et les blessures et maladies courantes. Le propriétaire du projet met lui-même le site en ligne.
 
 ## Réalisé
 
@@ -13,7 +13,10 @@ Les phases du cahier des charges sont construites et contrôlées, y compris le 
 | Ressources | Sources vérifiées, modèles convertis, compressés, renommés ; fiches ; miniatures |
 | Exploration | Accueil, cartes successives, recherche, explorateur, couches, vue éclatée, coupes, étiquettes, reliefs, mesures, annotations, comparaison, export |
 | Mouvements | Squelette articulé de 165 segments, 160 mouvements, rôles des muscles, conseils et filtres, vues combinées, pose à la main |
-| Physiologie | 55 processus, classés par thème et par niveau |
+| Physiologie | 78 processus, classés par thème et par niveau |
+| Blessures et maladies | 114 sujets en 17 familles : film étape par étape, vue dans le corps et vue agrandie, comparaison avec le corps sain, fiche, sources |
+| SVT | 43 chapitres (12 au collège, 7 en seconde, 15 en première, 9 en terminale) : essentiel, vocabulaire, idée reçue, quiz corrigé de 6 questions |
+| Présentation | Une étape à la fois, en grand, commandée au clavier |
 | Apprentissage | 47 cours grand format à trois niveaux, cinq parcours par public, quiz sur le modèle, fiches de révision, associations, reconstructions |
 | Confort | Mobile, hors connexion, réglages, aide, tutoriel, accessibilité |
 | Contrôle | Tests automatiques, mesures, audit du cahier exigence par exigence |
@@ -29,6 +32,9 @@ Les phases du cahier des charges sont construites et contrôlées, y compris le 
 | `src/engine/skeleton/squelette.ts` | Cinématique du corps |
 | `scripts/tout-reconvertir.sh` | Des fichiers sources aux données publiées |
 | `src/data/apprendre/` | Cours, parcours et quiz |
+| `src/features/physiologie/films/maladies/base.ts` | Socle commun des films de maladies et de SVT |
+| `src/data/maladies/` | Liste et fiches des blessures et maladies |
+| `src/data/svt/` | Chapitres, vocabulaire et quiz de SVT |
 | `docs/roadmap-status.json` | État de chaque exigence |
 
 ## Problèmes rencontrés et solutions
@@ -45,10 +51,14 @@ Les phases du cahier des charges sont construites et contrôlées, y compris le 
 | Nouveaux exercices où des tissus traversaient les os | Poses réglées une par une : 125 couples de plus de 5 mm, puis 59 |
 | Exercices allongés et films larges coupés sur téléphone | Largeur calculée pour chaque mouvement, contrôlée par un test |
 | Premier affichage lent en 4G | Fichiers demandés dès le départ, catalogue compact |
+| Des particules sortaient de leur trajet quand on revenait en arrière dans un film | Le temps des particules avance toujours, réglé dans le socle commun |
+| Un mot-clé secondaire passait devant le sujet cherché (« infarctus » donnait l'AVC) | Mots-clés moins pesants que les noms ; un test vérifie les 114 sujets |
 | Firefox de test incompatible avec macOS 27.2 | Non résolu, signalé |
 
 ## Prochaines étapes possibles
 
-1. Mise en ligne.
-2. Relecture par un professionnel de santé et par un professeur de SVT.
-3. Essais sur téléphones réels et avec un lecteur d'écran.
+1. Fiches à imprimer.
+2. Corps féminin en 3D.
+3. Lecture à voix haute, avec la voix du navigateur.
+4. Relecture par un professionnel de santé et par un professeur de SVT.
+5. Essais sur téléphones réels et avec un lecteur d'écran.
