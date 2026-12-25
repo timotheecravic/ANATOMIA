@@ -19,6 +19,11 @@ const PAQUETS: [string, Paquet][] = [
   ['myopie cataracte glaucome dmla surdite-bruit otite vertige-positionnel', () => import('./maladies/sens')],
   ['brulure cicatrisation acne eczema psoriasis melanome escarre carie', () => import('./maladies/peau')],
   ['endometriose sopk fibrome', () => import('./maladies/femmes')],
+  ['replication mutation enzymes digestion-chimique', () => import('./svt/adn')],
+  ['puberte contraception ist grossesse placenta accouchement', () => import('./svt/naitre')],
+  ['microbes microbiote antibiotiques vaccination epidemie', () => import('./svt/microbes')],
+  ['recompense sommeil apprentissage temperature dopage', () => import('./svt/cerveau')],
+  ['meiose sexe-chromosomes groupes-sanguins', () => import('./svt/chromo')],
   ['mucoviscidose trisomie-21 myopathie-duchenne', () => import('./maladies/genes')],
 ]
 const memo = new Map<string, Processus>()

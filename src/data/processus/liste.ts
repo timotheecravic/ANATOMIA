@@ -1,5 +1,5 @@
 /** Liste légère des processus : cartes, recherche et navigation, sans charger les animations. */
-export const CATS = [['circulation', 'Cœur et circulation'], ['respiration', 'Respiration'], ['fluides', 'Flux et fluides'], ['digestion', 'Digestion'], ['rein', 'Reins et urine'], ['nerveux', 'Système nerveux'], ['sens', 'Sens'], ['locomoteur', 'Muscles et os'], ['cellule', 'Cellule et énergie'], ['hormones', 'Hormones et équilibre'], ['defense', 'Défenses et réparation'], ['reproduction', 'Reproduction']] as const
+export const CATS = [['circulation', 'Cœur et circulation'], ['respiration', 'Respiration'], ['fluides', 'Flux et fluides'], ['digestion', 'Digestion'], ['rein', 'Reins et urine'], ['nerveux', 'Système nerveux'], ['sens', 'Sens'], ['locomoteur', 'Muscles et os'], ['cellule', 'Cellule et énergie'], ['hormones', 'Hormones et équilibre'], ['defense', 'Défenses et microbes'], ['reproduction', 'Reproduction'], ['genetique', 'Gènes et ADN']] as const
 export type Cat = (typeof CATS)[number][0]
 export interface Fiche { id: string; nom: string; cat: Cat; court: string; syn: string }
 export const PROCESSUS: Fiche[] = ([
@@ -42,6 +42,11 @@ export const PROCESSUS: Fiche[] = ([
   ['hemoglobine', 'Hémoglobine et oxygène', 'respiration', 'Comment le sang charge et libère l’oxygène', 'globule rouge hème fer saturation spo2 courbe de dissociation coopérativité'],
   ['immunite', 'Se défendre contre une infection', 'defense', 'Bactéries, macrophages et neutrophiles : l’inflammation', 'immunité innée inflammation phagocytose globules blancs leucocytes macrophage neutrophile cytokine plaie infection'],
   ['anticorps', 'Anticorps et mémoire', 'defense', 'Reconnaître un virus, le neutraliser, s’en souvenir', 'immunité adaptative lymphocyte vaccin vaccination virus antigène plasmocyte immunoglobuline mémoire'],
+  ['microbes', 'Bactéries et virus', 'defense', 'L’une se divise, l’autre détourne nos cellules', 'microbe bactérie virus contamination infection multiplication taille division'],
+  ['microbiote', 'Le microbiote', 'digestion', 'Des milliards de bactéries utiles dans l’intestin', 'microbiote flore intestinale bactéries côlon fibres probiotique'],
+  ['antibiotiques', 'Antibiotiques et résistance', 'defense', 'Pourquoi ils finissent par ne plus agir', 'antibiotique résistance bactérie mutation plasmide sélection naturelle évolution'],
+  ['vaccination', 'La vaccination', 'defense', 'Entraîner la mémoire des défenses', 'vaccin rappel anticorps mémoire lymphocyte antigène immunité'],
+  ['epidemie', 'Une épidémie', 'defense', 'Contagion, R0 et protection de groupe', 'épidémie contagion r0 immunité collective groupe vaccin rougeole grippe covid simulation'],
   ['coagulation', 'Arrêter un saignement', 'defense', 'Plaquettes, fibrine et réparation du vaisseau', 'coagulation hémostase plaquettes fibrine caillot thrombose cicatrisation plaie'],
   ['fracture', 'Réparation d’une fracture', 'locomoteur', 'Caillot, cal mou, cal dur, remodelage', 'fracture os cassé cal consolidation cicatrisation osseuse plâtre rééducation'],
   ['os-vivant', 'L’os se renouvelle', 'locomoteur', 'Des cellules creusent l’os, d’autres le reconstruisent', 'remodelage osseux ostéoclaste ostéoblaste ostéocyte calcium ostéoporose'],
@@ -51,6 +56,11 @@ export const PROCESSUS: Fiche[] = ([
   ['atherosclerose', 'Plaque dans une artère', 'circulation', 'Du cholestérol dans la paroi jusqu’au caillot', 'athérosclérose athérome cholestérol ldl plaque infarctus avc sténose prévention'],
   ['douleur', 'Du pied au cerveau : la douleur', 'nerveux', 'Réflexe de retrait, montée du signal, frein du cerveau', 'nociception nocicepteur mal piqûre réflexe de retrait spinothalamique thalamus douleur chronique kiné'],
   ['odorat', 'Sentir une odeur', 'sens', 'Des molécules dans le nez jusqu’au souvenir', 'olfaction nez bulbe olfactif nerf olfactif amygdale hippocampe parfum goût'],
+  ['recompense', 'Plaisir, drogues et addiction', 'nerveux', 'Le circuit de la récompense, puis son détournement', 'récompense dopamine addiction drogue tabac nicotine alcool cannabis cocaïne dépendance tolérance manque plaisir'],
+  ['sommeil', 'Une nuit de sommeil', 'nerveux', 'Horloge, mélatonine et cycles', 'sommeil horloge biologique mélatonine cycle paradoxal profond rêve rythme circadien écran'],
+  ['apprentissage', 'Apprendre et mémoriser', 'nerveux', 'Des connexions qui se renforcent', 'apprentissage mémoire plasticité cérébrale synapse hippocampe révision neurone'],
+  ['temperature', 'Garder 37 °C', 'hormones', 'Sueur, vaisseaux de la peau et frissons', 'température thermorégulation sueur transpiration frisson fièvre homéostasie chaud froid'],
+  ['dopage', 'Le dopage', 'locomoteur', 'EPO, anabolisants, stimulants : ce qu’ils font au corps', 'dopage epo anabolisant stéroïde stimulant sport globules rouges testostérone'],
   ['stress', 'La réaction au stress', 'hormones', 'Adrénaline en secondes, cortisol en minutes', 'cortisol adrénaline surrénale hypothalamus hypophyse acth crh sympathique peur anxiété axe hhs'],
   ['glycemie', 'Régler le sucre du sang', 'hormones', 'Insuline, glucagon, muscle et foie', 'glycémie glucose insuline glucagon diabète pancréas glycogène glut4 homéostasie'],
   ['hypertrophie', 'Comment un muscle grossit', 'locomoteur', 'De la charge à la fibre plus épaisse', 'hypertrophie musculation force entraînement protéines myofibrille cellule satellite récupération'],
@@ -58,11 +68,24 @@ export const PROCESSUS: Fiche[] = ([
   ['spermatozoides', 'Le trajet des spermatozoïdes', 'reproduction', 'Du testicule à l’urètre', 'spermatogenèse testicule épididyme conduit déférent prostate vésicule séminale testostérone appareil reproducteur masculin puberté'],
   ['cycle-menstruel', 'Le cycle menstruel', 'reproduction', 'Ovaire, utérus et hormones, jour après jour', 'règles ovulation follicule corps jaune œstradiol progestérone lh fsh endomètre appareil reproducteur féminin puberté contraception'],
   ['fecondation', 'De la fécondation à la nidation', 'reproduction', 'La première semaine de l’embryon', 'ovocyte spermatozoïde embryon blastocyste morula trompe utérus grossesse hcg nidation'],
+  ['enzymes', 'Les enzymes', 'cellule', 'Une forme, une molécule : la réaction s’accélère', 'enzyme substrat site actif catalyse spécificité température ph amylase protéine'],
+  ['digestion-chimique', 'Des aliments aux nutriments', 'digestion', 'Les enzymes coupent sucres, protéines et graisses', 'digestion chimique nutriments amidon glucose protéine acide aminé lipide amylase pepsine lipase bile'],
+  ['puberte', 'La puberté', 'reproduction', 'Du cerveau aux glandes sexuelles, le corps devient adulte', 'puberté adolescence hormones testostérone œstrogènes hypophyse règles éjaculation poils voix croissance seins'],
+  ['contraception', 'Les contraceptions', 'reproduction', 'Où agit chaque méthode : préservatif, pilule, DIU, urgence', 'contraception pilule préservatif stérilet diu implant urgence lendemain ovulation nidation ivg'],
+  ['ist', 'Infections sexuelles (IST)', 'reproduction', 'Comment une infection monte sans bruit, et comment l’éviter', 'ist mst chlamydia gonocoque syphilis hpv papillomavirus vih dépistage préservatif infertilité'],
+  ['grossesse', 'La grossesse, mois par mois', 'reproduction', 'De l’embryon au bébé prêt à naître', 'grossesse embryon fœtus trimestre bébé échographie utérus développement'],
+  ['placenta', 'Le placenta', 'reproduction', 'Ce qui passe, et ne passe pas, de la mère au bébé', 'placenta cordon ombilical échanges villosités alcool tabac oxygène nutriments fœtus'],
+  ['accouchement', 'L’accouchement', 'reproduction', 'Contractions, ouverture du col, naissance', 'accouchement naissance contractions col ocytocine travail délivrance bébé'],
+  ['meiose', 'Méiose et brassage des gènes', 'genetique', 'Deux divisions, quatre gamètes tous différents', 'méiose brassage génétique crossing-over interchromosomique intrachromosomique gamètes haploïde diploïde diversité'],
+  ['sexe-chromosomes', 'XX, XY : le sexe génétique', 'genetique', 'Le chromosome Y, le gène SRY et la formation des glandes', 'sexe chromosome x y sry gonade testicule ovaire différenciation sexuelle fille garçon phénotype'],
+  ['replication', 'Copie de l’ADN', 'genetique', 'La double hélice s’ouvre et se recopie', 'réplication adn polymérase hélicase nucléotide semi-conservative meselson stahl double hélice'],
+  ['mutation', 'Les mutations', 'genetique', 'Une lettre change : réparée, sans effet ou grave', 'mutation adn substitution délétion insertion réparation uv codon allèle évolution cancer'],
+  ['groupes-sanguins', 'Allèles et groupes sanguins', 'genetique', 'Dominant, récessif : pourquoi on est A, B, AB ou O', 'allèle gène dominant récessif génotype phénotype groupe sanguin abo transfusion hérédité échiquier'],
 ] as [string, string, Cat, string, string][]).map(([id, nom, cat, court, syn]) => ({ id, nom, cat, court, syn }))
 export const ficheDe = (id: string) => PROCESSUS.find((p) => p.id === id)
 export const PROCESSUS_RECHERCHE = PROCESSUS.map((p) => ({ type: 'processus' as const, id: `/physiologie/${p.id}`, nom: p.nom, categorie: `Physiologie · ${CATS.find((c) => c[0] === p.cat)![1]}`, syn: [p.syn, ...p.syn.split(' ')] }))
 /** Repère indicatif : à partir de quelles études le sujet est abordé en général. Ce n'est pas un programme officiel. */
 export type NiveauFilm = 'college' | 'lycee' | 'sup'
 export const NIVEAUX_FILM: [NiveauFilm, string][] = [['college', 'Collège'], ['lycee', 'Lycée'], ['sup', 'Supérieur']]
-const COLLEGE = 'circulation coeur respiration alveoles digestion salive deglutition absorption urine commande-motrice voie-sensitive lumiere son gout odorat peau muscle effort immunite coagulation fracture spermatozoides cycle-menstruel fecondation'.split(' '), SUP = 'nephron hemoglobine electricite-coeur lcs humeur-aqueuse sereuses os-vivant coronaires lymphe sucs-digestifs bile equilibre atherosclerose disque douleur'.split(' ')
+const COLLEGE = 'circulation coeur respiration alveoles digestion salive deglutition absorption urine commande-motrice voie-sensitive lumiere son gout odorat peau muscle effort immunite coagulation fracture spermatozoides cycle-menstruel fecondation puberte contraception ist grossesse placenta accouchement sexe-chromosomes groupes-sanguins digestion-chimique microbes microbiote antibiotiques vaccination epidemie sommeil dopage'.split(' '), SUP = 'nephron hemoglobine electricite-coeur lcs humeur-aqueuse sereuses os-vivant coronaires lymphe sucs-digestifs bile equilibre atherosclerose disque douleur'.split(' ')
 export const niveauFilm = (id: string): NiveauFilm => (COLLEGE.includes(id) ? 'college' : SUP.includes(id) ? 'sup' : 'lycee')

@@ -172,5 +172,6 @@ export const SANTE_ARTICLES: Record<string, [string, string]> = {
   sopkNom: ['Teede HJ et al. Polyendocrine metabolic ovarian syndrome, the new name for polycystic ovary syndrome: a multistep global consensus process. Lancet, 2026', '42119588'],
   plasticite: ['Martin SJ et al. Synaptic plasticity and memory: an evaluation of the hypothesis. Annu Rev Neurosci, 2000', '10845078'],
   immuniteGroupe: ['Fine P et al. “Herd immunity”: a rough guide. Clin Infect Dis, 2011', '21427399'],
+  groupes: ['Storry JR et al. The ABO blood group system revisited: a review and update. Immunohematology, 2009', '19927620'],
   recompense: ['Schultz W. Dopamine reward prediction error coding. Dialogues Clin Neurosci, 2016', '27069377'],
 }
