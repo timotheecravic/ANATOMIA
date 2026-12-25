@@ -68,6 +68,23 @@ pneumonie|Pneumonie|poumons|mc|Des alvéoles se remplissent de liquide et de pus
 embolie-pulmonaire|Embolie pulmonaire|poumons|ml|Un caillot venu de la jambe bouche une artère du poumon.|caillot phlébite essoufflement urgence
 pneumothorax|Pneumothorax|poumons|ml|De l’air s’échappe autour du poumon, qui se rétracte.|poumon décollé plèvre drain
 apnee-sommeil|Apnée du sommeil|poumons|ml|La gorge se ferme pendant la nuit.|ronflement SAOS sommeil PPC fatigue
+reflux|Reflux gastro-œsophagien|digestion|mc|L’acide de l’estomac remonte et brûle l’œsophage.|RGO brûlures estomac remontées acides hernie hiatale œsophagite
+ulcere|Ulcère de l’estomac|digestion|ml|Une plaie se creuse dans la paroi de l’estomac.|Helicobacter pylori anti-inflammatoires duodénum gastrite
+gastro-enterite|Gastro-entérite|digestion|mc|Un virus abîme l’intestin et l’eau s’échappe.|gastro diarrhée vomissements norovirus rotavirus déshydratation
+appendicite|Appendicite|digestion|mc|L’appendice se bouche et s’infecte.|péritonite ventre douleur opération
+calculs-biliaires|Calculs biliaires|digestion|ml|Des cailloux se forment dans la vésicule.|vésicule colique hépatique lithiase bile
+cirrhose|Foie gras et cirrhose|digestion|ml|Le foie s’engraisse, s’enflamme puis se couvre de cicatrices.|stéatose NASH alcool hépatite fibrose foie
+crohn|Maladie de Crohn|digestion|ml|Les défenses creusent des plaies dans l’intestin.|MICI rectocolite hémorragique inflammation intestin
+coeliaque|Maladie cœliaque|digestion|ml|Le gluten déclenche une attaque de l’intestin.|gluten intolérance villosités blé
+intestin-irritable|Syndrome de l’intestin irritable|digestion|ml|Un intestin trop sensible, sans lésion.|colopathie côlon irritable ballonnements SII
+calcul-renal|Calcul rénal|reins|mc|Un petit caillou bloque l’uretère : colique néphrétique.|colique néphrétique caillou rein lithiase oxalate
+insuffisance-renale|Insuffisance rénale chronique|reins|ml|Les filtres des reins disparaissent en silence.|dialyse greffe créatinine néphropathie rein
+cystite|Cystite|reins|mc|Une bactérie s’accroche à la vessie.|infection urinaire Escherichia coli brûlures uriner pyélonéphrite
+prostate|Grosse prostate|reins|ml|La prostate serre le canal de l’urine.|hypertrophie bénigne adénome jet faible PSA
+diabete-1|Diabète de type 1|hormones|mc|Les défenses détruisent les cellules à insuline.|insuline glycémie pancréas auto-immun acidocétose
+diabete-2|Diabète de type 2|hormones|mc|Les cellules répondent mal à l’insuline.|résistance insuline glycémie sucre metformine
+thyroide|Thyroïde trop lente ou trop rapide|hormones|ml|La glande règle mal la vitesse du corps.|hypothyroïdie hyperthyroïdie Hashimoto Basedow goitre TSH
+obesite|Obésité|hormones|ml|Le tissu gras s’enflamme et dérègle le corps.|surpoids poids IMC graisse leptine métabolique
 `.trim().split('\n').filter(Boolean).map((l) => { const [id, nom, fam, g, court, syn, film] = l.split('|'); return { id, nom, fam: fam as Famille, genre: g[0] as 'b' | 'm', niveau: N[g[1] as 'c'], court, syn, ...(film && { film }) } })
 export const maladieDe = (id: string) => MALADIES.find((m) => m.id === id)
 export const familleDe = (f: Famille) => FAMILLES.find((x) => x[0] === f)![1]

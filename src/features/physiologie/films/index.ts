@@ -12,6 +12,8 @@ const PAQUETS: [string, Paquet][] = [
   ['asthme bpco pneumonie pneumothorax apnee-sommeil embolie-pulmonaire', () => import('./maladies/poumons')],
   ['lombalgie sciatique canal-etroit torticolis nevralgie-cervicale canal-carpien', () => import('./maladies/dos')],
   ['avc-ischemique avc-hemorragique commotion epilepsie parkinson alzheimer sclerose-en-plaques migraine lesion-moelle sla depression', () => import('./maladies/cerveau')],
+  ['reflux ulcere gastro-enterite appendicite calculs-biliaires cirrhose crohn coeliaque intestin-irritable', () => import('./maladies/digestion')],
+  ['calcul-renal insuffisance-renale cystite prostate diabete-1 diabete-2 thyroide obesite', () => import('./maladies/reins')],
 ]
 const memo = new Map<string, Processus>()
 /** Animation d'un identifiant, avec son nom et sa catégorie. */
