@@ -1,6 +1,7 @@
 /** Lecteur de mouvements : temps, vitesse, sens, phases, état de contraction calculé depuis la longueur des muscles. */
 import { LARGEURS } from '@/data/mouvements/largeurs'
 import { coteDe, MUSCLES, sidsMuscle } from '@/data/mouvements'
+import { relu } from '@/data/mouvements/travail'
 import type { Image, Mouvement, Role, RoleMuscle } from '@/data/mouvements/types'
 import type { V3 } from '@/data/atlas'
 import type { Camera, PoseCamera } from '../camera/camera'
@@ -50,6 +51,17 @@ export class Joueur {
   get enLibre() { return !!this.libre }
   /** Instant du cycle où l'angle mesuré est le plus proche de la valeur voulue, près de l'instant courant. */
   allerAngle(k: string, x: number) { const t = this.mesures.get(k); if (!t) return; let b = 0, s = 1e9; for (let i = 0; i < N; i++) { const a = t[i], z = t[i + 1], f = z !== a ? Math.min(1, Math.max(0, (x - a) / (z - a))) : 0, e = Math.abs(a + (z - a) * f - x), p = (i + f) / N, c = e + Math.abs(p - this.u) * 0.8; if (c < s) { s = c; b = p } } this.lecture = false; this.aller(b) }
+  /** Dernier instant d'un extrait : la lecture s'y arrête et la pose est tenue. */ private borne: number | null = null
+  /** Joue le geste de « de » à « a », une seule fois, assez lentement pour être suivi. Sans bornes, le geste entier tourne en boucle. */
+  extraire(de?: number, a?: number, jouer = true) {
+    if (!this.mv) return; if (de === undefined || a === undefined) { this.borne = null; this.vitesse = 1; if (jouer) this.jouer(); else this.aller(this.u); return }
+    this.borne = a; this.vitesse = Math.min(1, ((a - de) * this.mv.duree) / 1.5); if (!jouer || a <= de) { this.lecture = false; this.aller(a); return } if (Math.abs(this.u - de) > 0.012) this.aller(de); this.libre = null; this.lecture = true; this.c.m.demander(); this.dire()
+  }
+  /** Ce que fait un muscle entre deux instants : changement net de longueur, ou pente au milieu s'il est faible. */
+  bilanPhase(k: string, de: number, a: number): { etat: Contraction; actif: boolean } | null {
+    const c = this.courbes.get(k), v = this.mv && relu(this.mv.id, k, this.phaseA((de + a) / 2)); if (v !== undefined) return v; if (!c) return null
+    const x = this.longueur(k, a) - this.longueur(k, de), s = Math.max(0.006, (c.max - c.min) * 0.12); return { etat: Math.abs(x) < s ? 'stable' : x < 0 ? 'raccourcit' : 'allonge', actif: true }
+  }
   jouer() { if (!this.mv) return; if (!this.boucle && ((this.sens > 0 && this.u >= 1) || (this.sens < 0 && this.u <= 0))) this.u = this.sens > 0 ? 0 : 1; this.libre = null; this.lecture = true; this.c.m.demander(); this.dire() }
   pause() { this.lecture = false; this.dire() }
   arreter() { this.lecture = false; this.aller(0) }
@@ -57,7 +69,7 @@ export class Joueur {
   image_(pas: 1 | -1) { this.lecture = false; const n = Math.max(12, Math.round((this.mv?.duree ?? 3) * 30)); let u = Math.round(this.u * n + pas) / n; if (u > 1) u = this.boucle ? 0 : 1; if (u < 0) u = this.boucle ? 1 : 0; this.aller(u) }
   private avancer = (dt: number) => {
     if (!this.lecture || !this.mv) return false
-    let u = this.u + (this.sens * dt * this.vitesse) / this.mv.duree; if (u > 1 || u < 0) { if (this.boucle && !this.cyclique && this.repos < 0.8) { this.repos += dt; this.c.m.demander(); return true } this.repos = 0; if (this.boucle) u = ((u % 1) + 1) % 1; else { u = u > 1 ? 1 : 0; this.lecture = false } } this.u = u; this.appliquer(); return true
+    let u = this.u + (this.sens * dt * this.vitesse) / this.mv.duree; if (this.borne !== null && u >= this.borne) { this.u = this.borne; this.lecture = false; this.appliquer(); return true } if (u > 1 || u < 0) { if (this.boucle && !this.cyclique && this.repos < 0.8) { this.repos += dt; this.c.m.demander(); return true } this.repos = 0; if (this.boucle) u = ((u % 1) + 1) % 1; else { u = u > 1 ? 1 : 0; this.lecture = false } } this.u = u; this.appliquer(); return true
   }
   phaseA(u: number) { const p = this.mv?.phases ?? []; for (let i = p.length - 1; i >= 0; i--) if (u >= p[i].de - 1e-6) return i; return 0 }
   get phase() { return this.phaseA(this.u) }
@@ -70,7 +82,7 @@ export class Joueur {
   }
   /** Le muscle se raccourcit, s'allonge ou reste stable : pente de sa longueur, rapportée au sens de lecture. */
   contraction(k: string, u = this.u): Contraction {
-    const c = this.courbes.get(k); if (!c || !this.mv) return 'stable'; const x = Math.min(N - 1e-3, Math.max(0, u * N)), i = Math.floor(x), a = Math.max(0, i - 1), b = Math.min(N, i + 2), v = ((c.l[b] - c.l[a]) / ((b - a) / N)) / this.mv.duree
+    const c = this.courbes.get(k); if (!c || !this.mv) return 'stable'; const lu = relu(this.mv.id, k, this.phaseA(u)); if (lu) return lu.etat === 'stable' || this.sens > 0 ? lu.etat : lu.etat === 'raccourcit' ? 'allonge' : 'raccourcit'; const x = Math.min(N - 1e-3, Math.max(0, u * N)), i = Math.floor(x), a = Math.max(0, i - 1), b = Math.min(N, i + 2), v = ((c.l[b] - c.l[a]) / ((b - a) / N)) / this.mv.duree
     const s = Math.max(0.012, ((c.max - c.min) * 0.22) / this.mv.duree); return Math.abs(v) < s ? 'stable' : v * this.sens < 0 ? 'raccourcit' : 'allonge'
   }
   longueur(k: string, u = this.u) { const c = this.courbes.get(k); if (!c) return 1; const x = Math.min(N - 1e-3, Math.max(0, u * N)), i = Math.floor(x); return c.l[i] + (c.l[i + 1] - c.l[i]) * (x - i) }

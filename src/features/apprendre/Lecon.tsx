@@ -9,11 +9,16 @@ import { chapitre, CHAPITRES, NIVEAUX } from '@/data/svt/liste'
 import { useScene3D } from '@/engine/partage'
 import { charger } from '@/features/physiologie/films'
 import { panne as messagePanne } from '@/services/reseau'
+import { usePrefs } from '@/state/prefs'
 import { Guide, type Sujet } from './Guide'
-export type Genre = 'maladie' | 'processus' | 'svt'
-const MOTS: Record<Genre, { base: string; liste: string; absent: string }> = { maladie: { base: '/maladies', liste: 'Voir toutes les blessures et maladies', absent: 'Cette fiche n’existe pas' }, processus: { base: '/physiologie', liste: 'Voir tous les processus', absent: 'Ce processus n’existe pas' }, svt: { base: '/svt', liste: 'Voir tous les chapitres', absent: 'Ce chapitre n’existe pas' } }
+export type Genre = 'maladie' | 'processus' | 'svt' | 'mouvement'
+const MOTS: Record<Genre, { base: string; liste: string; absent: string }> = { maladie: { base: '/maladies', liste: 'Voir toutes les blessures et maladies', absent: 'Cette fiche n’existe pas' }, processus: { base: '/physiologie', liste: 'Voir tous les processus', absent: 'Ce processus n’existe pas' }, svt: { base: '/svt', liste: 'Voir tous les chapitres', absent: 'Ce chapitre n’existe pas' }, mouvement: { base: '/mouvements', liste: 'Voir tous les mouvements', absent: 'Ce mouvement n’existe pas' } }
 type Prete = { v: Visite; sujet: Sujet }
 async function preparer(genre: Genre, id: string): Promise<Prete | null> {
+  if (genre === 'mouvement') {
+    const [L, { mouvement }, S, { Travail }] = await Promise.all([import('@/data/lecons/mouvement'), import('@/data/mouvements'), import('@/features/mouvements/scene'), import('@/features/mouvements/Travail')]), m = mouvement(id); if (!m) return null; const s = L.suivant(m), col = S.couleursRoles(usePrefs.getState()), v = L.monterMouvement(m)
+    return { v: { ...v, etapes: v.etapes.map((e) => (e.role ? { ...e, teinte: col[e.role] } : e)) }, sujet: { cle: `m-${id}`, retour: '/mouvements', quitter: 'Tous les mouvements', travail: Travail, outil: { nom: 'Explorer', a: `/mouvements/${id}?outil=1` }, suite: s && { nom: s.nom, a: `/mouvements/${s.id}` } } }
+  }
   const L = await import('@/data/lecons')
   if (genre === 'maladie') {
     const m = maladieDe(id); if (!m) return null; const [l, D, p, { FicheMaladie }] = await Promise.all([L.leconMaladie(m), import('@/data/maladies/dossiers'), charger(filmDe(m)), import('@/features/maladies/Dossier')]); if (!l || !p) return null
