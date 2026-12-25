@@ -1,0 +1,49 @@
+/** Santé gynécologique : endométriose, SOPK, fibrome. */
+import type { Processus, Repere } from '@/engine/physiology/atelier'
+import type { Schema } from '@/engine/physiology/schema'
+import { bosse, cadre, lis } from '../commun'
+import { HORS, oui, P } from '../schemas'
+import { maladie, pas, type Plan } from './base'
+import { Uterus, type EtatUterus } from './feminin'
+import { rp, vueMicro } from './gabarits'
+const VU = cadre(P(0, -0.026), 1.02, 0, 1.46), ut = (f: (u: number, t: number) => EtatUterus, noms: (u: number) => string, mesures: (u: number) => [string, string][], plus?: (u: number) => Repere[]) => (S: Schema): Plan => vueMicro(S, (S) => { const K = new Uterus(S); return { poser: (u, t) => K.poser({ t, ...f(u, t) }), reperes: (u) => [...K.reperes(noms(u)), ...(plus?.(u) ?? [])], mesures } })
+const LU = [{ col: '#D98078', nom: 'Muscle' }, { col: '#D8566A', nom: 'Muqueuse' }, { col: '#E59AA5', nom: 'Trompes' }, { col: '#F1D3C6', nom: 'Ovaires' }], N = [oui('noms', 'Noms')], LIM = `${HORS} L’atlas 3D représente un corps masculin : ces organes sont dessinés à part.`
+export const FILMS: Processus[] = [
+  maladie({
+    id: 'endometriose', duree: 26, sources: ['endometriose', 'menstruel'], vueMicro: VU, largeMicro: 1.2,
+    resume: 'Un tissu semblable à la muqueuse de l’utérus s’installe en dehors : ovaires, trompes, ligaments, parfois intestin. À chaque cycle il s’enflamme, d’où des douleurs qui ne sont pas normales.',
+    approfondi: 'L’endométriose touche environ une femme en âge de procréer sur dix. Son origine reste discutée : reflux de sang par les trompes, transformation de cellules sur place, facteurs génétiques et immunitaires. Les lésions réagissent aux hormones du cycle : elles grossissent, saignent un peu et déclenchent une inflammation, qui laisse des adhérences entre les organes. Sur l’ovaire, elles forment un kyste rempli de sang ancien. Signes d’appel : règles si douloureuses qu’elles empêchent d’aller en cours ou au travail, douleurs pendant les rapports, en allant aux toilettes, fatigue, difficulté à concevoir. L’intensité de la douleur ne dit rien de l’étendue. Le diagnostic prend encore plusieurs années en moyenne. L’échographie et l’IRM faites par des équipes entraînées suffisent souvent. Antidouleurs, traitement hormonal qui met le cycle au repos, chirurgie dans certains cas, kinésithérapie et activité physique soulagent. Une grossesse reste possible pour beaucoup.',
+    etapes: pas(`0|Au cours du cycle|Chaque mois, la muqueuse de l’utérus s’épaissit, puis s’élimine : ce sont les règles.
+.18|Un tissu mal placé|Un tissu qui lui ressemble se développe hors de l’utérus : ovaires, trompes, ligaments.
+.38|Il réagit aux hormones|Il grossit et saigne à chaque cycle, mais ce sang ne peut pas sortir. La zone s’enflamme.
+.56|Kystes et adhérences|Un kyste de sang ancien peut se former sur l’ovaire. Des brides collent les organes entre eux.
+.76|Soulager|Mettre le cycle au repos calme les lésions. La chirurgie est réservée à certaines formes.
+.9|En parler tôt|Des règles qui empêchent de vivre normalement ne sont pas normales. Il faut consulter.`),
+    limites: `${LIM} Le nombre et la place des lésions varient beaucoup.`, options: N, legende: [...LU, { col: '#8E2438', nom: 'Lésions' }],
+    micro: ut((u) => { const r = lis(0.76, 0.92, u), c = u < 0.18 ? u / 0.18 : 0; return { endo: u < 0.18 ? 0.15 + 0.7 * lis(0, 0.55, c) * (1 - lis(0.62, 0.95, c)) : 0.35 + 0.4 * lis(0.2, 0.36, u) * (1 - lis(0.4, 0.5, u)) - 0.2 * r, regles: Math.max(u < 0.18 ? 0.8 * lis(0.6, 0.75, c) * (1 - lis(0.94, 1, c)) : 0, 0.9 * bosse(0.38, 0.56, u)), lesions: lis(0.18, 0.4, u) * (1 - 0.5 * r), saigne: lis(0.38, 0.48, u) * (1 - r), kyste: lis(0.54, 0.7, u) * (1 - 0.4 * r), adherences: lis(0.58, 0.74, u) * (1 - 0.25 * r), rouge: 0.35 * lis(0.4, 0.55, u) * (1 - r) } }, (u) => 'uterus muqueuse trompe col' + (u < 0.58 ? ' ovaire' : ' kyste') + (u > 0.24 ? ' lesion' : '') + (u > 0.66 ? ' adherence' : ''), (u) => [['Lésions', u < 0.18 ? 'aucune' : u < 0.38 ? 's’installent' : u < 0.76 ? 'actives' : 'au repos'], ['Douleur', u < 0.36 ? 'habituelle ou faible' : u < 0.76 ? 'forte, surtout pendant les règles' : 'soulagée']]),
+  }),
+  maladie({
+    id: 'sopk', duree: 24, sources: ['sopk', 'sopkNom', 'fsh'], vueMicro: VU, largeMicro: 1.2,
+    resume: 'Les ovaires contiennent beaucoup de petits follicules qui ne grandissent pas jusqu’au bout. L’ovulation devient rare, les règles s’espacent et les hormones mâles sont trop hautes.',
+    approfondi: 'Le syndrome des ovaires polykystiques est le trouble hormonal le plus fréquent chez les femmes en âge de procréer : environ une sur dix. Les « kystes » sont en réalité des follicules immatures. Deux mécanismes s’entretiennent : un excès d’androgènes, et une moindre sensibilité à l’insuline, qui pousse l’ovaire à en produire davantage. Le diagnostic demande deux critères sur trois : cycles longs ou absents, signes d’excès d’androgènes (pilosité, acné, chute de cheveux), et aspect des ovaires à l’échographie ou hormone anti-müllérienne élevée. Il augmente le risque de diabète, d’hypertension et de souffrance psychique. En 2026, un consensus international a proposé un nouveau nom, « syndrome ovarien métabolique polyendocrinien », pour montrer qu’il ne concerne pas que les ovaires. Activité physique et alimentation équilibrée améliorent souvent les cycles. Une pilule régule les règles et protège la muqueuse ; d’autres traitements stimulent l’ovulation en cas de désir d’enfant.',
+    etapes: pas(`0|Une ovulation par cycle|Plusieurs follicules démarrent, un seul domine. Il s’ouvre et libère un ovocyte.
+.24|Trop de follicules à l’arrêt|Ici, beaucoup de petits follicules s’arrêtent en route. L’ovaire grossit.
+.42|Pas d’ovulation|Aucun ne domine. Les règles s’espacent, parfois de plusieurs mois.
+.58|Des hormones déréglées|Trop d’androgènes : acné, pilosité. L’insuline agit moins bien et entretient le cercle.
+.76|Agir|Bouger, équilibrer son alimentation, réguler les cycles. Un traitement peut relancer l’ovulation.`),
+    limites: `${LIM} Le syndrome a plusieurs formes : toutes n’ont pas des ovaires d’aspect typique.`, options: N, legende: [...LU, { col: '#BFE0F0', nom: 'Follicules arrêtés' }],
+    micro: ut((u) => { const s = lis(0.22, 0.42, u), r = lis(0.78, 0.9, u); return { petits: 0.25 + 0.75 * s * (1 - 0.35 * r), gros: s * (1 - 0.3 * r), follicule: lis(0.02, 0.12, u) * (1 - lis(0.13, 0.15, u)) + r * (1 - lis(0.93, 0.95, u)), ovule: u > 0.13 && u < 0.26 ? lis(0.13, 0.25, u) * 0.8 : u > 0.93 ? lis(0.93, 1, u) * 0.45 : null, corpsJaune: lis(0.15, 0.18, u) * (1 - lis(0.22, 0.28, u)), endo: u < 0.24 ? 0.2 + 0.6 * lis(0, 0.14, u) : 0.8 + 0.15 * s - 0.3 * r, regles: 0 } }, (u) => 'uterus muqueuse trompe' + (u > 0.04 && u < 0.13 ? ' follicule' : (u > 0.14 && u < 0.24) || u > 0.95 ? ' ovocyte' : ' ovaireG'), (u) => [['Ovulation', u < 0.24 ? 'chaque cycle' : u < 0.8 ? 'rare ou absente' : 'relancée'], ['Androgènes', u < 0.4 ? 'normaux' : u < 0.84 ? 'trop hauts' : 'en baisse']], (u) => (u > 0.4 && u < 0.78 ? [rp('Follicules arrêtés', -0.185, 0.034, 0.02)] : [])),
+  }),
+  maladie({
+    id: 'fibrome', duree: 22, sources: ['fibrome'], vueMicro: VU, largeMicro: 1.2,
+    resume: 'Une boule de muscle et de fibres pousse dans la paroi de l’utérus. Ce n’est pas un cancer. Selon sa place, elle passe inaperçue ou provoque des règles très abondantes.',
+    approfondi: 'Le fibrome, ou myome, est la tumeur bénigne la plus fréquente de l’utérus : à 50 ans, plus de la moitié des femmes en ont un, le plus souvent sans le savoir. Il est plus fréquent et plus précoce chez les femmes d’origine africaine. Il part d’une seule cellule musculaire et grandit sous l’effet des œstrogènes et de la progestérone ; après la ménopause, il diminue. La place compte plus que la taille : sous la muqueuse, il déforme la cavité et fait saigner, d’où un risque d’anémie ; dans l’épaisseur, il provoque douleurs et règles longues ; vers l’extérieur, il appuie sur la vessie ou l’intestin. L’échographie fait le diagnostic. Sans gêne, on surveille. Sinon : médicaments, DIU hormonal, retrait par les voies naturelles ou par petite ouverture, embolisation qui coupe son alimentation en sang, et parfois ablation de l’utérus. Le choix dépend des symptômes et du projet de grossesse. Un saignement après la ménopause doit toujours être exploré.',
+    etapes: pas(`0|Un muscle creux|La paroi de l’utérus est un muscle épais. La cavité est tapissée d’une fine muqueuse.
+.16|Une cellule se multiplie|Une cellule du muscle se divise plus que les autres et forme un nodule ferme et rond.
+.36|Trois places possibles|Sous la muqueuse, dans l’épaisseur du muscle, ou vers l’extérieur.
+.56|Les conséquences|Sous la muqueuse : règles abondantes et anémie. Vers l’extérieur : pression sur la vessie.
+.76|Choisir selon la gêne|Surveiller, traiter par médicament, retirer le fibrome ou couper son alimentation en sang.`),
+    limites: `${LIM} Trois fibromes sont montrés ensemble pour comparer les places possibles.`, options: N, legende: [...LU.slice(0, 2), { col: '#E7B8A6', nom: 'Fibrome' }, { col: '#C8323A', nom: 'Sang' }],
+    micro: ut((u) => { const r = lis(0.78, 0.94, u); return { fibromes: [0.95 * lis(0.36, 0.52, u) * (1 - r), lis(0.16, 0.44, u) * (1 - 0.6 * r), lis(0.38, 0.56, u) * (1 - 0.45 * r)], endo: 0.45, regles: lis(0.56, 0.66, u) * (1 - lis(0.78, 0.88, u)), petits: 0.2 } }, (u) => 'uterus trompe ovaire' + (u < 0.3 ? ' muqueuse' : ''), (u) => [['Règles', u < 0.56 ? 'habituelles' : u < 0.8 ? 'très abondantes' : 'plus légères'], ['Fibromes', u < 0.16 ? 'aucun' : u < 0.36 ? 'un nodule' : u < 0.8 ? 'trois places' : 'traités']], (u) => (u > 0.24 && u < 0.4 ? [rp('Fibrome', 0.06, 0.055, 0.04)] : u >= 0.4 && u < 0.84 ? [rp('Sous la muqueuse', 0.004, 0.018, 0.045), rp('Dans le muscle', 0.062, 0.056, 0.04), rp('Vers l’extérieur', -0.1, 0.004, 0.034)] : [])),
+  }),
+]

@@ -11,7 +11,7 @@ import { couches, scene0, type Scene } from '@/state/scene'
 import { sidsRegion } from '../layers/visibilite'
 import { Vie } from './vie'
 export type Cadre = Partial<PoseCamera>
-export interface Repere { t: string; p?: V3; sid?: number; /** étiquette secondaire, plus discrète */ doux?: boolean; /** point déjà placé à l'écran : aucune déformation du corps à lui appliquer */ fixe?: boolean }
+export interface Repere { t: string; p?: V3; sid?: number; /** étiquette secondaire, plus discrète */ doux?: boolean; /** point déjà placé à l'écran : aucune déformation du corps à lui appliquer */ fixe?: boolean; /** petit texte centré sur son point, sans trait ni fond : numéros, lettres */ pose?: boolean }
 export type Valeurs = Record<string, number | string | boolean>
 export type Option = { id: string; nom: string; aide?: string; type: 'oui'; v: boolean } | { id: string; nom: string; type: 'choix'; v: string; options: { id: string; nom: string }[]; liste?: boolean } | { id: string; nom: string; type: 'curseur'; v: number; min: number; max: number; pas: number; unite?: string }
 export interface Etape extends Partie { texte: string; cam?: Cadre }

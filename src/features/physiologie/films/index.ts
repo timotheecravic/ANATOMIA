@@ -18,6 +18,8 @@ const PAQUETS: [string, Paquet][] = [
   ['anemie drepanocytose leucemie cancer cancer-colon cancer-poumon cancer-sein', () => import('./maladies/sang')],
   ['myopie cataracte glaucome dmla surdite-bruit otite vertige-positionnel', () => import('./maladies/sens')],
   ['brulure cicatrisation acne eczema psoriasis melanome escarre carie', () => import('./maladies/peau')],
+  ['endometriose sopk fibrome', () => import('./maladies/femmes')],
+  ['mucoviscidose trisomie-21 myopathie-duchenne', () => import('./maladies/genes')],
 ]
 const memo = new Map<string, Processus>()
 /** Animation d'un identifiant, avec son nom et sa catégorie. */

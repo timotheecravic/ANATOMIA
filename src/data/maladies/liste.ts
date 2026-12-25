@@ -114,6 +114,12 @@ psoriasis|Psoriasis|peau|ml|La peau se renouvelle beaucoup trop vite.|plaques sq
 melanome|Mélanome|peau|ml|Un cancer de la peau, à repérer tôt.|grain de beauté cancer peau soleil UV
 escarre|Escarre|peau|bs|La peau meurt sous la pression.|alitement plaie de pression sacrum talon
 carie|Carie et gencives|peau|mc|L’acide creuse la dent jusqu’au nerf.|dent gingivite parodontite plaque dentaire abcès
+endometriose|Endométriose|femmes|mc|Un tissu mal placé s’enflamme à chaque cycle.|règles douloureuses utérus ovaire kyste adhérences
+sopk|SOPK (ovaires polykystiques)|femmes|ml|Les follicules s’arrêtent, l’ovulation devient rare.|syndrome ovaires polykystiques follicules androgènes règles irrégulières syndrome ovarien métabolique polyendocrinien
+fibrome|Fibrome de l’utérus|femmes|ml|Une boule de muscle bénigne dans la paroi.|myome utérus règles abondantes hémorragique
+mucoviscidose|Mucoviscidose|genes|ml|Un canal manque, le mucus s’épaissit et colle.|CFTR poumons pancréas mucus chlorure sueur gène
+trisomie-21|Trisomie 21|genes|mc|Trois chromosomes 21 au lieu de deux.|syndrome de Down caryotype chromosome méiose
+myopathie-duchenne|Myopathie de Duchenne|genes|ms|Sans dystrophine, les fibres musculaires se déchirent.|dystrophie musculaire dystrophine chromosome X
 `.trim().split('\n').filter(Boolean).map((l) => { const [id, nom, fam, g, court, syn, film] = l.split('|'); return { id, nom, fam: fam as Famille, genre: g[0] as 'b' | 'm', niveau: N[g[1] as 'c'], court, syn, ...(film && { film }) } })
 export const maladieDe = (id: string) => MALADIES.find((m) => m.id === id)
 export const familleDe = (f: Famille) => FAMILLES.find((x) => x[0] === f)![1]
