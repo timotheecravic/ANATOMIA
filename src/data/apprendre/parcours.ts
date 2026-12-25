@@ -1,7 +1,7 @@
 /** Parcours par public : des cours, animations, mouvements et exercices rangés dans un ordre conseillé.
  *  Les niveaux scolaires sont des repères, pas une copie des programmes officiels.
- *  Lien : « v » cours, « f » animation de physiologie, « m » mouvement, « q » quiz par thème, « r » reconstruction. */
-export type TypeLien = 'v' | 'f' | 'm' | 'q' | 'r'
+ *  Lien : « v » cours, « f » animation de physiologie, « m » mouvement, « q » quiz par thème, « r » reconstruction, « b » blessure ou maladie. */
+export type TypeLien = 'v' | 'f' | 'm' | 'q' | 'r' | 'b'
 export interface Programme { id: string; nom: string; desc: string; intro: string; niveau: 'essentiel' | 'lycee' | 'sup'; chapitres: { nom: string; liens: string }[] }
 export const PROGRAMMES: Programme[] = [
   { id: 'college', nom: 'Collège', desc: 'Les grandes fonctions du corps, simplement', niveau: 'essentiel', intro: 'Bouger, respirer, manger, sentir, se défendre et transmettre la vie. Une idée par étape, avec des mots simples.', chapitres: [
