@@ -6,13 +6,14 @@ import { FS, VS } from '../materials/shaders'
 import type { Bloc } from '../renderer/bloc'
 import type { Atelier } from './atelier'
 const DECL = /* glsl */ `
-uniform vec4 uDech, uDech2; uniform vec3 uAxe, uGonfle; uniform mat4 uFrag; uniform float uCasse; in vec4 aPie; out vec4 vPie; out vec3 vRepos;
+uniform vec4 uDech, uDech2; uniform vec3 uAxe, uGonfle; uniform mat4 uFrag; uniform float uCasse; uniform vec4 uTasse; in vec4 aPie; out vec4 vPie; out vec3 vRepos;
 /** Part du tissu rompue à cet endroit : déchirure complète, d'un seul bord, ou limitée au milieu. */
 float rompu(float lat) { return uDech2.y > .5 ? smoothstep(uDech.w + .12, uDech.w - .12, abs(lat)) : smoothstep(-uDech.w - .1, -uDech.w + .25, lat); }
 vec3 piece(vec3 p, vec3 n, vec4 a) {
   float d = a.x - uDech.x, r = rompu(a.y);
   if (uCasse > .5) { if (d > 0.) p = (uFrag * vec4(p, 1.)).xyz; }
   else p += uAxe * sign(d) * uDech.y * .5 * r * exp(-abs(d) / max(.001, uDech.z)) - n * uDech2.z * r * exp(-abs(d) / .05);
+  if (uTasse.y > 0.) { float av = clamp((p.z - uTasse.z) / uTasse.w, 0., 1.); p.y = uTasse.x + (p.y - uTasse.x) * (1. - uTasse.y * av * step(uTasse.x, p.y)); }
   return p + n * uGonfle.x * exp(-pow((a.x - uGonfle.y) / max(.001, uGonfle.z), 2.));
 }`
 const VPIE = VS.replace('void main() {\n  int s = int(aEtat.x + 0.5);', `${DECL}\nvoid main() {\n  int s = int(aEtat.x + 0.5);`).replace('x0 = p; float clair = 0.; vL = p;', 'x0 = p; float clair = 0.; vL = p; vPie = aPie; vRepos = p; p = piece(p, n, aPie); if (uCasse > .5 && aPie.x > uDech.x) n = mat3(uFrag) * n;')
@@ -26,7 +27,7 @@ void main() {
     else if (rP > .35 && abs(dP) < uDech2.x * max(0., fr) * min(1., uDech.y * 900.) + .0015) discard; }`)
   .replace('float op = vCol.a; if (uMasqueA.w > 0.) op = mix(vCol.a, vF.y, dansMasque(vL));\n  if (uPasse < .5 ? op < .5 : op < .004) discard;\n  #ifdef PREPASSE', 'float op = uOp;\n  if (op < .004) discard;\n  #ifdef PREPASSE')
   .replace('float ao = vA.x; bool tranche = false;', /* glsl */ `float ao = vA.x; bool tranche = false;
-  base = mix(base, uTeintePiece, uTeinteK); base = mix(base, uTache.rgb, uTache.a * smoothstep(uTacheR, uTacheR * .45, vPie.w + (bruit(vRepos * 420.) - .5) * uTacheR * .35)); base = mix(base, uCic.rgb, uCic.a * smoothstep(.16, .03, abs(dP)) * rP); if (uCasse > .5 && !gl_FrontFacing) base = uMoelle;`)
+  base = mix(base, uTeintePiece, uTeinteK); base = mix(base, uTache.rgb, uTache.a * smoothstep(uTacheR, uTacheR * .45, vPie.w + (bruit(vRepos * 420.) - .5) * uTacheR * .35)); base = mix(base, uCic.rgb, uCic.a * smoothstep(.16, .03, abs(dP)) * rP); if (uCasse > .5 && !gl_FrontFacing && uOp > .98) base = uMoelle;`)
 if (import.meta.env.DEV) { if (!VPIE.includes('piece(p, n, aPie)') || !VPIE.includes('vec3 piece(')) console.error('piece : shader de sommets inchangé'); if (!FPIE.includes('float op = uOp') || !FPIE.includes('uTeinteK') || !FPIE.includes('rP')) console.error('piece : shader de couleur inchangé') }
 const lin = (h: string) => new THREE.Color(h).convertSRGBToLinear(), lin4 = (h: string, k: number) => { const c = [1, 3, 5].map((i) => { const x = parseInt(h.slice(i, i + 2), 16) / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4 }); return new THREE.Vector4(c[0], c[1], c[2], k) }
 void lin
@@ -45,7 +46,7 @@ export class Piece {
     const T = 14, ce = Array.from({ length: T }, () => [0, 0, 0, 0]); P.forEach((p, i) => { const k = Math.min(T - 1, Math.floor(((lo[i] - s0) / (s1 - s0 || 1)) * T)); for (let j = 0; j < 3; j++) ce[k][j] += p[j]; ce[k][3]++ })
     const D = new Float32Array(n * 4); P.forEach((p, i) => { const s = (lo[i] - s0) / (s1 - s0 || 1), t = ce[Math.min(T - 1, Math.floor(s * T))], q = sub(p, [t[0] / t[3], t[1] / t[3], t[2] / t[3]]), v = (pl[2] + i) * 4; D[v] = s; D[v + 1] = o.travers ? o.travers(p) : dot(sub(p, c), L) / (l1 || 1); D[v + 2] = Math.atan2(dot(q, W), dot(q, L)) / 6.28318 + 0.5; D[v + 3] = o.tache ? Math.hypot(...sub(p, o.tache)) : 9 })
     const src = b.opaque.geometry, g = new THREE.BufferGeometry(); for (const k of Object.keys(src.attributes)) g.setAttribute(k, src.attributes[k]); g.setAttribute('aPie', new THREE.BufferAttribute(D, 4)); const I = M.index.subarray(pl[0], pl[0] + pl[1]); g.setIndex(new THREE.BufferAttribute(I.slice(), 1))
-    const base = m.mats.opaque; this.u = { ...m.u, uQ: { value: new THREE.Vector4(d[0], d[1], d[2], M.echelle) }, uPasse: { value: 0 }, uDech: { value: new THREE.Vector4(0.5, 0, 0.3, 1) }, uDech2: { value: new THREE.Vector4(0.08, 0, 0, 9) }, uAxe: { value: new THREE.Vector3(...A) }, uGonfle: { value: new THREE.Vector3(0, 0.5, 0.3) }, uFrag: { value: new THREE.Matrix4() }, uCasse: { value: 0 }, uTache: { value: new THREE.Vector4(0.6, 0.02, 0.02, 0) }, uTacheR: { value: 0.01 }, uCic: { value: new THREE.Vector4(0.9, 0.8, 0.75, 0) }, uMoelle: { value: new THREE.Vector3(0.42, 0.09, 0.05) }, uOp: { value: 1 }, uTeintePiece: { value: new THREE.Vector3(1, 1, 1) }, uTeinteK: { value: 0 } }
+    const base = m.mats.opaque; this.u = { ...m.u, uQ: { value: new THREE.Vector4(d[0], d[1], d[2], M.echelle) }, uPasse: { value: 0 }, uDech: { value: new THREE.Vector4(0.5, 0, 0.3, 1) }, uDech2: { value: new THREE.Vector4(0.08, 0, 0, 9) }, uAxe: { value: new THREE.Vector3(...A) }, uGonfle: { value: new THREE.Vector3(0, 0.5, 0.3) }, uFrag: { value: new THREE.Matrix4() }, uCasse: { value: 0 }, uTasse: { value: new THREE.Vector4(0, 0, 0, 1) }, uTache: { value: new THREE.Vector4(0.6, 0.02, 0.02, 0) }, uTacheR: { value: 0.01 }, uCic: { value: new THREE.Vector4(0.9, 0.8, 0.75, 0) }, uMoelle: { value: new THREE.Vector3(0.42, 0.09, 0.05) }, uOp: { value: 1 }, uTeintePiece: { value: new THREE.Vector3(1, 1, 1) }, uTeinteK: { value: 0 } }
     const mat = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: VPIE, fragmentShader: FPIE, uniforms: this.u, side: THREE.DoubleSide, transparent: false }); void base
     this.mesh = new THREE.Mesh(g, mat); this.mesh.frustumCulled = false; this.mesh.matrixAutoUpdate = false; this.m0 = b.rig ? 1 : 0; this.mesh.onBeforeRender = () => { this.u.uRig = { value: this.m0 }; mat.uniforms.uRig = this.u.uRig; mat.uniformsNeedUpdate = true }; m.aides.add(this.mesh); a.garder({ dispose: () => { m.aides.remove(this.mesh); g.setIndex(null); for (const k of Object.keys(src.attributes)) g.deleteAttribute(k); g.dispose(); mat.dispose() } })
   }
@@ -55,6 +56,8 @@ export class Piece {
   casser(c: number, M: THREE.Matrix4, fente = 0.01, relief = 0.04) { this.u.uCasse.value = 1; (this.u.uDech.value as THREE.Vector4).set(c, 1, fente, 1); (this.u.uDech2.value as THREE.Vector4).set(relief, 0, 0, 5); (this.u.uFrag.value as THREE.Matrix4).copy(M); return this }
   entier() { this.u.uCasse.value = 0; (this.u.uDech.value as THREE.Vector4).y = 0; return this }
   tacher(hex: string, force: number, rayon: number) { (this.u.uTache.value as THREE.Vector4).copy(lin4(hex, force)); this.u.uTacheR.value = Math.max(1e-5, rayon); return this }
+  /** Écrasement en coin : au-dessus de y, la hauteur diminue de k entre z et z + l. */
+  tasser(y: number, k: number, z: number, l: number) { (this.u.uTasse.value as THREE.Vector4).set(y, k, z, l); return this }
   /** Couleur du tissu cicatriciel autour de la déchirure. */
   cicatrice(hex: string, k: number) { (this.u.uCic.value as THREE.Vector4).copy(lin4(hex, k)); return this }
   gonfler(v: number, c = 0.5, l = 0.3) { (this.u.uGonfle.value as THREE.Vector3).set(v, c, l); return this }

@@ -19,6 +19,9 @@ const X: V3 = [1, 0, 0], Y: V3 = [0, 1, 0], Z: V3 = [0, 0, 1], BAS: V3 = [0, -1,
 const ETAGES = {
   lombaire: { seg: ['l5', 'l4', 'l3', 'l2', 'l1'], flex: [17, 16, 15, 14, 12], incl: [3, 6, 8, 6, 6], rot: [1, 2, 2, 2, 2] },
   dos: { seg: ['t12', 't11', 't10', 't9', 't8', 't7', 't6', 't5', 't4', 't3', 't2', 't1'], flex: [12, 12, 9, 6, 6, 6, 5, 4, 4, 4, 4, 4], incl: [8, 9, 7, 6, 6, 6, 6, 6, 6, 6, 6, 5], rot: [2, 2, 2, 4, 6, 7, 7, 8, 8, 8, 8, 9] },
+  /** Moitiés du dos : courbures en S. */
+  dosbas: { seg: ['t12', 't11', 't10', 't9', 't8', 't7', 't6', 't5'], flex: [12, 12, 9, 6, 6, 6, 5, 4], incl: [1, 1, 1, 1, 1, 1, 1, 1], rot: [1, 1, 1, 1, 1, 1, 1, 1] },
+  doshaut: { seg: ['t4', 't3', 't2', 't1'], flex: [1, 1, 1, 1], incl: [1, 1, 1, 1], rot: [1, 1, 1, 1] },
   cou: { seg: ['c7', 'c6', 'c5', 'c4', 'c3', 'c2', 'c1', 'tete'], flex: [9, 17, 20, 20, 15, 10, 20, 25], incl: [4, 7, 8, 11, 11, 10, 5, 5], rot: [2, 6, 7, 7, 7, 3, 40, 5] },
 } as const
 /** Masses relatives des segments (de Leva 1996, homme) et points représentatifs. */

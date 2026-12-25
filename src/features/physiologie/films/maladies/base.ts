@@ -39,10 +39,12 @@ export class Corps {
   voir(v: boolean) { this.g.visible = v; for (const p of Object.values(this.piece)) p.mesh.visible = v; for (const h of this.halos) h.mesh.visible = v }
   halo(col?: string, dessus?: boolean) { const h = new Halo(this.a, col, dessus); this.halos.push(h); return h }
   sid(i: string) { return this.a.sids(i)[0] }
+  /** Os et cartilages dont le centre remplit une condition. */
+  os(f: (c: V3) => boolean, ...sauf: string[]) { const n = new Set(this.a.sids(...sauf)); return this.a.systeme('squelette', 'articulations', 'tendons').filter((s) => !n.has(s) && f(this.a.atlas.structures[s].ctr)) }
   ctr(i: string): V3 { return this.a.atlas.structures[this.sid(i)].ctr }
   private bouge = new Map<number, THREE.Matrix4>()
   /** Déplace des pièces entières, en plus du squelette articulé (luxation, fragment d'os, articulation qui bâille). */
-  deplacer(ids: string[], M: THREE.Matrix4 | null) { const l = ids.map((i) => this.sid(i)); suivre(this.a, l, M); for (const s of l) if (M) this.bouge.set(s, M); else this.bouge.delete(s) }
+  deplacer(ids: (string | number)[], M: THREE.Matrix4 | null) { const l = ids.map((i) => (typeof i === 'number' ? i : this.sid(i))); suivre(this.a, l, M); for (const s of l) if (M) this.bouge.set(s, M); else this.bouge.delete(s) }
   /** Point d'une pièce du modèle, après les mouvements du squelette. */
   pt(i: string, p?: V3): V3 { return this.point(p ?? this.a.atlas.structures[this.sid(i)].ctr, this.sid(i)) }
   point(p: V3, s: number): V3 { const q = this.a.point(p, s), M = this.bouge.get(s); if (!M) return q; const v = new THREE.Vector3(...q).applyMatrix4(M); return [v.x, v.y, v.z] }

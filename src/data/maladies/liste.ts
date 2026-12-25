@@ -6,11 +6,19 @@ export interface Maladie { id: string; nom: string; fam: Famille; court: string;
 const N = { c: 'college', l: 'lycee', s: 'sup' } as const
 /** id | nom | famille | genre et niveau | phrase courte | mots de recherche */
 export const MALADIES: Maladie[] = `
+fracture-os|Fracture : comment l’os se répare|os|bc|Caillot, cal mou, cal osseux, puis remodelage.|os cassé plâtre consolidation cal fracture jambe bras|fracture
+fracture-fatigue|Fracture de fatigue|os|bl|L’os se fissure à force d’impacts répétés.|stress fracture métatarsien tibia course marathon
+osteoporose|Ostéoporose|os|ml|L’os devient poreux et casse pour un rien.|os fragile ménopause tassement vertébral densité calcium vitamine D
+col-femur|Fracture du col du fémur|os|bl|Le haut du fémur casse après une simple chute.|hanche cassée prothèse chute personne âgée
+poignet-casse|Fracture du poignet|os|bc|Le radius casse quand on se retient en tombant.|Pouteau Colles radius plâtre main chute
+clavicule-cassee|Fracture de la clavicule|os|bc|Une chute sur l’épaule casse l’os en son milieu.|clavicule vélo épaule écharpe
+scoliose|Scoliose|os|mc|La colonne se courbe et ses vertèbres tournent.|dos courbé adolescent corset Cobb gibbosité
 entorse-cheville|Entorse de la cheville|articulations|bc|Les ligaments du côté externe s’étirent ou se déchirent.|foulure cheville tordue ligament malléole gonflée
 ligament-croise|Rupture du ligament croisé antérieur|articulations|bl|Le ligament central du genou cède lors d’un pivot.|LCA croisés genou pivot football ski opération greffe
 ligament-lateral-genou|Entorse du ligament interne du genou|articulations|bl|Le genou s’ouvre vers l’intérieur et étire le ligament.|LLI LCM ligament latéral interne collatéral tibial médial valgus
 menisque|Lésion du ménisque|articulations|bl|Un coussin du genou se fissure et peut bloquer l’articulation.|ménisques fissure anse de seau blocage genou
 luxation-epaule|Luxation de l’épaule|articulations|bc|La tête de l’humérus sort de sa cavité.|épaule déboîtée démise instabilité labrum bankart
+hallux-valgus|Hallux valgus (oignon)|articulations|ml|Le gros orteil dévie et une bosse apparaît.|oignon pied gros orteil chaussures
 capsulite|Capsulite de l’épaule (épaule gelée)|articulations|ml|La capsule se rétracte et bloque le bras.|épaule gelée frozen shoulder raideur capsule rétractile
 dechirure-musculaire|Déchirure musculaire (claquage)|muscles|bc|Des fibres cassent, saignent, puis se régénèrent.|élongation claquage ischio-jambiers sprint muscle hématome
 courbatures|Courbatures|muscles|bc|De minuscules lésions qui rendent le muscle plus solide.|DOMS douleurs musculaires lendemain sport acide lactique

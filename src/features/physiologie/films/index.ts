@@ -6,6 +6,7 @@ const PAQUETS: [string, Paquet][] = [
   ['entorse-cheville ligament-croise ligament-lateral-genou menisque luxation-epaule', () => import('./maladies/ligaments')],
   ['tendinopathie rupture-achille coiffe coude-tennis aponevrosite capsulite bursite syndrome-rotulien essuie-glace', () => import('./maladies/tendons')],
   ['dechirure-musculaire courbatures crampe adducteurs periostite', () => import('./maladies/muscles')],
+  ['fracture-fatigue osteoporose col-femur poignet-casse clavicule-cassee scoliose hallux-valgus', () => import('./maladies/os')],
 ]
 const memo = new Map<string, Processus>()
 /** Animation d'un identifiant, avec son nom et sa catégorie. */
