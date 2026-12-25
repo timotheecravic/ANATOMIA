@@ -85,6 +85,20 @@ diabete-1|Diabète de type 1|hormones|mc|Les défenses détruisent les cellules 
 diabete-2|Diabète de type 2|hormones|mc|Les cellules répondent mal à l’insuline.|résistance insuline glycémie sucre metformine
 thyroide|Thyroïde trop lente ou trop rapide|hormones|ml|La glande règle mal la vitesse du corps.|hypothyroïdie hyperthyroïdie Hashimoto Basedow goitre TSH
 obesite|Obésité|hormones|ml|Le tissu gras s’enflamme et dérègle le corps.|surpoids poids IMC graisse leptine métabolique
+grippe|Grippe|infections|mc|Un virus transforme nos cellules en usines à virus.|influenza virus fièvre courbatures vaccin
+covid|Covid-19|infections|mc|Le coronavirus entre avec sa protéine Spike.|coronavirus SARS-CoV-2 ACE2 Covid long
+vih|VIH et sida|infections|mc|Le virus se cache dans l’ADN des lymphocytes T4.|sida IST séropositif trithérapie PrEP lymphocytes
+paludisme|Paludisme|infections|ml|Un parasite du moustique fait éclater les globules rouges.|malaria plasmodium anophèle moustique maladie vectorielle
+tuberculose|Tuberculose|infections|ml|Les défenses emmurent une bactérie dans le poumon.|bacille de Koch granulome BCG caverne
+allergie|Allergie|infections|mc|Les défenses réagissent à une substance banale.|rhume des foins pollen histamine anaphylaxie IgE asthme acariens arachide
+auto-immunite|Maladies auto-immunes|infections|ml|Les défenses attaquent le corps lui-même.|lupus auto-immun polyarthrite Hashimoto immunité
+anemie|Anémie par manque de fer|sang|mc|Le sang transporte moins d’oxygène.|fer ferritine hémoglobine fatigue pâleur
+drepanocytose|Drépanocytose|sang|ml|Une lettre changée dans un gène déforme les globules rouges.|globules en faucille hémoglobine S mutation génétique
+leucemie|Leucémie|sang|ml|Des cellules immatures envahissent la moelle des os.|cancer du sang blastes moelle osseuse greffe
+cancer|Comment naît un cancer|cancers|mc|Une cellule n’obéit plus et se multiplie.|tumeur mutation métastase cancérisation oncogène
+cancer-colon|Cancer du côlon|cancers|ml|Un polype se transforme lentement.|colorectal polype coloscopie dépistage
+cancer-poumon|Cancer du poumon|cancers|mc|La fumée abîme l’ADN des bronches.|tabac cigarette bronches tumeur
+cancer-sein|Cancer du sein|cancers|ml|Il naît dans un canal du lait.|mammographie BRCA in situ dépistage
 `.trim().split('\n').filter(Boolean).map((l) => { const [id, nom, fam, g, court, syn, film] = l.split('|'); return { id, nom, fam: fam as Famille, genre: g[0] as 'b' | 'm', niveau: N[g[1] as 'c'], court, syn, ...(film && { film }) } })
 export const maladieDe = (id: string) => MALADIES.find((m) => m.id === id)
 export const familleDe = (f: Famille) => FAMILLES.find((x) => x[0] === f)![1]

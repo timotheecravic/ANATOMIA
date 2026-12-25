@@ -14,6 +14,8 @@ const PAQUETS: [string, Paquet][] = [
   ['avc-ischemique avc-hemorragique commotion epilepsie parkinson alzheimer sclerose-en-plaques migraine lesion-moelle sla depression', () => import('./maladies/cerveau')],
   ['reflux ulcere gastro-enterite appendicite calculs-biliaires cirrhose crohn coeliaque intestin-irritable', () => import('./maladies/digestion')],
   ['calcul-renal insuffisance-renale cystite prostate diabete-1 diabete-2 thyroide obesite', () => import('./maladies/reins')],
+  ['grippe covid vih paludisme tuberculose allergie auto-immunite', () => import('./maladies/infections')],
+  ['anemie drepanocytose leucemie cancer cancer-colon cancer-poumon cancer-sein', () => import('./maladies/sang')],
 ]
 const memo = new Map<string, Processus>()
 /** Animation d'un identifiant, avec son nom et sa catégorie. */
