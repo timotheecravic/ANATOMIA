@@ -36,7 +36,7 @@ I Dans cet AVC, l’artère n’est pas bouchée : elle casse. Le sang se répan
 # La paroi s’use
 .18 .34 m | Des années de tension trop haute | Le sang appuie trop, jour après jour. La paroi se fragilise et forme de petites bosses.
 > On ne sent rien pendant tout ce temps.
-.34 .5 m | Elle cède | Le sang jaillit entre les neurones.
+.34 .5 m | Elle cède | La paroi de l’artère se déchire. Le sang jaillit entre les neurones.
 .34 .5 c | Un mal de tête brutal | La douleur est soudaine et violente, souvent avec des vomissements et un côté du corps paralysé.
 > Il faut appeler le 15 ou le 112.
 # Pourquoi c’est si grave

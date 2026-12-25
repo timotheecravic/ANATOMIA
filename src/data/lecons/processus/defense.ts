@@ -53,7 +53,7 @@ I Bactéries et virus rendent malade, mais ils n’ont presque rien en commun. C
 .42 .6 | Il ne peut rien faire seul | C’est un message dans une boîte. Il doit entrer dans une cellule.
 = Virus : microbe minuscule, qui ne peut se multiplier que dans une cellule.
 .6 .78 | Il pirate la cellule | Elle lit son message et fabrique des centaines de virus.
-.78 1 | Ils sortent | Et vont infecter les voisines.
+.78 1 | Ils sortent | Les nouveaux virus quittent la cellule et vont infecter les voisines.
 # Pourquoi c’est important
 .18 .42 | L’antibiotique | Il bloque des pièces que seules les bactéries possèdent.
 > Sur un virus, il n’a aucun effet. Contre un rhume ou une grippe, il ne sert à rien.
@@ -123,7 +123,7 @@ I Une coupure saigne, puis s’arrête. En quelques minutes, le sang a fabriqué
 # D’abord, la fuite
 0 .16 | Le vaisseau est ouvert | Le sang s’échappe. Il faut fermer vite, mais seulement ici : un caillot ailleurs serait dangereux.
 # Boucher
-.16 .3 | 1. Serrer | Le vaisseau se resserre. La fuite diminue.
+.16 .3 | 1. Serrer | Le vaisseau coupé se resserre tout seul. Le trou est plus petit, la fuite diminue.
 > Le sang ralentit : le bouchon peut se former.
 .3 .52 | 2. Un bouchon | De petits morceaux de cellules se collent à la plaie, puis entre eux.
 > Il arrête le sang, mais il est encore fragile.

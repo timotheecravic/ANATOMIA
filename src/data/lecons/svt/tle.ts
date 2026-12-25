@@ -73,7 +73,7 @@ commande-motrice .13 .43 | Croiser | Le message descend et change de côté dans
 .57 1 | L’action | Le muscle se contracte, le muscle opposé se relâche.
 # Quand la commande est coupée
 avc-ischemique .12 .42 m | Un AVC | Une artère bouchée, et une zone du cerveau meurt en quelques minutes.
-.42 .6 c | L’autre côté du corps | Une lésion à gauche paralyse à droite.
+.42 .6 c | L’autre côté du corps | Les fils se croisent en descendant. Une lésion à gauche du cerveau paralyse donc à droite.
 lesion-moelle .34 .52 m | Une moelle sectionnée | Les ordres ne passent plus sous la lésion. Les réflexes, eux, peuvent rester : ils n’ont pas besoin du cerveau.
 # Le cerveau se remodèle
 apprentissage .18 .6 m | Répéter renforce | Un pianiste a une zone des doigts plus étendue. Les connexions utiles se renforcent.
@@ -102,7 +102,7 @@ recompense 0 .42 m | Un circuit détourné | Alcool, nicotine, cannabis, cocaïn
 .78 1 m | On peut s’en sortir | Les récepteurs reviennent. L’aide d’un professionnel compte beaucoup.
 # Protéger
 commotion .16 .72 m | Des chocs | Un coup à la tête étire les fils du cerveau. Casque, ceinture, et repos après un choc.
-sommeil .42 .9 m | Dormir | La nuit, le cerveau récupère et range.
+sommeil .42 .9 m | Dormir | La nuit, le cerveau récupère. Il trie aussi les souvenirs de la journée.
 avc-hemorragique .18 .5 m | Surveiller sa tension | Une tension trop haute fragilise les petites artères du cerveau.
 R Neurones et cellules gliales travaillent ensemble > Une maladie peut toucher le neurone, le contact ou la gaine > Des molécules exogènes détournent les synapses > L’addiction s’installe > Dormir, se protéger et éviter les toxiques préservent le cerveau
 @t-contraction
@@ -153,8 +153,10 @@ energie-muscle 0 .12 | La phosphocréatine | Elle rend aussitôt l’énergie à
 # Deux types de fibres
 effort .4 .88 | Endurance ou puissance | Les fibres lentes sont riches en mitochondries. Les rapides misent sur la glycolyse. L’entraînement développe l’une ou l’autre voie.
 # Tricher
-dopage .16 .5 m | L’EPO | Plus de globules rouges, donc plus de dioxygène. Mais un sang trop épais, et des caillots.
-dopage .5 .7 c | Les anabolisants | Plus de muscle, mais un cœur, un foie et des hormones abîmés.
+dopage .16 .5 m | L’EPO | Elle augmente les globules rouges, donc le dioxygène transporté. Mais le sang devient trop épais, et des caillots se forment.
+= EPO : hormone des reins, qui commande la fabrication des globules rouges.
+dopage .5 .7 c | Les anabolisants | Ils font grossir le muscle. Mais ils abîment le cœur et le foie, et dérèglent les hormones.
+= Anabolisant : produit proche de la testostérone, qui pousse le corps à fabriquer du muscle.
 courbatures .14 .5 m | Et les courbatures ? | Elles viennent de petites lésions des sarcomères, après un effort inhabituel.
 R Le muscle consomme de l’ATP > La phosphocréatine le refait quelques secondes > La glycolyse prend le relais, avec peu de rendement > Le dioxygène arrive > La mitochondrie en produit beaucoup > L’effort peut durer
 @t-glucose

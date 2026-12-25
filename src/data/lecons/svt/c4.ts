@@ -68,7 +68,7 @@ recompense .2 .42 m | Un faux signal, très fort | Alcool, tabac, cannabis et au
 > Plus on commence jeune, plus le risque est grand.
 # Le bruit
 surdite-bruit .1 .42 m | De petits cils dans l’oreille | Ils se penchent à chaque son et préviennent le cerveau. Un bruit trop fort les secoue comme une tempête.
-.42 .8 m | Ils ne repoussent pas | Une fois cassés, c’est pour toujours.
+.42 .8 m | Ils ne repoussent pas | Une fois cassés, ces cils ne sont jamais remplacés. L’audition perdue ne revient pas.
 > Baisse le casque, éloigne-toi des enceintes, fais des pauses.
 = Décibel : unité de mesure du niveau sonore. Le risque commence vers 80 décibels si l’on y reste longtemps.
 # Le dopage
@@ -160,7 +160,7 @@ immunite 0 .16 | Des microbes entrent | Une écharde perce la peau. Des bactéri
 # Les spécialistes : quelques jours
 anticorps 0 .36 | Trouver le bon | Si le microbe résiste, on cherche parmi des millions de cellules celle qui le reconnaît.
 = Lymphocyte : globule blanc capable de reconnaître un microbe précis.
-.36 .54 | Elle se multiplie | Une seule devient une armée.
+.36 .54 | Elle se multiplie | La cellule choisie se copie encore et encore. Une seule devient une armée.
 > Cela prend quelques jours. Pendant ce temps, on est malade.
 .54 .88 | Des anticorps sur mesure | Ils se collent au microbe et l’empêchent d’agir.
 = Anticorps : petite protéine qui se fixe sur un microbe précis pour le neutraliser.
@@ -168,7 +168,7 @@ anticorps 0 .36 | Trouver le bon | Si le microbe résiste, on cherche parmi des 
 # La mémoire
 .88 1 | Des anciens restent | Si le même microbe revient, ils réagissent tout de suite. Souvent, on ne tombe même pas malade.
 vaccination 0 .32 m | Le vaccin s’en sert | On montre au corps un microbe inoffensif, ou un morceau. Il fabrique sa mémoire, sans la maladie.
-.62 1 m | Le jour où le vrai arrive | La réponse est immédiate et forte.
+.62 1 m | Le jour où le vrai arrive | Les cellules mémoire le reconnaissent. La réponse est rapide et forte.
 > Quand beaucoup de gens sont vaccinés, même les plus fragiles sont protégés.
 # Et les antibiotiques ?
 antibiotiques .34 .54 | Une aide contre les bactéries | Ils les tuent. Contre les virus, comme ceux de la grippe ou du rhume, ils ne servent à rien.
@@ -183,7 +183,7 @@ puberte 0 .14 c | Tout est prêt, mais endormi | On naît avec des ovaires ou de
 .14 .32 c | Le cerveau donne l’ordre | Une petite glande, sous le cerveau, envoie un message dans le sang.
 = Hormone : message chimique transporté par le sang.
 .32 .52 c | Les testicules se réveillent | Ils grandissent et fabriquent leur hormone, la testostérone.
-.32 .52 m | Les ovaires se réveillent | Ils fabriquent les leurs, les œstrogènes.
+.32 .52 m | Les ovaires se réveillent | Ils fabriquent leurs propres hormones, les œstrogènes.
 # Le corps se transforme
 .52 .74 m | Chez les filles | Les seins poussent, les hanches s’élargissent, les poils apparaissent, on grandit d’un coup.
 > Les hormones circulent dans tout le corps : c’est pourquoi tout change en même temps.
@@ -219,7 +219,7 @@ grossesse .06 .34 | Deux mois pour tout mettre en place | Le cœur bat, les bras
 # Se nourrir sans manger
 placenta 0 .62 | Le placenta | Le sang de la mère et celui du bébé se frôlent, sans se mélanger. Dioxygène et nourriture passent d’un côté, les déchets de l’autre.
 = Placenta : organe qui fait les échanges entre la mère et le bébé.
-.8 1 | Attention | L’alcool et le tabac passent aussi.
+.8 1 | Attention | L’alcool et les produits du tabac passent aussi de la mère au bébé.
 > Quand la mère boit, le bébé boit.
 # Naître
 accouchement .14 .54 | La porte s’ouvre | L’utérus est un muscle. Il se serre, encore et encore, et son entrée s’élargit.
@@ -234,7 +234,7 @@ contraception 0 .02 | L’accord de chacun | Un rapport demande un oui libre et 
 .02 .18 | Une rencontre | Un ovule est libéré, des spermatozoïdes arrivent jusqu’à lui.
 > Pour l’éviter, il suffit d’empêcher une de ces étapes.
 # Trois façons de bloquer
-.18 .36 | Arrêter les spermatozoïdes | Le préservatif les retient.
+.18 .36 | Arrêter les spermatozoïdes | Le préservatif les retient. L’ovule n’est jamais rencontré.
 > C’est le seul moyen qui protège aussi des infections.
 .36 .54 | Empêcher l’ovulation | La pilule et l’implant contiennent des hormones. Le cerveau ne demande plus à l’ovaire de libérer un ovule.
 = Ovulation : moment où l’ovule sort de l’ovaire.

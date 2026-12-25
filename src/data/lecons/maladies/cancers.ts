@@ -54,7 +54,7 @@ I La fumée du tabac abîme les cellules des bronches, année après année. L�
 # La fumée
 .16 .36 m | Les balais s’arrêtent | La fumée paralyse les cils. Ses substances toxiques restent collées et abîment l’ADN.
 = ADN : longue molécule qui contient le mode d’emploi de la cellule.
-.36 .54 m | Des cellules anormales | Les fautes s’additionnent pendant des années.
+.36 .54 m | Des cellules anormales | Pendant des années, les fautes s’additionnent dans l’ADN. Un jour, une cellule n’obéit plus.
 > À ce stade, une partie des lésions peut encore disparaître si l’on arrête de fumer.
 .54 .7 m | La tumeur | Une cellule échappe au contrôle et forme une masse. Le poumon ne fait pas mal : on ne sent rien.
 .7 .86 c | Elle s’étend | Elle gagne les ganglions, puis parfois le cerveau, les os ou le foie.

@@ -89,7 +89,7 @@ I Pour éviter une grossesse, il suffit de bloquer une étape. Chaque méthode e
 = Col de l’utérus : entrée de l’utérus.
 > Supprimez un seul de ces éléments : pas de grossesse.
 # Bloquer le passage
-.18 .36 | Le préservatif | Il retient les spermatozoïdes.
+.18 .36 | Le préservatif | Il retient les spermatozoïdes. Ils ne peuvent pas rejoindre l’ovule.
 > C’est le seul qui protège aussi des infections sexuelles.
 # Bloquer l’ovulation
 .36 .54 | Pilule, implant, patch | Leurs hormones disent au cerveau : inutile de libérer un ovule. Elles épaississent aussi le liquide du col.

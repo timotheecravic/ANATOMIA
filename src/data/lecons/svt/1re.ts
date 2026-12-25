@@ -21,7 +21,7 @@ meiose 0 .38 | Les paires se rejoignent | Le chromosome du père et celui de la 
 .38 .62 | Première division : on sépare les paires | Chaque cellule reçoit un chromosome entier de chaque paire.
 > De 46, on passe à 23.
 .62 .86 | Seconde division : on sépare les jumelles | Cette fois, ce sont les chromatides, comme dans une mitose. Mais il n’y a pas eu de nouvelle copie.
-.86 1 | Quatre cellules haploïdes | Toutes différentes. Elles deviendront des gamètes.
+.86 1 | Quatre cellules haploïdes | Elles ont chacune la moitié des chromosomes, et sont toutes différentes. Elles deviendront des gamètes.
 = Haploïde : qui possède un seul exemplaire de chaque chromosome.
 = Gamète : cellule reproductrice, ovule ou spermatozoïde.
 # Quand la séparation rate
@@ -72,7 +72,7 @@ melanome .34 .56 m | Dans une cellule du corps | Seules ses descendantes la port
 = Clone : ensemble de cellules issues d’une même cellule.
 fecondation .2 .46 | Dans un ovule ou un spermatozoïde | Elle peut passer à l’enfant, qui la portera dans toutes ses cellules.
 # À quoi ça mène ?
-mutation .74 1 | Un nouvel allèle | Le plus souvent, aucun effet. Parfois une maladie. Parfois un avantage.
+mutation .74 1 | Un nouvel allèle | Le plus souvent, la mutation n’a aucun effet. Parfois, elle cause une maladie. Parfois, elle donne un avantage.
 > Tous les allèles de notre espèce sont nés ainsi : c’est la source de la diversité.
 + Une mutation n’arrive pas « pour s’adapter ». Elle se produit au hasard, puis le milieu trie.
 R Une lettre change, par hasard ou à cause d’un agent mutagène > Des enzymes réparent presque toujours > Sinon, l’erreur est copiée > Elle crée un nouvel allèle > Dans un gamète, elle se transmet > La diversité augmente
@@ -143,7 +143,7 @@ enzymes 0 .34 | Une clé, une serrure | L’enzyme a un creux. Une seule molécu
 # Ce qui change sa vitesse
 .5 .66 | Beaucoup de substrat | Plus il y en a, plus ça va vite. Puis la vitesse plafonne.
 > Toutes les enzymes sont occupées : comme des caisses de supermarché.
-.66 .76 | Le froid | Tout ralentit, mais rien n’est abîmé.
+.66 .76 | Le froid | Les molécules bougent moins et se rencontrent moins. Tout ralentit, mais l’enzyme n’est pas abîmée.
 .76 1 | La chaleur | Trop forte, elle déforme l’enzyme. Le creux n’a plus la bonne forme.
 = Dénaturation : perte de la forme d’une protéine.
 sucs-digestifs 0 .55 | L’acidité | L’enzyme de l’estomac aime l’acide. Celles du pancréas, non : il neutralise donc l’acide avant.
@@ -250,7 +250,7 @@ immunite 0 .16 | La peau est percée | Tant qu’elle est intacte, peu de microb
 > Pas besoin de les avoir déjà rencontrés.
 = Cellule sentinelle : cellule de garde dans les tissus, comme le macrophage ou la cellule dendritique.
 # Alerter
-.26 .36 | Des messages chimiques | Elles les libèrent autour d’elles.
+.26 .36 | Des messages chimiques | Les cellules sentinelles les libèrent autour d’elles. C’est leur façon d’appeler à l’aide.
 = Médiateur chimique : molécule qui transmet l’alerte. Exemple : les cytokines.
 .36 .54 | L’inflammation | Le vaisseau s’élargit et laisse sortir du liquide.
 > Plus de sang : rouge et chaud. Du liquide : gonflé. Des nerfs stimulés : douloureux.
@@ -324,13 +324,13 @@ temperature .18 .34 m | Elle s’échappe par la peau | Le sang amène la chaleu
 .34 .52 m | La sueur | En s’évaporant, l’eau emporte beaucoup de chaleur. C’est le seul moyen quand l’air est plus chaud que nous.
 = Évaporation : passage de l’eau liquide à la vapeur. Elle absorbe de la chaleur.
 # L’équilibre
-0 .18 c | Autant produite, autant perdue | Alors, la température ne bouge pas.
+0 .18 c | Autant produite, autant perdue | Le corps fabrique de la chaleur et en perd sans arrêt. Si les deux sont égales, la température ne bouge pas.
 = Bilan thermique : comparaison entre la chaleur produite et la chaleur perdue.
 > C’est un compte : si l’un des deux change, il faut corriger l’autre.
 # Qui règle ?
 effort .4 .88 | On court | Les muscles produisent jusqu’à dix fois plus de chaleur. Le corps ouvre les vaisseaux de la peau et transpire.
 temperature .52 .68 m | Il fait froid | Les vaisseaux de la peau se serrent : on perd moins.
-.68 .84 c | Cela ne suffit pas | On frissonne : on produit plus.
+.68 .84 c | Cela ne suffit pas | On frissonne. Les muscles se contractent sans bouger le corps, et produisent de la chaleur.
 > Un manteau, lui, ne chauffe pas. Il ralentit seulement les pertes.
 # Quand le réglage change
 .84 1 c | La fièvre | Le thermostat du cerveau monte exprès. Le corps se réchauffe pour gêner les microbes.

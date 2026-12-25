@@ -8,7 +8,7 @@ I Vous décidez de plier le coude. En moins d’un dixième de seconde, l’ordr
 # Le trajet de l’ordre
 0 .13 | 1. La décision | Une bande du cerveau commande les mouvements. Chaque partie du corps y a sa place.
 .13 .33 | 2. La descente | Le signal traverse le cerveau, puis sa base.
-.33 .43 | 3. Il change de côté | Presque tous les fils se croisent ici.
+.33 .43 | 3. Il change de côté | À la base du cerveau, presque tous les fils se croisent. Ils passent de l’autre côté.
 > Voilà pourquoi le côté gauche du cerveau commande le côté droit du corps.
 .43 .57 | 4. Le relais | Il descend dans la moelle, jusqu’au cou. Là, un second neurone prend le message.
 = Moelle épinière : câble de nerfs, dans la colonne vertébrale.
@@ -82,11 +82,11 @@ I Le nerf ne touche pas tout à fait le muscle. Pour franchir ce petit vide, le 
 = Synapse : point de contact entre un neurone et une autre cellule.
 # Le passage
 .1 .2 | 1. Le signal arrive | Au bout du nerf attendent de petits sacs remplis d’un messager.
-.2 .45 | 2. Les sacs s’ouvrent | Ils versent leur contenu dans le vide.
+.2 .45 | 2. Les sacs s’ouvrent | Ils versent un messager chimique dans le petit espace entre le nerf et le muscle.
 = Neurotransmetteur : messager chimique qui passe d’un neurone à la cellule suivante.
 .45 .72 | 3. Le muscle le reçoit | Le messager se pose sur des serrures. Des portes s’ouvrent, et un nouveau signal électrique naît dans le muscle.
 > Il va se contracter.
-.72 1 | 4. On nettoie | Une enzyme détruit le messager aussitôt.
+.72 1 | 4. On nettoie | Le message est passé. Une enzyme détruit aussitôt le messager.
 > Sans cela, le muscle resterait contracté.
 + Ici, le messager est l’acétylcholine. Le curare bloque ses serrures : le muscle est paralysé.
 = Enzyme : molécule qui en découpe ou en transforme une autre.

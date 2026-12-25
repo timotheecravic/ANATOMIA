@@ -88,7 +88,7 @@ I Yeux fermés, vous savez si votre tête tourne. L’oreille interne contient d
 .34 .6 | On s’habitue | Si l’on continue, le liquide rattrape l’anneau. La membrane se redresse et la sensation disparaît.
 .6 .88 | On s’arrête : tournis ! | La tête s’arrête, mais le liquide continue. La membrane penche dans l’autre sens.
 > Le cerveau croit que l’on tourne à l’envers.
-.88 1 | Tout se calme | Le liquide s’immobilise, l’équilibre revient.
+.88 1 | Tout se calme | Le liquide s’immobilise. Les cils se redressent, et l’équilibre revient.
 + Tout près, l’utricule et le saccule sentent la pesanteur et les accélérations. Le cerveau compare avec la vue et les muscles.
 R La tête tourne > Le liquide prend du retard > Il pousse une membrane > Le nerf prévient le cerveau > À l’arrêt, le liquide continue > On a le tournis
 Q D’où vient le tournis après un manège ? | Le liquide continue de bouger | On a mal au ventre | Le sang tourne | Il pousse encore la membrane alors que la tête est arrêtée.

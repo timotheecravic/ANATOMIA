@@ -51,7 +51,7 @@ hemoglobine 0 .12 | Quatre places | C’est une protéine rouge, à l’intérie
 + C’est la coopérativité : elle donne à la courbe sa forme en S.
 .36 .55 | En route | Dans les artères, elle garde son chargement. Rien ne se perd.
 # Livrer
-.55 .78 | Au repos | Près des cellules, l’oxygène est plus rare. Elle en lâche une partie, et garde une réserve.
+.55 .78 | Au repos | Près des cellules, l’oxygène est plus rare. L’hémoglobine en lâche une partie, et garde une réserve.
 .78 1 | Dans un muscle qui travaille | Il est chaud et acide. L’hémoglobine lâche beaucoup plus d’oxygène.
 > Elle livre davantage à celui qui en a le plus besoin, sans qu’on le lui demande.
 # Un danger

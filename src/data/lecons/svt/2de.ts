@@ -143,7 +143,7 @@ paludisme .05 .14 c | Une piqûre | Un moustique, l’anophèle, dépose un para
 # Couper la route
 .84 1 m | Chaque maillon compte | Moustiquaire, élimination des eaux stagnantes, traitement rapide des malades, vaccin pour les enfants exposés.
 > Un seul maillon coupé, et la chaîne s’arrête.
-epidemie .62 1 | Contre les maladies directes | Vaccin, hygiène, préservatif, masque : même principe.
+epidemie .62 1 | Contre les maladies directes | Vaccin, hygiène, préservatif, masque. Le principe est toujours le même : couper la route entre deux personnes.
 + Le réchauffement, les voyages et les villes étendent la zone de vecteurs comme le moustique tigre.
 R Un pathogène a besoin d’un hôte > Il passe directement, ou par un vecteur > Il se multiplie > Il repart vers un autre hôte > Connaître ce cycle permet de le couper
 @2-microbiote
