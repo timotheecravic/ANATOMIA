@@ -18,6 +18,9 @@ ligament-croise|Rupture du ligament croisé antérieur|articulations|bl|Le ligam
 ligament-lateral-genou|Entorse du ligament interne du genou|articulations|bl|Le genou s’ouvre vers l’intérieur et étire le ligament.|LLI LCM ligament latéral interne collatéral tibial médial valgus
 menisque|Lésion du ménisque|articulations|bl|Un coussin du genou se fissure et peut bloquer l’articulation.|ménisques fissure anse de seau blocage genou
 luxation-epaule|Luxation de l’épaule|articulations|bc|La tête de l’humérus sort de sa cavité.|épaule déboîtée démise instabilité labrum bankart
+arthrose|Arthrose|articulations|mc|Le cartilage s’amincit et toute l’articulation réagit.|usure cartilage gonarthrose coxarthrose genou hanche ostéophyte bec de perroquet
+polyarthrite|Polyarthrite rhumatoïde|articulations|ml|Le système immunitaire attaque les articulations.|rhumatisme inflammatoire auto-immune mains raideur matin pannus
+goutte|Goutte|articulations|ml|Des cristaux d’acide urique enflamment une articulation.|acide urique crise gros orteil cristaux hyperuricémie
 hallux-valgus|Hallux valgus (oignon)|articulations|ml|Le gros orteil dévie et une bosse apparaît.|oignon pied gros orteil chaussures
 capsulite|Capsulite de l’épaule (épaule gelée)|articulations|ml|La capsule se rétracte et bloque le bras.|épaule gelée frozen shoulder raideur capsule rétractile
 dechirure-musculaire|Déchirure musculaire (claquage)|muscles|bc|Des fibres cassent, saignent, puis se régénèrent.|élongation claquage ischio-jambiers sprint muscle hématome
