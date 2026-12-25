@@ -1,7 +1,7 @@
 /** Aucun débordement, aucun contrôle hors de l'écran ni trop petit, sur les tailles demandées. Émulation de taille, pas d'appareil physique. */
 import { expect, test } from './base'
 const TAILLES: [number, number][] = [[360, 800], [390, 844], [430, 932], [844, 390], [768, 1024], [1024, 1366], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440]]
-const PAGES = ['/', '/parcourir/muscles', '/mouvements', '/physiologie', '/apprendre', '/apprendre/parcours/college', '/apprendre/associer', '/favoris', '/parametres', '/aide', '/aide/sources'], SCENES = ['/explorer?s=femur-r', '/mouvements/squat', '/physiologie/coeur', '/apprendre/quiz?theme=squelette&types=nommer', '/apprendre/visite/genou?e=5', '/apprendre/reassemblage?g=coeur', '/apprendre/visite/cellule?e=1']
+const PAGES = ['/', '/parcourir/muscles', '/mouvements', '/physiologie', '/maladies', '/svt', '/svt/c4-digestion', '/apprendre', '/apprendre/parcours/college', '/apprendre/associer', '/favoris', '/parametres', '/aide', '/aide/sources'], SCENES = ['/explorer?s=femur-r', '/mouvements/squat', '/physiologie/coeur', '/maladies/arthrose', '/physiologie/vaccination', '/apprendre/quiz?theme=squelette&types=nommer', '/apprendre/visite/genou?e=5', '/apprendre/reassemblage?g=coeur', '/apprendre/visite/cellule?e=1']
 const controle = (tactile: boolean) => {
   const W = innerWidth, H = innerHeight, d: string[] = [], nom = (e: Element) => (e.getAttribute('aria-label') ?? e.textContent ?? '').trim().slice(0, 40) || e.tagName; if (document.documentElement.scrollWidth > W + 1) d.push(`page plus large que l'écran : ${document.documentElement.scrollWidth} > ${W}`)
   for (const e of document.querySelectorAll('button,a[href],input,select')) {

@@ -9,7 +9,7 @@ export default defineConfig({
     { name: 'chrome', use: { ...gpu }, testIgnore: /(mobile|stabilite)/ },
     { name: 'stabilite', use: { ...gpu }, testMatch: /stabilite/ },
     { name: 'mobile', use: { ...devices['Pixel 7'], ...gpu }, testMatch: /mobile/ },
-    { name: 'webkit', use: { browserName: 'webkit' }, testMatch: /(essentiel|mouvements|physiologie|apprendre|reglages)\.spec/ },
+    { name: 'webkit', use: { browserName: 'webkit' }, testMatch: /(essentiel|mouvements|physiologie|maladies|svt|apprendre|reglages)\.spec/ },
     { name: 'iphone', use: { ...devices['iPhone 15'] }, testMatch: /mobile\.spec/ },
     { name: 'firefox', use: { browserName: 'firefox' }, testMatch: /essentiel\.spec/ },
   ],

@@ -83,7 +83,7 @@ export const PROCESSUS: Fiche[] = ([
   ['groupes-sanguins', 'Allèles et groupes sanguins', 'genetique', 'Dominant, récessif : pourquoi on est A, B, AB ou O', 'allèle gène dominant récessif génotype phénotype groupe sanguin abo transfusion hérédité échiquier'],
 ] as [string, string, Cat, string, string][]).map(([id, nom, cat, court, syn]) => ({ id, nom, cat, court, syn }))
 export const ficheDe = (id: string) => PROCESSUS.find((p) => p.id === id)
-export const PROCESSUS_RECHERCHE = PROCESSUS.map((p) => ({ type: 'processus' as const, id: `/physiologie/${p.id}`, nom: p.nom, categorie: `Physiologie · ${CATS.find((c) => c[0] === p.cat)![1]}`, syn: [p.syn, ...p.syn.split(' ')] }))
+export const PROCESSUS_RECHERCHE = PROCESSUS.map((p) => ({ type: 'processus' as const, id: `/physiologie/${p.id}`, nom: p.nom, categorie: `Physiologie · ${CATS.find((c) => c[0] === p.cat)![1]}`, cles: p.syn }))
 /** Repère indicatif : à partir de quelles études le sujet est abordé en général. Ce n'est pas un programme officiel. */
 export type NiveauFilm = 'college' | 'lycee' | 'sup'
 export const NIVEAUX_FILM: [NiveauFilm, string][] = [['college', 'Collège'], ['lycee', 'Lycée'], ['sup', 'Supérieur']]

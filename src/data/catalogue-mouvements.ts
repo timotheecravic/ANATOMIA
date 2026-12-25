@@ -41,7 +41,7 @@ const L: [string, string, string, string[]][] = [["cou-flexion","Flexion du cou"
   ["rotule","Déplacement de la rotule","Genou",["patella","fémoro-patellaire"]],
   ["cheville-dorsale","Flexion dorsale de la cheville","Cheville et pied",["relever le pied","dorsiflexion"]],
   ["cheville-plantaire","Flexion plantaire de la cheville","Cheville et pied",["pointer le pied","extension de la cheville"]],
-  ["pied-inversion","Inversion du pied","Cheville et pied",["entorse","supination du pied"]],
+  ["pied-inversion","Inversion du pied","Cheville et pied",["supination du pied"]],
   ["pied-eversion","Éversion du pied","Cheville et pied",["pronation du pied"]],
   ["orteils-flexion","Flexion des orteils","Cheville et pied",["griffer le sol"]],
   ["orteils-extension","Extension des orteils","Cheville et pied",["relever les orteils"]],

@@ -62,7 +62,9 @@ export class Moteur { constructor(public entrees: Entree[]) {}
   }
 }
 const NATURE: Record<string, string> = { muscles: 'muscle', squelette: 'os', nerfs: 'nerf', arteres: 'artère vaisseau', veines: 'veine vaisseau', tendons: 'ligament tendon', articulations: 'articulation' }
-export function construire(atlas: Atlas, sv: Savoir, extra: { type: TypeEntree; id: string; nom: string; categorie: string; syn?: string[] }[] = [], reliefs: Reliefs = {}): Moteur {
+/** Un mot-clé ne passe pas devant un sujet dont c'est le nom (« infarctus ») ; un sigle, lui, vaut un nom (« SEP », « LCA »). */
+const motsCles = (t: string) => [{ t, m: mots(t), k: 0.9 }, ...t.split(' ').filter(Boolean).map((x) => ({ t: x, m: mots(x), k: /^[A-Z][A-Z0-9-]+$/.test(x) ? 0.99 : 0.56 }))]
+export function construire(atlas: Atlas, sv: Savoir, extra: { type: TypeEntree; id: string; nom: string; categorie: string; syn?: string[]; /** mots-clés secondaires, séparés par des espaces */ cles?: string }[] = [], reliefs: Reliefs = {}): Moteur {
   const cle = (t: string, k = 1) => ({ t, m: mots(t), k }), L: Entree[] = [], grandes = new Set(['genou', 'main', 'pied'])
   for (const c of atlas.concepts) {
     if (!c.sids.length) continue; const s = atlas.structures[c.sids[0]], f = sv.fiche(c.i), vol = Math.hypot(...s.max.map((v, i) => v - s.min[i])), court = c.fr.replace(/^(Muscles?|Os|Nerf|Artère|Veine|Glande|Ligament) /, '')
@@ -72,7 +74,7 @@ export function construire(atlas: Atlas, sv: Savoir, extra: { type: TypeEntree; 
   const syn: Record<string, string[]> = { poplite: ['arrière du genou', 'région poplitée', 'creux du genou'], cuisse: ['cuisses', 'région de la cuisse'], abdomen: ['ventre'], nuque: ['arrière du cou'], 'avant-bras': ['avant bras'], mollet: ['mollets'], fessiere: ['fesses', 'fessier'], tete: ['tête'], plante: ['voûte plantaire'], lombaire: ['bas du dos', 'reins région'], thorax: ['poitrine', 'torse'] }
   for (const r of atlas.regions) L.push({ type: 'region', id: r.id, nom: r.id === 'poplite' ? 'Région poplitée' : r.id === 'cuisse' ? 'Région de la cuisse' : r.fr, categorie: 'Région', region: r.par >= 0 ? atlas.regions[r.par].fr : '', poids: grandes.has(r.id) ? 0.08 : 0.12, cles: [cle(r.fr), ...[...(syn[r.id] ?? []), ...(SYNONYMES[r.id] ?? [])].map((x) => cle(x, 1.03))] })
   for (const s of atlas.systemes) if (s.id !== 'attaches') L.push({ type: 'systeme', id: s.id, nom: s.fr, categorie: 'Système', region: '', poids: 0.15, cles: [cle(s.fr), ...(SYNONYMES[s.id] ?? []).map((x) => cle(x, 0.99))] })
-  for (const x of extra) L.push({ type: x.type, id: x.id, nom: x.nom, categorie: x.categorie, region: '', poids: 0.1, cles: [cle(x.nom), ...(x.syn ?? []).map((y) => cle(y, 0.99))] })
+  for (const x of extra) L.push({ type: x.type, id: x.id, nom: x.nom, categorie: x.categorie, region: '', poids: 0.1, cles: [cle(x.nom), ...(x.syn ?? []).map((y) => cle(y, 0.99)), ...(x.cles ? motsCles(x.cles) : [])] })
   const noms = new Set(atlas.concepts.map((c) => normaliser(c.fr)))
   for (const [id, l] of Object.entries(reliefs)) { const c = atlas.parId.get(id); if (!c?.sids.length) continue; const s = atlas.structures[c.sids[0]], os = atlas.systemes[c.sys].id === 'squelette', vus = new Set<string>(); for (const [fr, la] of l) { if (vus.has(fr) || noms.has(normaliser(fr))) continue; vus.add(fr); L.push({ type: 'relief', id: atlas.idDe(c.sids.find((k) => atlas.structures[k].cote !== 'l') ?? c.sids[0]), relief: cleRelief(fr), nom: fr, categorie: os ? 'Relief osseux' : 'Partie', region: c.fr, sid: c.sids[0], pair: s.cote !== 'm', poids: 0.03, cles: [cle(fr), ...(la ? [cle(la, 0.96)] : [])] }) } }
   return new Moteur(L)

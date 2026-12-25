@@ -125,4 +125,4 @@ export const maladieDe = (id: string) => MALADIES.find((m) => m.id === id)
 export const familleDe = (f: Famille) => FAMILLES.find((x) => x[0] === f)![1]
 export const filmDe = (m: Maladie) => m.film ?? m.id
 export const imageMaladie = (m: Maladie) => (m.film ? `processus/${m.film}` : `maladies/${m.id}`)
-export const MALADIES_RECHERCHE = MALADIES.map((m) => ({ type: 'maladie' as const, id: `/maladies/${m.id}`, nom: m.nom, categorie: `Blessures et maladies · ${familleDe(m.fam)}`, syn: [m.syn, ...m.syn.split(' ')] }))
+export const MALADIES_RECHERCHE = MALADIES.map((m) => ({ type: 'maladie' as const, id: `/maladies/${m.id}`, nom: m.nom, categorie: `Blessures et maladies · ${familleDe(m.fam)}`, cles: m.syn }))

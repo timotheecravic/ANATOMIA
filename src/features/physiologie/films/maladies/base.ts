@@ -22,7 +22,8 @@ export function maladie(x: Texte & Vues): Processus {
       let o: V = { vue: corps ? 'corps' : 'micro', ...Object.fromEntries(opts.map((k) => [k.id, k.v])) }, M: Plan | null = null; const g = new THREE.Group(); a.ajouter(g); const C = corps ? await corps(a) : null
       const actif = () => (o.vue === 'micro' ? M! : C!), poser = async () => { const m = o.vue === 'micro'; if (m) M ??= micro!(new Schema(a, g), a); C?.voir?.(!m); g.visible = m; await (m ? vide(a) : C!.montrer?.(o)) }
       await poser()
-      return { image(u, dt) { actif().image(u, dt, o) }, async options(v) { o = { ...o, ...v }; await poser() }, reperes: (u) => actif().reperes?.(u, o) ?? [], mesures: (u) => (C?.mesures ?? M?.mesures)?.(u, o) ?? [] }
+      /* revenir en arrière dans le film ne remonte pas le temps des particules : une durée négative les ferait sortir de leur trajet */
+      return { image(u, dt) { actif().image(u, Math.abs(dt), o) }, async options(v) { o = { ...o, ...v }; await poser() }, reperes: (u) => actif().reperes?.(u, o) ?? [], mesures: (u) => (C?.mesures ?? M?.mesures)?.(u, o) ?? [] }
     } }
 }
 /** Corps articulé avec quelques pièces vivantes : elles remplacent la pièce du modèle, au même endroit. */

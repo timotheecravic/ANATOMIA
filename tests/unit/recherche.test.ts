@@ -3,6 +3,9 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { Atlas } from '@/data/atlas'
 import { Savoir } from '@/data/fiches'
 import { MOUVEMENTS_RECHERCHE } from '@/data/catalogue-mouvements'
+import { PROCESSUS_RECHERCHE } from '@/data/processus/liste'
+import { MALADIES, MALADIES_RECHERCHE } from '@/data/maladies/liste'
+import { CHAPITRES, SVT_RECHERCHE } from '@/data/svt/liste'
 import { construire, distance, normaliser, phonetique, type Moteur } from '@/services/search/recherche'
 let m: Moteur
 const J = (f: string) => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8'))
@@ -20,4 +23,10 @@ describe('recherche', () => {
   it('répond en moins de 100 ms', () => { const L = ['b', 'bi', 'bicep', 'ligament croise anterieur du genou', 'artere', 'nerf mediam', 'muscl', 'os']; for (const q of L) m.chercher(q, 12); const t = L.map((q) => { const a = performance.now(); m.chercher(q, 12); return performance.now() - a }); expect(Math.max(...t)).toBeLessThan(100) })
   it('mots courants', () => { for (const [q, r] of [['épiderme', /peau/], ['pomme d’Adam', /cartilage thyroïde/], ['côte flottante', /onzième côte/], ['matière grise', /encéphale/], ['pénis', /pénis/], ['anus', /sphincter anal/], ['grand droit', /droit de l’abdomen/], ['mal de dos', /dos/], ['lobe frontal', /gyrus frontal/]] as const) expect(premiers(q), q).toMatch(r) })
   it('croise la nature et la région', () => { for (const [q, r] of [['nerf de la main', /nerf/], ['muscle de la cuisse', /sartorius|quadriceps|gracile/], ['cartilage de la hanche', /cartilage articulaire de la tête fémorale/], ['vertèbre lombaire', /vertèbre l\d/], ['cartilage du genou', /cartilage|ménisque/]] as const) expect(premiers(q, 6), q).toMatch(r) })
+})
+describe('recherche complète, comme dans l’application', () => {
+  let c: Moteur; beforeAll(() => { c = construire(new Atlas(J('atlas')), new Savoir(J('fiches')), [...MOUVEMENTS_RECHERCHE, ...PROCESSUS_RECHERCHE, ...MALADIES_RECHERCHE, ...SVT_RECHERCHE], J('reliefs')) })
+  it('chaque blessure ou maladie sort en premier quand on tape son nom', () => { for (const x of MALADIES) expect(c.chercher(x.nom, 1)[0]?.e.id, x.nom).toBe(`/maladies/${x.id}`) })
+  it('chaque chapitre de SVT est dans les deux premiers résultats', () => { for (const x of CHAPITRES) expect(c.chercher(x.titre, 2).map((y) => y.e.id), x.titre).toContain(`/svt/${x.id}`) })
+  it.each([['infarctus', 'Infarctus du myocarde'], ['crise cardiaque', 'Infarctus du myocarde'], ['entorse', 'Entorse de la cheville'], ['LCA', 'Rupture du ligament croisé antérieur'], ['SEP', 'Sclérose en plaques'], ['plaie', 'Plaie et cicatrisation'], ['vertige', 'Vertige des positions (VPPB)'], ['rotule', 'Patella'], ['prostate', 'Prostate'], ['tendinite', 'Tendinopathie (tendinite)'], ['lumbago', 'Mal de dos aigu (lumbago)']])('« %s » donne d’abord « %s »', (q, nom) => { expect(c.chercher(q, 1)[0].e.nom).toBe(nom) })
 })
