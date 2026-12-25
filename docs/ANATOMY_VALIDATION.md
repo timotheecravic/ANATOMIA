@@ -43,7 +43,7 @@ Les 59 couples restants concernent quelques points de surface, surtout genou ou 
 
 ## Contrôles visuels
 
-Captures relues une à une pendant la construction : corps entier par système, 160 mouvements à plusieurs instants, 55 processus (ordinateur et téléphone), 47 cours étape par étape, vues éclatées et coupes. Ils ont fait corriger, entre autres :
+Captures relues une à une pendant la construction : corps entier par système, 160 mouvements à plusieurs instants, 78 processus (ordinateur et téléphone), 47 cours étape par étape, vues éclatées et coupes. Ils ont fait corriger, entre autres :
 
 - « rectum » et « côlon sigmoïde » inversés ;
 - un fragment d'hypothalamus placé dans le thorax ;

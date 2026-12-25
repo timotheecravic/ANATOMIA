@@ -6,8 +6,8 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 |---|---|
 | À réaliser | 0 |
 | En cours | 0 |
-| À vérifier | 14 |
-| Terminée et vérifiée | 1449 |
+| À vérifier | 15 |
+| Terminée et vérifiée | 1448 |
 | Partiellement réalisée | 14 |
 | Bloquée par une dépendance identifiée | 1 |
 | **Total** | **1478** |
@@ -1723,7 +1723,7 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 
 | Id | Exigence | État | Note |
 |---|---|---|---|
-| S50-001 | 50.1 Un espace dédié à la SVT › Une page à part entière pour le collège et le lycée, rangée comme les programmes officiels en vigueur : cycle 4, seconde, première et terminale de spécialité | Terminée et vérifiée |  |
+| S50-001 | 50.1 Un espace dédié à la SVT › Une page à part entière pour le collège et le lycée, rangée comme les programmes officiels en vigueur : cycle 4, seconde, première et terminale de spécialité | Terminée et vérifiée | Terminale : thèmes recoupés avec une ressource Éduscol, le texte officiel n'a pas pu être lu directement |
 | S50-002 | 50.1 Un espace dédié à la SVT › Chaque chapitre réunit l'essentiel à retenir, le vocabulaire, les animations 3D, les cours et un quiz corrigé | Terminée et vérifiée |  |
 | S50-003 | 50.1 Un espace dédié à la SVT › Les thèmes qui manquaient : puberté, contraception, infections sexuellement transmissibles, grossesse, accouchement, digestion chimique, microbiote, bactéries et virus, antibiotiques et résistance, vaccination, méiose, copie de l'ADN, mutations, enzymes, sommeil, apprentissage, addictions | Terminée et vérifiée |  |
 | S50-004 | 50.1 Un espace dédié à la SVT › Les sujets de reproduction et de sexualité restent sobres, neutres et schématiques | Terminée et vérifiée |  |
@@ -1735,7 +1735,7 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S50-010 | 50.2 Blessures et maladies › Un complément pour les professionnels et les étudiants : classifications, tests, vocabulaire | Terminée et vérifiée |  |
 | S50-011 | 50.3 Montrer à une classe ou à un patient › Un mode présentation : la scène en grand, une étape à la fois, un texte lisible de loin | Terminée et vérifiée |  |
 | S50-012 | 50.3 Montrer à une classe ou à un patient › Un lien direct vers chaque sujet | Terminée et vérifiée |  |
-| S50-013 | 50.4 Exigences › Le contenu doit pouvoir être montré par un médecin, un kinésithérapeute ou un enseignant : précis, clair, professionnel | Terminée et vérifiée |  |
+| S50-013 | 50.4 Exigences › Le contenu doit pouvoir être montré par un médecin, un kinésithérapeute ou un enseignant : précis, clair, professionnel | À vérifier | Aucun professionnel de santé ni enseignant n'a encore relu les contenus |
 | S50-014 | 50.4 Exigences › Chaque sujet cite ses sources. Aucun chiffre inventé, aucun diagnostic, aucun conseil personnalisé, aucune dose de médicament | Terminée et vérifiée |  |
 | S50-015 | 50.4 Exigences › Les simplifications et les limites du modèle masculin sont écrites sur chaque sujet | Terminée et vérifiée |  |
 | S50-016 | 50.4 Exigences › Les situations d'urgence sont signalées clairement, avec les numéros d'appel en France et en Europe | Terminée et vérifiée |  |

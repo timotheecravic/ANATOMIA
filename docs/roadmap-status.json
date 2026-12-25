@@ -302,5 +302,7 @@
   "done",
   "Sources relevées et vérifiées sur PubMed et OpenStax ; aucun relecteur extérieur"
  ],
-  "S50": "done"
+  "S50": "done",
+  "S50-001": ["done", "Terminale : thèmes recoupés avec une ressource Éduscol, le texte officiel n'a pas pu être lu directement"],
+  "S50-013": ["check", "Aucun professionnel de santé ni enseignant n'a encore relu les contenus"]
 }

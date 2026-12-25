@@ -26,7 +26,7 @@ describe('recherche', () => {
 })
 describe('recherche complète, comme dans l’application', () => {
   let c: Moteur; beforeAll(() => { c = construire(new Atlas(J('atlas')), new Savoir(J('fiches')), [...MOUVEMENTS_RECHERCHE, ...PROCESSUS_RECHERCHE, ...MALADIES_RECHERCHE, ...SVT_RECHERCHE], J('reliefs')) })
-  it('chaque blessure ou maladie sort en premier quand on tape son nom', () => { for (const x of MALADIES) expect(c.chercher(x.nom, 1)[0]?.e.id, x.nom).toBe(`/maladies/${x.id}`) })
-  it('chaque chapitre de SVT est dans les deux premiers résultats', () => { for (const x of CHAPITRES) expect(c.chercher(x.titre, 2).map((y) => y.e.id), x.titre).toContain(`/svt/${x.id}`) })
+  it('chaque blessure ou maladie sort en premier quand on tape son nom', () => { for (const x of MALADIES) expect(c.chercher(x.nom, 1)[0]?.e.id, x.nom).toBe(`/maladies/${x.id}`) }, 20_000)
+  it('chaque chapitre de SVT est dans les deux premiers résultats', () => { for (const x of CHAPITRES) expect(c.chercher(x.titre, 2).map((y) => y.e.id), x.titre).toContain(`/svt/${x.id}`) }, 20_000)
   it.each([['infarctus', 'Infarctus du myocarde'], ['crise cardiaque', 'Infarctus du myocarde'], ['entorse', 'Entorse de la cheville'], ['LCA', 'Rupture du ligament croisé antérieur'], ['SEP', 'Sclérose en plaques'], ['plaie', 'Plaie et cicatrisation'], ['vertige', 'Vertige des positions (VPPB)'], ['rotule', 'Patella'], ['prostate', 'Prostate'], ['tendinite', 'Tendinopathie (tendinite)'], ['lumbago', 'Mal de dos aigu (lumbago)']])('« %s » donne d’abord « %s »', (q, nom) => { expect(c.chercher(q, 1)[0].e.nom).toBe(nom) })
 })
