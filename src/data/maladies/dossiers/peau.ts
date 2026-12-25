@@ -53,16 +53,6 @@ A Douleurs articulaires, plaques étendues ou gêne dans la vie : consulter.
 U Peau rouge sur presque tout le corps, ou pustules avec fièvre : urgences.
 R Voie = IL-23 et IL-17 ; renouvellement de l’épiderme en 3 à 5 jours au lieu de 28 environ | Score = PASI, DLQI | Articulations = Rhumatisme psoriasique dans 20 à 30 % des cas : dépister (PEST) | Associés = Syndrome métabolique, dépression | À éviter = Corticoïde par voie générale (rebond)
 I C’est contagieux = Non, absolument pas.
-@melanome
-S Grain de beauté qui change | Tache asymétrique, aux bords irréguliers, de plusieurs couleurs | Tache différente de toutes les autres | Trait noir sous un ongle
-C Coups de soleil, surtout dans l’enfance | Cabines UV | Peau claire, nombreux grains de beauté | Antécédent familial
-E Très mince, il guérit presque toujours après une petite opération. Épais, il peut gagner d’autres organes.
-X Examen au dermatoscope, puis retrait complet et analyse au microscope.
-T Retirer la lésion avec une marge | Analyse d’un ganglion si besoin | Immunothérapie, traitements ciblés dans les formes avancées | Suivi à vie
-P Ombre entre 12 h et 16 h, vêtements, chapeau | Crème solaire toutes les deux heures | Pas de cabine UV | Surveiller sa peau chaque trimestre
-A Un grain de beauté qui change, ou une tache nouvelle après 40 ans, se montre vite.
-R Règle = ABCDE et signe du vilain petit canard | Pronostic = Indice de Breslow, ulcération | Types = Superficiel extensif, nodulaire, lentigo malin, acral | Mutation = BRAF V600 environ 40 à 50 % | Traitement = Anti-PD-1, anti-BRAF et anti-MEK
-I Enlever un grain de beauté est dangereux = Non : laisser en place un mélanome l’est.
 @escarre
 S Rougeur qui ne blanchit pas quand on appuie | Peau chaude, dure ou douloureuse | Cloque, plaie | Trou profond, parfois jusqu’à l’os
 C Appui prolongé : lit, fauteuil | Perte de sensibilité, paralysie | Dénutrition | Humidité, frottements

@@ -100,28 +100,6 @@ S .4 .78 c | Les coudes, les genoux et le cuir chevelu sont souvent touchés : l
 R La peau se renouvelle en un mois > Des globules blancs accélèrent tout > Les cellules montent en quelques jours > Elles s’empilent > Une plaque rouge et blanche apparaît > On calme le messager
 Q Le psoriasis est-il contagieux ? | Non, absolument pas | Oui, au toucher | Oui, à la piscine | Il vient des défenses, pas d’un microbe.
 Q Pourquoi y a-t-il des pellicules blanches ? | Les cellules s’empilent plus vite qu’elles ne tombent | La peau est sale | Il manque de l’eau | Elles arrivent en quelques jours au lieu d’un mois.
-@melanome
-I Le mélanome est un cancer de la peau. Repéré très tôt, il guérit presque toujours : il faut donc apprendre à regarder sa peau.
-# D’abord, une peau en bonne santé
-0 .16 m | Un parasol naturel | Au fond de l’épiderme, des cellules fabriquent un pigment brun. Il protège des rayons du soleil.
-> C’est lui qui fait bronzer.
-= Mélanocyte : cellule de la peau qui fabrique le pigment.
-= Mélanine : pigment brun qui protège du soleil.
-# Trop de soleil
-.16 .34 m | L’ADN est abîmé | Chaque coup de soleil y laisse des fautes. Beaucoup sont réparées, mais certaines restent et s’additionnent.
-= ADN : longue molécule qui contient le mode d’emploi de la cellule.
-.34 .56 m | Elle s’étale en surface | Une cellule à pigment se multiplie sans contrôle. Une tache apparaît et s’élargit.
-> C’est le meilleur moment pour agir.
-.56 .78 m | Elle descend | La tumeur s’enfonce dans le derme et s’approche des vaisseaux.
-> Des cellules peuvent alors partir ailleurs.
-+ L’épaisseur, mesurée en millimètres, décide de la suite.
-# Regarder, montrer, retirer
-.78 1 m | Une tache qui change se montre | Asymétrique, bords irréguliers, plusieurs couleurs, plus de 6 millimètres, qui évolue : c’est la règle ABCDE.
-> Fine, on l’enlève et c’est fini, presque toujours.
-S .34 .56 c | Elle ne fait pas mal. Le signe le plus parlant : une tache différente de toutes les autres, ou qui change.
-R Le soleil abîme l’ADN > Une cellule à pigment se dérègle > La tache s’étale > Elle s’enfonce > Elle peut atteindre les vaisseaux > Retirée tôt, elle guérit presque toujours
-Q Quel est le signe le plus important ? | Une tache qui change ou qui ne ressemble pas aux autres | Une tache qui gratte un peu | Une tache présente depuis toujours | L’évolution est le meilleur signal d’alarme.
-Q Est-il dangereux d’enlever un grain de beauté suspect ? | Non, c’est le laisser qui l’est | Oui | Oui, l’été | L’analyse permet de savoir, et souvent de guérir.
 @escarre
 I Une escarre est une plaie causée par une pression trop longue. La peau, écrasée contre l’os, ne reçoit plus de sang.
 # D’abord, une peau en bonne santé

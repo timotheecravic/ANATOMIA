@@ -110,11 +110,32 @@ zona|Zona et varicelle|infections|mc|Un virus endormi dans un nerf se réveille 
 lyme|Maladie de Lyme|infections|ml|Une tique, une tache rouge qui s’étend, un antibiotique.|tique borréliose érythème migrant borrelia forêt piqûre morsure
 anemie|Anémie par manque de fer|sang|mc|Le sang transporte moins d’oxygène.|fer ferritine hémoglobine fatigue pâleur
 drepanocytose|Drépanocytose|sang|ml|Une lettre changée dans un gène déforme les globules rouges.|globules en faucille hémoglobine S mutation génétique
-leucemie|Leucémie|sang|ml|Des cellules immatures envahissent la moelle des os.|cancer du sang blastes moelle osseuse greffe
 cancer|Comment naît un cancer|cancers|mc|Une cellule n’obéit plus et se multiplie.|tumeur mutation métastase cancérisation oncogène
 cancer-colon|Cancer du côlon|cancers|ml|Un polype se transforme lentement.|colorectal polype coloscopie dépistage
 cancer-poumon|Cancer du poumon|cancers|mc|La fumée abîme l’ADN des bronches.|tabac cigarette bronches tumeur
 cancer-sein|Cancer du sein|cancers|ml|Il naît dans un canal du lait.|mammographie BRCA in situ dépistage
+melanome|Mélanome|cancers|ml|Un cancer de la peau, à repérer tôt.|grain de beauté cancer peau soleil UV
+leucemie|Leucémie|cancers|ml|Des cellules immatures envahissent la moelle des os.|cancer du sang blastes moelle osseuse greffe
+tumeur|Tumeur : bénigne ou cancer ?|cancers|mc|Une boule de cellules en trop n’est pas toujours un cancer.|tumeur bénigne maligne lipome kyste biopsie boule carcinome sarcome définition
+metastases|Métastases et stades|cancers|ml|Des cellules voyagent et s’installent dans un autre organe.|métastase stade TNM ganglion généralisé propagation dissémination secondaire
+depistage-cancer|Dépister et confirmer un cancer|cancers|mc|Le chercher avant les signes, puis prouver que c’en est un.|dépistage mammographie test immunologique frottis HPV biopsie scanner PSA diagnostic examen
+traitements-cancer|Les traitements du cancer|cancers|ml|Opérer, viser, bloquer, réveiller les défenses.|chimiothérapie radiothérapie immunothérapie thérapie ciblée hormonothérapie chirurgie effets secondaires cheveux rayons
+cancer-prostate|Cancer de la prostate|cancers|ml|Très fréquent, souvent lent, parfois simplement surveillé.|prostate PSA toucher rectal biopsie IRM hormonothérapie urine homme
+cancer-col|Cancer du col de l’utérus|cancers|mc|Un virus courant en est la cause : on peut l’éviter.|papillomavirus HPV frottis vaccin col utérus lésion précancéreuse conisation femme
+cancer-endometre|Cancer de l’endomètre|cancers|ml|Un saignement après la ménopause doit alerter.|utérus muqueuse saignement ménopause œstrogène surpoids corps de l’utérus femme
+cancer-ovaire|Cancer de l’ovaire|cancers|ms|Il grandit en silence et ses signes sont vagues.|ovaire trompe ventre gonflé ascite BRCA péritoine femme
+cancer-pancreas|Cancer du pancréas|cancers|ms|Profond et discret. La jaunisse sans douleur doit alerter.|pancréas jaunisse ictère bile diabète stent amaigrissement
+cancer-vessie|Cancer de la vessie|cancers|bl|Du sang dans les urines, même une fois : il faut regarder.|hématurie sang urine tabac vessie cystoscopie BCG polype
+cancer-rein|Cancer du rein|cancers|bl|Souvent découvert par hasard, sur une échographie.|rein tumeur rénale hématurie néphrectomie échographie
+cancer-foie|Cancer du foie|cancers|ml|Il pousse presque toujours sur un foie déjà abîmé.|hépatocarcinome CHC cirrhose alcool hépatite foie gras greffe
+cancer-estomac|Cancer de l’estomac|cancers|ml|Une bactérie irrite la paroi pendant des années.|estomac Helicobacter pylori gastrique gastroscopie ulcère digestion
+cancer-gorge|Cancer de la bouche et de la gorge|cancers|mc|Un signe d’un seul côté pendant trois semaines : montrez-le.|ORL larynx langue amygdale voix enrouée tabac alcool HPV VADS bouche
+cancer-thyroide|Nodule et cancer de la thyroïde|cancers|ml|Une boule très fréquente, presque toujours bénigne.|thyroïde nodule goitre cou iode cytoponction hormone papillaire
+cancer-peau|Carcinomes de la peau|cancers|mc|Les cancers les plus fréquents, et les plus faciles à soigner tôt.|basocellulaire épidermoïde spinocellulaire peau soleil UV kératose bouton croûte
+tumeur-cerveau|Tumeurs du cerveau|cancers|ms|Dans une boîte fermée, même une tumeur bénigne peut gêner.|méningiome gliome glioblastome cerveau épilepsie IRM maux de tête neurochirurgie
+lymphome|Lymphomes|cancers|ml|Un cancer des cellules de défense, dans les ganglions.|Hodgkin lymphome ganglion lymphocyte sueurs nocturnes CAR-T rituximab
+myelome|Myélome|cancers|ms|Un cancer de la moelle qui creuse les os.|plasmocyte moelle osseuse os troué anémie anticorps gammapathie Kahler dos
+cancer-testicule|Cancer du testicule|cancers|bc|Une boule dure chez un homme jeune : à montrer vite.|testicule séminome boule autopalpation jeune homme cryptorchidie bourse
 myopie|Myopie, hypermétropie, presbytie|sens|mc|L’image ne se forme pas sur la rétine.|lunettes vue floue astigmatisme lentille cristallin
 cataracte|Cataracte|sens|mc|Le cristallin devient trouble et voile la vue.|cristallin opaque implant opération œil
 glaucome|Glaucome|sens|ml|La pression abîme le nerf optique en silence.|pression œil nerf optique champ visuel
@@ -128,7 +149,6 @@ cicatrisation|Plaie et cicatrisation|peau|bc|Comment la peau se referme, jour ap
 acne|Acné|peau|mc|Un pore se bouche, s’infecte et s’enflamme.|bouton point noir comédon sébum puberté
 eczema|Eczéma|peau|mc|La barrière de la peau laisse passer les irritants.|dermatite atopique démangeaison peau sèche allergie
 psoriasis|Psoriasis|peau|ml|La peau se renouvelle beaucoup trop vite.|plaques squames coude auto-immune
-melanome|Mélanome|peau|ml|Un cancer de la peau, à repérer tôt.|grain de beauté cancer peau soleil UV
 escarre|Escarre|peau|bs|La peau meurt sous la pression.|alitement plaie de pression sacrum talon
 carie|Carie et gencives|peau|mc|L’acide creuse la dent jusqu’au nerf.|dent gingivite parodontite plaque dentaire abcès
 urticaire|Urticaire|peau|mc|Des plaques qui grattent, apparaissent et disparaissent en moins d’un jour.|plaques boutons démangeaison histamine allergie ortie antihistaminique

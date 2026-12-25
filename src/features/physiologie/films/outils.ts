@@ -38,15 +38,17 @@ export class Goutte {
 export interface Serie { nom: string; col: string; f: (u: number) => number; /** place de l'étiquette sur la courbe */ a?: number }
 /** Graphique dessiné dans la scène : courbes en relief, curseur qui suit la lecture. */
 export class Graphe {
-  private c; private b; private pts
+  private c; private b; private pts; private tubes
   constructor(S: Schema, private x: number, private y: number, private l: number, private h: number, private s: Serie[], fond = '#C9CED8', z = 0, e = 1, n = 160) {
     this.z = z; for (const b of [S.boite(P(x + l / 2, y - 0.0015 * e, z), [l + 0.004 * e, 0.0016 * e, 0.0016 * e], fond), S.boite(P(x - 0.0015 * e, y + h / 2, z), [0.0016 * e, h, 0.0016 * e], fond)]) b.obj.userData.cadre = true
-    for (const q of s) S.tube(Array.from({ length: n + 1 }, (_, i) => this.p(q, i / n)), 0.0017 * e, q.col, 1, false, Math.round(n * 1.5))
+    this.tubes = s.map((q) => S.tube(Array.from({ length: n + 1 }, (_, i) => this.p(q, i / n)), 0.0017 * e, q.col, 1, false, Math.round(n * 1.5)))
     this.c = S.boite(P(x, y + h / 2, z), [0.0012 * e, h * 1.04, 0.0012 * e], '#6B7280'); this.pts = s.map((q) => S.sphere(this.p(q, 0), 0.0046 * e, q.col)); this.b = P(x, y + h / 2, z)
   }
   private z: number
   p(e: Serie, u: number): V3 { return P(this.x + this.l * u, this.y + this.h * e.f(u), this.z) }
   image(u: number) { this.c.obj.position.set(this.b[0] + this.l * u, this.b[1], this.b[2]); this.s.forEach((e, i) => this.pts[i].obj.position.set(...this.p(e, u))) }
+  /** Dessine la courbe jusqu’au curseur seulement ; 0 cache la série. */
+  devoiler(k: number[]) { this.tubes.forEach((q, i) => { const g = q.obj.geometry, n = g.index?.count ?? 0, m = Math.floor((n * Math.min(1, k[i])) / 6) * 6; g.setDrawRange(0, m); q.obj.visible = m > 0; this.pts[i].obj.visible = k[i] > 0 }) }
   reperes(): Repere[] { return this.s.map((e) => ({ t: e.nom, p: this.p(e, e.a ?? 0.96), fixe: true, doux: true })) }
 }
 /** Courbe lisse et sans dépassement passant par des valeurs données : [position, valeur]. */

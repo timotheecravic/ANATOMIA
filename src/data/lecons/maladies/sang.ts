@@ -40,24 +40,4 @@ S .5 .68 c | La crise fait mal là où le sang ne passe plus, souvent dans les o
 R Une lettre du gène est changée > L’hémoglobine se colle en tiges > Le globule devient une faucille > Il bouche un petit vaisseau > Le tissu souffre : c’est la crise > Les globules meurent vite : c’est l’anémie
 Q La drépanocytose est-elle contagieuse ? | Non, elle se transmet par les gènes | Oui, par le sang | Oui, par la toux | Il faut avoir reçu le gène muté de ses deux parents.
 Q Pourquoi un globule en faucille est-il dangereux ? | Il est rigide et bouche les petits vaisseaux | Il est trop gros | Il est trop léger | Un globule normal se plie pour passer.
-@leucemie
-I La leucémie est un cancer du sang. Des cellules immatures envahissent l’usine qui fabrique les cellules du sang.
-# D’abord, une usine en bonne santé
-0 .1 c | Le sang naît dans les os | Au cœur du bassin, des vertèbres et des côtes, la moelle fabrique le sang.
-= Moelle osseuse : tissu mou au centre des os, où naissent les cellules du sang. À ne pas confondre avec la moelle épinière.
-.1 .2 m | Des milliards chaque jour | Des cellules jeunes mûrissent, puis partent : globules rouges, globules blancs, plaquettes.
-= Plaquette : petit fragment du sang qui aide à arrêter les saignements.
-# Une cellule se dérègle
-.2 .38 m | Elle ne mûrit plus | Des erreurs dans son ADN l’empêchent de grandir. Et elle se divise sans fin.
-.38 .56 m | L’usine est envahie | Ces cellules inutiles prennent toute la place, puis passent dans le sang.
-.56 .76 c | Tout vient à manquer | Moins de globules rouges : fatigue. Moins de plaquettes : bleus et saignements. Moins de défenses : infections.
-> Une seule cause, trois sortes de signes.
-+ Les formes aiguës évoluent en quelques semaines, les formes chroniques en années.
-# Le traitement
-.76 1 m | Vider, puis redémarrer | Chimiothérapie, médicaments ciblés ou greffe éliminent ces cellules. L’usine repart.
-> Chez l’enfant, près de neuf leucémies aiguës lymphoïdes sur dix guérissent.
-S .56 .76 c | On ne sent pas la maladie dans les os, mais ce qui manque dans le sang. Bleus sans choc, fièvre qui traîne, grande pâleur : il faut une prise de sang.
-R La moelle fabrique le sang > Une cellule ne mûrit plus > Elle se multiplie sans fin > Elle envahit la moelle > Le sang manque de tout > Le traitement relance l’usine
-Q Pourquoi a-t-on des bleus sans s’être cogné ? | Les plaquettes manquent | La peau est trop fine | On manque de fer | Sans plaquettes, le moindre petit vaisseau continue de saigner.
-Q Où est fabriqué le sang ? | Dans la moelle des os | Dans le cœur | Dans le foie | Le cœur le pompe, la moelle osseuse le fabrique.
 `

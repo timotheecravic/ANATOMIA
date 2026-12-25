@@ -21,15 +21,4 @@ A Tout enfant atteint avec de la fièvre doit être vu en urgence.
 U Douleur dans la poitrine, essoufflement, faiblesse d’un membre, fièvre, érection douloureuse prolongée : 15.
 R Mutation = HBB, Glu6Val (E6V) : polymérisation de la désoxyHbS | Complications = Syndrome thoracique aigu, AVC, séquestration splénique, priapisme | Dépistage AVC = Doppler transcrânien annuel de 2 à 16 ans | Trait AS = Porteur en bonne santé, protégé des formes graves de paludisme
 I C’est contagieux = Non : elle se transmet seulement par les gènes.
-@leucemie
-S Fatigue, pâleur | Infections et fièvres répétées | Bleus, saignements | Ganglions gonflés, os douloureux chez l’enfant
-C Mutations acquises, le plus souvent sans cause retrouvée | Radiations, benzène | Tabac, anciennes chimiothérapies | Trisomie 21
-E Très variable. Chez l’enfant, plus de 85 à 90 % des leucémies lymphoïdes aiguës guérissent. Certaines formes chroniques se surveillent simplement.
-X Prise de sang, puis prélèvement de moelle osseuse.
-T Chimiothérapie | Médicaments qui visent la mutation | Immunothérapie, cellules CAR-T | Greffe de moelle dans certains cas
-P Ne pas fumer | Protection au travail contre le benzène | Donner son sang ou s’inscrire comme donneur de moelle aide les malades
-A Fatigue avec bleus spontanés ou infections répétées : prise de sang rapide.
-U Fièvre au cours d’une chimiothérapie, saignement important : urgences.
-R Aiguës = Blastes ≥ 20 % dans la moelle (LAL, LAM) | Chroniques = LMC : BCR-ABL, imatinib ; LLC : surveillance ou inhibiteurs de BTK, BCL-2 | Urgence = LAM3 : CIVD, acide rétinoïque immédiat | Insuffisance médullaire = Anémie, neutropénie, thrombopénie
-I C’est héréditaire = Très rarement : les mutations apparaissent au cours de la vie.
 `
