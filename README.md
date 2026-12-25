@@ -16,8 +16,8 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 - **Comprendre** 78 processus animés, du collège aux études supérieures : cœur, respiration, digestion, hormones, défenses, reproduction, gènes, microbes, effort, douleur...
 - **Voir une blessure ou une maladie** : 114 sujets animés étape par étape, comparés au corps sain, avec signes, causes, examens, prise en charge et moment de demander un avis.
 - **Enseigner la SVT** : 43 chapitres rangés du collège à la terminale, avec l'essentiel, le vocabulaire, les animations et 258 questions corrigées.
-- **Présenter** : une étape à la fois, en grand, pour une classe ou un patient.
-- **Apprendre** avec 47 cours en grand format, écrits à trois niveaux, où le corps se construit pièce par pièce ; puis des quiz et des reconstructions.
+- **Suivre une leçon guidée** : chaque maladie, processus, chapitre de SVT et mouvement se lit en grand, étape par étape. L'animation avance avec « Continuer », les mots nouveaux sont définis, les conséquences sont écrites, et des questions terminent la leçon. 395 leçons en tout, aussi lisibles de loin pour une classe ou un patient.
+- **Apprendre** avec 47 cours en grand format, écrits à trois niveaux, où le corps se construit pièce par pièce, avec un résumé à la fin ; puis des quiz et des reconstructions.
 - **Suivre un parcours** : collège, lycée, études de santé, kinés, sport. Chacun a un lien à partager avec une classe ou un patient.
 - **Emporter** : l'application s'installe et fonctionne hors connexion pour les parties téléchargées.
 
@@ -25,9 +25,9 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 |---|---|---|---|
 | ![Genou éclaté](docs/captures/vue-eclatee.webp) | ![Coupe sagittale](docs/captures/coupe.webp) | ![Squat](docs/captures/animation-squat.webp) | ![Cœur](docs/captures/physiologie-coeur.webp) |
 
-| Arthrose comparée | AVC | Espace SVT | Présentation |
+| Leçon : l'arthrose | Leçon : l'AVC | Espace SVT | Leçon de SVT |
 |---|---|---|---|
-| ![Genou sain et genou atteint](docs/captures/maladie-arthrose.webp) | ![AVC](docs/captures/maladie-avc.webp) | ![Chapitres de SVT](docs/captures/svt.webp) | ![Fracture en présentation](docs/captures/presentation.webp) |
+| ![Leçon sur l'arthrose](docs/captures/maladie-arthrose.webp) | ![Leçon sur l'AVC](docs/captures/maladie-avc.webp) | ![Chapitres de SVT](docs/captures/svt.webp) | ![Leçon sur la digestion](docs/captures/svt-lecon.webp) |
 
 | Peau et regard | Pose à la main | Cours : construire la main | Fécondation |
 |---|---|---|---|
@@ -105,6 +105,8 @@ Inutile pour lancer l'application. Pour refaire les modèles à partir des sourc
 | Un processus | `src/features/physiologie/films/` et `src/data/processus/liste.ts` | `node scripts/optimization/vignettes-processus.mjs <id>` |
 | Une blessure, une maladie | `src/features/physiologie/films/maladies/`, `src/data/maladies/liste.ts` et `src/data/maladies/dossiers/` | `node scripts/optimization/vignettes-processus.mjs <id>` |
 | Un chapitre de SVT | `src/data/svt/` | – |
+| Le texte d'une leçon guidée | `src/data/lecons/` (format expliqué dans `lire.ts`) | `npx vitest run tests/unit/lecons.test.ts` |
+| Une définition ou une conséquence dans un cours | `src/data/apprendre/lexique.ts`, `src/data/apprendre/liens.ts` | `npx vitest run tests/unit/apprendre.test.ts` |
 | Un cours, un parcours | `src/data/apprendre/` | `node scripts/optimization/vignettes-cours.mjs <id>` pour un nouveau cours |
 | Une source scientifique | `src/data/mouvements/sources.ts`, `src/data/processus/sources.ts`, `src/data/processus/sources-sante.ts` | `node scripts/validation/sources.mjs "Études sur les mouvements"` |
 | Le logo | `public/icone.svg` et `src/components/Logo.tsx` (même tracé) | `node scripts/optimization/icones.mjs` |

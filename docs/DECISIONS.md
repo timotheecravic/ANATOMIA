@@ -38,3 +38,8 @@
 | Espace SVT | Rangé par niveau puis par thème, d'après les programmes en vigueur | Un professeur retrouve son chapitre ; les animations servent aussi au reste du site |
 | Reproduction, contraception, IST | Schémas sobres et neutres | Conviennent à une classe de collège |
 | Image de partage | Un même corps en trois couches, rendu depuis les vrais modèles | Montre ce que fait le site sans l'expliquer ; le script refuse une étiquette posée à côté de sa structure |
+| Leçons guidées partout | Un seul lecteur pour les cours, les maladies, les processus, la SVT et les mouvements ; plus de panneau d'étapes à droite | Demande du propriétaire : on avance d'un bouton, en grand, et l'animation suit |
+| Vidéo continue | Gardée, mais derrière un bouton | On comprend d'abord étape par étape, puis on revoit le tout |
+| Texte des leçons | Une phrase, une idée ; mot nouveau défini sur place ; conséquence écrite à part | On part de zéro, et le lien entre les choses se voit |
+| Rôle des muscles dans une phase | Relu à la main, jamais déduit du seul calcul de longueur ; absent pour la course et le sport | Mieux vaut ne rien dire que dire faux |
+| Lecture à voix haute | Abandonnée | Jugée inutile par le propriétaire |

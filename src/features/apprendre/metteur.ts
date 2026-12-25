@@ -16,15 +16,15 @@ const attendre = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 export class Metteur {
   film: Projecteur | null = null; joueur: Joueur | null = null; private file: Promise<void> = Promise.resolve(); private tour = 0; private fermer_: (() => void) | null = null; private vol = 0; private fini = false
   /** Prévient l'interface : film ouvert ou fermé, voile de transition, étape installée. */
-  dire: (e: { film: Projecteur | null; voile: boolean; pret: boolean; joueur?: Joueur | null }) => void = () => {}
+  dire: (e: { film: Projecteur | null; voile: boolean; pret: boolean; joueur?: Joueur | null; /** l'animation de l'étape n'a pas pu être chargée */ panne?: boolean }) => void = () => {}
   /** Téléphone tenu droit : le corps sain se place au-dessus, et non à gauche. */
   haut = false
   constructor(private c: Contexte, private v: Visite, private pas: Pas[]) {}
   private etape(i: number): Pas | null { return i >= 0 ? this.pas[i] : this.v.accueil || this.v.geste ? ({ e: { c: '', film: this.v.accueil, geste: this.v.geste }, sids: [], avant: [], neuf: [] } as unknown as Pas) : null }
   aller(i: number, avant = true) {
-    const t = ++this.tour, x = this.etape(i); if (x?.e.geste) { this.file = this.file.then(async () => { if (this.fini || t !== this.tour) return; try { await this.mimer(x.e.geste!, t) } catch (e) { console.error(e) } if (t === this.tour && !this.fini) this.dire({ film: null, voile: false, pret: true, joueur: this.joueur }) }); return this.file }
+    const t = ++this.tour, x = this.etape(i); if (x?.e.geste) { this.file = this.file.then(async () => { if (this.fini || t !== this.tour) return; let panne = false; try { await this.mimer(x.e.geste!, t) } catch (e) { panne = true; console.error(e) } if (t === this.tour && !this.fini) this.dire({ film: null, voile: false, pret: true, joueur: this.joueur, panne }) }); return this.file }
     const suite = () => !!x?.e.film && !!this.film && this.ouvert?.f.id === x.e.film.id; cancelAnimationFrame(this.vol); if (!suite()) this.dire({ film: null, voile: false, pret: false })
-    this.file = this.file.then(async () => { if (this.fini || t !== this.tour) return; if (suite()) { try { await this.enchainer(x!.e.film!, t, avant) } catch (e) { console.error(e) } if (t === this.tour && !this.fini) this.dire({ film: this.film, voile: false, pret: true }); return } this.rendre(); try { if (!x) await this.accueil(t); else if (x.e.film) await this.plonger(x, t); else if (x.e.mvt) await this.bouger(x, t); else if (this.v.construit) await this.construire(x, t, avant); else await this.montrer(x) } catch (e) { console.error(e) } if (t === this.tour && !this.fini) this.dire({ film: this.film, voile: false, pret: true }) })
+    this.file = this.file.then(async () => { if (this.fini || t !== this.tour) return; if (suite()) { try { await this.enchainer(x!.e.film!, t, avant) } catch (e) { console.error(e) } if (t === this.tour && !this.fini) this.dire({ film: this.film, voile: false, pret: true }); return } this.rendre(); let panne = false; try { if (!x) await this.accueil(t); else if (x.e.film) await this.plonger(x, t); else if (x.e.mvt) await this.bouger(x, t); else if (this.v.construit) await this.construire(x, t, avant); else await this.montrer(x) } catch (e) { panne = true; console.error(e) } if (t === this.tour && !this.fini) this.dire({ film: this.film, voile: false, pret: true, panne }) })
     return this.file
   }
   /** Ferme ce que l'étape précédente avait ouvert. */

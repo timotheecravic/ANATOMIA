@@ -4,7 +4,7 @@ import { expect, test } from './base'
 test('visite guidée : du début à la fin', async ({ page }) => {
   await page.goto('/apprendre/visite/oeil?test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 })
   for (let i = 0; i < 7; i++) { await page.getByTestId('suivant').or(page.locator('[data-test=suivant]')).first().click() }
-  await expect(page.locator('[data-test=etape-nom]')).toContainText('Muscles de l’œil'); await page.locator('[data-test=suivant]').click(); await expect(page.locator('[data-test=etape-nom]')).toContainText('Voir'); await page.locator('[data-test=suivant]').click(); await expect(page.locator('[data-test=etape-chaine] li')).toHaveCount(4); await page.locator('[data-test=terminer]').click()
+  await expect(page.locator('[data-test=etape-nom]')).toContainText('Muscles de l’œil'); await page.locator('[data-test=suivant]').click(); await expect(page.locator('[data-test=etape-nom]')).toContainText('Voir'); await page.locator('[data-test=suivant]').click(); await expect(page.locator('[data-test=etape-chaine] li')).toHaveCount(4); await page.waitForTimeout(500); await page.locator('[data-test=terminer]').click()
   await expect(page).toHaveURL(/\/apprendre$/); await expect(page.getByLabel('Terminé')).toHaveCount(1)
 })
 test('cours construit : la main s’assemble, se ferme, puis se vérifie', async ({ page }) => {
@@ -26,7 +26,7 @@ test('parcours : ouvrir un cours, le finir, revenir et continuer', async ({ page
   await page.goto('/apprendre'); await page.locator('[data-test=carte-parcours]').filter({ hasText: PROGRAMMES[0].nom }).click(); await expect(page).toHaveURL(/\/apprendre\/parcours\/college$/)
   const tous = liens(PROGRAMMES[0]); await expect(page.locator('[data-test=element-parcours]')).toHaveCount(tous.length); await expect(page.locator('[data-test=progression]')).toHaveText(`0 sur ${tous.length}`)
   const premier = tous.find((l) => l.startsWith('v:'))!, v = VISITES.find((x) => `v:${x.id}` === premier)!; await page.locator('[data-test=element-parcours]').filter({ hasText: v.nom }).first().click(); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 })
-  for (let i = 0; i < v.etapes.length; i++) await page.locator('[data-test=suivant]').click(); await page.locator('[data-test=terminer]').click()
+  for (let i = 0; i < v.etapes.length; i++) await page.locator('[data-test=suivant]').click(); await page.waitForTimeout(500); await page.locator('[data-test=terminer]').click()
   await expect(page).toHaveURL(/\/apprendre\/parcours\/college$/); await expect(page.locator('[data-test=progression]')).toHaveText(`1 sur ${tous.length}`); await expect(page.locator('[data-test=continuer]')).toContainText('Continuer')
 })
 test('niveau du cours : le texte s’enrichit et le choix est gardé', async ({ page }) => {

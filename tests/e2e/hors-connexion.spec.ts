@@ -19,7 +19,7 @@ test('télécharger un ensemble, couper le serveur, continuer', async ({ page })
   await s.fermer(); await page.goto(`${s.url}/`); await expect(page.getByRole('heading', { name: 'Explorez le corps humain.' })).toBeVisible()
   await page.goto(`${s.url}/explorer?p=squelette&test=1`); await expect(page.locator('[data-pret="1"]')).toBeVisible({ timeout: 25_000 }); await page.waitForFunction(() => (window as any).ANATOMIA.m.stats.triangles > 3e4)
   await page.goto(`${s.url}/apprendre/associer`); await expect(page.locator('[data-test=nom]')).toHaveCount(5)
-  await page.goto(`${s.url}/mouvements/squat?test=1`); await expect(page.getByText('Impossible de charger', { exact: false })).toBeVisible({ timeout: 20_000 })
+  await page.goto(`${s.url}/mouvements/squat?test=1`); await expect(page.getByText('Impossible de charger', { exact: false })).toBeVisible({ timeout: 20_000 }); await expect(page.getByRole('heading', { level: 2, name: 'Squat' })).toBeVisible(); await expect(page.locator('[data-test=reessayer]')).toBeVisible()
 })
 test('annuler, reprendre, puis supprimer', async ({ page }) => {
   test.setTimeout(90_000); const s = await serveur(); try {

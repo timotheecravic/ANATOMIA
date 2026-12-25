@@ -11,12 +11,12 @@ const pret = (page: Pg) => expect(page.locator('[data-pret="1"]')).toBeAttached(
 const contours = (page: Pg) => page.evaluate(() => { const { m } = (window as any).ANATOMIA; m.rendre(); const W = 480, H = 300, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d')!; g.drawImage(m.canvas, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data; let n = 0; for (let y = 1; y < H; y++) for (let x = W * 0.4 | 0; x < W; x++) { const i = (y * W + x) * 4; if (Math.abs(d[i] - d[i - 4]) + Math.abs(d[i + 1] - d[i - 3]) + Math.abs(d[i] - d[i - W * 4]) > 9) n++ } return n / (W * H * 0.6) })
 const aller = (page: Pg, u: string) => page.evaluate((x) => { history.pushState({}, '', x); dispatchEvent(new PopStateEvent('popstate')) }, u)
 const N = 16
-for (let i = 0; i < N; i++) test(`leçons guidées, de la première à la dernière étape (${i + 1}/${N})`, async ({ page }) => {
-  test.setTimeout(150_000); const lot = SUJETS.filter((_, k) => k % N === i); await page.goto(`${lot[0][0]}?test=1`)
+for (let i = 0; i < N; i++) test(`leçons guidées, de la première à la dernière étape (${i + 1}/${N})`, async ({ page, browserName }) => {
+  test.setTimeout(150_000); const pas = browserName === 'webkit' ? 125 : 0 /* Safari refuse plus de 100 changements d'adresse en 10 secondes */, lot = SUJETS.filter((_, k) => k % N === i); await page.goto(`${lot[0][0]}?test=1`)
   for (const [u, nom] of lot) await test.step(nom, async () => {
     if (u !== lot[0][0]) await aller(page, `${u}?test=1`); await expect(titre(page)).toHaveText(nom, { timeout: 25_000 }); await pret(page)
     const n = +(await page.getByRole('navigation', { name: 'Avancer' }).innerText()).match(/\/\s*(\d+)/)![1]; expect(n, nom).toBeGreaterThan(4)
-    for (let e = 1; e <= n; e++) { await t(page, 'suivant').click(); await expect(page.getByRole('navigation', { name: 'Avancer' })).toContainText(`${e} / ${n}`); expect((await t(page, 'etape-nom').innerText()).length, `${nom}, étape ${e}`).toBeGreaterThan(1); if (e === (n >> 1)) await expect.poll(() => contours(page), { message: `${nom}, étape ${e} : dessiné`, timeout: 10_000 }).toBeGreaterThan(0.004) }
+    for (let e = 1; e <= n; e++) { if (pas) await page.waitForTimeout(pas); await t(page, 'suivant').click(); await expect(page.getByRole('navigation', { name: 'Avancer' })).toContainText(`${e} / ${n}`); expect((await t(page, 'etape-nom').innerText()).length, `${nom}, étape ${e}`).toBeGreaterThan(1); if (e === (n >> 1)) await expect.poll(() => contours(page), { message: `${nom}, étape ${e} : dessiné`, timeout: 10_000 }).toBeGreaterThan(0.004) }
     await expect(t(page, 'terminer')).toBeVisible()
   })
 })

@@ -42,6 +42,7 @@ Aucun modèle libre n'existait. Ces pièces sont calculées à partir de leurs v
 - Niveaux Collège, Lycée et Supérieur : repères choisis pour ce projet. Ils suivent les grands thèmes des programmes, sans les remplacer.
 - Courbes des processus (hormones, glycémie, tension, effort) : allures simplifiées, sans valeur de mesure.
 - Exercices : une seule façon correcte est montrée. D'autres existent, selon la morphologie et l'objectif.
+- Leçons de mouvement : le travail de chaque muscle est simplifié (il tire, il freine, il tient). Il n'est pas affiché pour la course et les gestes de sport, trop variables d'une personne à l'autre.
 - Conseils d'exercice absents des neuf gestes du quotidien (marche, escaliers, sauts...), qui n'en ont pas besoin.
 - Aucun texte n'a été relu par un professionnel de santé ou un enseignant.
 
