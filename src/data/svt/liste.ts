@@ -1,6 +1,7 @@
 /** Chapitres de SVT sur le corps humain et la santé, rangés comme dans les programmes du collège et du lycée.
  *  Les titres sont les nôtres. L'enseignant reste libre de l'ordre et de la progression. */
 import type { TypeLien } from '@/data/apprendre/parcours'
+import { imageMaladie, maladieDe } from '@/data/maladies/liste'
 export type Niveau = 'c4' | '2de' | '1re' | 'tle'
 export interface ChapitreSvt { id: string; niveau: Niveau; theme: string; titre: string; question: string; /** f film, v cours, b blessure ou maladie, m mouvement */ liens: `${TypeLien}:${string}`[] }
 export const NIVEAUX: { id: Niveau; nom: string; court: string; long: string; texte: string }[] = [
@@ -60,5 +61,8 @@ export const chapitre = (id?: string) => CHAPITRES.find((c) => c.id === id)
 export const themesDe = (n: Niveau) => [...new Set(CHAPITRES.filter((c) => c.niveau === n).map((c) => c.theme))]
 /** Chapitres qui utilisent une animation, un cours ou une maladie. */
 export const chapitresAvec = (lien: string) => CHAPITRES.filter((c) => c.liens.includes(lien as ChapitreSvt['liens'][number]))
+/** Pour la recherche générale : l'image est celle de la première animation ou maladie du chapitre. */
+const image = (c: ChapitreSvt) => { const [t, id] = c.liens.find((l) => /^[fb]:/.test(l))!.split(':'); return t === 'f' ? `processus/${id}` : imageMaladie(maladieDe(id)!) }
+export const SVT_RECHERCHE = CHAPITRES.map((c) => ({ type: 'chapitre' as const, id: `/svt/${c.id}`, nom: c.titre, categorie: `SVT · ${NIVEAUX.find((n) => n.id === c.niveau)!.nom}`, image: image(c), syn: [c.question, c.theme, `svt ${c.titre}`, `svt ${NIVEAUX.find((n) => n.id === c.niveau)!.nom}`] }))
 /** Textes des programmes consultés. */
 export const PROGRAMMES_SVT: [string, string][] = [['Programme de SVT du cycle 4', 'https://ent2d.ac-bordeaux.fr/disciplines/3pm/svt/programme-svt-cycle-4/'], ['Programme de SVT de seconde', 'https://www.snes.edu/wp-content/uploads/svt_annexe_2e_bo.pdf'], ['Programme de spécialité SVT de première', 'https://www.snes.edu/wp-content/uploads/svt_spe_annexe_1eg_bo.pdf'], ['Terminale, « Le corps humain et la santé » (Éduscol)', 'https://eduscol.education.gouv.fr/sites/default/files/document/ra20lyceegtsvttheme3comportement-mouvement-sysnerveux1331399pdf-82980.pdf']]

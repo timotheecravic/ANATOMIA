@@ -1,7 +1,8 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { chargerNiveau } from '@/data/svt'
 import { melange, type Chapitre } from '@/data/svt/lire'
-import { CHAPITRES, NIVEAUX, themesDe } from '@/data/svt/liste'
+import { CHAPITRES, NIVEAUX, SVT_RECHERCHE, themesDe } from '@/data/svt/liste'
 import { element } from '@/features/apprendre/element'
 const tout: Record<string, Chapitre> = Object.assign({}, ...(await Promise.all(NIVEAUX.map((n) => chargerNiveau(n.id)))))
 describe('SVT', () => {
@@ -17,5 +18,6 @@ describe('SVT', () => {
     for (const q of x.questions) { expect(q.choix).toHaveLength(3); expect(new Set(q.choix).size, q.q).toBe(3); expect(q.explication.length, q.q).toBeGreaterThan(15) }
     expect(JSON.stringify(x)).not.toMatch(/'|undefined| {2}/)
   })
+  it('la recherche générale propose les chapitres, avec une image', () => { expect(SVT_RECHERCHE).toHaveLength(CHAPITRES.length); for (const x of SVT_RECHERCHE) expect(existsSync(`public/vignettes/${x.image}.webp`), x.id).toBe(true) })
   it('la bonne réponse change de place', () => { const p = CHAPITRES.flatMap((c) => tout[c.id].questions.map((q, k) => melange(c.id, k, q.choix.length).indexOf(0))); for (const k of [0, 1, 2]) expect(p.filter((x) => x === k).length / p.length).toBeGreaterThan(0.25); expect(melange('a', 1, 3)).toEqual(melange('a', 1, 3)) })
 })

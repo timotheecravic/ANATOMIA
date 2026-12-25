@@ -6,6 +6,7 @@ import { GROUPES_VISITE, PUZZLES, VISITES } from '@/data/apprendre/visites'
 import { CATEGORIES, MOUVEMENTS } from '@/data/mouvements'
 import { LARGEURS } from '@/data/mouvements/largeurs'
 import { processusDe } from '@/data/processus/liens'
+import { MALADIES } from '@/data/maladies/liste'
 import { CATS, NIVEAUX_FILM, niveauFilm, PROCESSUS } from '@/data/processus/liste'
 import { lienRef, REFS } from '@/data/processus/sources'
 import { largeur } from '@/engine/biomechanics/largeur'
@@ -20,7 +21,7 @@ describe('processus de physiologie', () => {
   it('les fiches renvoient vers les bons processus', () => { const v = (s: string, c: string) => processusDe(s, c).map((f) => f.id); expect(v('genital', 'testis')).toContain('spermatozoides'); expect(v('endocrinien', 'suprarenal-gland')).toContain('stress'); expect(v('squelette', 'femur')).toContain('os-vivant'); expect(v('nerfs', 'tibial-nerve')).toContain('douleur'); expect(v('coeur', 'left-ventricle')).toContain('electricite-coeur'); const src = fs.readFileSync('src/data/processus/liens.ts', 'utf8'); for (const m of src.matchAll(/(?:null|\/), '([a-z -]+)'\]/g)) for (const id of m[1].split(' ')) expect(PROCESSUS.some((p) => p.id === id), id).toBe(true) })
 })
 describe('parcours par public', () => {
-  it('chaque élément existe et n’apparaît qu’une fois par parcours', () => { for (const p of PROGRAMMES) { const l = liens(p); expect(new Set(l).size, p.id).toBe(l.length); for (const x of l) { const [t, id] = x.split(':'), ok = t === 'v' ? VISITES.some((v) => v.id === id) : t === 'f' ? PROCESSUS.some((f) => f.id === id) : t === 'm' ? MOUVEMENTS.some((m) => m.id === id) && image(`mouvements/${id}`) : t === 'q' ? id === 'tout' || THEMES.some((q) => q.id === id) : PUZZLES.some((r) => r.id === id); expect(ok, `${p.id} ${x}`).toBe(true) } } })
+  it('chaque élément existe et n’apparaît qu’une fois par parcours', () => { for (const p of PROGRAMMES) { const l = liens(p); expect(new Set(l).size, p.id).toBe(l.length); for (const x of l) { const [t, id] = x.split(':'), ok = t === 'v' ? VISITES.some((v) => v.id === id) : t === 'f' ? PROCESSUS.some((f) => f.id === id) : t === 'm' ? MOUVEMENTS.some((m) => m.id === id) && image(`mouvements/${id}`) : t === 'q' ? id === 'tout' || THEMES.some((q) => q.id === id) : t === 'b' ? MALADIES.some((m) => m.id === id) : PUZZLES.some((r) => r.id === id); expect(ok, `${p.id} ${x}`).toBe(true) } } })
   it('la progression suit ce qui est terminé', () => { expect(marque('v:main')).toBe('main'); expect(fait('f:coeur', ['f-coeur'], [])).toBe(true); expect(fait('f:coeur', ['coeur'], [])).toBe(false); expect(fait('q:muscles', [], [{ theme: 'muscles' }])).toBe(true); expect(fait('r:genou', ['r-genou'], [])).toBe(true) })
   it('chaque cours a une image et un groupe affiché', () => { const src = fs.readFileSync('src/features/apprendre/Carte.tsx', 'utf8'), film = Object.fromEntries([...src.match(/FILM[^{]*\{([^}]*)\}/)![1].matchAll(/(\w+): '([a-z-]+)'/g)].map((m) => [m[1], m[2]])); for (const v of VISITES) { expect(image(film[v.id] ? `processus/${film[v.id]}` : `cours/${v.id}`), v.id).toBe(true); expect(GROUPES_VISITE.some((g) => g[0] === v.groupe), v.id).toBe(true) } })
 })

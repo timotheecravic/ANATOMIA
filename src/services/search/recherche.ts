@@ -3,7 +3,7 @@ import type { Atlas } from '@/data/atlas'
 import type { Savoir } from '@/data/fiches'
 import { cleRelief, type Reliefs } from '@/data/reliefs'
 import { SYNONYMES } from './synonymes'
-export type TypeEntree = 'structure' | 'groupe' | 'region' | 'systeme' | 'mouvement' | 'processus' | 'maladie' | 'relief' | 'page'
+export type TypeEntree = 'structure' | 'groupe' | 'region' | 'systeme' | 'mouvement' | 'processus' | 'maladie' | 'chapitre' | 'relief' | 'page'
 export interface Entree { type: TypeEntree; id: string; /** relief : point nommé sur la structure `id` */ relief?: string; nom: string; categorie: string; region: string; sid?: number; pair?: boolean; poids: number; cles: { t: string; m: string[]; k: number }[]; /** nom, catégorie et régions réunis : « nerf de la main », « cartilage du genou » */ large?: string[] }
 export interface Resultat { e: Entree; score: number; via: string | null }
 export const normaliser = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/[^a-z0-9]+/g, ' ').trim()

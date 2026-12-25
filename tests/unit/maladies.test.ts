@@ -1,7 +1,8 @@
 import fs from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { DOSSIERS } from '@/data/maladies/dossiers'
-import { FAMILLES, MALADIES } from '@/data/maladies/liste'
+import { maladiesDe, REGLES_MALADIES } from '@/data/maladies/liens'
+import { FAMILLES, maladieDe, MALADIES } from '@/data/maladies/liste'
 import { PROCESSUS } from '@/data/processus/liste'
 import { lienRef, REFS } from '@/data/processus/sources'
 import { charger } from '@/features/physiologie/films'
@@ -49,4 +50,14 @@ describe('Animations des blessures et maladies', () => {
     const l = [...PROCESSUS.map((p) => p.id), ...MALADIES.filter((m) => !m.film).map((m) => m.id)]
     expect(new Set(l).size).toBe(l.length)
   })
+})
+describe('Maladies proposées sur les fiches', () => {
+  it('chaque règle cite des maladies existantes, sans doublon', () => { for (const [s, m, l] of REGLES_MALADIES) { const ids = l.split(' '); expect(new Set(ids).size, `${s} ${m}`).toBe(ids.length); for (const id of ids) expect(maladieDe(id), `${s} ${m} ${id}`).toBeTruthy() } })
+  it('les structures connues mènent aux bonnes maladies', () => {
+    const v = (s: string, c: string) => maladiesDe(s, c).map((x) => x.id)
+    expect(v('tendons', 'anterior-cruciate-ligament')).toContain('ligament-croise'); expect(v('tendons', 'calcaneal-tendon')).toContain('rupture-achille'); expect(v('squelette', 'femur')).toContain('col-femur'); expect(v('squelette', 'lower-canine')).toEqual(['carie'])
+    expect(v('coeur', 'left-ventricle')).toContain('infarctus'); expect(v('nerfs', 'median-nerve')).toContain('canal-carpien'); expect(v('nerfs', 'sciatic-nerve')).toContain('sciatique'); expect(v('digestif', 'liver')).toContain('cirrhose'); expect(v('sens', 'lens')).toContain('cataracte')
+    expect(v('squelette', 'fifth-metatarsal-bone')).toContain('fracture-fatigue'); expect(v('squelette', 'scaphoid-bone')).toContain('poignet-casse'); expect(v('squelette', 'frontal-bone')).toContain('commotion'); expect(v('squelette', 'eighth-rib')).toContain('pneumothorax')
+  })
+  it('presque toutes les structures du squelette, des muscles et des organes en ont', () => { const d = JSON.parse(fs.readFileSync('public/data/atlas.json', 'utf8')), sans = d.c.filter((c: unknown[]) => ['squelette', 'articulations', 'tendons', 'muscles', 'coeur', 'digestif', 'arteres'].includes(d.sys[c[6] as number][0]) && !maladiesDe(d.sys[c[6] as number][0], c[0] as string).length).map((c: unknown[]) => c[0]); expect(sans.length, sans.join(' ')).toBeLessThan(25) })
 })
