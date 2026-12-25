@@ -52,7 +52,7 @@ L'application s'ouvre sur http://localhost:5173.
 npm run build
 ```
 
-Le site complet se trouve dans `dist/` (51 Mo, 815 fichiers, aucun serveur nécessaire). Trois possibilités :
+Le site complet se trouve dans `dist/` (53 Mo, 861 fichiers, aucun serveur nécessaire). Trois possibilités :
 
 1. **Netlify relié à GitHub** : choisir ce dépôt. `netlify.toml` contient déjà les réglages.
 2. **Netlify sans GitHub** : déposer le dossier `dist/` sur la page de dépôt manuel.
