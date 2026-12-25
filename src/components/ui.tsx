@@ -10,7 +10,7 @@ export const useLargeur = () => { const [w, set] = useState(innerWidth); useEffe
 /** Téléphone, et tablette tenue en hauteur : panneaux inférieurs et barre d'outils courte. */
 export const useMobile = () => useMedia('(max-width: 899px), (max-height: 520px) and (pointer: coarse)')
 /** Téléphone couché : les panneaux passent sur le côté pour laisser de la hauteur au modèle. */
-export const usePaysage = () => useMedia('(max-height: 520px) and (orientation: landscape) and (pointer: coarse)')
+export const usePaysage = () => useMedia('(max-height: 520px) and (orientation: landscape) and (pointer: coarse), (max-height: 520px) and (orientation: landscape) and (max-width: 899px)')
 export const LARGE_PAYSAGE = 'min(340px, 46vw)'
 export function Icone({ i: I, t = 18 }: { i: LucideIcon; t?: number }) { return <I size={t} strokeWidth={1.75} aria-hidden /> }
 type BtnProps = { children?: ReactNode; onClick?: (e: React.MouseEvent) => void; variante?: 'plein' | 'doux' | 'nu' | 'bord'; className?: string; disabled?: boolean; titre?: string; icone?: LucideIcon; petit?: boolean; actif?: boolean; type?: 'button' | 'submit'; test?: string }

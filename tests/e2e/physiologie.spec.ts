@@ -12,21 +12,21 @@ const lots = [0, 1, 2, 3, 4, 5].map((i) => PROCESSUS.filter((_, k) => k % 6 === 
 for (const [i, lot] of lots.entries()) test(`chaque processus s’ouvre, déroule ses étapes et accepte ses réglages (${i + 1}/6)`, async ({ page }) => {
   test.setTimeout(90_000)
   for (const p of lot) await test.step(p.nom, async () => {
-    await page.goto(`/physiologie/${p.id}?test=1`); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); await expect(t(page, 'titre-processus')).toHaveText(p.nom); expect((await P(page)).id).toBe(p.id)
-    await expect.poll(async () => (await P(page)).u).toBeGreaterThan(0.002); const n = await t(page, 'etape').count(); expect(n).toBeGreaterThan(1)
-    for (let e = 0; e < n; e++) { await t(page, 'etape').nth(e).click(); const x = await P(page); expect(x.phase).toBe(e); expect(x.lecture).toBe(false) }
+    await page.goto(`/physiologie/${p.id}?video=1&test=1`); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); await expect(t(page, 'titre-processus')).toHaveText(p.nom); expect((await P(page)).id).toBe(p.id)
+    await expect.poll(async () => (await P(page)).u).toBeGreaterThan(0.002); const n = await t(page, 'phase').count(); expect(n).toBeGreaterThan(1)
+    for (let e = 0; e < n; e++) { await t(page, 'phase').nth(e).click(); const x = await P(page); expect(x.phase).toBe(e); expect(x.lecture).toBe(false) }
     await page.waitForTimeout(150); expect(await contours(page), `${p.nom} est dessiné`).toBeGreaterThan(0.02)
     if (await t(page, 'affichage').count()) { await t(page, 'affichage').click(); const I = page.getByRole('switch'); for (let k = 0; k < (await I.count()); k++) { await I.nth(k).click(); await I.nth(k).click() } }
     await t(page, 'lecture').click(); expect((await P(page)).lecture).toBe(true)
   })
 })
 test('cœur : volumes et valves suivent le cycle', async ({ page }) => {
-  await page.goto('/physiologie/coeur?test=1'); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); const lire = (u: number) => page.evaluate((u) => { const x = (window as any).PROCESSUS; x.pause(); x.aller(u); return Object.fromEntries(x.film.mesures(u)) as Record<string, string> }, u)
+  await page.goto('/physiologie/coeur?video=1&test=1'); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); const lire = (u: number) => page.evaluate((u) => { const x = (window as any).PROCESSUS; x.pause(); x.aller(u); return Object.fromEntries(x.film.mesures(u)) as Record<string, string> }, u)
   const vol = (s: string) => +/\d+/.exec(s)![0]; const V = []; for (let k = 0; k <= 20; k++) V.push(await lire(k / 20)); const v = V.map((x) => vol(x['Volume du ventricule gauche'])); expect(Math.max(...v)).toBeGreaterThan(110); expect(Math.min(...v)).toBeLessThan(60)
   for (const x of V) expect(x['Valves mitrale et tricuspide'] === 'ouvertes' && x['Valves aortique et pulmonaire'] === 'ouvertes', 'jamais ouvertes ensemble').toBe(false)
 })
 test('mouvement combiné : mécanismes activables, même temps, corps remis au repos', async ({ page }) => {
-  await page.goto('/mouvements/course?test=1'); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); await t(page, 'affichage').click(); for (const m of ['circulation', 'coeur', 'respiration', 'nerveux']) { await t(page, `avec-${m}`).click(); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 20_000 }) }
+  await page.goto('/mouvements/course?outil=1&test=1'); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); await t(page, 'affichage').click(); for (const m of ['circulation', 'coeur', 'respiration', 'nerveux']) { await t(page, `avec-${m}`).click(); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 20_000 }) }
   await expect(page).toHaveURL(/avec=circulation(,|%2C)coeur(,|%2C)respiration(,|%2C)nerveux/); await expect(page.getByLabel('Mécanismes affichés').getByRole('button')).toHaveCount(4); const K = () => page.evaluate(() => { const v = (window as any).ANATOMIA.ctl.vie; return JSON.stringify([v.etat ?? null, (window as any).JOUEUR.ajout]) })
   await expect.poll(K).toContain('respiration'); const a = await K(); await page.waitForTimeout(200); expect(await K()).not.toBe(a); await t(page, 'lecture').click(); const b = await K(); await page.waitForTimeout(200); expect(await K()).toBe(b)
   await t(page, 'avec-respiration').click(); await expect.poll(() => page.evaluate(() => (window as any).JOUEUR.ajout)).toBeNull(); await t(page, 'retour').click(); await page.goto('/explorer?test=1'); await expect(page.locator('[data-pret="1"]')).toBeVisible({ timeout: 25_000 }); expect(await page.evaluate(() => (window as any).ANATOMIA.ctl.rig)).toBeNull()

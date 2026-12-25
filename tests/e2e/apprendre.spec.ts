@@ -4,7 +4,7 @@ import { expect, test } from './base'
 test('visite guidée : du début à la fin', async ({ page }) => {
   await page.goto('/apprendre/visite/oeil?test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 })
   for (let i = 0; i < 7; i++) { await page.getByTestId('suivant').or(page.locator('[data-test=suivant]')).first().click() }
-  await expect(page.locator('[data-test=etape-nom]')).toContainText('Muscles de l’œil'); await page.locator('[data-test=suivant]').click(); await expect(page.locator('[data-test=etape-nom]')).toContainText('Voir'); await page.locator('[data-test=terminer]').click()
+  await expect(page.locator('[data-test=etape-nom]')).toContainText('Muscles de l’œil'); await page.locator('[data-test=suivant]').click(); await expect(page.locator('[data-test=etape-nom]')).toContainText('Voir'); await page.locator('[data-test=suivant]').click(); await expect(page.locator('[data-test=etape-chaine] li')).toHaveCount(4); await page.locator('[data-test=terminer]').click()
   await expect(page).toHaveURL(/\/apprendre$/); await expect(page.getByLabel('Terminé')).toHaveCount(1)
 })
 test('cours construit : la main s’assemble, se ferme, puis se vérifie', async ({ page }) => {
@@ -15,7 +15,7 @@ test('cours construit : la main s’assemble, se ferme, puis se vérifie', async
   await expect.poll(() => page.evaluate(() => Object.keys((window as any).ANATOMIA.ctl.scene.places).length), { timeout: 8000 }).toBe(0)
   if ((page.viewportSize()?.width ?? 0) > 900) { await expect(page.locator('.fl-titre')).toHaveAttribute('d', /^M/); await page.locator('[data-test=plan]').click(); await page.getByRole('button', { name: /La main se ferme/ }).last().click() } else await page.goto('/apprendre/visite/main?e=15&test=1')
   await expect(nom).toContainText('La main se ferme'); await page.waitForTimeout(1500)
-  await page.goto('/apprendre/visite/main?e=22&test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 }); await page.locator('[data-test=quiz-cours]').click(); await expect(page).toHaveURL(/cours=main/); await expect(page.locator('[data-test=question]')).toBeVisible({ timeout: 30000 })
+  await page.goto('/apprendre/visite/main?e=23&test=1'); await page.waitForSelector('[data-pret]', { state: 'attached', timeout: 30000 }); await page.locator('[data-test=quiz-cours]').click(); await expect(page).toHaveURL(/cours=main/); await expect(page.locator('[data-test=question]')).toBeVisible({ timeout: 30000 })
 })
 test('page Apprendre : parcours, recherche et groupes de cours', async ({ page }) => {
   await page.goto('/apprendre'); await expect(page.locator('[data-test=carte-parcours]')).toHaveCount(PROGRAMMES.length); await expect(page.locator('[data-test=carte-visite]')).toHaveCount(VISITES.length)
