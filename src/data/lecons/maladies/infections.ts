@@ -19,7 +19,7 @@ I La grippe est due à un virus. Il entre dans nos cellules et les transforme en
 > En une semaine, c’est gagné. Le vaccin prépare ces défenses à l’avance.
 = Anticorps : petite protéine qui se colle à un microbe précis pour le neutraliser.
 + Le virus change un peu chaque année : le vaccin est donc refait chaque année.
-S .62 .8 c | Les courbatures et les frissons viennent des messagers de l’alerte, pas du virus lui-même. Ils disent au corps : repose-toi, chauffe, combats.
+S .62 .8 c | Les courbatures et les frissons viennent des messagers de l’alerte, pas du virus lui-même. Ils demandent au corps de se reposer, de chauffer et de combattre.
 R Le virus entre par le nez > Il pirate une cellule > Des centaines de copies sortent > Le corps donne l’alerte : fièvre, courbatures > Les défenses l’éliminent > Elles s’en souviennent
 Q Un antibiotique soigne-t-il la grippe ? | Non, la grippe est un virus | Oui | Oui, s’il est pris tôt | Les antibiotiques agissent seulement sur les bactéries.
 Q Pourquoi a-t-on de la fièvre ? | C’est le corps qui se défend | Le virus chauffe | On a trop de couvertures | La chaleur aide les défenses à travailler.

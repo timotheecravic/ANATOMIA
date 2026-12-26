@@ -147,7 +147,7 @@ epidemie .62 1 | Contre les maladies directes | Vaccin, hygiène, préservatif, 
 + Le réchauffement, les voyages et les villes étendent la zone de vecteurs comme le moustique tigre.
 R Un pathogène a besoin d’un hôte > Il passe directement, ou par un vecteur > Il se multiplie > Il repart vers un autre hôte > Connaître ce cycle permet de le couper
 @2-microbiote
-I Tu héberges autant de bactéries que tu as de cellules. Et sans elles, tu irais moins bien.
+I Vous hébergez autant de bactéries que vous avez de cellules. Et sans elles, vous iriez moins bien.
 # D’abord, qui sont-elles ?
 microbiote 0 .2 c | Un peuple dans l’intestin | Elles vivent sur la peau, dans la bouche, et surtout dans le gros intestin.
 = Microbiote : ensemble des microbes qui vivent sur nous et en nous.

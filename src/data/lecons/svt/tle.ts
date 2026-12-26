@@ -1,7 +1,7 @@
 /** Cours guidés de SVT, terminale. Format décrit dans ../lire.ts. Les questions viennent du chapitre. */
 export default `
 @t-genotype
-I Tes parents auraient pu avoir des milliers de milliards d’enfants différents. Tu es l’un d’eux. Comptons.
+I Vos parents auraient pu avoir des milliers de milliards d’enfants différents. Vous êtes l’un d’eux. Comptons.
 # D’abord, garder le même nombre
 fecondation .2 .46 | Diviser, puis réunir | La méiose divise par deux le nombre de chromosomes. La fécondation le double. D’une génération à l’autre, il reste donc le même.
 = Diploïde : qui a deux exemplaires de chaque chromosome. Haploïde : un seul.
@@ -58,7 +58,7 @@ contraction .15 .68 | La contraction | Ce signal libère du calcium. Les filamen
 sciatique .3 .64 m | Un réflexe absent | Un nerf comprimé par une hernie, et le message ne passe plus. Le réflexe indique donc à quel niveau chercher.
 R Le muscle est étiré > Le fuseau crée des potentiels d’action > Le neurone sensoriel les porte à la moelle > Une seule synapse > Le motoneurone commande > Le muscle se contracte, l’opposé se relâche
 @t-mouvement-volontaire
-I Tu décides de prendre un verre. Entre l’idée et le geste, il se passe un dixième de seconde, et beaucoup de choses.
+I Vous décidez de prendre un verre. Entre l’idée et le geste, il se passe un dixième de seconde, et beaucoup de choses.
 # D’abord, une carte dans le cerveau
 commande-motrice 0 .13 | Une bande qui commande | À l’arrière du lobe frontal, chaque zone dirige une partie du corps. La main et le visage y prennent une place immense.
 = Aire motrice primaire : zone du cortex qui envoie les ordres aux muscles.
@@ -81,7 +81,7 @@ apprentissage .18 .6 m | Répéter renforce | Un pianiste a une zone des doigts 
 avc-ischemique .88 1 m | C’est l’espoir après un AVC | D’autres zones prennent le relais. La rééducation les guide.
 R Des régions préparent le geste > L’aire motrice envoie l’ordre > Il croise dans le tronc cérébral > Le motoneurone fait la somme des messages > Le muscle se contracte > La répétition remodèle le cerveau
 @t-cerveau-fragile
-I Ton cerveau ne se remplace pas. Qu’est-ce qui l’abîme, et que peux-tu faire pour lui ?
+I Votre cerveau ne se remplace pas. Qu’est-ce qui l’abîme, et que pouvez-vous faire pour lui ?
 # D’abord, de quoi il est fait
 influx 0 .85 | Des neurones et leurs aides | Les neurones transmettent. Autour, d’autres cellules les nourrissent, les protègent et isolent leurs fils.
 = Cellule gliale : cellule qui nourrit, protège ou isole les neurones.
@@ -160,7 +160,7 @@ dopage .5 .7 c | Les anabolisants | Ils font grossir le muscle. Mais ils abîmen
 courbatures .14 .5 m | Et les courbatures ? | Elles viennent de petites lésions des sarcomères, après un effort inhabituel.
 R Le muscle consomme de l’ATP > La phosphocréatine le refait quelques secondes > La glycolyse prend le relais, avec peu de rendement > Le dioxygène arrive > La mitochondrie en produit beaucoup > L’effort peut durer
 @t-glucose
-I Entre deux repas, tes muscles et ton cerveau continuent de consommer. Pourtant, le taux de sucre du sang ne s’effondre pas.
+I Entre deux repas, vos muscles et votre cerveau continuent de consommer. Pourtant, le taux de sucre du sang ne s’effondre pas.
 # D’abord, une valeur surveillée
 glycemie 0 .2 | Environ 1 gramme par litre | C’est la glycémie à jeun. Après un repas, elle monte.
 = Glycémie : concentration de glucose dans le sang.
@@ -186,7 +186,7 @@ diabete-1 .18 .62 m | Type 1 : plus d’insuline | Les défenses détruisent les
 diabete-2 .2 .4 m | Type 2 : une porte qui répond mal | Le pancréas force pour compenser, puis s’épuise. Gènes, poids, âge et sédentarité s’additionnent.
 R La glycémie monte > L’insuline est libérée > Les transporteurs font entrer le glucose > Il est stocké en glycogène > La glycémie baisse > Le glucagon fait libérer celui du foie
 @t-stress
-I Une voiture surgit. Tu as sauté en arrière avant même d’avoir compris. Le stress vient de te sauver.
+I Une voiture surgit. Vous avez sauté en arrière avant même d’avoir compris. Le stress vient de vous sauver.
 # D’abord, repérer
 stress 0 .14 | Le cerveau des émotions | L’amygdale reconnaît un danger et sonne l’alarme.
 = Agent stresseur : ce qui déclenche la réaction de stress.

@@ -39,6 +39,8 @@ export const lieu = (x: Lieu) => async (a: Atelier): Promise<Plan> => {
 export const degrade = (a: string, b: string, k: number) => (k < 0.02 ? null : melCol(a, b, Math.round(Math.min(1, k) * 24) / 24))
 export const vueMicro = (S: Schema, f: (S: Schema) => { poser(u: number, t: number, o: V): void; reperes(u: number, o: V): Repere[]; mesures?(u: number, o: V): [string, string][] }): Plan => { const F = f(S); let t = 0; return { image(u, dt, o) { t += dt; F.poser(u, t, o) }, reperes: (u, o) => (o.noms === false ? [] : F.reperes(u, o)), mesures: F.mesures } }
 export const rp = (t: string, x: number, y: number, z = 0.05, doux = false): Repere => ({ t, p: P(x, y, z), fixe: true, doux })
+/** Étiquette écrite à même la scène, sans trait : axes et légendes de courbes. */
+export const ecrit = (t: string, x: number, y: number, doux = false): Repere => ({ t, p: P(x, y, 0.01), fixe: true, pose: true, doux })
 export const VAGUE = (t: number, v = 1) => 0.5 - 0.5 * Math.cos(t * v * 6.283)
 
 export interface EtatConduit { /** dépôt sur la paroi du bas, 0 à 1 */ plaque?: number; coiffe?: number; /** place de l'obstacle */ x?: number; caillot?: number; /** 0 arrêté, 1 normal, négatif : reflux */ debit?: number; dilat?: number; /** 0 fermé, 1 normal */ calibre?: number; epais?: number; anneaux?: number; mucus?: number; rouge?: number; valves?: number | null; manque?: number; faux?: number; pale?: number; nombre?: number; blancs?: number; stent?: number; parasite?: number; defense?: number; fuite?: number; t?: number; pouls?: number; col?: string; interne?: string }

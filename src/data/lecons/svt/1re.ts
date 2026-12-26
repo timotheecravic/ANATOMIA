@@ -77,13 +77,13 @@ mutation .74 1 | Un nouvel allèle | Le plus souvent, la mutation n’a aucun ef
 + Une mutation n’arrive pas « pour s’adapter ». Elle se produit au hasard, puis le milieu trie.
 R Une lettre change, par hasard ou à cause d’un agent mutagène > Des enzymes réparent presque toujours > Sinon, l’erreur est copiée > Elle crée un nouvel allèle > Dans un gamète, elle se transmet > La diversité augmente
 @1-genome-humain
-I Ton ADN raconte une histoire : celle de tes parents, de leurs parents, et de toute notre espèce.
+I Votre ADN raconte une histoire : celle de vos parents, de leurs parents, et de toute notre espèce.
 # D’abord, on sait le lire
 replication 0 .62 | Trois milliards de lettres | En utilisant les enzymes qui copient l’ADN, des machines en lisent la suite complète.
 = Génome : ensemble de l’ADN d’un être vivant.
 = Séquençage : lecture de l’ordre des lettres de l’ADN.
 # Tous presque pareils
-mutation 0 .14 | Plus de 99 % en commun | Prends deux personnes au hasard dans le monde : leurs textes sont presque identiques.
+mutation 0 .14 | Plus de 99 % en commun | Prenez deux personnes au hasard dans le monde : leurs textes sont presque identiques.
 > Les différences sont surtout à l’intérieur des populations, pas entre elles. Il n’existe pas de races humaines génétiques.
 # Lire le passé
 .14 .74 | Des fautes que l’on transmet | De temps en temps, une mutation apparaît et passe aux descendants. Deux personnes qui partagent la même ont un ancêtre commun.
@@ -100,7 +100,7 @@ paludisme .34 .52 m | …mais qui protège aussi | Reçu d’un seul parent, il 
 replication .86 1 | Une donnée très personnelle | Un génome peut identifier quelqu’un, ou révéler un risque de maladie. La loi encadre son usage.
 R On lit le génome > Nous sommes identiques à plus de 99 % > Les mutations se transmettent > Les comparer révèle parentés et migrations > La sélection rend certains allèles fréquents
 @1-expression
-I Ton ADN reste enfermé dans le noyau. Alors comment peut-il fabriquer un muscle ou de l’insuline ? Grâce à une copie.
+I Votre ADN reste enfermé dans le noyau. Alors comment peut-il fabriquer un muscle ou de l’insuline ? Grâce à une copie.
 # D’abord, l’idée
 proteine 0 .12 | Un gène est une recette | Il est écrit avec quatre lettres. Le plat final est une protéine.
 = Protéine : longue chaîne d’acides aminés, qui fait le travail dans la cellule.
@@ -241,7 +241,7 @@ antibiotiques .8 1 | Moins, mais mieux | Uniquement contre les bactéries, à la
 > Ce ne sont pas nos corps qui résistent : ce sont les bactéries.
 R Une mutation protège une bactérie, par hasard > L’antibiotique tue les autres > Elle se multiplie > Elle transmet son gène > La population devient résistante > En utiliser moins ralentit le phénomène
 @1-immunite-innee
-I Tu te piques avec une écharde. Une heure plus tard, c’est rouge, chaud et gonflé. Ce n’est pas le microbe : c’est toi.
+I Vous vous piquez avec une écharde. Une heure plus tard, c’est rouge, chaud et gonflé. Ce n’est pas le microbe : c’est vous.
 # D’abord, la barrière
 immunite 0 .16 | La peau est percée | Tant qu’elle est intacte, peu de microbes passent. Ici, des bactéries entrent.
 = Immunité innée : défense présente dès la naissance, rapide, et la même contre tous les microbes.
@@ -337,9 +337,9 @@ temperature .52 .68 m | Il fait froid | Les vaisseaux de la peau se serrent : on
 = Hypothalamus : zone du cerveau qui sert de thermostat.
 R Les cellules produisent de la chaleur > Le corps en perd par la peau et la sueur > Si les deux sont égales, il reste à 37 °C > Trop chaud : il perd plus > Trop froid : il perd moins et produit plus
 @1-audition
-I Une corde de guitare vibre. Une fraction de seconde plus tard, tu entends une note. Que s’est-il passé ?
+I Une corde de guitare vibre. Une fraction de seconde plus tard, vous entendez une note. Que s’est-il passé ?
 # D’abord, une vibration
-son 0 .2 | L’air tremble | La corde pousse l’air, qui pousse l’air voisin. L’onde entre dans ton oreille et arrive sur une membrane.
+son 0 .2 | L’air tremble | La corde pousse l’air, qui pousse l’air voisin. L’onde entre dans votre oreille et arrive sur une membrane.
 = Tympan : fine membrane qui vibre avec le son.
 = Fréquence : nombre de vibrations par seconde, en hertz. Plus elle est grande, plus le son est aigu.
 # L’oreille moyenne amplifie

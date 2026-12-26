@@ -1,7 +1,7 @@
 /** Cours guidés de SVT, cycle 4. Format décrit dans ../lire.ts. Les questions viennent du chapitre. */
 export default `
 @c4-effort
-I Monte un escalier en courant : ton cœur cogne, tu souffles, tu as chaud. Voyons pourquoi, un changement après l’autre.
+I Montez un escalier en courant : votre cœur cogne, vous soufflez, vous avez chaud. Voyons pourquoi, un changement après l’autre.
 # D’abord, de quoi un muscle a besoin
 effort 0 .2 | Au repos, tout est calme | Un muscle est un moteur. Son carburant est le glucose, un sucre. Pour l’utiliser, il lui faut aussi du dioxygène, le gaz que l’on prend dans l’air.
 = Glucose : petit sucre, carburant des cellules.
@@ -25,7 +25,7 @@ effort .4 .88 | Le sang change de route | Les muscles en reçoivent beaucoup plu
 > Le tabac, la fatigue et la pollution font l’inverse.
 R Le muscle travaille plus > Il lui faut plus de glucose et de dioxygène > On respire plus vite > Le cœur bat plus vite > Le sang apporte tout aux muscles > Il remporte les déchets
 @c4-nerveux
-I Tu vois un ballon arriver et tu l’attrapes. Entre les deux, un message a traversé tout ton corps. Suivons-le.
+I Vous voyez un ballon arriver et vous l’attrapez. Entre les deux, un message a traversé tout votre corps. Suivons-le.
 # D’abord, capter
 lumiere 0 .64 | L’œil reçoit la lumière | Le ballon renvoie de la lumière. Elle entre dans l’œil et tombe sur un écran : la rétine.
 = Rétine : tapis de cellules sensibles à la lumière, au fond de l’œil.
@@ -60,7 +60,7 @@ recompense 0 .2 m | Des cellules qui se parlent | Le cerveau est fait de neurone
 sommeil .16 .3 c | Un signal pour la nuit | Quand il fait sombre, le cerveau fabrique une hormone : « il est l’heure de dormir ». La lumière d’un écran le trompe.
 = Mélatonine : hormone produite le soir, qui signale au corps qu’il fait nuit.
 .42 .7 m | Ce que fait la nuit | Le corps récupère, et le cerveau range ce qu’il a appris.
-> À ton âge, il faut 8 à 10 heures par nuit.
+> À l’adolescence, il faut 8 à 10 heures par nuit.
 # Les produits qui trompent le cerveau
 recompense .2 .42 m | Un faux signal, très fort | Alcool, tabac, cannabis et autres drogues dérèglent l’échange entre les neurones. Les réflexes ralentissent, les émotions changent.
 .42 .78 m | Le piège | Le cerveau s’habitue. Il en faut plus pour le même effet, et sans le produit, on se sent mal.
@@ -69,7 +69,7 @@ recompense .2 .42 m | Un faux signal, très fort | Alcool, tabac, cannabis et au
 # Le bruit
 surdite-bruit .1 .42 m | De petits cils dans l’oreille | Ils se penchent à chaque son et préviennent le cerveau. Un bruit trop fort les secoue comme une tempête.
 .42 .8 m | Ils ne repoussent pas | Une fois cassés, ces cils ne sont jamais remplacés. L’audition perdue ne revient pas.
-> Baisse le casque, éloigne-toi des enceintes, fais des pauses.
+> Baissez le casque, éloignez-vous des enceintes, faites des pauses.
 = Décibel : unité de mesure du niveau sonore. Le risque commence vers 80 décibels si l’on y reste longtemps.
 # Le dopage
 dopage .5 .86 c | Forcer la machine | Certains produits font grossir les muscles ou cachent la fatigue. Mais le cœur, le foie et les hormones s’abîment.
@@ -124,7 +124,7 @@ carie .14 .42 m | Et les dents ? | Les bactéries de la bouche transforment le s
 obesite .78 1 c | Varier et bouger | Un peu de tout, beaucoup de légumes, de l’eau, et une heure d’activité par jour. Aucun aliment n’est interdit.
 R On mange > Les sucres donnent de l’énergie > Les protéines construisent > Fer, vitamines et fibres font marcher le tout > Trop longtemps en excès, le corps stocke > Bouger rééquilibre
 @c4-microbes
-I Il y a des microbes partout : sur tes mains, dans l’air, dans ton intestin. Presque tous sont inoffensifs. Voyons ce que font les autres.
+I Il y a des microbes partout : sur vos mains, dans l’air, dans votre intestin. Presque tous sont inoffensifs. Voyons ce que font les autres.
 # D’abord, qui sont-ils ?
 microbes 0 .18 | Bien trop petits pour l’œil | Une bactérie est dix fois plus petite qu’une de nos cellules. Un virus est plus petit encore.
 = Microbe : être vivant ou virus visible seulement au microscope.
@@ -147,7 +147,7 @@ epidemie 0 .62 | De proche en proche | Un malade contamine quelques personnes, q
 > Chaque geste ferme une porte.
 R Un microbe entre : c’est la contamination > Il se multiplie : c’est l’infection > La bactérie se divise, le virus pirate nos cellules > Il passe à quelqu’un d’autre > L’hygiène et les vaccins coupent la route
 @c4-immunite
-I Une armée veille dans ton corps. Elle a des soldats rapides, des spécialistes, et même une mémoire.
+I Une armée veille dans votre corps. Elle a des soldats rapides, des spécialistes, et même une mémoire.
 # D’abord, l’attaque
 immunite 0 .16 | Des microbes entrent | Une écharde perce la peau. Des bactéries en profitent.
 # Les rapides : quelques heures
@@ -249,9 +249,9 @@ ist 0 .36 | Souvent, on ne sent rien | Certains microbes passent pendant un rapp
 contraception .88 1 | On n’est pas seul | Infirmière scolaire, médecin, sage-femme, centre de santé sexuelle : c’est confidentiel.
 R Une grossesse demande un ovule et des spermatozoïdes > Le préservatif arrête les spermatozoïdes > La pilule empêche l’ovulation > Le stérilet barre la route > Seul le préservatif protège aussi des infections
 @c4-genes
-I Tu as deux yeux, comme tout le monde. Mais leur couleur est la tienne. Où cette information est-elle écrite ?
+I Vous avez deux yeux, comme tout le monde. Mais leur couleur est la vôtre. Où cette information est-elle écrite ?
 # D’abord, plongeons dans une cellule
-division 0 .14 | Au centre, un noyau | Ton corps est fait de milliers de milliards de cellules. Presque toutes ont un noyau, comme un coffre.
+division 0 .14 | Au centre, un noyau | Votre corps est fait de milliers de milliards de cellules. Presque toutes ont un noyau, comme un coffre.
 = Cellule : plus petite unité vivante du corps.
 = Noyau : centre de la cellule, où l’information est rangée.
 .14 .48 | Dans le coffre, des bâtonnets | Quand la cellule va se diviser, on voit apparaître 46 chromosomes. Quatre sont dessinés ici.
@@ -274,7 +274,7 @@ R Le corps est fait de cellules > Chaque noyau contient 46 chromosomes > Un chro
 @c4-heredite
 I Deux frères ont les mêmes parents, et pourtant ils sont différents. C’est une affaire de tirage au sort.
 # D’abord, un petit calcul
-meiose 0 .12 | 46, c’est trop | Tes cellules ont 46 chromosomes, par paires. Si l’ovule et le spermatozoïde en avaient 46 chacun, tu en aurais 92.
+meiose 0 .12 | 46, c’est trop | Vos cellules ont 46 chromosomes, par paires. Si l’ovule et le spermatozoïde en avaient 46 chacun, vous en auriez 92.
 > Il faut donc en donner la moitié seulement.
 = Cellule reproductrice : ovule ou spermatozoïde. On dit aussi gamète.
 # Le premier tirage au sort

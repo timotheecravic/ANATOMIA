@@ -6,7 +6,7 @@ import { bosse, cadre, lis, melCol, type V } from '../commun'
 import { Graphe } from '../outils'
 import { oui, P } from '../schemas'
 import { maladie, pas, type Plan } from './base'
-import { Conduit, degrade, lieu, rp, VAGUE, vueMicro, type EtatConduit } from './gabarits'
+import { Conduit, degrade, ecrit, lieu, rp, VAGUE, vueMicro, type EtatConduit } from './gabarits'
 import type { Repere } from '@/engine/physiology/atelier'
 const VM = cadre(P(0, 0), 0.86, 0.22, 1.36), C0: V3 = [0.022, 1.29, 0.024], VC = cadre(C0, 0.42, 0.42, 1.42)
 export const VEINE = { paroi: '#8E93C6', media: '#6B6FA8', plaque: '#EBC667', contenu: '#8A3555' }
@@ -72,7 +72,7 @@ export const FILMS: Processus[] = [
       mesures: (u) => [['Rythme', u < 0.34 || u > 0.9 ? 'régulier' : 'irrégulier'], ['Oreillettes', u < 0.34 || u > 0.9 ? 'se contractent' : 'tremblent']] }),
     micro(S) {
       const bruit = (x: number) => 0.022 * Math.sin(x * 260) + 0.016 * Math.sin(x * 397 + 1) + 0.012 * Math.sin(x * 171 + 2), g1 = new Graphe(S, -0.25, 0.04, 0.5, 0.12, [{ nom: 'Rythme normal', col: '#2F9E6E', f: (x) => 0.12 + REG.reduce((a, c) => a + batt(x, c), 0), a: 0.012 }], '#C9CED8', 0, 1.1, 1400), g2 = new Graphe(S, -0.25, -0.16, 0.5, 0.12, [{ nom: 'Fibrillation', col: '#D8403C', f: (x) => 0.12 + bruit(x) + IRR.reduce((a, c) => a + batt(x, c, 0), 0), a: 0.012 }], '#C9CED8', 0, 1.1, 1400); let u0 = 0
-      return { image(u) { u0 = u; const x = (u * 3) % 1; g1.image(x); g2.image(x) }, reperes: () => { void u0; return [rp('Rythme normal', -0.2, 0.17, 0.01), rp('Fibrillation auriculaire', -0.2, -0.03, 0.01), rp('Petite onde : les oreillettes se contractent', -0.25 + 0.5 * (REG[3] - 0.034), 0.067, 0.01, true), rp('Ligne qui tremble : plus de contraction', -0.25 + 0.5 * 0.52, -0.144, 0.01, true)] } }
+      return { image(u) { u0 = u; const x = (u * 3) % 1; g1.image(x); g2.image(x) }, reperes: () => { void u0; return [ecrit('Rythme normal', -0.19, 0.19), ecrit('Fibrillation auriculaire', -0.17, -0.01), ecrit('Petite onde avant chaque pic : les oreillettes se contractent', 0, 0.018, true), ecrit('La petite onde a disparu, la ligne tremble', 0, -0.182, true)] } }
     },
   }),
   maladie({

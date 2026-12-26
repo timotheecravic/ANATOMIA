@@ -48,7 +48,7 @@ Q Pourquoi le même effort fait-il moins mal la fois suivante ? | Le muscle s’
 @crampe
 I Une crampe, c’est un muscle qui se contracte tout seul, très fort, et refuse de se relâcher.
 # D’abord, un muscle en bonne santé
-0 .18 m | Le nerf donne l’ordre | Un muscle ne décide pas tout seul. Un nerf lui envoie des messages électriques : contracte-toi, ou repose-toi.
+0 .18 m | Le nerf donne l’ordre | Un muscle ne décide pas tout seul. Un nerf lui envoie des messages électriques : se contracter, ou se relâcher.
 > Pas de message, pas de contraction.
 = Neurone moteur : cellule nerveuse qui commande les fibres d’un muscle.
 0 .18 c | Au repos, le mollet est souple | Le nerf est presque silencieux. Les fibres sont détendues et la cheville bouge librement.

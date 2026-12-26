@@ -35,11 +35,11 @@ export class Goutte {
   /** Écart du centre de chaque moitié. */
   centre(k: number) { return this.r * (1 + 0.52 * k * k) * 1.045 * k }
 }
-export interface Serie { nom: string; col: string; f: (u: number) => number; /** place de l'étiquette sur la courbe */ a?: number }
+export interface Serie { nom: string; col: string; f: (u: number) => number; /** place de l'étiquette sur la courbe */ a?: number; /** étiquette écrite à côté du point, sans trait : décalage */ pose?: [number, number] }
 /** Graphique dessiné dans la scène : courbes en relief, curseur qui suit la lecture. */
 export class Graphe {
   private c; private b; private pts; private tubes; private arc: number[][]
-  constructor(S: Schema, private x: number, private y: number, private l: number, private h: number, private s: Serie[], fond = '#C9CED8', z = 0, e = 1, n = 160) {
+  constructor(S: Schema, private x: number, private y: number, private l: number, private h: number, private s: Serie[], fond = '#C9CED8', z = 0, private e = 1, n = 160) {
     this.z = z; for (const b of [S.boite(P(x + l / 2, y - 0.0015 * e, z), [l + 0.004 * e, 0.0016 * e, 0.0016 * e], fond), S.boite(P(x - 0.0015 * e, y + h / 2, z), [0.0016 * e, h, 0.0016 * e], fond)]) b.obj.userData.cadre = true
     this.tubes = s.map((q) => S.tube(Array.from({ length: n + 1 }, (_, i) => this.p(q, i / n)), 0.0017 * e, q.col, 1, false, Math.round(n * 1.5)))
     this.arc = s.map((q) => { const L = [0]; for (let i = 1; i <= 100; i++) L.push(L[i - 1] + Math.hypot(l / 100, h * (q.f(i / 100) - q.f((i - 1) / 100)))); return L.map((v) => v / L[100]) })
@@ -50,7 +50,13 @@ export class Graphe {
   image(u: number) { this.c.obj.position.set(this.b[0] + this.l * u, this.b[1], this.b[2]); this.s.forEach((e, i) => this.pts[i].obj.position.set(...this.p(e, u))) }
   /** Dessine la courbe jusqu’au curseur seulement ; 0 cache la série. */
   devoiler(k: number[]) { this.tubes.forEach((q, i) => { const g = q.obj.geometry, n = g.index?.count ?? 0, w = Math.min(1, Math.max(0, k[i])) * 100, j = Math.min(99, Math.floor(w)), A = this.arc[i], m = Math.floor((n * (A[j] + (A[j + 1] - A[j]) * (w - j))) / 6) * 6; g.setDrawRange(0, m); q.obj.visible = m > 0; this.pts[i].obj.visible = k[i] > 0 }) }
-  reperes(): Repere[] { return this.s.map((e) => ({ t: e.nom, p: this.p(e, e.a ?? 0.96), fixe: true, doux: true })) }
+  /** Noms des axes : ce qui passe (en bas à droite) et ce que l’on mesure (en haut à gauche). */
+  nomme(x: string, y = '', dx = 0.93, dy = 0, bas = 0.017) { this.axes = [x, y, dx, dy, bas]; return this }
+  private axes?: [string, string, number, number, number]
+  reperes(): Repere[] {
+    const [nx, ny, dx, dy, bas] = this.axes ?? ['', '', 0, 0, 0], k = this.e, axe = (t: string, x: number, y: number): Repere => ({ t, p: P(x, y, this.z), fixe: true, pose: true, doux: true })
+    return [...this.s.filter((e) => e.nom).map((e): Repere => { const p = this.p(e, e.a ?? 0.96); return e.pose ? { t: e.nom, p: [p[0] + e.pose[0], p[1] + e.pose[1], p[2]], fixe: true, pose: true } : { t: e.nom, p, fixe: true, doux: true } }), ...(ny ? [axe(ny, this.x + dy, this.y + this.h + (this.s.some((e) => e.pose) ? 0.032 : 0.02) * k)] : []), ...(nx ? [axe(nx, this.x + this.l * dx, this.y - bas * k)] : [])]
+  }
 }
 /** Courbe lisse et sans dépassement passant par des valeurs données : [position, valeur]. */
 export const passe = (l: [number, number][]) => (u: number) => { let i = 0; while (i < l.length - 2 && u > l[i + 1][0]) i++; const [a, b] = [l[i], l[i + 1]], h = b[0] - a[0], t = Math.min(1, Math.max(0, (u - a[0]) / h)), m = (j: number) => (j <= 0 || j >= l.length - 1 ? 0 : (l[j][1] - l[j - 1][1]) * (l[j + 1][1] - l[j][1]) <= 0 ? 0 : (() => { const p = (l[j][1] - l[j - 1][1]) / (l[j][0] - l[j - 1][0]), q = (l[j + 1][1] - l[j][1]) / (l[j + 1][0] - l[j][0]), s = (l[j + 1][1] - l[j - 1][1]) / (l[j + 1][0] - l[j - 1][0]); return Math.sign(s) * Math.min(Math.abs(s), 3 * Math.abs(p), 3 * Math.abs(q)) })()), t2 = t * t, t3 = t2 * t; return (2 * t3 - 3 * t2 + 1) * a[1] + (t3 - 2 * t2 + t) * h * m(i) + (3 * t2 - 2 * t3) * b[1] + (t3 - t2) * h * m(i + 1) }

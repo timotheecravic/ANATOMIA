@@ -9,7 +9,7 @@ import { Graphe } from '../outils'
 import { disque, oui, P } from '../schemas'
 import { maladie, pas, type Corps } from './base'
 import { vaisseau } from './coeur'
-import { degrade, lieu, rp, VAGUE } from './gabarits'
+import { degrade, ecrit, lieu, rp, VAGUE } from './gabarits'
 import { couche, MainSecours, PUDEUR, short, sol, Suiveur, toutePeau, VALVES } from './gestes'
 type Nom = [string, string, V3?, boolean?]
 const EM = cadre(P(0, 0), 1.12, 0, 1.5), SANG = ['#B3262A', '#C4312F', '#9E1F24']
@@ -52,7 +52,7 @@ export const FILMS: Processus[] = [
       mesures: (u) => [['Cœur', u < 0.13 ? 'bat normalement' : u < 0.42 ? 'tremble, ne pompe plus' : u < 0.68 ? 'pressé par le massage' : u < 0.8 ? 'analyse, puis choc' : 'reprend son rythme'], ['Cerveau', u < 0.15 ? 'bien irrigué' : u < 0.44 ? 'sans oxygène' : u < 0.84 ? 'un peu irrigué' : 'de nouveau irrigué']] }) })(),
     micro(S) {
       const fv = (x: number) => 0.2 * Math.sin(x * 190) * (0.7 + 0.3 * Math.sin(x * 37)) + 0.13 * Math.sin(x * 271 + 1) + 0.08 * Math.sin(x * 133 + 2), N = [0.022, 0.062, 0.102], R = [0.86, 0.9, 0.94, 0.98], f = (x: number) => 0.42 + (x < 0.135 ? N.reduce((a, c) => a + batt(x, c), 0) : x < 0.42 ? fv(x) : x < 0.68 ? 0.3 * Math.sin((x - 0.42) * 6.2832 * 60) + 0.25 * fv(x) : x < 0.785 ? fv(x) * 0.8 : x < 0.8 ? 0.62 * Math.sin(((x - 0.785) / 0.015) * Math.PI) : x < 0.84 ? 0 : R.reduce((a, c) => a + batt(x, c), 0)), g = new Graphe(S, -0.28, -0.09, 0.56, 0.17, [{ nom: '', col: '#D8403C', f }], '#C9CED8', 0, 1.1, 2200)
-      return { image: (u) => g.image(u), reperes: (): Repere[] => [rp('Battements réguliers', -0.24, 0.115, 0.01), rp('Le cœur tremble', -0.125, -0.115, 0.01), rp('Massage', 0.028, 0.095, 0.01), rp('Choc', 0.164, 0.128, 0.01), rp('Rythme revenu', 0.235, 0.098, 0.01), { t: 'Temps', p: P(0.27, -0.112), fixe: true, doux: true }] }
+      return { image: (u) => g.image(u), reperes: (): Repere[] => [ecrit('Battements réguliers', -0.21, 0.153), ecrit('Le cœur tremble', -0.12, 0.062), ecrit('Massage', 0.028, 0.092), ecrit('Choc', 0.14, 0.153), ecrit('Rythme revenu', 0.22, 0.153), ecrit('Temps', 0.25, -0.118, true)] }
     },
   }),
   maladie({
@@ -167,8 +167,8 @@ export const FILMS: Processus[] = [
         lueur: (u) => [['thalamus-l', [0, 1.65, 0], 0.11, 0.7 * entre(0.46, 0.56, 0.78, 0.94, u)], ['hypothalamus', undefined, 0.02, 0.6 * (1 - lis(0.12, 0.16, u)), '#F2A60C']],
         mesures: (u) => [['Température interne', u < 0.32 ? 'environ 37 °C' : u < 0.5 ? 'plus de 38 °C' : u < 0.74 ? 'plus de 40 °C' : u < 0.9 ? 'redescend' : 'moins de 39 °C'], ['Conscience', u < 0.5 ? 'normale' : u < 0.86 ? 'confuse' : 'se rétablit']] }) })(),
     micro(S) {
-      const y = (T: number) => (T - 36) / 6, L: [number, number][] = [[0, y(37)], [0.14, y(37)], [0.32, y(37.4)], [0.5, y(40)], [0.66, y(41.2)], [0.74, y(40.4)], [0.86, y(38.9)], [1, y(38.1)]], c = (x: number) => { let i = 0; while (i < L.length - 2 && x > L[i + 1][0]) i++; const a = L[i], b = L[i + 1], k = lis(a[0], b[0], x); return a[1] + (b[1] - a[1]) * (0.5 * k + 0.5 * ((x - a[0]) / (b[0] - a[0]))) }, sans = (x: number) => (x < 0.7 ? c(x) : c(0.7) + 0.02 * Math.min(1, (x - 0.7) * 8)), g = new Graphe(S, -0.24, -0.11, 0.48, 0.24, [{ nom: 'Sans refroidir', col: '#C9907C', f: sans, a: 0.9 }, { nom: 'Refroidi dans l’eau froide', col: '#2F7FD0', f: c, a: 0.86 }], '#C9CED8', 0, 1.1, 300)
-      for (const [T, col] of [[37, '#2F9E6E'], [40, '#D8403C']] as const) S.boite(P(0, -0.11 + 0.24 * y(T), -0.004), [0.48, 0.0012, 0.0012], col); return { image: (u) => g.image(u), reperes: (): Repere[] => [...g.reperes(), rp('37 °C : normal', -0.2, -0.11 + 0.24 * y(37) - 0.014, 0.01, true), rp('40 °C : danger', -0.19, -0.11 + 0.24 * y(40) + 0.012, 0.01), rp('Temps', 0.225, -0.128, 0.01, true), rp('Température du corps', -0.225, 0.15, 0.01, true)] }
+      const y = (T: number) => (T - 36) / 6, L: [number, number][] = [[0, y(37)], [0.14, y(37)], [0.32, y(37.4)], [0.5, y(40)], [0.66, y(41.2)], [0.74, y(40.4)], [0.86, y(38.9)], [1, y(38.1)]], c = (x: number) => { let i = 0; while (i < L.length - 2 && x > L[i + 1][0]) i++; const a = L[i], b = L[i + 1], k = lis(a[0], b[0], x); return a[1] + (b[1] - a[1]) * (0.5 * k + 0.5 * ((x - a[0]) / (b[0] - a[0]))) }, sans = (x: number) => (x < 0.7 ? c(x) : c(0.7) + 0.02 * Math.min(1, (x - 0.7) * 8)), g = new Graphe(S, -0.24, -0.11, 0.48, 0.24, [{ nom: 'Sans refroidir', col: '#C9907C', f: sans, a: 0.87, pose: [0, 0.013] }, { nom: 'Refroidi dans l’eau froide', col: '#2F7FD0', f: c, a: 0.86, pose: [-0.075, -0.035] }], '#C9CED8', 0, 1.1, 300)
+      for (const [T, col] of [[37, '#2F9E6E'], [40, '#D8403C']] as const) S.boite(P(0, -0.11 + 0.24 * y(T), -0.004), [0.48, 0.0012, 0.0012], col); return { image: (u) => g.image(u), reperes: (): Repere[] => [...g.reperes(), ecrit('37 °C : normal', -0.17, -0.11 + 0.24 * y(37) - 0.015, true), ecrit('40 °C : danger', -0.17, -0.11 + 0.24 * y(40) + 0.014), ecrit('Temps', 0.215, -0.13, true), ecrit('Température du corps', -0.2, 0.152, true)] }
     },
   }),
 ]
