@@ -12,6 +12,7 @@ import { Atelier, Projecteur, type Processus, type Valeurs, vueDe } from '@/engi
 import { brancher } from '@/engine/selection/interactions'
 import { capturer, telecharger } from '@/features/explorer/actions'
 import { Repere3D } from '@/features/explorer/Repere3D'
+import { signaler } from '@/services/depart'
 import { panne as messagePanne } from '@/services/reseau'
 import { marquerVu, mouvementReduit } from '@/state/prefs'
 import { Cotes } from './Cotes'
@@ -38,7 +39,7 @@ function Preparer({ c, p, md, base }: { c: Contexte; p: Processus } & Sujet) {
     const pret = avant.then(async () => {
       if (!v) return; a = new Atelier(c); c.ctl.etiquettes!.mode = 'aucune'
       try { await a.preparer(); if (!v) return; const f = await p.creer(a); if (!v) return void f.fermer?.(); x = new Projecteur(a, p, f); x.montrer(); if (import.meta.env.DEV || location.search.includes('test')) (window as any).PROCESSUS = x; setJ(x); if (!mouvementReduit()) x.jouer() }
-      catch (e) { if (v) { console.error(e); setP(messagePanne('cette animation')) } }
+      catch (e) { if (v) { signaler(e); setP(messagePanne('cette animation')) } }
     })
     return () => { v = false; x?.fermer(); attente--
       const rendre = () => { a?.fermer(attente === 0); if (!attente) { c.ctl.extraC = c.ctl.extraO = null; c.ctl.scene = null; c.ctl.etiquettes!.mode = 'selection' } liberer() }

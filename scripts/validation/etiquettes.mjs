@@ -1,10 +1,10 @@
 /** Contrôle visuel des leçons : à chaque étape, aucun nom ne doit couvrir le texte, en toucher un autre, passer sous une barre ou sortir de l'écran.
- *  node scripts/validation/etiquettes.mjs /maladies/zona,/svt/t-atp [adresse] [mobile]      ou « tout » pour les 453 leçons */
+ *  node scripts/validation/etiquettes.mjs /maladies/zona,/svt/t-atp [adresse] [mobile]      ou « tout » pour les 453 leçons, « tout:1/3 » pour un tiers */
 import fs from 'node:fs'
 import { chromium } from 'playwright'
 const [quoi = 'tout', base = 'http://localhost:4180', ecran] = process.argv.slice(2), mobile = ecran === 'mobile', noms = (d) => fs.readdirSync(`public/vignettes/${d}`).map((f) => f.replace('.webp', ''))
 const maladies = [...fs.readFileSync('src/data/maladies/liste.ts', 'utf8').matchAll(/^([a-z0-9-]+)\|/gm)].map((m) => m[1]), svt = [...fs.readFileSync('src/data/svt/liste.ts', 'utf8').matchAll(/^ {2}\['([a-z0-9-]+)', '(?:c4|2de|1re|tle)'/gm)].map((m) => m[1])
-const L = quoi === 'tout' ? [...maladies.map((x) => `/maladies/${x}`), ...noms('processus').map((x) => `/physiologie/${x}`), ...svt.map((x) => `/svt/${x}`), ...noms('mouvements').map((x) => `/mouvements/${x}`)] : quoi.split(','), total = L.length
+const [, part, parts] = quoi.match(/^tout(?::(\d+)\/(\d+))?$/) ?? [], L = quoi.startsWith('tout') ? [...maladies.map((x) => `/maladies/${x}`), ...noms('processus').map((x) => `/physiologie/${x}`), ...svt.map((x) => `/svt/${x}`), ...noms('mouvements').map((x) => `/mouvements/${x}`)].filter((_, i) => !part || i % +parts === +part - 1) : quoi.split(','), total = L.length
 const b = await chromium.launch({ channel: 'chrome', args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] }); let alertes = 0
 const dire = (...x) => { alertes++; console.log(...x) }
 /** Relevé d'une étape, dans la page. */

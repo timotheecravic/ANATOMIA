@@ -1,4 +1,5 @@
 /** Usage hors connexion : téléchargements choisis, reprise, suppression, espace et mises à jour. */
+import { onPart } from './depart'
 import { create } from 'zustand'
 import { aRetirer, cle, etatPaquet, paquet, placeSuffisante, poids, taille, type Fichier } from '@/data/paquets'
 const BASE = import.meta.env.BASE_URL, CACHE = 'anatomia-ressources', CH = 'anatomia.horsligne.v1'
@@ -51,7 +52,7 @@ export async function demarrerHorsLigne() {
   for (const e of ['pointerdown', 'keydown', 'wheel']) addEventListener(e, () => { touche = true }, { once: true, capture: true, passive: true })
   try { new PerformanceObserver(() => { dernier = performance.now() }).observe({ type: 'resource', buffered: true }) } catch { /* mesure facultative */ }
   // un autre onglet est passé à une version plus récente : le morceau demandé n'existe plus, on recharge
-  addEventListener('vite:preloadError', (e) => { if (navigator.onLine && uneFois('anatomia.morceau')) { e.preventDefault(); location.reload() } })
+  addEventListener('vite:preloadError', (e) => { if (onPart()) return; if (navigator.onLine && uneFois('anatomia.morceau')) { e.preventDefault(); location.reload() } })
   addEventListener('online', () => S({ enLigne: true })); addEventListener('offline', () => S({ enLigne: false }))
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); const p = e as Event & { prompt(): Promise<void>; userChoice: Promise<unknown> }; S({ installer: async () => { await p.prompt(); await p.userChoice; S({ installer: null }) } }) }); addEventListener('appinstalled', () => S({ installer: null }))
   if (!G().pris) return

@@ -67,6 +67,8 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 | Phrases coupées par « … » sur les cartes, surtout au téléphone | Phrases raccourcies et affichées en entier |
 | « cancer », « tumeur », « fracture », « alcool » ou « urgence » n'ouvraient pas le sujet attendu | Les mots généraux mènent au sujet général |
 | Au téléphone, un texte long cachait le bas du modèle et ses noms | La vue se recentre au-dessus du texte, quelle que soit sa longueur |
+| Au téléphone, deux noms repoussés vers le même bord se touchaient | Ils se rangent les uns après les autres |
+| Dans Safari, changer d'adresse pendant le chargement d'une leçon rechargeait la page au lieu de la quitter | Le site reconnaît un départ et ne le prend plus pour une panne |
 | « 40 °C » pouvait se couper en fin de ligne | Espace insécable posée à la compilation |
 | Hors connexion, une leçon non téléchargée laissait une scène vide | Message clair et bouton « Réessayer » |
 | Une animation ouverte depuis une fiche de SVT revenait à la leçon, et non à la fiche | Retour corrigé |

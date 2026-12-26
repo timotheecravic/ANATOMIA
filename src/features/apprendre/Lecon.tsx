@@ -8,6 +8,7 @@ import { ficheDe, PROCESSUS } from '@/data/processus/liste'
 import { chapitre, CHAPITRES, NIVEAUX } from '@/data/svt/liste'
 import { useScene3D } from '@/engine/partage'
 import { charger } from '@/features/physiologie/films'
+import { signaler } from '@/services/depart'
 import { panne as messagePanne } from '@/services/reseau'
 import { usePrefs } from '@/state/prefs'
 import { Guide, type Sujet } from './Guide'
@@ -36,7 +37,7 @@ async function preparer(genre: Genre, id: string): Promise<Prete | null> {
 }
 export default function Lecon({ genre }: { genre: Genre }) {
   const { id = '' } = useParams(), hote = useRef<HTMLDivElement>(null), { c, erreur } = useScene3D(hote), [x, setX] = useState<{ cle: string; r?: Prete | null; panne?: string } | null>(null), cle = `${genre}:${id}`, M = MOTS[genre]
-  useEffect(() => { let v = true; preparer(genre, id).then((r) => v && setX({ cle, r })).catch((e) => { console.error(e); if (v) setX({ cle, panne: messagePanne('cette leçon') }) }); return () => { v = false } }, [genre, id, cle])
+  useEffect(() => { let v = true; preparer(genre, id).then((r) => v && setX({ cle, r })).catch((e) => { signaler(e); if (v) setX({ cle, panne: messagePanne('cette leçon') }) }); return () => { v = false } }, [genre, id, cle])
   const y = x?.cle === cle ? x : null, panne = erreur ?? y?.panne, vide = !!y && y.r === null, titre = useMemo(() => (genre === 'maladie' ? maladieDe(id)?.nom : genre === 'processus' ? ficheDe(id)?.nom : chapitre(id)?.titre), [genre, id])
   return <main className="fixed inset-0 overflow-hidden supports-[overflow:clip]:overflow-clip bg-fond"><div ref={hote} className="absolute inset-0" />{panne || vide ? <div className="absolute inset-0 grid place-items-center p-6 text-center"><div>{vide ? <h1 className="text-xl font-semibold">{M.absent}</h1> : <><h1 className="sr-only">{titre}</h1><p className="max-w-sm text-doux">{panne}</p></>}<Link to={M.base} className="mt-4 inline-block font-medium text-accent-texte">{vide ? M.liste : 'Revenir à la liste'}</Link></div></div> : c && y?.r ? <Guide key={cle} c={c} {...y.r} /> : <div className="absolute inset-0 grid place-items-center"><Attente texte="Préparation de la leçon…" /></div>}</main>
 }
