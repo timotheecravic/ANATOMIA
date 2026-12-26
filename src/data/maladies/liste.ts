@@ -183,4 +183,9 @@ export const maladieDe = (id: string) => MALADIES.find((m) => m.id === id)
 export const familleDe = (f: Famille) => FAMILLES.find((x) => x[0] === f)![1]
 export const filmDe = (m: Maladie) => m.film ?? m.id
 export const imageMaladie = (m: Maladie) => (m.film ? `processus/${m.film}` : `maladies/${m.id}`)
-export const MALADIES_RECHERCHE = MALADIES.map((m) => ({ type: 'maladie' as const, id: `/maladies/${m.id}`, nom: m.nom, categorie: `Blessures et maladies · ${familleDe(m.fam)}`, cles: m.syn }))
+/** Mot tapé seul : le sujet le plus fréquent passe devant les autres. */
+const SEUL: Record<string, string[]> = {
+  'entorse-cheville': ['Entorse'], 'fracture-os': ['Fracture'], cancer: ['Cancer'], tumeur: ['Tumeur'], 'cancer-peau': ['Cancer de la peau'], 'diabete-2': ['Diabète'], lombalgie: ['Mal de dos'], contusion: ['Hématome'],
+  addictions: ['Alcool', 'Tabac', 'Drogue', 'Addiction'], 'arret-cardiaque': ['Urgence', 'Premiers secours', 'Secourisme'], 'apnee-sommeil': ['Somnolence'],
+}
+export const MALADIES_RECHERCHE = MALADIES.map((m) => ({ type: 'maladie' as const, id: `/maladies/${m.id}`, nom: m.nom, categorie: `Blessures et maladies · ${familleDe(m.fam)}`, cles: m.syn, syn: SEUL[m.id] }))

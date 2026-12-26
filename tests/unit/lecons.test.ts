@@ -37,3 +37,12 @@ describe('Leçons guidées', () => {
   it.each(PROCESSUS.map((p) => [p.id, p] as const))('physiologie %s', async (id, p) => { const L = await leconProcessus(p); await verifier(L, id, 4); expect(L!.questions, id).toHaveLength(2) })
   it.each(CHAPITRES.map((c) => [c.id, c] as const))('SVT %s', async (id, c) => { await verifier(await leconSvt(c), id, 6) })
 })
+
+describe('Le ton', () => {
+  it('toutes les leçons vouvoient le lecteur, sauf dans une parole citée', async () => {
+    const tu = /(?<![A-Za-zà-ÿ’])(tu|ton|ta|tes|toi|te)(?![A-Za-zà-ÿ’])|-toi(?![a-zà-ÿ])/i
+    const L = await Promise.all([...MALADIES.map(async (m) => [m.id, await leconMaladie(m)] as const), ...PROCESSUS.map(async (p) => [p.id, await leconProcessus(p)] as const), ...CHAPITRES.map(async (c) => [c.id, await leconSvt(c)] as const)])
+    const fautes = L.flatMap(([id, l]) => [l?.intro, ...(l?.etapes ?? []).flatMap((e) => [e.nom, e.texte, e.donc]), l?.signes?.texte].filter((t) => t && tu.test(t.replace(/«[^»]*»/g, ''))).map((t) => `${id} : ${t}`))
+    expect(fautes).toEqual([])
+  })
+})

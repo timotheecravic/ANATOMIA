@@ -113,10 +113,10 @@ I Personne ne décide de devenir dépendant. On essaie, on aime, on recommence. 
 .82 1 m | Les récepteurs reviennent | Avec le temps et de l’aide, le circuit se règle à nouveau. Le plus dur se passe dans les premières semaines.
 > Tabac : 39 89. Alcool : 0 980 980 930. Drogues : 0 800 23 13 13. Jeux : 09 74 75 13 13.
 .82 1 c | Le frein se renforce | Une envie forte dure quelques minutes. Attendre, boire un verre d’eau, bouger, appeler : à chaque fois, le frein reprend des forces.
+> Rechuter n’efface pas le chemin fait : la plupart des personnes qui réussissent ont essayé plusieurs fois.
 S .52 .82 c | L’irritabilité et le mauvais sommeil viennent du signal trop faible. L’envie soudaine vient d’un souvenir réveillé par un lieu ou une odeur. Ces signes diminuent avec le temps.
 R Un produit libère trop de dopamine > Le cerveau retire des récepteurs > Il faut plus de produit > Sans lui, c’est le manque > Avec de l’aide, le circuit se répare
 Q Pourquoi faut-il des doses de plus en plus fortes ? | Le cerveau a retiré des récepteurs | Le produit est moins bon | On a grandi | Avec moins de récepteurs, le même produit fait moins d’effet.
-Q J’ai refumé après deux mois d’arrêt. Est-ce un échec ? | Non, on repart avec de l’expérience | Oui, c’est fini | Oui, il faut attendre un an | La plupart des personnes qui réussissent ont essayé plusieurs fois.
 Q Peut-on arrêter l’alcool d’un coup, seul, quand on boit beaucoup chaque jour ? | Non, il faut un suivi médical | Oui, c’est mieux | Oui, avec du café | Un arrêt brutal peut provoquer des convulsions. Un médecin rend l’arrêt sûr.
 @bipolaire
 I Nous avons tous des hauts et des bas. Mais imaginez une vague si haute que l’on ne dort plus, puis un creux si profond que l’on ne se lève plus.

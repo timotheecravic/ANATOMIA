@@ -81,10 +81,10 @@ T Traitement par le sang : chimiothérapie, traitement ciblé, immunothérapie o
 P Trouver le cancer tôt, grâce au dépistage | Montrer rapidement un signe qui dure
 A Pendant ou après un cancer : douleur nouvelle qui dure, essoufflement, amaigrissement. Parlez-en à votre équipe sans attendre.
 U Jambes faibles ou difficulté à uriner avec un mal de dos, confusion, convulsions : appelez le 15 ou le 112.
-R T = Taille ou profondeur de la tumeur | N = Ganglions voisins atteints | M = Métastases à distance : M0 absentes, M1 présentes | Stades = I et II limités, III régional, IV à distance (schéma général, variable selon le cancer)
+R Lettre T = Taille ou profondeur de la tumeur | Lettre N = Ganglions voisins atteints | Lettre M = Métastases à distance : M0 absentes, M1 présentes | Stades = I et II limités, III régional, IV à distance (schéma général, variable selon le cancer)
 I Une métastase au foie, c’est un cancer du foie = Non. Si elle vient du côlon, elle est faite de cellules du côlon et se soigne comme un cancer du côlon.
 @depistage-cancer
-S Le dépistage s’adresse à des personnes sans signe | Un signe qui dure se montre à un médecin, sans attendre un dépistage
+S Un cancer débutant ne se sent presque jamais | Le dépistage s’adresse donc à des personnes sans signe | Un signe qui dure se montre à un médecin, sans attendre un dépistage
 C Certains cancers grandissent lentement et se voient avant de se sentir | D’autres vont trop vite ou se voient mal : le dépistage n’aide pas
 E Un dépistage est refait régulièrement, car une tumeur peut apparaître entre deux examens. Un résultat normal ne protège pas pour toujours.
 X Sein : mammographie. Côlon : test à faire chez soi, puis coloscopie s’il est positif. Col de l’utérus : prélèvement. La biopsie confirme.

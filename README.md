@@ -14,9 +14,9 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 - **Voir bouger** 160 mouvements, dont 115 exercices, étirements et gestes, avec le rôle de chaque muscle. Conseils, erreurs fréquentes, matériel et difficulté pour 106 d'entre eux.
 - **Poser le corps à la main** : tirer une main ou un pied, les articulations suivent sans dépasser leurs limites.
 - **Comprendre** 78 processus animés, du collège aux études supérieures : cœur, respiration, digestion, hormones, défenses, reproduction, gènes, microbes, effort, douleur...
-- **Voir une blessure ou une maladie** : 114 sujets animés étape par étape, comparés au corps sain, avec signes, causes, examens, prise en charge et moment de demander un avis.
+- **Voir une blessure ou une maladie** : 172 sujets animés étape par étape, comparés au corps sain : gestes d’urgence, fractures et entorses, maladies courantes, cancers et tumeurs, santé mentale. Avec signes, causes, examens, prise en charge et moment de demander un avis.
 - **Enseigner la SVT** : 43 chapitres rangés du collège à la terminale, avec l'essentiel, le vocabulaire, les animations et 258 questions corrigées.
-- **Suivre une leçon guidée** : chaque maladie, processus, chapitre de SVT et mouvement se lit en grand, étape par étape. L'animation avance avec « Continuer », les mots nouveaux sont définis, les conséquences sont écrites, et des questions terminent la leçon. 395 leçons en tout, aussi lisibles de loin pour une classe ou un patient.
+- **Suivre une leçon guidée** : chaque maladie, processus, chapitre de SVT et mouvement se lit en grand, étape par étape. L'animation avance avec « Continuer », les mots nouveaux sont définis, les conséquences sont écrites, et des questions terminent la leçon. 453 leçons en tout, aussi lisibles de loin pour une classe ou un patient.
 - **Apprendre** avec 47 cours en grand format, écrits à trois niveaux, où le corps se construit pièce par pièce, avec un résumé à la fin ; puis des quiz et des reconstructions.
 - **Suivre un parcours** : collège, lycée, études de santé, kinés, sport. Chacun a un lien à partager avec une classe ou un patient.
 - **Emporter** : l'application s'installe et fonctionne hors connexion pour les parties téléchargées.
@@ -103,7 +103,7 @@ Inutile pour lancer l'application. Pour refaire les modèles à partir des sourc
 | Une fiche | `scripts/conversion/contenu/` | `.venv/bin/python scripts/conversion/fiches.py` |
 | Un mouvement | `src/data/mouvements/` | `node scripts/rig/largeurs.mjs`, puis `node scripts/optimization/vignettes-mouvements.mjs <id>` |
 | Un processus | `src/features/physiologie/films/` et `src/data/processus/liste.ts` | `node scripts/optimization/vignettes-processus.mjs <id>` |
-| Une blessure, une maladie | `src/features/physiologie/films/maladies/`, `src/data/maladies/liste.ts` et `src/data/maladies/dossiers/` | `node scripts/optimization/vignettes-processus.mjs <id>` |
+| Une blessure, une maladie | `src/features/physiologie/films/maladies/`, `src/data/maladies/liste.ts`, `src/data/maladies/dossiers/` et `src/data/lecons/maladies/` | `node scripts/optimization/vignettes-processus.mjs maladies <id>` |
 | Un chapitre de SVT | `src/data/svt/` | – |
 | Le texte d'une leçon guidée | `src/data/lecons/` (format expliqué dans `lire.ts`) | `npx vitest run tests/unit/lecons.test.ts` |
 | Une définition ou une conséquence dans un cours | `src/data/apprendre/lexique.ts`, `src/data/apprendre/liens.ts` | `npx vitest run tests/unit/apprendre.test.ts` |
