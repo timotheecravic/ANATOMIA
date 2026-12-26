@@ -1,17 +1,18 @@
 # Rapport de tests
 
-Derniers lancements : 25 décembre 2026, version compilée, Mac M4 (macOS 27.2), Node 22.
+Derniers lancements : 26 décembre 2026, version compilée, Mac M4 (macOS 27.2), Node 22.
 
 ## Résultats
 
 | Série | Commande | Résultat |
 |---|---|---|
 | Types et compilation | `npm run build` | Aucune erreur |
-| Tests unitaires et d'intégration | `npx vitest run` | 931 réussis sur 931 |
-| Chrome (ordinateur) | `npx playwright test --project=chrome` | 128 réussis sur 128 |
-| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 78 réussis sur 78 |
-| Android simulé (Pixel 7) | `npx playwright test --project=mobile` | 7 réussis sur 7 |
-| iPhone 15 simulé | `npx playwright test --project=iphone` | 4 réussis, 3 ignorés (gestes à plusieurs doigts simulables dans Chrome seulement) |
+| Tests unitaires et d'intégration | `npx vitest run` | 1 115 réussis sur 1 115 |
+| Chrome (ordinateur) | `npx playwright test --project=chrome` | 134 réussis sur 134 |
+| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 84 réussis sur 84 |
+| Android simulé (Pixel 7) | `npx playwright test --project=mobile` | 9 réussis sur 9 |
+| iPhone 15 simulé | `npx playwright test --project=iphone` | 6 réussis, 3 ignorés (gestes à plusieurs doigts simulables dans Chrome seulement) |
+| Étiquettes, ordinateur et téléphone | `node scripts/validation/etiquettes.mjs tout` | 453 leçons, aucune alerte |
 | Stabilité | `npx playwright test --project=stabilite` | 2 réussis sur 2 |
 | Collisions | `./scripts/rig/controle.sh` | 1 530 poses mesurées, voir [ANATOMY_VALIDATION.md](ANATOMY_VALIDATION.md) |
 | Dimensions | `.venv/bin/python scripts/validation/mesures.py` | 14 sur 15 dans les valeurs publiées |
@@ -20,7 +21,7 @@ Derniers lancements : 25 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 
 Safari refuse plus de 100 changements d'adresse en 10 secondes : le test des leçons y avance donc plus lentement, à un rythme qu'aucun lecteur n'atteint.
 
-Le 25 décembre, les séries ont été lancées par lots. Le Mac s'est mis en veille, puis sa mémoire et son disque ont été saturés : les tests interrompus pour ces raisons ont été relancés seuls, jusqu'à réussir.
+Le 26 décembre, les séries ont été lancées par lots, en parallèle. Les tests hors connexion remplacent un fichier de `dist` le temps d'un essai : ils se lancent seuls, sinon une page ouverte par un autre test peut se recharger.
 
 Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de sécurité de l'hébergeur (`node scripts/servir.mjs`), sauf les cinq tests hors connexion, qui lancent leur propre serveur pour pouvoir le couper.
 
@@ -69,6 +70,7 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 | Au téléphone, un texte long cachait le bas du modèle et ses noms | La vue se recentre au-dessus du texte, quelle que soit sa longueur |
 | Au téléphone, deux noms repoussés vers le même bord se touchaient | Ils se rangent les uns après les autres |
 | Dans Safari, changer d'adresse pendant le chargement d'une leçon rechargeait la page au lieu de la quitter | Le site reconnaît un départ et ne le prend plus pour une panne |
+| Téléphone couché, rien ne montrait que le texte continuait plus bas | Fondu et flèche « Lire la suite » |
 | « 40 °C » pouvait se couper en fin de ligne | Espace insécable posée à la compilation |
 | Hors connexion, une leçon non téléchargée laissait une scène vide | Message clair et bouton « Réessayer » |
 | Une animation ouverte depuis une fiche de SVT revenait à la leçon, et non à la fiche | Retour corrigé |
