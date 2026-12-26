@@ -107,15 +107,4 @@ A Une faiblesse qui s’étend sans douleur, avec un muscle qui fond, demande un
 U Étouffement ou grande difficulté à respirer : 15.
 R Atteinte = Premier et deuxième motoneurones : réflexes vifs dans un muscle amyotrophié | Critères = Gold Coast 2020 | Gènes = C9orf72, SOD1 (tofersen), FUS, TARDBP | Pronostic = Ventilation non invasive et équipe multidisciplinaire allongent la survie
 I On perd la tête = La plupart gardent leur lucidité ; une partie a des troubles du comportement ou de la pensée.
-@depression
-S Tristesse ou perte d’envie, presque tous les jours, plus de deux semaines | Fatigue | Sommeil et appétit perturbés | Culpabilité, idées noires
-C Épreuves, stress prolongé, isolement | Terrain familial | Maladie, douleur chronique, hormones | Alcool et drogues
-E Un épisode dure souvent plusieurs mois. Bien soignée, la majorité des personnes guérissent ; le risque de rechute se prévient.
-X Un entretien avec un médecin ou un psychologue. Une prise de sang écarte par exemple un problème de thyroïde.
-T Psychothérapie | Antidépresseur dans les formes modérées à sévères | Activité physique, rythme de sommeil | Soutien des proches
-P Garder des liens | Bouger, dormir, limiter l’alcool | Demander de l’aide tôt
-A Deux semaines de tristesse ou de perte d’envie suffisent pour demander de l’aide.
-U Idées de suicide : appeler le 3114, gratuit, jour et nuit. Danger immédiat : 15.
-R Critères = 5 signes sur 9 pendant 2 semaines, dont humeur triste ou anhédonie (DSM-5) | Outils = PHQ-9, HAD | Traitement = ISRS en première intention, au moins 6 mois après la rémission ; surveiller le début, surtout avant 25 ans | Piège = Trouble bipolaire : un antidépresseur seul peut déclencher un accès maniaque
-I Il suffit de se secouer = C’est une maladie, pas un manque de volonté.
 `

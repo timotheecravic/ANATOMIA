@@ -19,6 +19,9 @@ col-femur|Fracture du col du fémur|os|bl|Le haut du fémur casse après une sim
 poignet-casse|Fracture du poignet|os|bc|Le radius casse quand on se retient en tombant.|Pouteau Colles radius plâtre main chute
 clavicule-cassee|Fracture de la clavicule|os|bc|Une chute sur l’épaule casse l’os en son milieu.|clavicule vélo épaule écharpe
 scoliose|Scoliose|os|mc|La colonne se courbe et ses vertèbres tournent.|dos courbé adolescent corset Cobb gibbosité
+cote-cassee|Côte cassée|os|bc|On ne plâtre pas une côte : elle guérit seule, mais chaque souffle fait mal.|côte fêlée fracture thorax toux pneumothorax respirer
+scaphoide|Fracture du scaphoïde|os|bl|Un petit os du poignet, mal irrigué, qui guérit lentement.|poignet chute main tabatière anatomique plâtre pseudarthrose
+tassement-vertebral|Tassement d’une vertèbre|os|bl|Une vertèbre s’écrase, parfois pour presque rien si l’os est fragile.|fracture vertèbre ostéoporose dos voûté chute lombaire corset ciment
 entorse-cheville|Entorse de la cheville|articulations|bc|Les ligaments du côté externe s’étirent ou se déchirent.|foulure cheville tordue ligament malléole gonflée
 ligament-croise|Rupture du ligament croisé antérieur|articulations|bl|Le ligament central du genou cède lors d’un pivot.|LCA croisés genou pivot football ski opération greffe
 ligament-lateral-genou|Entorse du ligament interne du genou|articulations|bl|Le genou s’ouvre vers l’intérieur et étire le ligament.|LLI LCM ligament latéral interne collatéral tibial médial valgus
@@ -29,6 +32,7 @@ polyarthrite|Polyarthrite rhumatoïde|articulations|ml|Le système immunitaire a
 goutte|Goutte|articulations|ml|Des cristaux d’acide urique enflamment une articulation.|acide urique crise gros orteil cristaux hyperuricémie
 hallux-valgus|Hallux valgus (oignon)|articulations|ml|Le gros orteil dévie et une bosse apparaît.|oignon pied gros orteil chaussures
 capsulite|Capsulite de l’épaule (épaule gelée)|articulations|ml|La capsule se rétracte et bloque le bras.|épaule gelée frozen shoulder raideur capsule rétractile
+entorse-doigt|Entorse du doigt|articulations|bc|Un doigt retourné par un ballon : bouger tôt pour éviter la raideur.|doigt retourné ballon basket handball volley luxation phalange syndactylie
 dechirure-musculaire|Déchirure musculaire (claquage)|muscles|bc|Des fibres cassent, saignent, puis se régénèrent.|élongation claquage ischio-jambiers sprint muscle hématome
 courbatures|Courbatures|muscles|bc|De minuscules lésions qui rendent le muscle plus solide.|DOMS douleurs musculaires lendemain sport acide lactique
 crampe|Crampe|muscles|bc|Le muscle se contracte seul et refuse de se relâcher.|crampes mollet nuit spasme
@@ -42,12 +46,15 @@ aponevrosite|Aponévrosite plantaire|muscles|bl|La bande sous le pied fait mal p
 bursite|Bursite du genou|muscles|bl|Un coussin glissant se remplit de liquide.|hygroma bourse séreuse genou coude rotule carreleur
 syndrome-rotulien|Syndrome fémoro-patellaire|muscles|bl|La rotule appuie trop sur le fémur.|rotulien rotule douleur avant genou escaliers adolescent
 essuie-glace|Syndrome de l’essuie-glace|muscles|bl|Une bande fibreuse irrite le côté du genou.|TFL bandelette ilio-tibiale course à pied tractus genou
+contusion|Bleu et contusion (béquille)|muscles|bc|Du sang s’échappe sous la peau, puis le corps le recycle : le bleu change de couleur.|bleu hématome ecchymose béquille choc coup bosse cuisse
+coude-golf|Épitrochléite (coude du golfeur)|muscles|bl|Le tendon intérieur du coude s’abîme à force de serrer et de tourner.|coude golf épitrochlée épicondylite médiale tendon escalade lancer bricolage
 lombalgie|Mal de dos aigu (lumbago)|dos|mc|Les muscles du bas du dos se bloquent.|lumbago lombalgie tour de rein mal de dos dos bloqué
 sciatique|Sciatique et hernie discale|dos|ml|Une hernie irrite un nerf et la douleur descend dans la jambe.|hernie discale L5 S1 nerf sciatique disque jambe
 canal-etroit|Canal lombaire étroit|dos|ml|Le canal des nerfs se rétrécit avec l’âge.|sténose lombaire arthrose claudication
 torticolis|Torticolis|dos|mc|Les muscles du cou se contractent d’un côté.|cou bloqué cervicales nuque
 nevralgie-cervicale|Névralgie du bras (cou)|dos|ml|Un nerf serré dans le cou fait mal jusqu’aux doigts.|névralgie cervico-brachiale NCB hernie cervicale bras
 canal-carpien|Syndrome du canal carpien|dos|ml|Un nerf écrasé au poignet endort les doigts.|main engourdie fourmillements nerf médian poignet
+coup-du-lapin|Coup du lapin (entorse du cou)|dos|bc|La tête part comme un fouet : bouger vite aide à guérir.|entorse cervicale whiplash accident voiture cou minerve appui-tête cervicales
 infarctus|Infarctus du myocarde|coeur|mc|Une artère du cœur se bouche : le muscle manque d’oxygène.|crise cardiaque coronaire stent cœur attaque syndrome coronarien
 atherosclerose|Plaques dans les artères (athérosclérose)|coeur|ml|Du cholestérol s’accumule dans la paroi des artères.|athérome cholestérol LDL artère bouchée|atherosclerose
 hypertension|Hypertension artérielle|coeur|mc|Le sang appuie trop fort sur les artères.|tension élevée pression sel HTA
@@ -57,6 +64,18 @@ phlebite|Phlébite (thrombose veineuse)|coeur|ml|Un caillot bouche une veine pro
 varices|Varices|coeur|mc|Les valvules fuient et la veine se dilate.|insuffisance veineuse jambes lourdes saphène valvule
 anevrisme|Anévrisme de l’aorte|coeur|ml|La paroi de l’aorte se gonfle comme un ballon.|aorte abdominale rupture prothèse
 arterite|Artérite des jambes|coeur|ml|Les muscles des jambes manquent de sang à la marche.|artériopathie claudication tabac pontage
+anxiete|Anxiété et crise de panique|mental|mc|Une alarme utile qui sonne trop fort, sans danger.|angoisse panique phobie stress peur palpitations TCC attaque de panique
+depression|Dépression|mental|mc|Des réseaux du cerveau fonctionnent au ralenti, et cela se soigne.|santé mentale tristesse 3114 humeur idées noires suicide déprime antidépresseur
+burn-out|Burn-out (épuisement au travail)|mental|ml|Quand on dépense plus d’énergie que l’on n’en récupère, pendant des mois.|épuisement professionnel surmenage travail stress fatigue arrêt médecin du travail
+troubles-alimentaires|Anorexie, boulimie, hyperphagie|mental|ml|La nourriture devient un refuge, puis un piège.|TCA anorexie boulimie hyperphagie crise vomissement maigreur poids corps
+addictions|Addictions : tabac, alcool, drogues, jeux|mental|mc|Le circuit du plaisir est détourné : l’envie devient un besoin.|dépendance tabac alcool cannabis cocaïne drogue jeux d’argent écran sevrage nicotine cigarette
+bipolaire|Trouble bipolaire|mental|ml|L’humeur monte trop haut, puis descend trop bas.|bipolarité maniaco-dépression manie hypomanie lithium humeur cyclothymie
+schizophrenie|Schizophrénie|mental|ms|Le cerveau prend pour réel ce qu’il fabrique lui-même.|psychose voix hallucination délire antipsychotique dopamine cannabis paranoïa
+tdah|TDAH (trouble de l’attention)|mental|mc|L’attention saute, le frein marche mal.|attention hyperactivité impulsivité concentration école méthylphénidate Ritaline enfant adulte
+autisme|Autisme|mental|mc|Un cerveau construit autrement, avant même la naissance.|TSA spectre Asperger neurodéveloppement sensoriel communication neuroatypique
+trauma|Stress post-traumatique|mental|ml|Après un choc, l’alarme du cerveau reste bloquée.|TSPT PTSD traumatisme attentat agression accident cauchemar flashback EMDR
+insomnie|Insomnie|mental|mc|La peur de ne pas dormir entretient les mauvaises nuits.|sommeil dormir somnifère réveil nocturne fatigue sieste mélatonine TCC-I
+toc|TOC (trouble obsessionnel compulsif)|mental|ml|Une idée fait peur, un geste la calme, et tout recommence.|obsession compulsion laver vérifier rituel maniaque ordre
 avc-ischemique|AVC : artère bouchée|cerveau|mc|Un caillot prive de sang une partie du cerveau.|accident vasculaire cérébral attaque cérébrale infarctus cérébral paralysie AIT
 avc-hemorragique|AVC : hémorragie cérébrale|cerveau|ml|Une artère se rompt et le sang comprime le cerveau.|accident vasculaire cérébral hématome saignement hypertension
 commotion|Commotion cérébrale|cerveau|bc|Un choc étire les neurones, même sans perte de connaissance.|traumatisme crânien rugby choc tête protocole
@@ -67,7 +86,6 @@ alzheimer|Maladie d’Alzheimer|cerveau|mc|Des protéines s’accumulent et la m
 sclerose-en-plaques|Sclérose en plaques|cerveau|ml|L’immunité détruit la gaine des fibres nerveuses.|SEP myéline auto-immune poussée
 lesion-moelle|Lésion de la moelle épinière|cerveau|bl|Les messages sont coupés sous la blessure.|paraplégie tétraplégie paralysie accident colonne
 sla|Maladie de Charcot (SLA)|cerveau|ms|Les neurones moteurs meurent et les muscles fondent.|sclérose latérale amyotrophique motoneurone
-depression|Dépression|cerveau|mc|Des réseaux du cerveau fonctionnent au ralenti, et cela se soigne.|santé mentale tristesse 3114 humeur
 asthme|Asthme|poumons|mc|Les bronches se resserrent et se remplissent de mucus.|crise sifflement ventoline bronchodilatateur allergie bronches
 bpco|BPCO et emphysème|poumons|ml|Le tabac détruit peu à peu les parois des alvéoles.|bronchite chronique emphysème tabac fumeur essoufflement
 pneumonie|Pneumonie|poumons|mc|Des alvéoles se remplissent de liquide et de pus.|infection pulmonaire pneumocoque fièvre toux
@@ -85,7 +103,7 @@ crohn|Maladie de Crohn|digestion|ml|Les défenses creusent des plaies dans l’i
 coeliaque|Maladie cœliaque|digestion|ml|Le gluten déclenche une attaque de l’intestin.|gluten intolérance villosités blé
 intestin-irritable|Syndrome de l’intestin irritable|digestion|ml|Un intestin trop sensible, sans lésion.|colopathie côlon irritable ballonnements SII
 hemorroides|Hémorroïdes|digestion|mc|Des coussinets de veines gonflent autour de l’anus.|hémorroïde saignement anus veines constipation boule fissure
-hernie-inguinale|Hernie de l’aine|digestion|bc|Un morceau d’intestin sort par un point faible du ventre.|hernie inguinale boule aine filet étranglement paroi abdominale ombilicale
+hernie-inguinale|Hernie de l’aine|digestion|mc|Un morceau d’intestin sort par un point faible du ventre.|hernie inguinale boule aine filet étranglement paroi abdominale ombilicale
 constipation|Constipation|digestion|mc|Les selles traînent, sèchent et deviennent dures.|transit selles dures fibres laxatif ballonnement ventre
 calcul-renal|Calcul rénal|reins|mc|Un petit caillou bloque l’uretère : colique néphrétique.|colique néphrétique caillou rein lithiase oxalate
 insuffisance-renale|Insuffisance rénale chronique|reins|ml|Les filtres des reins disparaissent en silence.|dialyse greffe créatinine néphropathie rein
@@ -125,7 +143,7 @@ cancer-col|Cancer du col de l’utérus|cancers|mc|Un virus courant en est la ca
 cancer-endometre|Cancer de l’endomètre|cancers|ml|Un saignement après la ménopause doit alerter.|utérus muqueuse saignement ménopause œstrogène surpoids corps de l’utérus femme
 cancer-ovaire|Cancer de l’ovaire|cancers|ms|Il grandit en silence et ses signes sont vagues.|ovaire trompe ventre gonflé ascite BRCA péritoine femme
 cancer-pancreas|Cancer du pancréas|cancers|ms|Profond et discret. La jaunisse sans douleur doit alerter.|pancréas jaunisse ictère bile diabète stent amaigrissement
-cancer-vessie|Cancer de la vessie|cancers|bl|Du sang dans les urines, même une fois : il faut regarder.|hématurie sang urine tabac vessie cystoscopie BCG polype
+cancer-vessie|Cancer de la vessie|cancers|ml|Du sang dans les urines, même une fois : il faut regarder.|hématurie sang urine tabac vessie cystoscopie BCG polype
 cancer-rein|Cancer du rein|cancers|bl|Souvent découvert par hasard, sur une échographie.|rein tumeur rénale hématurie néphrectomie échographie
 cancer-foie|Cancer du foie|cancers|ml|Il pousse presque toujours sur un foie déjà abîmé.|hépatocarcinome CHC cirrhose alcool hépatite foie gras greffe
 cancer-estomac|Cancer de l’estomac|cancers|ml|Une bactérie irrite la paroi pendant des années.|estomac Helicobacter pylori gastrique gastroscopie ulcère digestion
@@ -135,7 +153,7 @@ cancer-peau|Carcinomes de la peau|cancers|mc|Les cancers les plus fréquents, et
 tumeur-cerveau|Tumeurs du cerveau|cancers|ms|Dans une boîte fermée, même une tumeur bénigne peut gêner.|méningiome gliome glioblastome cerveau épilepsie IRM maux de tête neurochirurgie
 lymphome|Lymphomes|cancers|ml|Un cancer des cellules de défense, dans les ganglions.|Hodgkin lymphome ganglion lymphocyte sueurs nocturnes CAR-T rituximab
 myelome|Myélome|cancers|ms|Un cancer de la moelle qui creuse les os.|plasmocyte moelle osseuse os troué anémie anticorps gammapathie Kahler dos
-cancer-testicule|Cancer du testicule|cancers|bc|Une boule dure chez un homme jeune : à montrer vite.|testicule séminome boule autopalpation jeune homme cryptorchidie bourse
+cancer-testicule|Cancer du testicule|cancers|mc|Une boule dure chez un homme jeune : à montrer vite.|testicule séminome boule autopalpation jeune homme cryptorchidie bourse
 myopie|Myopie, hypermétropie, presbytie|sens|mc|L’image ne se forme pas sur la rétine.|lunettes vue floue astigmatisme lentille cristallin
 cataracte|Cataracte|sens|mc|Le cristallin devient trouble et voile la vue.|cristallin opaque implant opération œil
 glaucome|Glaucome|sens|ml|La pression abîme le nerf optique en silence.|pression œil nerf optique champ visuel

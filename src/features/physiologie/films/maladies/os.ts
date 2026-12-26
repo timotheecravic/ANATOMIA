@@ -37,11 +37,11 @@ export class Spongieux {
   reperes(): Repere[] { const e = this.e, r: Repere[] = [{ t: 'Travée osseuse', p: P(-0.17, 0.05, 0.05), fixe: true }]; if ((e.demol ?? 0) > 0.5) r.push({ t: 'Ostéoclaste : démolit', p: P(...this.lieu(7)), fixe: true, doux: true }); if ((e.constr ?? 0) > 0.5) r.push({ t: 'Ostéoblastes : construisent', p: P(...this.lieu(11)), fixe: true, doux: true }); if ((e.fissure ?? 0) > 0.2 && (e.cal ?? 0) < 0.5) r.push({ t: 'Fissure', p: P(0.004, 0.1, 0.05), fixe: true }); if ((e.cal ?? 0) > 0.5) r.push({ t: (e.dur ?? 0) > 0.6 ? 'Os reconstruit' : 'Cal', p: P(0.01, 0.06, 0.06), fixe: true }); return r }
   private lieu(i: number): V3 { const q = this.E[i % this.E.length], A = this.pt[q.a], B = this.pt[q.b]; return [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 0.012, (A[2] + B[2]) / 2 + 0.015] }
 }
-const spong = (S: Schema, f: (u: number, t: number) => EtatOs): Plan => { const O = new Spongieux(S); let t = 0; return { image(u, dt) { t += dt; O.poser({ t, ...f(u, t) }) }, reperes: () => O.reperes() } }
+export const spong = (S: Schema, f: (u: number, t: number) => EtatOs): Plan => { const O = new Spongieux(S); let t = 0; return { image(u, dt) { t += dt; O.poser({ t, ...f(u, t) }) }, reperes: () => O.reperes() } }
 /** Réparation d'une fracture nette : caillot, cal mou, cal dur, remodelage. */
-const repare = (S: Schema) => spong(S, (u) => { const r = lis(0.25, 0.29, u); return { fissure: r * 1.1, ecart: 0.016 * r * (1 - lis(0.56, 0.7, u)), sang: lis(0.27, 0.4, u) * (1 - lis(0.55, 0.66, u)), defense: lis(0.38, 0.5, u) * (1 - lis(0.58, 0.7, u)), cal: lis(0.55, 0.72, u), dur: lis(0.72, 0.92, u), constr: lis(0.66, 0.78, u) * (1 - 0.6 * lis(0.94, 1, u)), demol: 0.6 * lis(0.82, 0.92, u) } })
-const LEGOS = [{ col: '#EADDBC', nom: 'Os' }, { col: '#9CC4DB', nom: 'Cal mou, cartilage' }, { col: '#E7894A', nom: 'Ostéoclaste : démolit l’os' }, { col: '#6F9FD8', nom: 'Ostéoblaste : construit l’os' }]
-const LIEN_REP = 'La réparation suit partout le même ordre : caillot, cal mou fait de cartilage, cal osseux, puis remodelage.'
+export const repare = (S: Schema) => spong(S, (u) => { const r = lis(0.25, 0.29, u); return { fissure: r * 1.1, ecart: 0.016 * r * (1 - lis(0.56, 0.7, u)), sang: lis(0.27, 0.4, u) * (1 - lis(0.55, 0.66, u)), defense: lis(0.38, 0.5, u) * (1 - lis(0.58, 0.7, u)), cal: lis(0.55, 0.72, u), dur: lis(0.72, 0.92, u), constr: lis(0.66, 0.78, u) * (1 - 0.6 * lis(0.94, 1, u)), demol: 0.6 * lis(0.82, 0.92, u) } })
+export const LEGOS = [{ col: '#EADDBC', nom: 'Os' }, { col: '#9CC4DB', nom: 'Cal mou, cartilage' }, { col: '#E7894A', nom: 'Ostéoclaste : démolit l’os' }, { col: '#6F9FD8', nom: 'Ostéoblaste : construit l’os' }]
+export const LIEN_REP = 'La réparation suit partout le même ordre : caillot, cal mou fait de cartilage, cal osseux, puis remodelage.'
 export const FILMS: Processus[] = [
   maladie({
     id: 'fracture-fatigue', duree: 22, sources: ['fractureFatigue', 'fracture'], vue: cadre([-0.088, 0.04, 0.03], 0.34, -0.35, 1.05), large: 1.1,

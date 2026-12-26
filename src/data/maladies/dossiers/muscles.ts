@@ -132,4 +132,26 @@ P Progresser lentement | Varier les parcours | Régler le vélo
 A Consulter si la douleur persiste au-delà de six semaines ou si le genou gonfle.
 R Mécanisme = Compression d’un tissu graisseux innervé contre l’épicondyle, plus que frottement | Tests = Noble, Renne | Différentiel = Ménisque latéral, tendon du biceps, fracture de fatigue | Clé = Force des abducteurs et gestion de la charge
 I Il faut étirer la bandelette = Elle ne s’allonge presque pas. Renforcer la hanche est plus utile.
+@contusion
+S Douleur au choc, puis gonflement | Tache rouge, violette, verte, puis jaune | Muscle raide si le choc est profond
+C Coup, chute, choc de sport | Peau fine de la personne âgée | Médicaments qui fluidifient le sang
+E Un bleu disparaît en deux à trois semaines. Une contusion profonde du muscle demande une à six semaines avant le sport.
+X Aucun le plus souvent. Une échographie si la bosse est grosse ou si le muscle ne travaille plus.
+T Froid avec un linge, 15 à 20 minutes, plusieurs fois le premier jour | Bande un peu serrée, jambe levée | Bouger doucement dès que possible | Pas de massage fort les premiers jours
+P Protections adaptées au sport | Dégager les passages à la maison pour éviter les chutes
+A Bleus nombreux ou sans raison, bosse qui ne diminue pas après deux semaines, muscle qui durcit.
+U Cuisse ou mollet très dur, douleur qui augmente malgré les antidouleurs, fourmis : urgences tout de suite. Choc à la tête sous anticoagulant : appelez le 15 ou le 112.
+R Pigments = Hémoglobine, biliverdine (vert), bilirubine (jaune), hémosidérine (brun) | Syndrome des loges = Douleur à l’étirement, pouls encore présent au début | Myosite ossifiante = Os dans le muscle, trois à six semaines après | Datation = La couleur ne permet pas de dater un bleu avec précision
+I Une pommade fait partir le bleu = L’effet est faible. C’est surtout le temps qui agit.
+@coude-golf
+S Douleur à l’intérieur du coude, qui descend dans l’avant-bras | Mal en serrant la main, en vissant, en portant | Parfois, fourmis dans l’auriculaire
+C Gestes répétés : serrer, visser, taper, lancer | Reprise trop rapide d’un sport | Technique ou matériel mal adaptés
+E La guérison prend le plus souvent quelques mois, sans opération.
+X L’examen suffit. Une échographie si la douleur dure.
+T Adapter le geste sans tout arrêter | Renforcement progressif, en freinant la descente d’un poids | Froid ou antidouleur au début | Avis spécialisé après six à douze mois
+P Augmenter les charges peu à peu | Varier les gestes, faire des pauses | Outils à gros manche, bonne taille de grip
+A Douleur qui dure plus de six semaines, ou fourmis dans l’annulaire et l’auriculaire.
+U Coude chaud, rouge et gonflé avec de la fièvre : avis médical le jour même.
+R Tendon commun = Rond pronateur et fléchisseur radial du carpe surtout | Test = Douleur en flexion du poignet et pronation contre résistance | Nerf ulnaire = Atteinte associée fréquente, à chercher | Corticoïdes = Soulagement court, pas de bénéfice durable
+I Il faut tout arrêter = Non. Un tendon au repos complet s’affaiblit : il faut doser, pas supprimer.
 `

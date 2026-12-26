@@ -270,4 +270,48 @@ S .6 .8 | La zone comprimée est toute petite : la douleur est donc très préci
 R La bande longe la cuisse > Elle appuie sur une bosse du genou > Des milliers de foulées l’écrasent > La zone s’irrite > La douleur arrive toujours à la même distance > On réduit, puis on renforce
 Q Où se situe la douleur ? | Sur le côté externe du genou | Derrière le genou | Sous le pied | C’est là que la bande appuie sur le relief du fémur.
 Q Qu’est-ce qui aide le plus ? | Réduire la distance, puis renforcer la hanche | Étirer la bande très fort | Continuer malgré la douleur | La bande ne s’allonge presque pas ; une hanche forte guide mieux la jambe.
+@contusion
+I Rouge, violet, vert, jaune. Un bleu change de couleur comme un feu de signalisation. Chaque couleur raconte une étape du nettoyage.
+# D’abord, sous la peau
+0 .15 m | Des milliers de petits tuyaux | Sous la surface, de fins vaisseaux nourrissent la peau. Leur paroi est plus mince qu’un cheveu.
+= Capillaire : le plus fin des vaisseaux sanguins.
+0 .15 c | Un muscle contre un os | Sur la cuisse, le gros muscle est posé directement sur l’os.
+# Le choc
+.15 .3 c | Écrasés | Un genou, un coin de table : le muscle est pris entre le choc et l’os.
+> De petits vaisseaux se rompent, mais la peau reste fermée.
+.3 .5 m | Le sang sort des tuyaux | Les globules rouges se répandent entre les cellules. La tache est rouge, puis violette.
+> Privé d’oxygène, le sang devient sombre.
+= Hématome : poche de sang en dehors des vaisseaux.
+# Le nettoyage
+.5 .8 m | Rouge, vert, jaune | Des cellules de défense mangent les globules rouges. Elles découpent leur pigment : il devient vert, puis jaune.
+> Le bleu ne s’efface pas : il est mangé.
+= Hémoglobine : pigment rouge du sang, qui transporte l’oxygène.
++ Le pigment vert s’appelle biliverdine, le jaune bilirubine. Le même jaune colore la bile et la peau en cas de jaunisse. Le fer, lui, est récupéré pour fabriquer de nouveaux globules rouges.
+.5 .8 c | Le muscle récupère | La bosse diminue. Des mouvements doux aident le sang à repartir.
+.8 1 c | Plus rien | En deux à trois semaines, la tache a disparu. On reprend le sport quand la force et la souplesse sont revenues.
+S .3 .55 c | La bosse vient du sang accumulé. La raideur vient du muscle qui se protège. Le bleu descend parfois vers le genou : le sang suit la gravité.
+R Un choc écrase de petits vaisseaux > Le sang s’échappe sous la peau > La tache devient violette > Des cellules le mangent > La tache passe au vert, au jaune, puis disparaît
+Q Pourquoi un bleu devient-il vert puis jaune ? | Le pigment du sang est découpé | La peau pourrit | Il s’infecte | Des cellules de défense transforment l’hémoglobine étape par étape.
+Q Quel signe est une urgence après un gros choc à la jambe ? | Un mollet très dur, de plus en plus douloureux | Une tache jaune | Une petite bosse | La pression peut couper la circulation dans le muscle : il faut agir en quelques heures.
+@coude-golf
+I Il porte le nom d’un sport, mais touche surtout les bricoleurs, les grimpeurs et les métiers manuels. C’est le jumeau du coude du tennis, de l’autre côté.
+# D’abord, une seule attache
+0 .15 c | Tout part d’une petite bosse | Touchez l’intérieur de votre coude : une bosse dure. Les muscles qui ferment la main s’y accrochent tous.
+= Tendon : corde solide qui attache un muscle à un os.
+# Serrer, encore et encore
+.15 .35 c | Chaque prise tire dessus | Serrer un marteau, une raquette, une prise d’escalade : les muscles se contractent et le tendon tire sur l’os.
+.35 .56 m | Il se répare mal | Trop de gestes, trop peu de repos. Les fibres ne sont plus bien rangées. Le tendon s’épaissit, mais devient moins solide.
+> Ce n’est pas vraiment une inflammation : c’est une réparation inachevée.
+= Tendinopathie : tendon douloureux, dont les fibres sont désorganisées.
+# La douleur
+.56 .78 c | Du coude vers la main | Serrer la main, ouvrir un bocal, porter un sac : chaque prise réveille la douleur.
++ Le nerf ulnaire passe juste derrière cette bosse : c’est lui que l’on cogne quand un choc sur le coude envoie une décharge dans la main. S’il est irrité, l’auriculaire et l’annulaire fourmillent.
+# Recharger
+.78 1 c | Doser, pas arrêter | On allège les gestes qui font mal, puis on renforce avec un petit poids, en freinant sa descente.
+.78 1 m | Les fibres se réalignent | La charge, bien dosée, donne au tendon l’ordre de se reconstruire dans le bon sens.
+> Il faut quelques mois : un tendon se renouvelle lentement.
+S .36 .78 c | La douleur siège là où le tendon s’attache, car c’est là que la traction est la plus forte. Elle descend dans l’avant-bras car elle suit le muscle.
+R On serre et on tourne trop souvent > Le tendon tire sur la bosse du coude > Ses fibres se désorganisent > Chaque prise fait mal > On dose le geste et on renforce
+Q Quelle est la différence avec le coude du tennis ? | Le côté du coude touché | La gravité | L’âge | Ici, c’est l’intérieur du coude. Le coude du tennis touche l’extérieur.
+Q Quel est le meilleur traitement à long terme ? | Un renforcement progressif | L’immobilité complète | Des piqûres répétées | Un tendon a besoin de charge pour se réorganiser. Le repos total l’affaiblit.
 `

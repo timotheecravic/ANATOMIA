@@ -129,4 +129,27 @@ S .38 .56 c | La nuit, on dort souvent le poignet plié : le tunnel se serre enc
 R Les tendons gonflent > La pression monte dans le tunnel > Le nerf est écrasé > Les doigts s’endorment > La gaine du nerf s’abîme > On redonne de la place
 Q Quel élément du tunnel souffre en premier ? | Le nerf, plus mou que le reste | Les os | Le ligament | Il est coincé entre des tendons fermes et un toit rigide.
 Q Pourquoi le petit doigt n’est-il pas engourdi ? | Il dépend d’un autre nerf | Il est trop petit | Il n’a pas de nerf | Le nerf ulnaire, qui le dessert, ne passe pas dans ce tunnel.
+@coup-du-lapin
+I Une voiture arrêtée au feu, un choc par derrière. Sur le moment, rien. Le lendemain matin, impossible de tourner la tête.
+# D’abord, une boule sur une tige
+0 .15 c | Une tête de quatre à cinq kilos | C’est le poids d’un gros melon. Le cou la porte avec sept vertèbres, des ligaments et des muscles.
+= Vertèbre cervicale : os du cou.
+# Le coup de fouet
+.15 .208 c | Le dos part, la tête reste | Le siège pousse le dos vers l’avant. La tête, lourde, reste en arrière. Le cou se plie d’un coup.
+.208 .272 c | Puis elle repart | Comme le bout d’un fouet, elle est lancée vers l’avant.
+> Tout se passe en moins d’une demi-seconde, trop vite pour que les muscles réagissent.
+.32 .5 m | De petites déchirures | Des fibres de muscles et de ligaments s’étirent et se rompent. L’inflammation commence.
+.5 .68 c | Pourquoi le lendemain | L’inflammation met des heures à s’installer. Les muscles se contractent pour protéger le cou.
+> Raideur, douleur, mal de tête : ils viennent surtout de ces muscles tendus.
++ Les racines des nerfs du cou passent entre les vertèbres. Des fourmis dans un bras ou une perte de force montrent que l’une d’elles est touchée : ce n’est plus une simple entorse.
+# Guérir en bougeant
+.68 .85 c | Des mouvements doux | Tourner, pencher, plusieurs fois par jour, sans forcer. Cela fait un peu mal, mais n’aggrave rien.
+> Une minerve gardée longtemps affaiblit les muscles et retarde la guérison.
+.68 1 m | Les fibres se réorganisent | Le mouvement guide les nouvelles fibres dans le bon sens.
+# Éviter le prochain
+.85 1 c | Régler l’appui-tête | Son bord haut arrive au niveau du sommet du crâne, tout près de la tête. Celle-ci ne part plus en arrière.
+S .34 .68 c | La raideur vient de muscles qui se contractent pour protéger. Le mal de tête vient des muscles de la nuque, attachés à l’arrière du crâne.
+R Un choc pousse le dos > La tête part en arrière puis en avant > Des fibres se déchirent > Les muscles se contractent > Bouger doucement et tôt permet de guérir
+Q Que faire dans les jours qui suivent une entorse simple du cou ? | Reprendre des mouvements doux | Garder une minerve un mois | Rester au lit | Le mouvement entretient les muscles et guide la réparation.
+Q Où régler l’appui-tête ? | À la hauteur du haut du crâne | Au niveau du cou | Le plus bas possible | Trop bas, il sert de point de bascule et aggrave le coup de fouet.
 `

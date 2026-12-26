@@ -8,7 +8,7 @@ import { Corps, Epanchement, guerison, maladie, pas, type Plan } from './base'
 import { SANG } from './ligaments'
 import { FibresMuscle, type EtatMuscle } from './muscle'
 const LEG = [{ col: '#C8635B', nom: 'Fibre musculaire' }, { col: '#E8DDF2', nom: 'Cellules de défense' }, { col: '#F3C77A', nom: 'Cellules satellites' }]
-const mus = (S: Schema, e: (u: number, o: V, t: number) => EtatMuscle): Plan => { const F = new FibresMuscle(S); let t = 0; return { image(u, dt, o) { t += dt; F.poser({ t, ...e(u, o, t) }) }, reperes: () => F.reperes() } }
+export const mus = (S: Schema, e: (u: number, o: V, t: number) => EtatMuscle): Plan => { const F = new FibresMuscle(S); let t = 0; return { image(u, dt, o) { t += dt; F.poser({ t, ...e(u, o, t) }) }, reperes: () => F.reperes() } }
 const va = (t: number, v = 1) => 0.5 - 0.5 * Math.cos(t * v * 6.283)
 const GRADES = { id: 'grade', nom: 'Gravité', type: 'choix' as const, v: '2', options: [{ id: '1', nom: 'Légère' }, { id: '2', nom: 'Moyenne' }, { id: '3', nom: 'Grave' }] }
 /** Déchirure d'un muscle au microscope. */

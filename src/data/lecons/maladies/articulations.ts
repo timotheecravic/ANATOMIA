@@ -255,4 +255,25 @@ S .3 .55 c | Au début, c’est la capsule enflammée qui fait mal. Ensuite, la 
 R La capsule s’enflamme > Trop de collagène se dépose > Les plis se collent > La poche rétrécit > Le bras est bloqué > Elle se détend lentement
 Q Pourquoi le bras ne se lève-t-il plus ? | La poche autour de l’articulation a rétréci | Les muscles sont paralysés | L’os est cassé | Les plis de la capsule se sont collés : elle ne peut plus se déployer.
 Q Faut-il forcer pour débloquer l’épaule ? | Non, cela aggrave la douleur et prolonge la maladie | Oui, d’un coup sec | Oui, tous les matins | Des mouvements doux, sans forcer sur la douleur, aident davantage.
+@entorse-doigt
+I Basket, volley, handball : le ballon arrive au bout du doigt, et le doigt part en arrière. Un petit accident, mais un doigt mal soigné reste raide.
+# D’abord, une charnière
+0 .13 c | Plier, tendre, rien d’autre | L’articulation du milieu fonctionne comme une porte. Une plaque devant et deux ligaments sur les côtés la guident.
+= Ligament : bande solide qui relie deux os et guide leur mouvement.
+# Le doigt part en arrière
+.13 .27 c | La balle frappe le bout | Le doigt fait un bras de levier. Une petite force au bout devient énorme à l’articulation.
+.27 .4 c | La plaque cède | Tendue d’un coup, elle se déchire. Elle arrache parfois un petit éclat d’os.
+> D’où la radio, même si le doigt bouge encore.
+.27 .58 m | Des fibres rompues | Les fibres se cassent, un peu de sang coule, les cellules de défense arrivent.
+.4 .58 c | Il gonfle très vite | L’articulation est petite : quelques gouttes suffisent à la remplir.
+> On retire les bagues tout de suite. Une heure plus tard, elles ne passent plus.
+# Bouger tôt
+.58 .78 c | Un voisin comme tuteur | On attache le doigt à celui d’à côté. Il plie, mais ne repart ni en arrière ni de travers.
++ La plaque de devant se rétracte quand elle reste immobile. Après trois semaines d’attelle, le doigt peut rester plié définitivement. Le mouvement guide aussi les nouvelles fibres dans le bon sens.
+.58 1 m | Un ligament neuf | Des fibres jeunes comblent la brèche, puis s’alignent en quelques semaines.
+.78 1 c | De la patience | Le doigt redevient souple. Il reste souvent un peu gros pendant des mois : c’est normal.
+S .4 .58 c | Il ne plie plus car l’articulation est pleine de liquide, comme un gant trop gonflé. Il bleuit car du sang s’est échappé sous la peau.
+R Le ballon retourne le doigt > La plaque se déchire > L’articulation gonfle > On l’attache au doigt voisin > On bouge tôt pour garder la souplesse
+Q Que faire en premier avec un doigt qui gonfle ? | Retirer les bagues | Tirer sur le doigt | Masser fort | Le gonflement peut les bloquer et couper la circulation.
+Q Pourquoi bouger le doigt tôt ? | Il s’enraidit très vite | Pour le muscler | Pour se distraire | Au-delà de trois semaines d’immobilité, la raideur peut rester.
 `

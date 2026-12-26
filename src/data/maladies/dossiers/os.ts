@@ -73,4 +73,37 @@ P Rien n’empêche son apparition | La dépister tôt : regarder le dos des enf
 A Une asymétrie du dos chez un enfant ou un adolescent se montre au médecin sans attendre la fin de la croissance.
 R Définition = Angle de Cobb ≥ 10° avec rotation des vertèbres | Dépistage = Test d’Adams et scoliomètre | Repères = Corset souvent discuté entre 20 et 45° en période de croissance (Risser 0 à 2) ; chirurgie au-delà de 45 à 50° | Alerte = Douleur nocturne, signes neurologiques, évolution rapide : chercher une cause
 I C’est à cause du cartable ou d’une mauvaise position = Non. Ni l’un ni l’autre ne provoquent une scoliose.
+@cote-cassee
+S Douleur vive à un endroit précis, à l’inspiration, à la toux, en riant | Douleur quand on appuie sur la côte | Souffle court, car on n’ose pas respirer à fond
+C Chute, choc de sport, ceinture de sécurité | Quinte de toux, surtout si l’os est fragile
+E La douleur est forte une à deux semaines, puis baisse. L’os est solide en six semaines environ.
+X L’examen suffit souvent. Une radio cherche surtout une complication du poumon.
+T Antidouleurs réguliers, pour pouvoir respirer et tousser | Grandes respirations plusieurs fois par jour | Froid, position demi-assise | Pas de bandage serré
+P Protections dans les sports de contact | Soigner l’ostéoporose | Éviter les chutes à la maison
+A Fièvre ou crachats sales dans les jours qui suivent, douleur qui augmente.
+U Essoufflement, crachat de sang, malaise, douleur du ventre ou de l’épaule après le choc : appelez le 15 ou le 112.
+R Côtes moyennes = De la 4e à la 10e, les plus touchées | Côtes basses = Chercher la rate à gauche, le foie à droite | Volet costal = Trois côtes voisines cassées en deux endroits | Personne âgée = Risque d’infection du poumon, hospitaliser plus facilement
+I Il faut serrer le thorax avec une bande = Non. On respire alors moins bien, et le poumon peut s’infecter.
+@scaphoide
+S Douleur à la base du pouce, dans le creux du poignet | Gêne pour serrer ou s’appuyer sur la main | Peu de gonflement
+C Chute sur la main ouverte | Sport, vélo, trottinette, moto
+E La guérison demande deux à trois mois, parfois plus. Oubliée, la fracture ne se soude pas dans une partie des cas et use le poignet.
+X Radio du poignet avec des vues spéciales. Si elle est normale et que la douleur persiste, une IRM, un scanner ou une nouvelle radio après 10 à 14 jours.
+T Plâtre ou attelle rigide six à douze semaines | Vis si l’os a bougé ou si la cassure est proche de l’avant-bras | Rééducation du poignet
+P Protège-poignets en roller, skate et snowboard | Consulter après une chute si la base du pouce fait mal
+A Douleur dans le creux à la base du pouce après une chute : faites une radio, même si vous bougez la main.
+U Poignet déformé, doigts blancs ou insensibles : urgences le jour même.
+R Tabatière anatomique = Entre les tendons du long extenseur et du court extenseur du pouce | Vascularisation = Rétrograde : pôle proximal menacé | Radio initiale = Normale dans une partie des cas, immobiliser si doute | Complications = Pseudarthrose, nécrose, arthrose du poignet
+I Je bouge le poignet, donc rien n’est cassé = Faux. Avec un scaphoïde cassé, on bouge souvent très bien.
+@tassement-vertebral
+S Douleur brutale au milieu du dos, plus forte debout | Dos qui se voûte | Perte de taille au fil des années
+C Os fragile : ostéoporose, cortisone au long cours | Chute de haut ou sur les fesses, accident | Plus rarement, tumeur dans l’os
+E La douleur diminue en six à douze semaines. La vertèbre garde sa forme de coin. Un premier tassement annonce souvent un second si l’os n’est pas soigné.
+X Une radio, parfois une IRM pour savoir si le tassement est récent. Une mesure de la densité de l’os.
+T Antidouleurs et reprise rapide de la marche | Corset quelques semaines dans certains cas | Ciment injecté si la douleur résiste | Traitement de l’ostéoporose
+P Marche, renforcement, équilibre | Calcium, vitamine D | Dépister l’ostéoporose après 65 ans, ou plus tôt en cas de risque | Tapis fixés, éclairage, chaussures fermées
+A Mal de dos soudain après 60 ans, même sans chute, ou plus de quatre centimètres de taille perdus.
+U Jambes faibles ou insensibles, difficulté à uriner, choc violent : ne bougez pas, appelez le 15 ou le 112.
+R Zone la plus touchée = De T11 à L2 | Stable ou non = Atteinte du mur postérieur à chercher | Signes d’alerte = Cancer, fièvre, perte de poids, signes nerveux | Après un tassement = Traitement de fond de l’ostéoporose recommandé
+I À cet âge, le mal de dos est normal = Non. Un tassement passe souvent inaperçu et doit être traité.
 `

@@ -8,11 +8,11 @@ import { oui } from '../schemas'
 import { Corps, Epanchement, maladie, pas, type Plan } from './base'
 import { Fibres, type EtatFibres } from './fibres'
 import { SANG } from './ligaments'
-const LEG = [{ col: '#EFE4CC', nom: 'Collagène' }, { col: '#7463B4', nom: 'Cellules du tendon' }, { col: '#D0504A', nom: 'Vaisseaux' }]
+export const LEG = [{ col: '#EFE4CC', nom: 'Collagène' }, { col: '#7463B4', nom: 'Cellules du tendon' }, { col: '#D0504A', nom: 'Vaisseaux' }]
 /** Fibres au microscope dont l'état dépend seulement de l'instant. */
 const fib = (S: Schema, e: (u: number, o: V, t: number) => EtatFibres): Plan => { const F = new Fibres(S); let t = 0; return { image(u, dt, o) { t += dt; F.poser({ t, ...e(u, o, t) }) }, reperes: () => F.reperes() } }
 /** Tendinopathie : efforts répétés, cellules rondes, fibres désordonnées, vaisseaux, puis remise en charge. */
-const usure = (S: Schema, guerit = 0.75) => fib(S, (u, _o, t) => { const m = lis(0.3, 0.62, u) * (1 - guerit * lis(0.8, 1, u)), ef = u < 0.12 ? 0 : u < 0.62 ? 0.5 + 0.5 * Math.sin(t * 5) : u > 0.78 ? 0.5 + 0.5 * Math.sin(t * 2) : 0; return { tire: ef * 0.95, cellules: lis(0.28, 0.5, u) * (1 - guerit * lis(0.82, 1, u)), desordre: 0.85 * m, vaisseaux: 0.9 * lis(0.46, 0.64, u) * (1 - guerit * lis(0.84, 1, u)), rompu: 0.12 * lis(0.3, 0.45, u), ecart: 0.02 * lis(0.3, 0.45, u) * (1 - lis(0.82, 0.98, u)), comble: 0 } })
+export const usure = (S: Schema, guerit = 0.75) => fib(S, (u, _o, t) => { const m = lis(0.3, 0.62, u) * (1 - guerit * lis(0.8, 1, u)), ef = u < 0.12 ? 0 : u < 0.62 ? 0.5 + 0.5 * Math.sin(t * 5) : u > 0.78 ? 0.5 + 0.5 * Math.sin(t * 2) : 0; return { tire: ef * 0.95, cellules: lis(0.28, 0.5, u) * (1 - guerit * lis(0.82, 1, u)), desordre: 0.85 * m, vaisseaux: 0.9 * lis(0.46, 0.64, u) * (1 - guerit * lis(0.84, 1, u)), rompu: 0.12 * lis(0.3, 0.45, u), ecart: 0.02 * lis(0.3, 0.45, u) * (1 - lis(0.82, 0.98, u)), comble: 0 } })
 const rigideX = (x: number) => rigide([0, 0, 0], [0, 1, 0], 0, [x, 0, 0])
 /** Effort en boucle : 0 à 1 à 0. */
 const va = (t: number, v = 1) => 0.5 - 0.5 * Math.cos(t * v * 6.283)

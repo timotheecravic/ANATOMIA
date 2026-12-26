@@ -256,6 +256,7 @@ export const SANTE_ARTICLES: Record<string, [string, string]> = {
   burnout: ['Salvagioni DAJ et al. Physical, psychological and occupational consequences of job burnout: A systematic review of prospective studies. PLoS One, 2017', '28977041'],
   cicatriceLigament: ['Leong NL et al. Tendon and Ligament Healing and Current Approaches to Tendon and Ligament Regeneration. J Orthop Res, 2020', '31529731'],
   courbatures: ['Hotfiel T et al. Advances in Delayed-Onset Muscle Soreness (DOMS): Part I: Pathogenesis and Diagnostics. Sportverletz Sportschaden, 2018', '30537791'],
+  contusion: ['Vidovič L et al. Objective characterization of bruise evolution using photothermal depth profiling and Monte Carlo modeling. J Biomed Opt, 2015', '25554972'],
   dechirure: ['Järvinen TA et al. Muscle strain injuries. Curr Opin Rheumatol, 2000', '10751019'],
   cancer: ['Hanahan D. Hallmarks of Cancer: New Dimensions. Cancer Discov, 2022', '35022204'],
   microbiote: ['Perler BK et al. The Role of the Gut Microbiota in the Relationship Between Diet and Human Health. Annu Rev Physiol, 2023', '36375468'],

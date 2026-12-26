@@ -158,4 +158,74 @@ S .36 .58 | La courbe déplace les épaules, la taille ou le bassin. C’est sou
 R La colonne se courbe > Les vertèbres tournent > Les côtes suivent > Une bosse apparaît > La croissance augmente la courbe > On surveille, on freine si besoin
 Q Le cartable provoque-t-il une scoliose ? | Non | Oui, s’il est lourd | Oui, s’il est porté d’un côté | Ni le cartable ni une mauvaise position ne créent une scoliose.
 Q Pourquoi surveille-t-on surtout les adolescents ? | La courbe peut augmenter vite pendant la croissance | Leurs os sont plus lourds | La scoliose ne touche qu’eux | Pendant la poussée de croissance, l’angle peut changer en quelques mois.
+@cote-cassee
+I Pas de plâtre, pas d’attelle, pas de bandage. Une côte cassée guérit toute seule. Le vrai travail, c’est de continuer à respirer.
+# D’abord, une cage qui bouge
+0 .14 c | Des arcs qui se soulèvent | Douze paires de côtes protègent le cœur et les poumons. Elles montent à chaque inspiration, vingt mille fois par jour.
+= Côte : os long et courbé, attaché à la colonne dans le dos.
+# Le choc
+.14 .28 c | L’arc plie | Une chute, un coup de coude, une forte toux. La force appuie sur l’arc, qui cède là où il est le plus courbé.
+.28 .46 c | Deux bouts qui frottent | Les muscles tiennent la côte en place : elle se déplace peu. Mais chaque souffle fait bouger la cassure.
+> C’est pour cela qu’on a mal en respirant, en riant et en toussant.
+# Le vrai piège
+.46 .66 c | Ne pas oser respirer | On respire à petits coups pour avoir moins mal. Le fond du poumon se ventile mal.
+> Le mucus stagne et une infection peut s’installer. Calmer la douleur protège donc le poumon.
++ Un bout d’os peut aussi percer l’enveloppe du poumon. L’air passe autour et le décolle : c’est un pneumothorax. L’essoufflement est le signal d’alarme.
+= Pneumothorax : air entré entre le poumon et le thorax, qui décolle le poumon.
+# L’os se soude
+.28 .66 m | Un pont se construit | Un caillot, puis un cartilage souple relient les deux bouts.
+= Cal : pont que le corps fabrique entre deux morceaux d’os cassé.
+.66 1 m | Du souple au solide | Le cartilage devient de l’os. En six semaines environ, la côte est solide.
+S .3 .66 c | Une côte est entourée de nerfs, et elle ne se repose jamais. Voilà pourquoi la douleur est si vive pour un os si petit.
+R Un choc écrase l’arc > La côte se casse > Chaque souffle fait bouger la cassure > On respire moins, le poumon risque une infection > On calme la douleur et l’os se soude
+Q Pourquoi donne-t-on des antidouleurs réguliers ? | Pour pouvoir respirer et tousser à fond | Pour souder l’os plus vite | Pour dormir seulement | Bien respirer évite l’infection du poumon, principal risque.
+Q Quel signe doit faire appeler le 15 ? | Un essoufflement | Une douleur en riant | Un bleu | Il peut révéler un poumon décollé.
+@scaphoide
+I « Ce n’est qu’une entorse. » On le dit souvent, à tort. Un os de la taille d’une noix de cajou peut être cassé, sans que cela se voie.
+# D’abord, un petit os clé
+0 .16 c | Entre l’avant-bras et le pouce | Huit petits os forment le poignet. Le scaphoïde relie leurs deux rangées. Il transmet la force de la main.
+= Scaphoïde : petit os du poignet, du côté du pouce.
+0 .16 c | Un seul chemin pour le sang | Son artère entre par le bout proche du pouce, puis remonte vers l’autre extrémité.
+> Retenez ce détail : tout le reste en dépend.
+# La chute
+.16 .3 c | La main en avant | On se rattrape main ouverte. Le poids du corps écrase le poignet et l’os plie en son milieu.
+.3 .46 c | Une cassure discrète | Peu de gonflement, peu de bleu. On bouge encore. Mais appuyer dans le creux, à la base du pouce, fait très mal.
+> La première radio peut être normale. Dans le doute, on immobilise et l’on recommence.
+# Le problème du sang
+.46 .64 c | La route est coupée | La cassure coupe l’artère au milieu de l’os. Le bout du haut ne reçoit presque plus rien.
+> Sans sang, pas de réparation. C’est pour cela que cet os guérit si lentement.
++ On parle de vascularisation à contre-courant. Plus la cassure est proche de l’avant-bras, plus le morceau privé de sang est grand. Il peut mourir : c’est la nécrose.
+# Tenir, longtemps
+.64 .86 m | Un pont très lent | Les vaisseaux repoussent, un cal se forme. Le moindre mouvement casse ce pont fragile.
+> Un plâtre ou une vis tient les deux morceaux immobiles.
+.86 1 c | Soudé | Après deux à trois mois, une image vérifie que l’os est solide.
+> Oublié, il ne se soude pas, et le poignet s’use en quelques années.
+S .3 .64 c | La douleur est modérée car l’os bouge peu. Elle siège dans un creux précis, entre deux tendons, à la base du pouce : c’est le signe à retenir.
+R On tombe sur la main > Le scaphoïde se casse au milieu > Son artère est coupée > Il guérit très lentement > On immobilise deux à trois mois
+Q La radio est normale, mais la base du pouce fait toujours mal. Que faire ? | Immobiliser et refaire une image | Reprendre le sport | Masser | La cassure peut n’apparaître qu’après dix à quatorze jours, ou à l’IRM.
+Q Pourquoi cet os guérit-il lentement ? | Son sang n’arrive que par un bout | Il est trop dur | Il est trop grand | La cassure coupe la seule route du sang.
+@tassement-vertebral
+I Soulever un sac de courses. Se pencher pour lacer ses chaussures. Et soudain, une douleur en barre dans le dos. Une vertèbre vient de s’écraser.
+# D’abord, une pile de cubes
+0 .15 c | Chaque étage porte le dessus | Les vertèbres s’empilent. Plus on descend, plus elles portent lourd.
+= Vertèbre : os de la colonne, en forme de petit cylindre à l’avant.
+0 .15 m | Un réseau de poutres | L’intérieur n’est pas plein. De fines poutres se croisent : c’est léger et très solide.
+# L’os s’affine
+.15 .34 m | Des poutres en moins | Avec l’âge, l’ostéoporose ou la cortisone, elles s’amincissent et disparaissent.
+> Cela ne fait pas mal. On ne le sait donc pas.
+= Ostéoporose : maladie qui rend les os poreux et fragiles.
+# L’écrasement
+.34 .5 c | L’avant cède | Se pencher charge surtout l’avant de la vertèbre. Elle s’écrase et prend la forme d’un coin.
+> Chez une personne jeune, il faut une vraie chute. Chez une personne aux os fragiles, une toux peut suffire.
+.34 .5 m | Le réseau s’effondre | Les poutres cassent les unes après les autres, comme un échafaudage.
+.5 .68 c | Le dos se voûte | La douleur barre le dos, plus forte debout, calmée allongé.
++ L’arrière de la vertèbre protège la moelle épinière. Tant qu’il est intact, le tassement est dit stable. S’il recule, les nerfs sont menacés : c’est une urgence.
+# Réparer et protéger
+.68 .86 m | Un cal dans la vertèbre | L’os se consolide en six à douze semaines.
+.68 .86 c | Se remettre debout | On marche dès que possible : rester au lit fait perdre de l’os et du muscle. La forme de coin, elle, reste.
+.86 1 c | Éviter le suivant | Renforcer le dos, marcher, soigner l’ostéoporose. C’est l’étape la plus importante, et la plus oubliée.
+S .5 .68 c | La douleur est plus forte debout car la vertèbre porte à nouveau le poids. On perd de la taille car la pile est plus courte à l’avant.
+R L’os s’affine sans bruit > Un petit effort suffit > L’avant de la vertèbre s’écrase > Le dos se voûte et fait mal > On soigne l’os pour éviter la suivante
+Q Pourquoi soigner l’ostéoporose après un tassement ? | Les autres vertèbres risquent de céder aussi | Pour redresser la vertèbre | Pour maigrir | L’os est fragile partout. Le traitement réduit le risque d’un nouveau tassement.
+Q Quel signe impose d’appeler les secours ? | Des jambes faibles ou insensibles | Une douleur en se levant | Un dos un peu voûté | La moelle ou les nerfs peuvent être comprimés.
 `

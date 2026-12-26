@@ -102,4 +102,15 @@ P Bouger l’épaule tôt après une blessure ou une opération | Équilibrer so
 A Une épaule qui se bloque progressivement doit être examinée pour adapter la rééducation à la phase.
 R Signe clé = Rotation externe passive réduite | Phases = Gel, raideur, dégel | Diagnostic différentiel = Omarthrose, luxation postérieure méconnue, rupture de coiffe (mobilité passive conservée) | Rééducation = Respecter la règle de non-douleur en phase inflammatoire
 I Il faut forcer pour décoincer = Forcer pendant la phase douloureuse aggrave et prolonge.
+@entorse-doigt
+S Douleur et gonflement au milieu du doigt | Difficile de plier ou de tendre | Bleu | Doigt tordu en cas de luxation
+C Ballon reçu au bout du doigt | Chute, ski, doigt pris dans un maillot
+E Une entorse simple guérit en trois à six semaines. Le gonflement peut durer plusieurs mois. La raideur est la complication la plus fréquente.
+X Un examen et le plus souvent une radio, pour chercher une fracture ou un éclat d’os.
+T Froid, main levée, bagues retirées tout de suite | Attacher le doigt à son voisin | Plier le doigt tôt et souvent | Attelle ou opération si l’articulation est instable
+P S’échauffer les mains, apprendre à recevoir la balle | Bander les doigts fragiles pendant le sport
+A Doigt très gonflé, qui ne plie pas, ou qui part de travers : avis dans les deux jours.
+U Doigt déformé, blanc, insensible ou ouvert : urgences le jour même. Ne tirez pas dessus.
+R Plaque palmaire = Lésion en hyperextension, parfois avec éclat d’os | Doigt en maillet = Bout qui ne se tend plus : attelle jour et nuit six à huit semaines | Boutonnière = Rupture de la bandelette centrale : attelle en extension | Immobilisation = Moins de trois semaines pour éviter la raideur
+I Un doigt déboîté, on tire dessus = Non. Il peut être cassé, et tirer aggrave la lésion.
 `

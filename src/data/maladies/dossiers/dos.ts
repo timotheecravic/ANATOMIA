@@ -64,4 +64,15 @@ P Poignet droit au travail | Pauses | Limiter les vibrations
 A Consulter si les fourmillements réveillent chaque nuit, ou si le pouce perd sa force.
 R Territoire = Pouce, index, majeur, moitié de l’annulaire ; paume épargnée | Tests = Phalen, Tinel, compression de Durkan | Gravité = Amyotrophie thénarienne, déficit d’opposition : chirurgie sans tarder | Différentiel = Racine C6 ou C7, neuropathie diabétique
 I C’est toujours la souris d’ordinateur = Le lien avec le clavier est faible. Force, vibrations et répétition comptent davantage.
+@coup-du-lapin
+S Douleur et raideur du cou, souvent le lendemain | Mal de tête à l’arrière du crâne | Vertiges, fatigue, sommeil difficile
+C Choc en voiture par l’arrière | Plongeon, sport de contact, chute
+E La plupart des personnes vont mieux en quelques semaines. Une partie garde une gêne plusieurs mois ; bouger tôt et être rassuré aide.
+X L’examen suffit souvent. Un scanner si le choc est violent, si l’on a plus de 65 ans ou si des signes d’alerte existent.
+T Reprendre des mouvements doux dès les premiers jours | Antidouleurs, chaleur | Kinésithérapie active | Minerve : le moins longtemps possible
+P Appui-tête à la hauteur du haut du crâne, tout près de la tête | Garder ses distances en voiture | Vérifier la profondeur avant de plonger
+A Douleur qui ne diminue pas après une semaine, mal de tête qui augmente.
+U Douleur au milieu du cou après un choc violent, fourmis ou faiblesse d’un bras ou d’une jambe : ne bougez pas la tête, appelez le 15 ou le 112.
+R Classification de Québec = Grades 0 à 4 ; 3 : signe nerveux ; 4 : fracture ou luxation | Règle canadienne = Décide de l’imagerie du rachis cervical | Facteurs de durée = Douleur initiale forte, peur de bouger, détresse | Traitement = Rester actif, information, exercices
+I Il faut garder une minerve = Non. Les muscles fondent, le cou se raidit, et la guérison est plus lente.
 `

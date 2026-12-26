@@ -221,25 +221,4 @@ S .42 .82 c | Seuls les nerfs du mouvement sont touchés. La personne sent, voit
 R Les nerfs moteurs s’abîment > Ils envoient mal les ordres > Ils se détachent des muscles > Les muscles maigrissent > La faiblesse s’étend > On soutient chaque fonction
 Q Pourquoi les muscles fondent-ils ? | Ils ne reçoivent plus d’ordres du nerf | Ils manquent de protéines | Ils sont infectés | Un muscle privé de son nerf maigrit.
 Q La personne garde-t-elle ses sensations ? | Oui, le plus souvent | Non, jamais | Seulement la nuit | Les nerfs de la sensibilité sont en général épargnés.
-@depression
-I La dépression est une maladie, pas un manque de volonté. Des réseaux du cerveau tournent au ralenti, et cela se soigne.
-# D’abord, un cerveau en bonne santé
-0 .1 c | Trois zones qui discutent | L’avant du cerveau réfléchit et décide. Une zone garde la mémoire. Une autre réagit au danger.
-> Ensemble, elles règlent l’humeur et l’envie d’agir.
-+ Le cortex préfrontal, l’hippocampe et l’amygdale.
-.1 .2 m | Des contacts bien vivants | Les neurones se touchent par des milliers de petites branches. Les messages passent facilement.
-= Neurone : cellule nerveuse, qui transmet les messages.
-# Le stress s’installe
-.2 .4 c | Une alarme qui ne s’éteint plus | Deuil, isolement, maladie, manque de sommeil, gènes : plusieurs causes s’ajoutent. Le corps reste en alerte.
-.4 .58 m | Les contacts s’affaiblissent | À force, des branches raccourcissent. Les neurones échangent moins.
-> Le cerveau a plus de mal à ressentir du plaisir et à prendre de la distance.
-.58 .78 c | Vivre au ralenti | Tristesse, plus d’envie, fatigue, sommeil abîmé, presque toute la journée, depuis au moins deux semaines.
-> Il faut en parler : à un proche, à un médecin.
-# Se soigner
-.78 1 m | Les branches repoussent | Parler avec un professionnel, bouger, parfois un médicament : ces moyens réactivent les contacts.
-> En cas d’idées noires, le 3114 répond jour et nuit, gratuitement.
-S .58 .78 c | Le cerveau règle aussi le sommeil, l’appétit et l’énergie. Voilà pourquoi la dépression touche tout le corps, et pas seulement le moral.
-R Plusieurs causes s’ajoutent > Le stress dure > Les contacts entre neurones s’affaiblissent > L’humeur et l’élan baissent > On se soigne et on est entouré > Les réseaux se réactivent
-Q « Il suffit de se secouer » : vrai ou faux ? | Faux, c’est une maladie | Vrai | Vrai, avec du sport seulement | La volonté fait justement partie de ce que la maladie abîme.
-Q Que faire si un proche parle de mourir ? | En parler avec lui et appeler le 3114 | Changer de sujet | Attendre que ça passe | En parler ne donne pas l’idée : cela peut sauver. En urgence, c’est le 15.
 `
