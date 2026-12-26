@@ -21,6 +21,11 @@ test('télécharger un ensemble, couper le serveur, continuer', async ({ page })
   await page.goto(`${s.url}/apprendre/associer`); await expect(page.locator('[data-test=nom]')).toHaveCount(5)
   await page.goto(`${s.url}/mouvements/squat?test=1`); await expect(page.getByText('Impossible de charger', { exact: false })).toBeVisible({ timeout: 20_000 }); await expect(page.getByRole('heading', { level: 2, name: 'Squat' })).toBeVisible(); await expect(page.locator('[data-test=reessayer]')).toBeVisible()
 })
+test('les bases, leçon et images, sans connexion', async ({ page }) => {
+  test.setTimeout(120_000); const s = await serveur(); await page.goto(`${s.url}/parametres`); await pris(page); await P(page, 'animations').locator('[data-test=telecharger]').click(); await expect(P(page, 'animations')).toHaveAttribute('data-etat', 'complet', { timeout: 60_000 }); await s.fermer()
+  await page.goto(`${s.url}/bases`); const c = page.locator('[data-test=carte-base]'); await expect(c).toHaveCount(37); await c.last().scrollIntoViewIfNeeded(); await expect.poll(() => c.last().locator('img').evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  for (const [id, titre] of [['fait-os-micro', 'L’os au microscope'], ['systemes', '']]) { await page.goto(`${s.url}/bases/${id}?test=1`); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); if (titre) await expect(page.getByRole('heading', { level: 1 })).toHaveText(titre); await page.locator('[data-test=suivant]').click(); await expect(page.locator('[data-test=etape-nom]')).not.toBeEmpty(); await expect(page.getByText('Impossible de charger', { exact: false })).toHaveCount(0) }
+})
 test('annuler, reprendre, puis supprimer', async ({ page }) => {
   test.setTimeout(90_000); const s = await serveur(); try {
     await page.goto(`${s.url}/parametres`); await pris(page); s.lent = 60; const l = P(page, 'muscles'); await l.locator('[data-test=telecharger]').click(); await expect(l).toHaveAttribute('data-etat', 'cours'); await expect.poll(async () => +(await l.getByRole('progressbar').getAttribute('aria-valuenow'))!, { timeout: 15_000 }).toBeGreaterThan(5); await l.locator('[data-test=annuler-tel]').click(); await expect(l).toHaveAttribute('data-etat', 'partiel')

@@ -30,15 +30,16 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 - **Données** : chaque pièce a ses triangles, son nom, son système, sa fiche ; droite et gauche vont par deux et sont du bon côté ; les reliefs sont posés sur leur structure ; chaque identifiant cité dans les visites, quiz, mouvements et processus existe.
 - **Contenu pédagogique** : chaque processus a ses étapes sans trou, ses sources, ses limites et son image ; chaque élément d'un parcours existe ; chaque cours a son groupe et son image ; chaque exercice tient dans l'écran d'un téléphone.
 - **Blessures et maladies** : chacun des 172 sujets a sa fiche, ses sources, son film et son instant sain ; il s'ouvre, déroule toutes ses étapes dans toutes ses vues et reste dessiné ; il sort en premier quand on cherche son nom.
-- **Leçons guidées** : les 453 leçons (172 maladies, 78 processus, 43 chapitres, 160 mouvements) sont lues de la première à la dernière étape dans Chrome et WebKit ; le modèle est dessiné et la leçon se termine. Un contrôle vérifie aussi les textes : mots savants définis, phrases courtes, réponses uniques, vouvoiement partout.
+- **Leçons guidées** : les 490 leçons (37 bases, 172 maladies, 78 processus, 43 chapitres, 160 mouvements) sont lues de la première à la dernière étape dans Chrome et WebKit ; le modèle est dessiné et la leçon se termine. Un contrôle vérifie aussi les textes : mots savants définis, phrases courtes, réponses uniques, vouvoiement partout.
 - **Étiquettes** : à chaque étape de chaque leçon, sur ordinateur et sur téléphone, aucun nom ne couvre le texte, n'en touche un autre, ne passe sous une barre ou ne sort de l'écran (`node scripts/validation/etiquettes.mjs`).
+- **Les bases** : les 37 leçons ont leur texte, leurs questions, leurs références et leur image ; chaque pièce de l'atlas reçoit ses tissus et une leçon qui existe, et chaque règle sert au moins une fois ; la page, la recherche, la fiche d'un organe, le corps par tissu, le lien partagé et les renvois depuis une maladie, une animation ou un chapitre sont essayés dans le navigateur.
 - **SVT** : chacun des 43 chapitres a son texte, son vocabulaire, ses liens valides et 6 questions à réponse unique.
 - **Logique** : recherche (accents, fautes, synonymes), couches, visibilité, opacité, isolation, vue éclatée et retour exact à la place d'origine, coupes, rotations, annuler et rétablir, export et import d'une scène, stockage local, ensembles hors connexion.
 - **Parcours** : accueil, navigation, recherche, sélection, fiches, masquage, isolation, transparence, éclatement, coupe, étiquettes, mesures, annotations, comparaison, 160 mouvements et leurs filtres, pose à la main, 78 processus et leurs niveaux, 172 blessures et maladies, comparaison sain et atteint, chapitres de SVT et leurs quiz, cours, parcours et progression, quiz, reconstruction, favoris, réglages, mode sombre, plein écran, hors connexion.
 - **Pannes** : modèle absent, catalogue absent, WebGL 2 indisponible, perte du contexte graphique, stockage refusé, adresse inconnue.
 - **Partage et logo** : balises d'aperçu, taille et poids de l'image, même tracé pour l'icône et l'en-tête, icônes toutes présentes.
 - **Formats** : 17 contrôles, dont les neuf tailles d'écran du cahier des charges et le paysage.
-- **Accessibilité** : axe-core (WCAG 2.2 A et AA) sur 28 écrans, en clair et en sombre, aucune anomalie.
+- **Accessibilité** : axe-core (WCAG 2.2 A et AA) sur 31 écrans, en clair et en sombre, aucune anomalie.
 - **À chaque parcours** : aucune erreur de console, aucune exception, aucune requête en échec.
 
 ## Défauts trouvés par les tests, puis corrigés
@@ -75,6 +76,10 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 | Hors connexion, une leçon non téléchargée laissait une scène vide | Message clair et bouton « Réessayer » |
 | Une animation ouverte depuis une fiche de SVT revenait à la leçon, et non à la fiche | Retour corrigé |
 | Bouton du repère d'orientation à moitié caché, trop petit à toucher | Il s'efface dès qu'il passe derrière un autre |
+| Le nouveau menu « Bases » faisait déborder l'en-tête sur tablette | En-tête resserré entre 768 et 1 024 pixels |
+| Cartes « Les bases » trop larges de 5 pixels dans les chapitres de SVT sur un écran de 360 pixels | Cartes qui se resserrent, texte sur deux lignes |
+| Leçon sur l'homéostasie : au téléphone, « Cœur » se posait sur un autre nom et la courbe sortait de l'écran | Vue recadrée |
+| Contour du pavillon de l'oreille interrompu | Contour refermé |
 | Tutoriel posé sur la tête du modèle, barres sous les panneaux | Marges recalculées |
 
 ## Non testé

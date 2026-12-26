@@ -35,6 +35,9 @@ Aucun modèle libre n'existait. Ces pièces sont calculées à partir de leurs v
 
 ## Contenu pédagogique
 
+- Les bases, tissus d'une pièce : la réponse vaut pour la famille de la pièce (un muscle, une artère, une glande). Elle donne les tissus principaux, pas toutes les cellules présentes.
+- Corps coloré par tissu : chaque pièce prend la couleur de son tissu dominant. En réalité, presque tous les organes en mélangent plusieurs.
+- Coupes de tissus et d'organes : schémas 3D d'après des ouvrages d'histologie. Les couleurs rappellent souvent les colorations de laboratoire ; ce ne sont pas des photos au microscope.
 - Blessures et maladies : chaque film montre un déroulement typique. La gravité, la vitesse et les signes varient d'une personne à l'autre. Le corps reste celui d'un homme adulte ; endométriose, cancer du sein et autres sujets féminins sont des schémas.
 - Gestes d'urgence : ils suivent les recommandations européennes de 2025 et aident à comprendre. Ils ne remplacent pas une formation aux premiers secours.
 - Santé mentale : les zones du cerveau colorées et les boucles sont des schémas de réseaux connus. Aucune image ne permet, à elle seule, de poser un diagnostic.

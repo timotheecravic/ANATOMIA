@@ -13,10 +13,12 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 - **Manipuler** : isoler, masquer, rendre transparent, couper, éclater, mesurer, annoter, comparer deux vues.
 - **Voir bouger** 160 mouvements, dont 115 exercices, étirements et gestes, avec le rôle de chaque muscle. Conseils, erreurs fréquentes, matériel et difficulté pour 106 d'entre eux.
 - **Poser le corps à la main** : tirer une main ou un pied, les articulations suivent sans dépasser leurs limites.
+- **Commencer par les bases** : 37 leçons en partant de zéro. Se repérer dans le corps, les quatre tissus, de quoi est fait chaque organe, l'équilibre du corps et les sens.
+- **Voir de quoi c'est fait** : la fiche de chaque pièce du corps, de la peau au plus petit nerf, donne ses tissus et ouvre la leçon qui la montre de l'intérieur. Le corps entier peut aussi se colorer par tissu.
 - **Comprendre** 78 processus animés, du collège aux études supérieures : cœur, respiration, digestion, hormones, défenses, reproduction, gènes, microbes, effort, douleur...
 - **Voir une blessure ou une maladie** : 172 sujets animés étape par étape, comparés au corps sain : gestes d’urgence, fractures et entorses, maladies courantes, cancers et tumeurs, santé mentale. Avec signes, causes, examens, prise en charge et moment de demander un avis.
 - **Enseigner la SVT** : 43 chapitres rangés du collège à la terminale, avec l'essentiel, le vocabulaire, les animations et 258 questions corrigées.
-- **Suivre une leçon guidée** : chaque maladie, processus, chapitre de SVT et mouvement se lit en grand, étape par étape. L'animation avance avec « Continuer », les mots nouveaux sont définis, les conséquences sont écrites, et des questions terminent la leçon. 453 leçons en tout, aussi lisibles de loin pour une classe ou un patient.
+- **Suivre une leçon guidée** : chaque leçon de base, maladie, processus, chapitre de SVT et mouvement se lit en grand, étape par étape. L'animation avance avec « Continuer », les mots nouveaux sont définis, les conséquences sont écrites, et des questions terminent la leçon. 490 leçons en tout, aussi lisibles de loin pour une classe ou un patient.
 - **Apprendre** avec 47 cours en grand format, écrits à trois niveaux, où le corps se construit pièce par pièce, avec un résumé à la fin ; puis des quiz et des reconstructions.
 - **Suivre un parcours** : collège, lycée, études de santé, kinés, sport. Chacun a un lien à partager avec une classe ou un patient.
 - **Emporter** : l'application s'installe et fonctionne hors connexion pour les parties téléchargées.
@@ -24,6 +26,10 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 | Vue éclatée du genou | Coupe | Mouvement | Physiologie |
 |---|---|---|---|
 | ![Genou éclaté](docs/captures/vue-eclatee.webp) | ![Coupe sagittale](docs/captures/coupe.webp) | ![Squat](docs/captures/animation-squat.webp) | ![Cœur](docs/captures/physiologie-coeur.webp) |
+
+| Les bases | Le corps par tissu | Un os au microscope | L'œil de l'intérieur |
+|---|---|---|---|
+| ![Page Les bases](docs/captures/bases.webp) | ![Corps coloré par tissu](docs/captures/tissus.webp) | ![Leçon sur l'os au microscope](docs/captures/base-os.webp) | ![Leçon sur l'œil](docs/captures/base-oeil.webp) |
 
 | Leçon : l'arthrose | Leçon : l'AVC | Espace SVT | Leçon de SVT |
 |---|---|---|---|

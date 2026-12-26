@@ -42,4 +42,7 @@
 | Vidéo continue | Gardée, mais derrière un bouton | On comprend d'abord étape par étape, puis on revoit le tout |
 | Texte des leçons | Une phrase, une idée ; mot nouveau défini sur place ; conséquence écrite à part | On part de zéro, et le lien entre les choses se voit |
 | Rôle des muscles dans une phase | Relu à la main, jamais déduit du seul calcul de longueur ; absent pour la course et le sport | Mieux vaut ne rien dire que dire faux |
+| Les bases | Une partie à part, avant le reste, écrite pour quelqu'un qui part de zéro | Les autres leçons supposent de savoir ce qu'est un tissu, un plan ou un équilibre |
+| Tissus d'une pièce | Des règles par famille de pièces, relues une à une ; un test échoue si une pièce n'a pas sa réponse | Plus sûr et plus facile à corriger que 1 876 textes séparés |
+| Corps par tissu | Une moitié garde ses muscles, l'autre montre ce qu'il y a dessous | Sinon les muscles cachent les trois autres tissus |
 | Lecture à voix haute | Abandonnée | Jugée inutile par le propriétaire |

@@ -18,7 +18,7 @@ I Il fait froid, on court, on mange : tout change autour de nous. À l’intéri
 temperature .18 .52 c | La température | Trop chaud ? La peau rougit et transpire. Trop froid ? On frissonne. Le corps reste près de 37 °C.
 glycemie .2 .9 | Le sucre du sang | L’insuline range le sucre après un repas. Le glucagon le ressort entre les repas.
 = Glycémie : quantité de glucose dans le sang.
-tension .12 .78 | La pression du sang | On se lève : le sang descend dans les jambes. Des capteurs le sentent, le cœur accélère, les vaisseaux se serrent.
+tension .12 .78 @-.2,.14,0,.74 | La pression du sang | On se lève : le sang descend dans les jambes. Des capteurs le sentent, le cœur accélère, les vaisseaux se serrent.
 effort 0 .62 | Le rythme du cœur | À l’effort, il accélère pour apporter plus d’oxygène. Au repos, il redescend.
 # Quand la boucle ne suffit plus
 glycemie 0 .36 | Un exemple | Dans le diabète, l’insuline manque ou agit mal. Le sucre reste trop haut dans le sang.

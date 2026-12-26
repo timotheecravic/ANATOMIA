@@ -1,18 +1,19 @@
-/** Toutes les leçons guidées (maladies, corps, SVT, mouvements) se lisent du début à la fin, sans erreur et avec un modèle dessiné. */
+/** Toutes les leçons guidées (maladies, corps, SVT, mouvements, bases) se lisent du début à la fin, sans erreur et avec un modèle dessiné. */
+import { BASES } from '../../src/data/bases/liste'
 import { MALADIES } from '../../src/data/maladies/liste'
 import { MOUVEMENTS } from '../../src/data/mouvements'
 import { PROCESSUS } from '../../src/data/processus/liste'
 import { CHAPITRES } from '../../src/data/svt/liste'
 import { expect, t, test } from './base'
 type Pg = import('@playwright/test').Page
-const SUJETS: [string, string][] = [...MALADIES.map((m): [string, string] => [`/maladies/${m.id}`, m.nom]), ...PROCESSUS.map((p): [string, string] => [`/physiologie/${p.id}`, p.nom]), ...CHAPITRES.map((c): [string, string] => [`/svt/${c.id}`, c.titre]), ...MOUVEMENTS.map((m): [string, string] => [`/mouvements/${m.id}`, m.nom])]
+const SUJETS: [string, string][] = [...MALADIES.map((m): [string, string] => [`/maladies/${m.id}`, m.nom]), ...PROCESSUS.map((p): [string, string] => [`/physiologie/${p.id}`, p.nom]), ...CHAPITRES.map((c): [string, string] => [`/svt/${c.id}`, c.titre]), ...MOUVEMENTS.map((m): [string, string] => [`/mouvements/${m.id}`, m.nom]), ...BASES.map((b): [string, string] => [`/bases/${b.id}`, b.titre])]
 const pret = (page: Pg) => expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }), titre = (page: Pg) => page.getByRole('heading', { level: 1 })
 /** Part des pixels situés sur un contour, à droite du texte : le fond est lisse, seul un modèle dessiné en produit. */
 const contours = (page: Pg) => page.evaluate(() => { const { m } = (window as any).ANATOMIA; m.rendre(); const W = 480, H = 300, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d')!; g.drawImage(m.canvas, 0, 0, W, H); const d = g.getImageData(0, 0, W, H).data; let n = 0; for (let y = 1; y < H; y++) for (let x = W * 0.4 | 0; x < W; x++) { const i = (y * W + x) * 4; if (Math.abs(d[i] - d[i - 4]) + Math.abs(d[i + 1] - d[i - 3]) + Math.abs(d[i] - d[i - W * 4]) > 9) n++ } return n / (W * H * 0.6) })
 const aller = (page: Pg, u: string) => page.evaluate((x) => { history.pushState({}, '', x); dispatchEvent(new PopStateEvent('popstate')) }, u)
 /** Avance d'une étape et attend qu'elle soit affichée : la page se met à jour juste après l'appui. */
 const avancer = async (page: Pg) => { const n = page.getByRole('navigation', { name: 'Avancer' }), av = (await n.textContent())!; await t(page, 'suivant').click(); await expect(n).not.toHaveText(av) }
-const N = 20
+const N = 24
 for (let i = 0; i < N; i++) test(`leçons guidées, de la première à la dernière étape (${i + 1}/${N})`, async ({ page, browserName }) => {
   test.setTimeout(150_000); const pas = browserName === 'webkit' ? 125 : 0 /* Safari refuse plus de 100 changements d'adresse en 10 secondes */, lot = SUJETS.filter((_, k) => k % N === i); await page.goto(`${lot[0][0]}?test=1`)
   for (const [u, nom] of lot) await test.step(nom, async () => {
