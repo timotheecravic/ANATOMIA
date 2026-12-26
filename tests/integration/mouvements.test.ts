@@ -55,7 +55,7 @@ describe('os pendant les mouvements', () => {
       }
     }
     expect(d.slice(0, 12)).toEqual([])
-  })
+  }, 30_000) // gros calcul : plus de 5 secondes quand la machine travaille à autre chose
 })
 describe('attaches des muscles', () => {
   const att = a.structures.filter((s) => s.attache), de = (m: string) => att.filter((s) => s.c >= 0 && a.concepts[s.c].id === m), os = (m: string, b: 'o' | 'e') => new Set(de(m).filter((s) => s.attache!.bout === b).map((s) => a.concepts[s.attache!.os]?.id))

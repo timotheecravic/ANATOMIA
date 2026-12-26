@@ -47,3 +47,8 @@ test('un texte long ne cache pas le modèle : la vue se place au-dessus', async 
     await expect.poll(async () => { const [n, e] = [await N.boundingBox(), await E.boundingBox()]; return !!n && !!e && n.y > 50 && n.y + n.height <= e.y + 4 }, { message: `${u} : « ${nom} » au-dessus du texte`, timeout: 8000 }).toBe(true)
   }
 })
+test('un texte qui continue plus bas le montre, et la flèche mène à la fin', async ({ page }) => {
+  await page.goto('/maladies/anxiete?e=7&test=1'); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); const plus = t(page, 'plus-bas'); await expect(plus).toBeVisible()
+  await expect(async () => { if (await plus.count()) await plus.tap(); await expect(plus).toHaveCount(0, { timeout: 900 }) }).toPass({ timeout: 8000 }); await expect(page.getByRole('region', { name: 'Étape' }).getByRole('listitem').last()).toBeInViewport({ ratio: 0.9 })
+  await page.goto('/maladies/ligament-croise?e=14&test=1'); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); await expect(plus).toHaveCount(0)
+})
