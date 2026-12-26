@@ -19,9 +19,9 @@ col-femur|Fracture du col du fémur|os|bl|Le haut du fémur casse après une sim
 poignet-casse|Fracture du poignet|os|bc|Le radius casse quand on se retient en tombant.|Pouteau Colles radius plâtre main chute
 clavicule-cassee|Fracture de la clavicule|os|bc|Une chute sur l’épaule casse l’os en son milieu.|clavicule vélo épaule écharpe
 scoliose|Scoliose|os|mc|La colonne se courbe et ses vertèbres tournent.|dos courbé adolescent corset Cobb gibbosité
-cote-cassee|Côte cassée|os|bc|On ne plâtre pas une côte : elle guérit seule, mais chaque souffle fait mal.|côte fêlée fracture thorax toux pneumothorax respirer
+cote-cassee|Côte cassée|os|bc|Elle guérit seule, mais chaque souffle fait mal.|côte fêlée fracture thorax toux pneumothorax respirer
 scaphoide|Fracture du scaphoïde|os|bl|Un petit os du poignet, mal irrigué, qui guérit lentement.|poignet chute main tabatière anatomique plâtre pseudarthrose
-tassement-vertebral|Tassement d’une vertèbre|os|bl|Une vertèbre s’écrase, parfois pour presque rien si l’os est fragile.|fracture vertèbre ostéoporose dos voûté chute lombaire corset ciment
+tassement-vertebral|Tassement d’une vertèbre|os|bl|Une vertèbre s’écrase, surtout si l’os est fragile.|fracture vertèbre ostéoporose dos voûté chute lombaire corset ciment
 entorse-cheville|Entorse de la cheville|articulations|bc|Les ligaments du côté externe s’étirent ou se déchirent.|foulure cheville tordue ligament malléole gonflée
 ligament-croise|Rupture du ligament croisé antérieur|articulations|bl|Le ligament central du genou cède lors d’un pivot.|LCA croisés genou pivot football ski opération greffe
 ligament-lateral-genou|Entorse du ligament interne du genou|articulations|bl|Le genou s’ouvre vers l’intérieur et étire le ligament.|LLI LCM ligament latéral interne collatéral tibial médial valgus
@@ -32,7 +32,7 @@ polyarthrite|Polyarthrite rhumatoïde|articulations|ml|Le système immunitaire a
 goutte|Goutte|articulations|ml|Des cristaux d’acide urique enflamment une articulation.|acide urique crise gros orteil cristaux hyperuricémie
 hallux-valgus|Hallux valgus (oignon)|articulations|ml|Le gros orteil dévie et une bosse apparaît.|oignon pied gros orteil chaussures
 capsulite|Capsulite de l’épaule (épaule gelée)|articulations|ml|La capsule se rétracte et bloque le bras.|épaule gelée frozen shoulder raideur capsule rétractile
-entorse-doigt|Entorse du doigt|articulations|bc|Un doigt retourné par un ballon : bouger tôt pour éviter la raideur.|doigt retourné ballon basket handball volley luxation phalange syndactylie
+entorse-doigt|Entorse du doigt|articulations|bc|Un doigt retourné par un ballon : bouger tôt.|doigt retourné ballon basket handball volley luxation phalange syndactylie
 dechirure-musculaire|Déchirure musculaire (claquage)|muscles|bc|Des fibres cassent, saignent, puis se régénèrent.|élongation claquage ischio-jambiers sprint muscle hématome
 courbatures|Courbatures|muscles|bc|De minuscules lésions qui rendent le muscle plus solide.|DOMS douleurs musculaires lendemain sport acide lactique
 crampe|Crampe|muscles|bc|Le muscle se contracte seul et refuse de se relâcher.|crampes mollet nuit spasme
@@ -46,8 +46,8 @@ aponevrosite|Aponévrosite plantaire|muscles|bl|La bande sous le pied fait mal p
 bursite|Bursite du genou|muscles|bl|Un coussin glissant se remplit de liquide.|hygroma bourse séreuse genou coude rotule carreleur
 syndrome-rotulien|Syndrome fémoro-patellaire|muscles|bl|La rotule appuie trop sur le fémur.|rotulien rotule douleur avant genou escaliers adolescent
 essuie-glace|Syndrome de l’essuie-glace|muscles|bl|Une bande fibreuse irrite le côté du genou.|TFL bandelette ilio-tibiale course à pied tractus genou
-contusion|Bleu et contusion (béquille)|muscles|bc|Du sang s’échappe sous la peau, puis le corps le recycle : le bleu change de couleur.|bleu hématome ecchymose béquille choc coup bosse cuisse
-coude-golf|Épitrochléite (coude du golfeur)|muscles|bl|Le tendon intérieur du coude s’abîme à force de serrer et de tourner.|coude golf épitrochlée épicondylite médiale tendon escalade lancer bricolage
+contusion|Bleu et contusion (béquille)|muscles|bc|Du sang coule sous la peau, puis le corps le recycle.|bleu hématome ecchymose béquille choc coup bosse cuisse
+coude-golf|Épitrochléite (coude du golfeur)|muscles|bl|Le tendon intérieur du coude s’abîme à force de serrer.|coude golf épitrochlée épicondylite médiale tendon escalade lancer bricolage
 lombalgie|Mal de dos aigu (lumbago)|dos|mc|Les muscles du bas du dos se bloquent.|lumbago lombalgie tour de rein mal de dos dos bloqué
 sciatique|Sciatique et hernie discale|dos|ml|Une hernie irrite un nerf et la douleur descend dans la jambe.|hernie discale L5 S1 nerf sciatique disque jambe
 canal-etroit|Canal lombaire étroit|dos|ml|Le canal des nerfs se rétrécit avec l’âge.|sténose lombaire arthrose claudication
@@ -65,8 +65,8 @@ varices|Varices|coeur|mc|Les valvules fuient et la veine se dilate.|insuffisance
 anevrisme|Anévrisme de l’aorte|coeur|ml|La paroi de l’aorte se gonfle comme un ballon.|aorte abdominale rupture prothèse
 arterite|Artérite des jambes|coeur|ml|Les muscles des jambes manquent de sang à la marche.|artériopathie claudication tabac pontage
 anxiete|Anxiété et crise de panique|mental|mc|Une alarme utile qui sonne trop fort, sans danger.|angoisse panique phobie stress peur palpitations TCC attaque de panique
-depression|Dépression|mental|mc|Des réseaux du cerveau fonctionnent au ralenti, et cela se soigne.|santé mentale tristesse 3114 humeur idées noires suicide déprime antidépresseur
-burn-out|Burn-out (épuisement au travail)|mental|ml|Quand on dépense plus d’énergie que l’on n’en récupère, pendant des mois.|épuisement professionnel surmenage travail stress fatigue arrêt médecin du travail
+depression|Dépression|mental|mc|Le cerveau tourne au ralenti, et cela se soigne.|santé mentale tristesse 3114 humeur idées noires suicide déprime antidépresseur
+burn-out|Burn-out (épuisement au travail)|mental|ml|On dépense plus d’énergie que l’on n’en récupère.|épuisement professionnel surmenage travail stress fatigue arrêt médecin du travail
 troubles-alimentaires|Anorexie, boulimie, hyperphagie|mental|ml|La nourriture devient un refuge, puis un piège.|TCA anorexie boulimie hyperphagie crise vomissement maigreur poids corps
 addictions|Addictions : tabac, alcool, drogues, jeux|mental|mc|Le circuit du plaisir est détourné : l’envie devient un besoin.|dépendance tabac alcool cannabis cocaïne drogue jeux d’argent écran sevrage nicotine cigarette
 bipolaire|Trouble bipolaire|mental|ml|L’humeur monte trop haut, puis descend trop bas.|bipolarité maniaco-dépression manie hypomanie lithium humeur cyclothymie
@@ -121,7 +121,7 @@ tuberculose|Tuberculose|infections|ml|Les défenses emmurent une bactérie dans 
 allergie|Allergie|infections|mc|Les défenses réagissent à une substance banale.|rhume des foins pollen histamine anaphylaxie IgE asthme acariens arachide
 auto-immunite|Maladies auto-immunes|infections|ml|Les défenses attaquent le corps lui-même.|lupus auto-immun polyarthrite Hashimoto immunité
 rhume|Rhume et sinusite|infections|mc|Un virus s’installe dans le nez, qui gonfle et coule.|nez bouché nez qui coule rhinovirus sinus rhinopharyngite éternuement coup de froid
-angine|Angine|infections|mc|Les amygdales gonflent : virus le plus souvent, streptocoque parfois.|mal de gorge amygdales streptocoque test rapide TROD pharyngite antibiotique points blancs
+angine|Angine|infections|mc|Les amygdales gonflent : souvent un virus.|mal de gorge amygdales streptocoque test rapide TROD pharyngite antibiotique points blancs
 hepatites|Hépatites virales|infections|ml|Un virus enflamme le foie : A, B ou C.|jaunisse ictère foie hépatite A B C vaccin virus transaminases
 meningite|Méningite|infections|mc|Les enveloppes du cerveau s’infectent : vite, le 15.|méningocoque purpura nuque raide fièvre vaccin ponction lombaire urgence
 zona|Zona et varicelle|infections|mc|Un virus endormi dans un nerf se réveille des années plus tard.|varicelle herpès zoster boutons nerf douleur vaccin éruption cloques
@@ -169,8 +169,8 @@ eczema|Eczéma|peau|mc|La barrière de la peau laisse passer les irritants.|derm
 psoriasis|Psoriasis|peau|ml|La peau se renouvelle beaucoup trop vite.|plaques squames coude auto-immune
 escarre|Escarre|peau|bs|La peau meurt sous la pression.|alitement plaie de pression sacrum talon
 carie|Carie et gencives|peau|mc|L’acide creuse la dent jusqu’au nerf.|dent gingivite parodontite plaque dentaire abcès
-urticaire|Urticaire|peau|mc|Des plaques qui grattent, apparaissent et disparaissent en moins d’un jour.|plaques boutons démangeaison histamine allergie ortie antihistaminique
-mycose|Mycoses de la peau|peau|mc|Un champignon microscopique vit de la couche morte de la peau.|champignon pied d’athlète candida muguet ongle dermatophyte démangeaison orteils
+urticaire|Urticaire|peau|mc|Des plaques qui grattent et changent de place.|plaques boutons démangeaison histamine allergie ortie antihistaminique
+mycose|Mycoses de la peau|peau|mc|Un champignon se nourrit de la peau morte.|champignon pied d’athlète candida muguet ongle dermatophyte démangeaison orteils
 herpes|Herpès|peau|mc|Un virus dort dans un nerf et revient en petites cloques.|bouton de fièvre herpès labial génital IST HSV cloques lèvre
 endometriose|Endométriose|femmes|mc|Un tissu mal placé s’enflamme à chaque cycle.|règles douloureuses utérus ovaire kyste adhérences
 sopk|SOPK (ovaires polykystiques)|femmes|ml|Les follicules s’arrêtent, l’ovulation devient rare.|syndrome ovaires polykystiques follicules androgènes règles irrégulières syndrome ovarien métabolique polyendocrinien

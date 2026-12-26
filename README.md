@@ -29,6 +29,10 @@ Atlas 3D interactif, libre et gratuit du corps humain. Tout en français, sans c
 |---|---|---|---|
 | ![Leçon sur l'arthrose](docs/captures/maladie-arthrose.webp) | ![Leçon sur l'AVC](docs/captures/maladie-avc.webp) | ![Chapitres de SVT](docs/captures/svt.webp) | ![Leçon sur la digestion](docs/captures/svt-lecon.webp) |
 
+| Urgence : masser | Tumeur : bénigne ou cancer ? | Addictions | Fracture du scaphoïde |
+|---|---|---|---|
+| ![Leçon sur le massage cardiaque](docs/captures/lecon-urgence.webp) | ![Leçon sur les tumeurs](docs/captures/lecon-tumeur.webp) | ![Leçon sur les addictions](docs/captures/lecon-addictions.webp) | ![Leçon sur la fracture du scaphoïde](docs/captures/lecon-fracture.webp) |
+
 | Peau et regard | Pose à la main | Cours : construire la main | Fécondation |
 |---|---|---|---|
 | ![Œil de près](docs/captures/oeil.webp) | ![Pose à la main](docs/captures/pose.webp) | ![Cours de la main](docs/captures/cours-main.webp) | ![Fécondation](docs/captures/physiologie-fecondation.webp) |
@@ -52,7 +56,7 @@ L'application s'ouvre sur http://localhost:5173.
 npm run build
 ```
 
-Le site complet se trouve dans `dist/` (53 Mo, 861 fichiers, aucun serveur nécessaire). Trois possibilités :
+Le site complet se trouve dans `dist/` (52 Mo, 933 fichiers, aucun serveur nécessaire). Trois possibilités :
 
 1. **Netlify relié à GitHub** : choisir ce dépôt. `netlify.toml` contient déjà les réglages.
 2. **Netlify sans GitHub** : déposer le dossier `dist/` sur la page de dépôt manuel.

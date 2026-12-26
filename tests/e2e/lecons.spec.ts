@@ -12,7 +12,7 @@ const contours = (page: Pg) => page.evaluate(() => { const { m } = (window as an
 const aller = (page: Pg, u: string) => page.evaluate((x) => { history.pushState({}, '', x); dispatchEvent(new PopStateEvent('popstate')) }, u)
 /** Avance d'une étape et attend qu'elle soit affichée : la page se met à jour juste après l'appui. */
 const avancer = async (page: Pg) => { const n = page.getByRole('navigation', { name: 'Avancer' }), av = (await n.textContent())!; await t(page, 'suivant').click(); await expect(n).not.toHaveText(av) }
-const N = 16
+const N = 20
 for (let i = 0; i < N; i++) test(`leçons guidées, de la première à la dernière étape (${i + 1}/${N})`, async ({ page, browserName }) => {
   test.setTimeout(150_000); const pas = browserName === 'webkit' ? 125 : 0 /* Safari refuse plus de 100 changements d'adresse en 10 secondes */, lot = SUJETS.filter((_, k) => k % N === i); await page.goto(`${lot[0][0]}?test=1`)
   for (const [u, nom] of lot) await test.step(nom, async () => {
@@ -22,7 +22,7 @@ for (let i = 0; i < N; i++) test(`leçons guidées, de la première à la derni�
     await expect(t(page, 'terminer')).toBeVisible()
   })
 })
-const NR = 8, FILMES = SUJETS.filter(([u]) => /^\/(maladies|physiologie)\//.test(u))
+const NR = 10, FILMES = SUJETS.filter(([u]) => /^\/(maladies|physiologie)\//.test(u))
 for (let i = 0; i < NR; i++) test(`leçons guidées, retours en arrière (${i + 1}/${NR})`, async ({ page, browserName }) => {
   test.setTimeout(150_000); const pas = browserName === 'webkit' ? 125 : 40; let ouvert = false, nb = 0
   // ouvrir une leçon au milieu puis remonter : l'animation doit repartir en arrière sans se figer

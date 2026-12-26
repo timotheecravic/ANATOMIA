@@ -36,6 +36,9 @@ Aucun modèle libre n'existait. Ces pièces sont calculées à partir de leurs v
 ## Contenu pédagogique
 
 - Blessures et maladies : chaque film montre un déroulement typique. La gravité, la vitesse et les signes varient d'une personne à l'autre. Le corps reste celui d'un homme adulte ; endométriose, cancer du sein et autres sujets féminins sont des schémas.
+- Gestes d'urgence : ils suivent les recommandations européennes de 2025 et aident à comprendre. Ils ne remplacent pas une formation aux premiers secours.
+- Santé mentale : les zones du cerveau colorées et les boucles sont des schémas de réseaux connus. Aucune image ne permet, à elle seule, de poser un diagnostic.
+- Cancers : la tumeur est placée à un endroit fréquent, à une taille lisible. Les stades et les traitements sont expliqués en général, jamais pour une personne.
 - Vues agrandies : tailles, couleurs et nombre de cellules adaptés pour être lisibles.
 - Chapitres de SVT : écrits d'après les programmes de cycle 4, de seconde et de première. Pour la terminale, le texte officiel n'a pas pu être lu directement : les thèmes viennent d'une ressource Éduscol. Un nouveau programme de cycle 4 était en projet en 2025 ; il faudra vérifier.
 - Appareil reproducteur féminin, cycle, fécondation et grossesse : schémas, car le modèle 3D est masculin.

@@ -1,4 +1,5 @@
 /** Scènes des exercices : couches, structure visée, caméra et couleurs de correction. */
+import { mouvementReduit } from '@/state/prefs'
 import { sidsRegion } from '@/engine/layers/visibilite'
 import type { Contexte } from '@/engine/partage'
 import { couches, scene0, type Scene } from '@/state/scene'
@@ -16,7 +17,14 @@ export function afficher(c: Contexte, v: Vue): Promise<void> {
   ctl.extraO = O; ctl.extraC = C; ctl.scene = null; return ctl.appliquer({ ...scene0(), couches: couches(Object.keys(M), M), plan: v.plan ?? 'tous', selection: v.selection ?? [], etiquettes: v.etiquettes ?? 'aucune' })
 }
 /** Libère la scène partagée pour la page suivante. */
-export function liberer(c: Contexte) { c.ctl.extraC = c.ctl.extraO = null; c.ctl.scene = null; c.m.camera.margesVers = null; Object.assign(c.m.camera.marges, { g: 0, d: 0, h: 0, b: 0 }); c.m.camera.projeter() }
+let glisse = 0
+/** Déplace en douceur la zone libre pour la caméra ; les prochains cadrages en tiennent compte tout de suite. */
+export function glisser(c: Contexte, bas: number) {
+  const k = c.m.camera, n = { g: 0, d: 0, h: 60, b: bas }, avant = k.margesVers; if (avant && avant.b === bas && !avant.d && !avant.g) return; k.margesVers = n; const moi = ++glisse, a = { ...k.marges }, t0 = performance.now()
+  const pas = () => { if (moi !== glisse) return; const s = avant && !mouvementReduit() ? Math.min(1, (performance.now() - t0) / 420) : 1, e = 1 - (1 - s) ** 3; for (const x of ['g', 'd', 'h', 'b'] as const) k.marges[x] = a[x] + (n[x] - a[x]) * e; k.projeter(); c.m.demander(); if (s < 1) requestAnimationFrame(pas) }
+  pas()
+}
+export function liberer(c: Contexte) { glisse++; c.ctl.extraC = c.ctl.extraO = null; c.ctl.scene = null; c.m.camera.margesVers = null; Object.assign(c.m.camera.marges, { g: 0, d: 0, h: 0, b: 0 }); c.m.camera.projeter() }
 export function marges(c: Contexte, mobile: boolean, bas: number, droite = 388) { const n = mobile ? { g: 0, d: 0, h: 60, b: bas } : { g: 0, d: droite, h: 62, b: 24 }; c.m.camera.margesVers = n; Object.assign(c.m.camera.marges, n); c.m.camera.projeter(); c.m.demander() }
 /** Région à montrer pour chercher une structure : le corps entier si elle est grande, sinon son voisinage. */
 export function voisinage(c: Contexte, sids: number[]): number[] {
