@@ -46,3 +46,8 @@ test('un mouvement : le corps avance d’une étape à l’autre et mène au lec
   await t(page, 'outil').click(); await expect(page).toHaveURL(/outil=1/); await pret(page); await expect(t(page, 'transport')).toBeVisible(); await expect(t(page, 'muscle')).toHaveCount(0); await t(page, 'etapes').click(); await expect(page).toHaveURL(/\/mouvements\/squat$/); await pret(page); await expect(t(page, 'suivant')).toBeVisible()
 })
 test('urgence : le bon numéro s’affiche avant tout', async ({ page }) => { await page.goto('/maladies/infarctus?test=1'); await pret(page); await expect(t(page, 'alerte').first()).toContainText('15') })
+test('une image dessinée avant l’arrivée des nouveaux noms ne provoque pas d’erreur', async ({ page }) => {
+  await page.goto('/bases/quatre-tissus?test=1'); await pret(page); await t(page, 'suivant').click(); const noms = t(page, 'reperes').locator('> div'); await expect(noms.first()).toBeAttached()
+  // le cas réel dure une image : on le rejoue avec des noms d'une autre étape, écrits autrement
+  const place = await page.evaluate(() => { const { m } = (window as any).ANATOMIA, r = document.querySelector<HTMLElement>('[data-test="reperes"]')!, n = r.children[0] as HTMLElement; r.dataset.cle = 'autre étape'; n.innerHTML = '<span>Ancien nom</span>'; n.style.transform = 'none'; m.rendre(); return n.style.transform }); expect(place, 'un nom périmé n’est pas déplacé').toBe('none')
+})

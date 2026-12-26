@@ -1,5 +1,5 @@
 /** Contrôle visuel des leçons : à chaque étape, aucun nom ne doit couvrir le texte, en toucher un autre, passer sous une barre ou sortir de l'écran.
- *  node scripts/validation/etiquettes.mjs /maladies/zona,/svt/t-atp [adresse] [mobile]      ou « tout » pour les 490 leçons, « tout:1/3 » pour un tiers, « bases » pour les bases seules */
+ *  node scripts/validation/etiquettes.mjs /maladies/zona,/svt/t-atp [adresse] [mobile]      ou « tout » pour les 490 leçons, « tout:1/3 » pour un tiers, « bases » pour les bases seules ; PAGES_A_LA_FOIS=3 sur un ordinateur déjà occupé */
 import fs from 'node:fs'
 import { chromium } from 'playwright'
 const [quoi = 'tout', base = 'http://localhost:4180', ecran] = process.argv.slice(2), mobile = ecran === 'mobile', noms = (d) => fs.readdirSync(`public/vignettes/${d}`).map((f) => f.replace('.webp', ''))
@@ -24,16 +24,18 @@ const releve = (mobile) => {
 const etape = (e) => (document.querySelectorAll('[role=group][aria-label="Étapes"] button')[e - 1] ?? document.querySelectorAll('section[aria-label="Étape"] > div[aria-hidden] button')[e - 1])?.click()
 /** Image finale de l'extrait, celle qui reste à l'écran. */
 const fin = () => { const f = window.LECON?.film; if (f) { const b = f.borne; f.pause(); if (b?.une) f.aller(Math.max(b.de, b.a - 1e-3)) } }
+/** Animations réduites et caméra arrêtée : mêmes positions finales, sans attendre une durée fixe. */
+const calme = (p) => p.waitForFunction(() => !window.ANATOMIA?.m.camera.enMouvement, null, { polling: 'raf', timeout: 4000 }).catch(() => {})
 const ouvrier = async () => {
-  const p = await b.newPage(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : { viewport: { width: 1440, height: 900 } }), err = []; p.on('pageerror', (e) => err.push(String(e))); p.on('console', (m) => m.type() === 'error' && err.push(m.text()))
+  const p = await b.newPage(mobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' } : { viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }), err = []; p.on('pageerror', (e) => err.push(String(e))); p.on('console', (m) => m.type() === 'error' && err.push(m.text()))
   for (let u; (u = L.shift()); ) try {
     await p.goto(`${base}${u}?test=1&e=1`); await p.waitForSelector('[data-pret="1"]', { state: 'attached', timeout: 25000 }); let vues = 0
     for (let e = 1; e < 40; e++) {
-      if (e > 1) await p.evaluate(etape, e); await p.waitForTimeout(560); if (await p.locator('[aria-label="Réponses"]').count()) break
-      await p.evaluate(fin); await p.waitForTimeout(240); vues++; let r = await p.evaluate(releve, mobile)
+      if (e > 1) await p.evaluate(etape, e); await p.waitForTimeout(150); await calme(p); if (await p.locator('[aria-label="Réponses"]').count()) break
+      await p.evaluate(fin); await p.waitForTimeout(120); await calme(p); vues++; let r = await p.evaluate(releve, mobile)
       if (r.length) { await p.waitForTimeout(1800); r = await p.evaluate(releve, mobile) } /* la caméra bougeait peut-être encore */ if (r.length) dire(`${u}?e=${e} : ${r.join(' ; ')}`)
     }
     if (err.length) dire(u, 'ERREUR', err.splice(0).slice(0, 2).join(' | ').slice(0, 300)); if (vues < 4) dire(u, 'étapes vues :', vues)
   } catch (x) { dire(u, 'ÉCHEC', String(x).slice(0, 160)) }
 }
-await Promise.all(Array.from({ length: 6 }, ouvrier)); await b.close(); console.log(`${total} leçons, ${alertes} alerte${alertes > 1 ? 's' : ''}`)
+await Promise.all(Array.from({ length: +(process.env.PAGES_A_LA_FOIS ?? 6) }, ouvrier)); await b.close(); console.log(`${total} leçons, ${alertes} alerte${alertes > 1 ? 's' : ''}`)

@@ -7,10 +7,10 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | À réaliser | 0 |
 | En cours | 0 |
 | À vérifier | 15 |
-| Terminée et vérifiée | 1448 |
+| Terminée et vérifiée | 1460 |
 | Partiellement réalisée | 14 |
 | Bloquée par une dépendance identifiée | 1 |
-| **Total** | **1478** |
+| **Total** | **1490** |
 
 ## S01 — Organisation autonome et mémoire persistante
 
@@ -1739,3 +1739,20 @@ Fichier généré par `scripts/validation/roadmap.py` à partir de `MASTER_SPEC.
 | S50-014 | 50.4 Exigences › Chaque sujet cite ses sources. Aucun chiffre inventé, aucun diagnostic, aucun conseil personnalisé, aucune dose de médicament | Terminée et vérifiée |  |
 | S50-015 | 50.4 Exigences › Les simplifications et les limites du modèle masculin sont écrites sur chaque sujet | Terminée et vérifiée |  |
 | S50-016 | 50.4 Exigences › Les situations d'urgence sont signalées clairement, avec les numéros d'appel en France et en Europe | Terminée et vérifiée |  |
+
+## S51 — Les bases
+
+| Id | Exigence | État | Note |
+|---|---|---|---|
+| S51-001 | 51.1 Une partie pour commencer › Une page « Les bases », visible depuis l'accueil et Apprendre, pour quelqu'un qui part de zéro | Terminée et vérifiée |  |
+| S51-002 | 51.1 Une partie pour commencer › Se repérer : anatomie et physiologie, position de référence et directions, plans de coupe, cavités, niveaux d'organisation, systèmes, formes des os | Terminée et vérifiée |  |
+| S51-003 | 51.1 Une partie pour commencer › Les quatre tissus : épithélial et glandes, musculaire, nerveux et ses cellules de soutien, conjonctif sous toutes ses formes | Terminée et vérifiée |  |
+| S51-004 | 51.1 Une partie pour commencer › De quoi c'est fait : muscle, os et os au microscope, peau, tube digestif, conduits, cœur, vaisseaux, nerf, cerveau, foie, poumon, rein, ganglion | Terminée et vérifiée |  |
+| S51-005 | 51.1 Une partie pour commencer › L'équilibre du corps : homéostasie, milieu intérieur, équilibre acido-basique | Terminée et vérifiée |  |
+| S51-006 | 51.1 Une partie pour commencer › Les sens : sensations générales, œil, oreille, nez et langue, vus de l'intérieur | Terminée et vérifiée |  |
+| S51-007 | 51.1 Une partie pour commencer › Le même format guidé que les autres leçons, en 3D, avec questions et références | Terminée et vérifiée |  |
+| S51-008 | 51.2 Les tissus partout › La fiche de chaque pièce du corps dit de quels tissus elle est faite et ouvre la leçon qui la montre de l'intérieur | Terminée et vérifiée |  |
+| S51-009 | 51.2 Les tissus partout › Le corps entier peut se colorer par tissu | Terminée et vérifiée |  |
+| S51-010 | 51.2 Les tissus partout › Les maladies, les animations et les chapitres de SVT renvoient aux bases utiles | Terminée et vérifiée |  |
+| S51-011 | 51.3 Exigences › Les erreurs présentes dans les notes de départ ne sont pas reprises | Terminée et vérifiée |  |
+| S51-012 | 51.3 Exigences › Chaque leçon cite ses sources. Les simplifications sont écrites dans les limites connues | Terminée et vérifiée |  |

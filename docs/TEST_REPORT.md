@@ -7,12 +7,12 @@ Derniers lancements : 26 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 | Série | Commande | Résultat |
 |---|---|---|
 | Types et compilation | `npm run build` | Aucune erreur |
-| Tests unitaires et d'intégration | `npx vitest run` | 1 115 réussis sur 1 115 |
-| Chrome (ordinateur) | `npx playwright test --project=chrome` | 134 réussis sur 134 |
-| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 84 réussis sur 84 |
+| Tests unitaires et d'intégration | `npx vitest run` | 1 160 réussis sur 1 160 |
+| Chrome (ordinateur) | `npx playwright test --project=chrome` | 147 réussis sur 147 |
+| WebKit (moteur de Safari) | `npx playwright test --project=webkit` | 95 réussis, 1 ignoré (lecture du presse-papiers, essayée dans Chrome seulement) |
 | Android simulé (Pixel 7) | `npx playwright test --project=mobile` | 9 réussis sur 9 |
 | iPhone 15 simulé | `npx playwright test --project=iphone` | 6 réussis, 3 ignorés (gestes à plusieurs doigts simulables dans Chrome seulement) |
-| Étiquettes, ordinateur et téléphone | `node scripts/validation/etiquettes.mjs tout` | 453 leçons, aucune alerte |
+| Étiquettes, ordinateur et téléphone | `node scripts/validation/etiquettes.mjs tout` | 490 leçons, aucune alerte |
 | Stabilité | `npx playwright test --project=stabilite` | 2 réussis sur 2 |
 | Collisions | `./scripts/rig/controle.sh` | 1 530 poses mesurées, voir [ANATOMY_VALIDATION.md](ANATOMY_VALIDATION.md) |
 | Dimensions | `.venv/bin/python scripts/validation/mesures.py` | 14 sur 15 dans les valeurs publiées |
@@ -21,9 +21,9 @@ Derniers lancements : 26 décembre 2026, version compilée, Mac M4 (macOS 27.2),
 
 Safari refuse plus de 100 changements d'adresse en 10 secondes : le test des leçons y avance donc plus lentement, à un rythme qu'aucun lecteur n'atteint.
 
-Le 26 décembre, les séries ont été lancées par lots, en parallèle. Les tests hors connexion remplacent un fichier de `dist` le temps d'un essai : ils se lancent seuls, sinon une page ouverte par un autre test peut se recharger.
+Le 26 décembre, les séries ont été lancées par lots. Trop de navigateurs 3D à la fois saturent l'ordinateur et font dépasser les délais : cinq au plus pour Chrome, trois ou quatre pour WebKit. Les tests hors connexion remplacent un fichier de `dist` le temps d'un essai : ils se lancent seuls, sinon une page ouverte par un autre test peut se recharger.
 
-Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de sécurité de l'hébergeur (`node scripts/servir.mjs`), sauf les cinq tests hors connexion, qui lancent leur propre serveur pour pouvoir le couper.
+Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de sécurité de l'hébergeur (`node scripts/servir.mjs`), sauf les six tests hors connexion, qui lancent leur propre serveur pour pouvoir le couper.
 
 ## Ce que couvrent les tests
 
@@ -31,7 +31,7 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 - **Contenu pédagogique** : chaque processus a ses étapes sans trou, ses sources, ses limites et son image ; chaque élément d'un parcours existe ; chaque cours a son groupe et son image ; chaque exercice tient dans l'écran d'un téléphone.
 - **Blessures et maladies** : chacun des 172 sujets a sa fiche, ses sources, son film et son instant sain ; il s'ouvre, déroule toutes ses étapes dans toutes ses vues et reste dessiné ; il sort en premier quand on cherche son nom.
 - **Leçons guidées** : les 490 leçons (37 bases, 172 maladies, 78 processus, 43 chapitres, 160 mouvements) sont lues de la première à la dernière étape dans Chrome et WebKit ; le modèle est dessiné et la leçon se termine. Un contrôle vérifie aussi les textes : mots savants définis, phrases courtes, réponses uniques, vouvoiement partout.
-- **Étiquettes** : à chaque étape de chaque leçon, sur ordinateur et sur téléphone, aucun nom ne couvre le texte, n'en touche un autre, ne passe sous une barre ou ne sort de l'écran (`node scripts/validation/etiquettes.mjs`).
+- **Étiquettes** : à chaque étape de chaque leçon, sur ordinateur et sur téléphone, aucun nom ne couvre le texte, n'en touche un autre, ne passe sous une barre ou ne sort de l'écran (`node scripts/validation/etiquettes.mjs`). Le contrôle attend l'arrêt de la caméra au lieu d'une durée fixe ; les deux méthodes, comparées sur 648 noms, donnent les mêmes résultats.
 - **Les bases** : les 37 leçons ont leur texte, leurs questions, leurs références et leur image ; chaque pièce de l'atlas reçoit ses tissus et une leçon qui existe, et chaque règle sert au moins une fois ; la page, la recherche, la fiche d'un organe, le corps par tissu, le lien partagé et les renvois depuis une maladie, une animation ou un chapitre sont essayés dans le navigateur.
 - **SVT** : chacun des 43 chapitres a son texte, son vocabulaire, ses liens valides et 6 questions à réponse unique.
 - **Logique** : recherche (accents, fautes, synonymes), couches, visibilité, opacité, isolation, vue éclatée et retour exact à la place d'origine, coupes, rotations, annuler et rétablir, export et import d'une scène, stockage local, ensembles hors connexion.
@@ -79,6 +79,7 @@ Tous les parcours Chrome, WebKit et mobiles ont tourné avec les en-têtes de s�
 | Le nouveau menu « Bases » faisait déborder l'en-tête sur tablette | En-tête resserré entre 768 et 1 024 pixels |
 | Cartes « Les bases » trop larges de 5 pixels dans les chapitres de SVT sur un écran de 360 pixels | Cartes qui se resserrent, texte sur deux lignes |
 | Leçon sur l'homéostasie : au téléphone, « Cœur » se posait sur un autre nom et la courbe sortait de l'écran | Vue recadrée |
+| Dans Safari, une image dessinée juste avant le changement des noms pouvait lever une erreur, vue une fois sur 490 leçons | Les noms ne sont placés que s'ils correspondent à l'instant dessiné ; un test rejoue le cas |
 | Contour du pavillon de l'oreille interrompu | Contour refermé |
 | Tutoriel posé sur la tête du modèle, barres sous les panneaux | Marges recalculées |
 

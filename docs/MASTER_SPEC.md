@@ -3184,3 +3184,28 @@ Demande du 24 décembre 2026. Elle prolonge la section 49.
 - Chaque sujet cite ses sources. Aucun chiffre inventé, aucun diagnostic, aucun conseil personnalisé, aucune dose de médicament.
 - Les simplifications et les limites du modèle masculin sont écrites sur chaque sujet.
 - Les situations d'urgence sont signalées clairement, avec les numéros d'appel en France et en Europe.
+
+# 51. LES BASES
+
+Demande du propriétaire du 26 décembre 2026, d'après ses anciens micro-cours : tout ce qu'il faut savoir avant le reste, très simple à comprendre, mais complet et précis.
+
+## 51.1 Une partie pour commencer
+
+- Une page « Les bases », visible depuis l'accueil et Apprendre, pour quelqu'un qui part de zéro.
+- Se repérer : anatomie et physiologie, position de référence et directions, plans de coupe, cavités, niveaux d'organisation, systèmes, formes des os.
+- Les quatre tissus : épithélial et glandes, musculaire, nerveux et ses cellules de soutien, conjonctif sous toutes ses formes.
+- De quoi c'est fait : muscle, os et os au microscope, peau, tube digestif, conduits, cœur, vaisseaux, nerf, cerveau, foie, poumon, rein, ganglion.
+- L'équilibre du corps : homéostasie, milieu intérieur, équilibre acido-basique.
+- Les sens : sensations générales, œil, oreille, nez et langue, vus de l'intérieur.
+- Le même format guidé que les autres leçons, en 3D, avec questions et références.
+
+## 51.2 Les tissus partout
+
+- La fiche de chaque pièce du corps dit de quels tissus elle est faite et ouvre la leçon qui la montre de l'intérieur.
+- Le corps entier peut se colorer par tissu.
+- Les maladies, les animations et les chapitres de SVT renvoient aux bases utiles.
+
+## 51.3 Exigences
+
+- Les erreurs présentes dans les notes de départ ne sont pas reprises.
+- Chaque leçon cite ses sources. Les simplifications sont écrites dans les limites connues.

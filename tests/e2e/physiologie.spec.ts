@@ -15,7 +15,7 @@ for (const [i, lot] of lots.entries()) test(`chaque processus s’ouvre, déroul
     await page.goto(`/physiologie/${p.id}?video=1&test=1`); await expect(page.locator('[data-pret="1"]')).toBeAttached({ timeout: 25_000 }); await expect(t(page, 'titre-processus')).toHaveText(p.nom); expect((await P(page)).id).toBe(p.id)
     await expect.poll(async () => (await P(page)).u).toBeGreaterThan(0.002); const n = await t(page, 'phase').count(); expect(n).toBeGreaterThan(1)
     for (let e = 0; e < n; e++) { await t(page, 'phase').nth(e).click(); const x = await P(page); expect(x.phase).toBe(e); expect(x.lecture).toBe(false) }
-    await page.waitForTimeout(150); expect(await contours(page), `${p.nom} est dessiné`).toBeGreaterThan(0.02)
+    await page.waitForTimeout(150); await expect.poll(() => contours(page), { message: `${p.nom} est dessiné`, timeout: 5000 }).toBeGreaterThan(0.02) // la caméra peut encore bouger
     if (await t(page, 'affichage').count()) { await t(page, 'affichage').click(); const I = page.getByRole('switch'); for (let k = 0; k < (await I.count()); k++) { await I.nth(k).click(); await I.nth(k).click() } }
     await t(page, 'lecture').click(); expect((await P(page)).lecture).toBe(true)
   })
