@@ -14,7 +14,10 @@ export function Reperes({ c, j, mobile, grand }: { c: Contexte; j: Projecteur; m
           const px = Math.min(cam.w - w / 2 - 5, Math.max(w / 2 + 5, q[0])); let py = q[1]; if (!dehors && x.t.length > 3) { for (const o of ecrits) if (Math.abs(o.x - px) < (o.w + w) / 2 + 4 && Math.abs(o.y - py) < ligne) py = o.y - ligne; ecrits.push({ x: px, y: py, w }) }
           (n.lastElementChild as HTMLElement).style.transform = 'translate(-50%,-50%)'; n.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)` }
          return { x: q[0], y: q[1], ty: q[1], g: q[0] < mil, w, n, dehors: dehors || !!x.pose } }).filter((x) => !x.dehors)
-      for (const g of [true, false]) { const l = P.filter((x) => x.g === g).sort((a, b) => a.y - b.y); for (let k = 0; k < 3; k++) for (let i = 1; i < l.length; i++) { const d = (grand ? 38 : 25) - (l[i].ty - l[i - 1].ty); if (d > 0) { l[i].ty += d / 2; l[i - 1].ty -= d / 2 } } }
+      for (const g of [true, false]) { const l = P.filter((x) => x.g === g).sort((a, b) => a.y - b.y); for (let k = 0; k < 3; k++) for (let i = 1; i < l.length; i++) { const d = (grand ? 38 : 25) - (l[i].ty - l[i - 1].ty); if (d > 0) { l[i].ty += d / 2; l[i - 1].ty -= d / 2 } }
+        // repoussés contre le haut ou le bas de la vue, ils se rangent les uns après les autres au lieu de se tasser
+        let haut = M.h + 14, bas = cam.h - M.b - 12; for (const x of l) { x.ty = Math.max(x.ty, haut); haut = x.ty + (grand ? 38 : 25) }
+        for (let i = l.length - 1; i >= 0; i--) { l[i].ty = Math.min(l[i].ty, bas); bas = l[i].ty - (grand ? 38 : 25) } }
       const e0 = mobile ? 22 : grand ? 54 : 34; for (const x of P) { const dx = x.g ? -e0 : e0, dy = Math.min(cam.h - M.b - 12, Math.max(M.h + 14, x.ty)) - x.y; let ox = dx; const bx = x.x + (x.g ? dx - x.w : dx); if (bx < M.g + 6) ox += M.g + 6 - bx; if (bx + x.w > cam.w - M.d - 6) ox -= bx + x.w - (cam.w - M.d - 6); x.n.style.transform = `translate(${x.x.toFixed(1)}px,${x.y.toFixed(1)}px)`; const li = x.n.children[1].firstElementChild as SVGLineElement; li.setAttribute('x2', ox.toFixed(1)); li.setAttribute('y2', dy.toFixed(1)); (x.n.lastElementChild as HTMLElement).style.transform = `translate(${(x.g ? ox - x.w : ox).toFixed(1)}px,calc(${dy.toFixed(1)}px - 50%))` }
     }
     maj(); return c.m.on('image', maj)
