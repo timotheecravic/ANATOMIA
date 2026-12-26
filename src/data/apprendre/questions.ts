@@ -15,8 +15,12 @@ export function avecArticle(nom: string): string { const g = genre(nom), n = /^[
 const COURTS: Record<string, string> = { 'g:foie': 'Foie', 'g:colon': 'Côlon', 'g:coeur': 'Cœur' }
 const sansCote = (n: string) => n.replace(/ (droite?s?|gauches?)(?= \(|$)/, '')
 /** Construit une cible depuis un identifiant de concept ou de groupe. */
+const ENVELOPPE = /^(articular-capsule|.*bursa|zona-orbicularis|pleura|greater-omentum|lesser-omentum|mesocolon|platysma$|investing|spinal-dura|pericardium|peritoneum)/
 export function cibleDe(atlas: Atlas, sv: Savoir, id: string, cote: 'r' | 'l' | null = null): Cible | null {
-  const att = atlas.sys('attaches'); if (id.startsWith('g:')) {
+  const att = atlas.sys('attaches'), at = id.startsWith('s:') ? -1 : id.indexOf('@'); if (at > 0) return cibleDe(atlas, sv, id.slice(0, at), id.slice(at + 1) as 'r' | 'l') // « femur@r » : un seul côté
+  // un ou plusieurs systèmes entiers, d'un seul côté si besoin (« s:muscles@r+nerfs ») ; les grandes enveloppes, qui cacheraient le reste, n'en font pas partie
+  if (id.startsWith('s:')) { const D = new Map(id.slice(2).split('+').map((k) => { const [n, c] = k.split('@'); return [atlas.sys(n), c] as const })), S = [...D.keys()], sids = atlas.structures.filter((s) => s.c >= 0 && D.has(s.sys) && (!D.get(s.sys) || s.cote === D.get(s.sys) || s.cote === 'm') && !ENVELOPPE.test(atlas.concepts[s.c].id)).map((s) => s.sid); return sids.length ? { id, nom: atlas.systemes[S[0]].fr, cote: 'm', sids, ok: sids, concept: atlas.structures[sids[0]].c, fiche: null, texte: '' } : null }
+  if (id.startsWith('g:')) {
     const g = sv.parId.get(id.slice(2)); if (!g) return null; const tous = g.membres.flatMap((i) => atlas.concepts[i].sids).filter((s) => atlas.structures[s].sys !== att), lat = tous.some((s) => atlas.structures[s].cote === 'r') && tous.every((s) => atlas.structures[s].cote !== 'm'), c = lat && cote ? cote : 'm', sids = c === 'm' ? tous : tous.filter((s) => atlas.structures[s].cote === c); if (!sids.length) return null
     return { id, nom: avecCote(COURTS[id] ?? g.fr, c), cote: c, sids, ok: sids, concept: g.membres[0], fiche: null, texte: [g.s, g.d].filter(Boolean).join(' ') }
   }

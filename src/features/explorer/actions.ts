@@ -1,5 +1,5 @@
 /** Actions de l'explorateur, partagées par les boutons, le menu contextuel et le clavier. */
-import type { V3 } from '@/data/atlas'
+import type { Atlas, V3 } from '@/data/atlas'
 import { relations } from '@/data/fiches'
 import { VUES, type Vue } from '@/engine/camera/camera'
 import { contexte, type Contexte } from '@/engine/partage'
@@ -36,7 +36,9 @@ export function attaches(l = selection()) { lier(l, (r) => [...r.attaches.o, ...
 export const voisins = (l = selection()) => { lier(l, (r) => r.voisins, 'Aucune structure voisine enregistrée.'); avec((c) => { const e = l.filter((k) => ['peau', 'cavites'].includes(c.atlas.systemes[c.atlas.structures[k].sys].id)); if (!e.length) return; mod((s) => ({ opacites: { ...s.opacites, ...Object.fromEntries(e.map((k) => [k, 0.18])) } }), true); S().finGeste() }) }
 export const nerfs = (l = selection()) => lier(l, (r) => r.nerfs, 'Le nerf de cette structure n’est pas relié à un modèle 3D.')
 export const vaisseaux = (l = selection()) => lier(l, (r) => r.vaisseaux, 'Les vaisseaux de cette structure ne sont pas reliés à un modèle 3D.')
-export const preset = (id: string) => { const p = PRESETS.find((x) => x.id === id); if (p) mod((s) => ({ ...scene0(), cote: s.cote, region: s.region, titre: s.titre, etiquettes: s.etiquettes, ...p.scene })) }
+/** Vue des tissus : muscles en place d'un côté du corps, retirés de l'autre pour voir les os, les nerfs et les organes. */
+const moitie = (id: string, a: Atlas): Partial<Scene> => (id === 'tissus' ? { masquees: a.structures.filter((s) => (s.cote === 'l' && ['muscles', 'tendons'].includes(a.systemes[s.sys].id)) || a.concepts[s.c]?.id === 'greater-omentum').map((s) => s.sid) } : {})
+export const preset = (id: string) => { const p = PRESETS.find((x) => x.id === id); if (p) mod((s) => ({ ...scene0(), cote: s.cote, region: s.region, titre: s.titre, etiquettes: s.etiquettes, ...p.scene, ...moitie(p.id, contexte()!.atlas) })) }
 export const couche = (id: string, p: Partial<Couche>, geste = false) => mod((s) => ({ couches: { ...s.couches, [id]: { ...s.couches[id], ...p } } }), geste)
 export const isolerCouche = (id: string) => mod((s) => ({ couches: Object.fromEntries(Object.entries(s.couches).map(([k, c]) => [k, { ...c, v: k === id || (c.verrou && c.v) }])), isole: null }))
 export function vue(v: Vue) { avec((c) => { const l = selection(); if (v === 'perspective' && !l.length) c.ctl.cadrer(undefined, { angle: VUES[v] }); else c.m.camera.aller({ t: VUES[v][0], p: VUES[v][1] }) }) }
@@ -79,7 +81,7 @@ export function ouvrir(c: Contexte, q: URLSearchParams): boolean {
   if (q.has('r')) { const r = atlas.regParId.get(q.get('r')!); if (!r) return false; const sys = q.get('sys')?.split(','), cadre = cadreRegion(atlas, r.id, cote, sys), dos = ['dos', 'nuque', 'lombaire', 'scapulaire', 'fessiere', 'poplite', 'mollet', 'occiput'].includes(r.id)
     const vis = sys ? sysVis([...sys, 'squelette']) : couches(['muscles', 'tendons', 'articulations', 'squelette', 'sens']), plan = q.get('p') as Scene['plan'] | null; go({ ...base, couches: sys && !sys.includes('squelette') && !sys.includes('muscles') ? { ...vis, squelette: { ...vis.squelette, o: 0.16 } } : vis, region: r.id, plan: plan === 'superficiel' || plan === 'profond' ? plan : 'tous', titre: r.fr }, cadre, dos ? VUES.dos : VUES.face); return true }
   if (q.has('sys')) { const l = q.get('sys')!.split(',').filter((x) => atlas.sysParId.has(x)); if (!l.length) return false; const seul = l.some((x) => ['squelette', 'muscles', 'peau'].includes(x)); go({ ...base, couches: couches([...l, ...(seul ? [] : ['squelette'])], seul ? {} : { squelette: 0.14 }), titre: l.length === 1 ? atlas.sysParId.get(l[0])!.fr : null }, null); return true }
-  if (q.has('p')) { const p = PRESETS.find((x) => x.id === q.get('p')); if (!p) return false; go({ ...base, ...p.scene, titre: p.nom }, null); return true }
+  if (q.has('p')) { const p = PRESETS.find((x) => x.id === q.get('p')); if (!p) return false; go({ ...base, ...p.scene, ...moitie(p.id, atlas), titre: p.nom }, null); return true }
   if (q.has('reprendre') || q.has('config')) { const L = useLocal.getState(), d = q.has('config') ? L.configs.find((x) => x.id === q.get('config')) : L.derniere; if (!d) return false; try { const x = importerScene(d.scene, ids()); S().charger(x.scene); requestAnimationFrame(() => { c.ctl.appliquer(S().scene); if (x.camera) c.m.camera.aller(x.camera, 0) }); return true } catch { return false } }
   return false
 }

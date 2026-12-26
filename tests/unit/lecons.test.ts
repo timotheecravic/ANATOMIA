@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { leconMaladie, leconProcessus, leconSvt } from '@/data/lecons'
+import { BASES } from '@/data/bases/liste'
+import { leconBase, leconMaladie, leconProcessus, leconSvt } from '@/data/lecons'
 import type { Lecon } from '@/data/lecons/lire'
 import { MALADIES } from '@/data/maladies/liste'
 import { PROCESSUS } from '@/data/processus/liste'
@@ -35,13 +36,14 @@ async function verifier(L: Lecon | undefined, id: string, min: number) {
 describe('Leçons guidées', () => {
   it.each(MALADIES.map((m) => [m.id, m] as const))('maladie %s', async (id, m) => { const L = await leconMaladie(m); await verifier(L, id, 5); expect(L!.signes?.texte.length, id).toBeGreaterThan(40); expect(L!.questions, id).toHaveLength(2) })
   it.each(PROCESSUS.map((p) => [p.id, p] as const))('physiologie %s', async (id, p) => { const L = await leconProcessus(p); await verifier(L, id, 4); expect(L!.questions, id).toHaveLength(2) })
+  it.each(BASES.map((b) => [b.id, b] as const))('bases %s', async (id, b) => { const L = await leconBase(b); await verifier(L, id, 6); expect(L!.questions.length, id).toBeGreaterThan(2); expect(L!.etapes[b.image - 1], `${id} : image`).toBeTruthy() })
   it.each(CHAPITRES.map((c) => [c.id, c] as const))('SVT %s', async (id, c) => { await verifier(await leconSvt(c), id, 6) })
 })
 
 describe('Le ton', () => {
   it('toutes les leçons vouvoient le lecteur, sauf dans une parole citée', async () => {
     const tu = /(?<![A-Za-zà-ÿ’])(tu|ton|ta|tes|toi|te)(?![A-Za-zà-ÿ’])|-toi(?![a-zà-ÿ])/i
-    const L = await Promise.all([...MALADIES.map(async (m) => [m.id, await leconMaladie(m)] as const), ...PROCESSUS.map(async (p) => [p.id, await leconProcessus(p)] as const), ...CHAPITRES.map(async (c) => [c.id, await leconSvt(c)] as const)])
+    const L = await Promise.all([...MALADIES.map(async (m) => [m.id, await leconMaladie(m)] as const), ...PROCESSUS.map(async (p) => [p.id, await leconProcessus(p)] as const), ...CHAPITRES.map(async (c) => [c.id, await leconSvt(c)] as const), ...BASES.map(async (b) => [b.id, await leconBase(b)] as const)])
     const fautes = L.flatMap(([id, l]) => [l?.intro, ...(l?.etapes ?? []).flatMap((e) => [e.nom, e.texte, e.donc]), l?.signes?.texte].filter((t) => t && tu.test(t.replace(/«[^»]*»/g, ''))).map((t) => `${id} : ${t}`))
     expect(fautes).toEqual([])
   })

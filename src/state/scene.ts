@@ -23,7 +23,7 @@ export interface Scene {
   profondeur: { v: number; portee: Portee; cible: string | null; sids: number[] }
   eclate: { v: number; methode: MethodeEclate; axe: 'x' | 'y' | 'z'; portee: Portee; ampleur: number; lignes: boolean }
   places: Record<number, Placement>; verrous: number[]
-  coupe: Coupe; etiquettes: ModeEtiquettes; rayonX: boolean
+  coupe: Coupe; etiquettes: ModeEtiquettes; rayonX: boolean; /** chaque pièce prend la couleur de son tissu principal */ tissus: boolean
   /** Fil d'Ariane : comment l'utilisateur est arrivé ici. */
   titre: string | null
 }
@@ -32,7 +32,7 @@ export const SYSTEMES = ['peau', 'graisse', 'fascias', 'muscles', 'tendons', 'ar
 /** Les cavités entourent les organes : translucides d'office. */
 const OP0: Record<string, number> = { cavites: 0.38 }
 export const couches = (vis: string[], op: Record<string, number> = {}): Record<string, Couche> => Object.fromEntries(SYSTEMES.map((s) => [s, { v: vis.includes(s), o: op[s] ?? OP0[s] ?? 1, verrou: false, col: null }]))
-export const scene0 = (): Scene => ({ couches: couches(['muscles', 'tendons', 'articulations', 'squelette', 'sens']), masquees: [], forcees: [], opacites: {}, couleurs: {}, isole: null, reste: 0, selection: [], cote: 'tous', region: null, plan: 'tous', profondeur: { v: 0, portee: 'corps', cible: null, sids: [] }, eclate: { v: 0, methode: 'anatomique', axe: 'y', portee: 'corps', ampleur: 1, lignes: true }, places: {}, verrous: [], coupe: { ...COUPE0 }, etiquettes: 'selection', rayonX: false, titre: null })
+export const scene0 = (): Scene => ({ couches: couches(['muscles', 'tendons', 'articulations', 'squelette', 'sens']), masquees: [], forcees: [], opacites: {}, couleurs: {}, isole: null, reste: 0, selection: [], cote: 'tous', region: null, plan: 'tous', profondeur: { v: 0, portee: 'corps', cible: null, sids: [] }, eclate: { v: 0, methode: 'anatomique', axe: 'y', portee: 'corps', ampleur: 1, lignes: true }, places: {}, verrous: [], coupe: { ...COUPE0 }, etiquettes: 'selection', rayonX: false, tissus: false, titre: null })
 export interface Preset { id: string; nom: string; aide: string; scene: Partial<Scene> }
 const ORG = ['coeur', 'respiratoire', 'digestif', 'urinaire', 'endocrinien', 'genital']
 export const PRESETS: Preset[] = [
@@ -49,6 +49,7 @@ export const PRESETS: Preset[] = [
   { id: 'muscles-tendons', nom: 'Muscles et tendons', aide: 'Sans les os', scene: { couches: couches(['muscles', 'tendons', 'fascias'], { fascias: 0.25 }) } },
   { id: 'organes-vaisseaux', nom: 'Organes et vaisseaux', aide: 'Viscères et leurs vaisseaux', scene: { couches: couches([...ORG, 'arteres', 'veines']) } },
   { id: 'lymphe', nom: 'Système lymphatique', aide: 'Nœuds, rate, thymus et tonsilles', scene: { couches: couches(['lymphatique', 'peau', 'squelette'], { peau: 0.1, squelette: 0.12 }) } },
+  { id: 'tissus', nom: 'Les quatre tissus', aide: 'Chaque pièce prend la couleur de son tissu', scene: { couches: couches(['muscles', 'tendons', 'articulations', 'squelette', 'nerfs', 'snc', 'sens', 'coeur', 'respiratoire', 'digestif', 'urinaire', 'endocrinien', 'genital']), tissus: true } },
   { id: 'radio', nom: 'Vue radiographique', aide: 'Rendu pédagogique, pas une vraie radiographie', scene: { couches: couches(['squelette', 'peau', 'respiratoire', 'coeur'], {}), rayonX: true } },
 ]
 interface EtatScene {
@@ -97,7 +98,7 @@ export function importerScene(e: unknown, ids: Ids): { scene: Scene; camera?: Po
   if (b.eclate) s.eclate = { ...s.eclate, ...Object.fromEntries(Object.entries(b.eclate).filter(([k, v]) => k in s.eclate && typeof v === typeof (s.eclate as any)[k])), v: num(b.eclate.v, 0, 0, 1), ampleur: num(b.eclate.ampleur, 1, 0.3, 2) }
   if (b.coupe) s.coupe = { ...s.coupe, ...Object.fromEntries(Object.entries(b.coupe).filter(([k, v]) => k in s.coupe && typeof v === typeof (s.coupe as any)[k])), pos: num(b.coupe.pos, 0.5, 0, 1) }
   if (['aucune', 'selection', 'principales', 'toutes', 'muscles', 'os', 'organes', 'nerfs', 'vaisseaux', 'pointeur'].includes(b.etiquettes)) s.etiquettes = b.etiquettes as ModeEtiquettes
-  s.rayonX = !!b.rayonX; if (typeof b.titre === 'string') s.titre = b.titre.slice(0, 80)
+  s.rayonX = !!b.rayonX; s.tissus = !!b.tissus; if (typeof b.titre === 'string') s.titre = b.titre.slice(0, 80)
   const c = x.camera as any, camera = c && Array.isArray(c.c) ? { c: [0, 1, 2].map((i) => num(c.c[i], 0, -3, 3)) as V3, d: num(c.d, 4, 0.018, 12), t: num(c.t, 0), p: num(c.p, 1.57, 0, Math.PI) } : undefined
   return { scene: s, camera }
 }

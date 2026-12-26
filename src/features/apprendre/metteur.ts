@@ -13,6 +13,8 @@ import { ACCENT, afficher, angle, DISCRET, recul } from './scene'
 export const NEUF = '#9B9DF2'
 /** Mouvements montrés avec le squelette entier, et non avec les seules pièces du cours. */
 const ENTIER = new Set<string>(['haut', 'bas', 'tronc', 'fonctionnel', 'reeducation', 'etirement', 'sport'])
+/** Pièces fines et pâles : une couleur franche quand l'étape montre tout leur système. */
+const VIF: Record<string, string> = { nerfs: '#E8A400', lymphatique: '#2E9E6B' }
 const attendre = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 export class Metteur {
   film: Projecteur | null = null; joueur: Joueur | null = null; private file: Promise<void> = Promise.resolve(); private tour = 0; private fermer_: (() => void) | null = null; private vol = 0; private fini = false
@@ -41,14 +43,17 @@ export class Metteur {
     const l = v.construit ? (os.length ? os : tous) : v.cote ? tous.filter((k) => H(k) < 0.3) : ['squelette', 'muscles'].includes(v.id) ? undefined : tous; ctl.cadrer(l?.length ? l : undefined, { angle: v.construit ? (this.pas.find((p) => p.e.vue)?.e.vue ?? [0.4, 1.48]) : [0.4, 1.48], ms, marge: 1.15 })
   }
   private cadrer(x: Pas, ms = 850) {
-    const { c } = this; if (!this.v.construit) { if (x.sids.length) c.ctl.cadrer(x.sids, { angle: x.e.vue ?? angle(c, x.sids), marge: (x.e.marge ? (1 / Math.max(0.2, x.e.marge)) * 0.8 : recul(c, x.sids)) * (x.noms.length > 1 ? 1.2 : 1), ms }); return }
+    const { c } = this; if (!this.v.construit) { if (x.sids.length) c.ctl.cadrer(x.sids, { angle: x.e.vue ?? angle(c, x.sids), marge: (x.e.marge ? (1 / Math.max(0.2, x.e.marge)) * 0.8 : x.e.c.startsWith('s:') ? 1.06 : recul(c, x.sids)) * (x.noms.length > 1 ? 1.2 : 1), ms }); return }
     // cours construit : on cadre ce qui se construit, sans les longues pièces voisines ni descendre sous une taille lisible
     const tout = x.cadre.length ? x.cadre : [...x.avant, ...x.neuf], l = x.cadre.length ? tout : tout.filter((s) => !this.long(s, x)), b = c.atlas.bornes(l.length ? l : tout), mini = this.v.mini ?? 0.035; for (let i = 0; i < 3; i++) { const m = (b.min[i] + b.max[i]) / 2, e = Math.max(mini, (b.max[i] - b.min[i]) / 2); b.min[i] = m - e; b.max[i] = m + e }
     c.m.camera.cadrer(b.min, b.max, { angle: x.e.vue ?? angle(c, x.neuf.length ? x.neuf : tout), marge: (x.e.marge ?? 1.22) * (x.noms.length > 1 ? 1.14 : 1), ms })
   }
   /** Une pièce longue (muscle de l'avant-bras, nerf) ne doit pas éloigner la caméra de ce qu'on construit. */
   private long(s: number, x: Pas) { const st = this.c.atlas.structures[s]; return x.avant.length > 0 && Math.hypot(...st.max.map((v, i) => v - st.min[i])) > (this.v.maxi ?? 0.12) }
-  private async montrer(x: Pas) { const nerf = this.v.groupe === 'nerfs' && this.v.montre.nerfs === 1, p = afficher(this.c, { montre: x.montre, sids: x.sids, viser: true, selection: [], ...(nerf && { col: new Map(x.sids.map((s) => [s, '#E8A400'])) }) }); await attendre(40); this.cadrer(x); await p }
+  private async montrer(x: Pas) {
+    if (x.montre.tissus) { const { tissus: _, ...montre } = x.montre, T = (await import('@/data/bases/composition')).teintesDuCorps(this.c.atlas), p = afficher(this.c, { montre, sids: x.sids, viser: true, selection: [], col: new Map(x.sids.flatMap((s): [number, string][] => (T.has(s) ? [[s, T.get(s)!]] : []))) }); await attendre(40); this.cadrer(x); return void (await p) }
+    const nerf = this.v.groupe === 'nerfs' && this.v.montre.nerfs === 1, p = afficher(this.c, { montre: x.montre, sids: x.sids, viser: true, selection: [], ...((nerf || x.e.c.startsWith('s:')) && { col: new Map(x.sids.flatMap((s): [number, string][] => { const k = nerf ? 'nerfs' : this.c.atlas.systemes[this.c.atlas.structures[s].sys].id; return VIF[k] ? [[s, VIF[k]]] : [] })) }) }); await attendre(40); this.cadrer(x); await p
+  }
   /** Affiche un ensemble construit : les autres structures sont absentes, pas seulement estompées. */
   private poser(l0: number[], neuf: number[], montre: Record<string, number>, places: Scene['places'] = {}, x?: Pas) {
     const fond = (x ?? this.pas[0])?.fond.filter((s) => !l0.includes(s)) ?? [], l = [...l0, ...fond], { atlas, ctl } = this.c, id = (s: number) => atlas.systemes[atlas.structures[s].sys].id, O = new Map(l.map((s) => [s, DISCRET.test(atlas.concepts[atlas.structures[s].c]?.id ?? '') ? Math.min(0.35, montre[id(s)] ?? 1) : (montre[id(s)] ?? 1)])), C = new Map(neuf.filter((s) => id(s) === 'squelette').map((s) => [s, NEUF])), s0 = scene0()

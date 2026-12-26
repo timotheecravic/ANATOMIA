@@ -12,6 +12,7 @@ const tourne = (q: number[], v: V3): V3 => { const t = [2 * (q[1] * v[2] - q[2] 
 export class Controleur {
   scene: Scene | null = null; visuel: Visuel | null = null; etiquettes: Etiquettes | null = null; rig: RigCourant | null = null; vie: { bits: Uint8Array; point(b: number, p: V3): V3; inverse(b: number, p: V3): V3 } | null = null
   /** Surcharges temporaires d'opacité et de couleur (exercices, physiologie, quiz). */
+  teintes: Map<number, string> | null = null
   extraO: Map<number, number> | null = null; extraC: Map<number, string> | null = null
   private cible = new Map<number, V3>(); private cleCible = ''; private v = 0; private vers = 0; private deplaces = new Set<number>(); private plan: THREE.Mesh; private lignes: THREE.LineSegments; private coul = new Map<number, string>(); vitesseEclate = 1; survol: number | null = null; surChange: (() => void) | null = null; private off: () => void
   constructor(public m: Moteur, public atlas: Atlas, hoteEtq?: HTMLElement) {
@@ -28,7 +29,8 @@ export class Controleur {
     if (chg('rayonX')) this.m.u.uRayonX.value = sc.rayonX ? 1 : 0
     const visu = chg('couches', 'masquees', 'forcees', 'opacites', 'isole', 'reste', 'cote', 'region', 'plan', 'profondeur', 'rayonX') || (chg('selection') && (sc.profondeur.v > 0 || [...(a?.selection ?? []), ...sc.selection].some((k) => transparents(this.atlas).has(k))))
     if (visu) { this.visuel = calculer(this.atlas, sc, this.extraO); const c = this.visuel.capsule, A = this.m.u.uMasqueA.value as THREE.Vector4, B = this.m.u.uMasqueB.value as THREE.Vector4; if (c) { A.set(c.a[0], c.a[1], c.a[2], c.r); B.set(c.b[0], c.b[1], c.b[2], 0.14) } else A.set(0, 0, 0, 0); p = this.m.appliquer(this.visuel, !!c) }
-    if (visu || chg('couleurs', 'couches')) this.couleurs(sc)
+    if (visu || chg('couleurs', 'couches', 'tissus')) this.couleurs(sc)
+    if (sc.tissus && !this.teintes) { this.teintes = new Map(); void import('@/data/bases/composition').then((x) => { this.teintes = x.teintesDuCorps(this.atlas); if (this.scene?.tissus) { this.couleurs(this.scene); this.m.demander() } }) }
     if (visu || chg('eclate', 'places', 'verrous', 'selection')) this.eclater(sc)
     if (visu || chg('coupe', 'eclate')) this.couper(sc)
     if (chg('selection')) this.m.marquer(sc.selection, this.survol)
@@ -39,6 +41,7 @@ export class Controleur {
   survoler(s: number | null) { if (s === this.survol) return; this.survol = s; this.m.marquer(this.scene?.selection ?? [], s) }
   private couleurs(sc: Scene) {
     const n = new Map<number, string>(); for (const s of this.atlas.structures) { const c = sc.couches[this.atlas.systemes[s.sys].id].col; if (c) n.set(s.sid, c) }
+    if (sc.tissus && this.teintes) for (const [k, c] of this.teintes) n.set(k, c)
     // pupille : derrière l'iris, l'intérieur de l'œil est sombre ; seul ou choisi, le cristallin garde sa couleur
     const S = this.atlas.parId, iris = S.get('iris')?.sids ?? []; for (const k of S.get('lens')?.sids ?? []) if (this.visuel && this.visuel.dehors[k] > 0 && !sc.selection.includes(k) && iris.some((i) => this.visuel!.dehors[i] > 0.5 && this.atlas.structures[i].cote === this.atlas.structures[k].cote)) n.set(k, '#15100E')
     for (const [k, c] of Object.entries(sc.couleurs)) n.set(+k, c); if (this.extraC) for (const [k, c] of this.extraC) n.set(k, c)

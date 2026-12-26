@@ -9,15 +9,16 @@ import { construire, type Entree, type Moteur, type Resultat } from '@/services/
 import { MOUVEMENTS_RECHERCHE } from '@/data/catalogue-mouvements'
 import { imageMaladie, maladieDe, MALADIES_RECHERCHE } from '@/data/maladies/liste'
 import { PROCESSUS_RECHERCHE } from '@/data/processus/liste'
+import { BASES_RECHERCHE } from '@/data/bases/liste'
 import { SVT_RECHERCHE } from '@/data/svt/liste'
 import { cx, Icone } from './ui'
 import { Vignette } from './Vignette'
 let pr: Promise<Moteur> | null = null
-export const moteurRecherche = () => (pr ??= Promise.all([chargerAtlas(), chargerSavoir(), chargerReliefs().catch(() => ({}))]).then(([a, s, r]) => construire(a, s, [...MOUVEMENTS_RECHERCHE, ...PROCESSUS_RECHERCHE, ...MALADIES_RECHERCHE, ...SVT_RECHERCHE], r)).catch((e) => { pr = null; throw e }))
+export const moteurRecherche = () => (pr ??= Promise.all([chargerAtlas(), chargerSavoir(), chargerReliefs().catch(() => ({}))]).then(([a, s, r]) => construire(a, s, [...MOUVEMENTS_RECHERCHE, ...PROCESSUS_RECHERCHE, ...MALADIES_RECHERCHE, ...SVT_RECHERCHE, ...BASES_RECHERCHE], r)).catch((e) => { pr = null; throw e }))
 export function adresse(e: Entree): string { return e.type === 'relief' ? `/explorer?s=${e.id}&relief=${e.relief}` : e.type === 'structure' ? `/explorer?s=${e.id}` : e.type === 'groupe' ? `/explorer?g=${e.id}` : e.type === 'region' ? `/explorer?r=${e.id}` : e.type === 'systeme' ? `/explorer?sys=${e.id}` : e.id }
 /** Image des entrées qui ne sont pas des structures. */
-const imageDe = (e: Entree) => (e.type === 'chapitre' ? SVT_RECHERCHE.find((x) => x.id === e.id)!.image : e.type === 'maladie' ? imageMaladie(maladieDe(e.id.slice(10))!) : e.id.replace('/physiologie/', '/processus/').slice(1))
-const AVEC_IMAGE = new Set(['mouvement', 'processus', 'maladie', 'chapitre'])
+const imageDe = (e: Entree) => (e.type === 'chapitre' ? SVT_RECHERCHE.find((x) => x.id === e.id)!.image : e.type === 'base' ? e.id.slice(1) : e.type === 'maladie' ? imageMaladie(maladieDe(e.id.slice(10))!) : e.id.replace('/physiologie/', '/processus/').slice(1))
+const AVEC_IMAGE = new Set(['mouvement', 'processus', 'maladie', 'chapitre', 'base'])
 export function Recherche({ grand, onChoix, autoFocus, placeholder = 'Rechercher un muscle, un organe, une maladie…', filtre }: { grand?: boolean; onChoix?: (e: Entree) => void; autoFocus?: boolean; placeholder?: string; filtre?: (e: Entree) => boolean }) {
   const [q, setQ] = useState(''), [m, setM] = useState<Moteur | null>(null), [k, setK] = useState(0), [ouvert, setO] = useState(false), nav = useNavigate(), id = useId(), boite = useRef<HTMLDivElement>(null), champ = useRef<HTMLInputElement>(null)
   useEffect(() => { let v = true; const go = () => void moteurRecherche().then((x) => v && setM(x)).catch(() => {}); if (grand) { const t = setTimeout(go, 400); return () => { v = false; clearTimeout(t) } } go(); return () => { v = false } }, [grand])

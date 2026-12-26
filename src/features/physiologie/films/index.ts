@@ -33,6 +33,16 @@ const PAQUETS: [string, Paquet][] = [
   ['recompense sommeil apprentissage temperature dopage', () => import('./svt/cerveau')],
   ['meiose sexe-chromosomes groupes-sanguins', () => import('./svt/chromo')],
   ['mucoviscidose trisomie-21 myopathie-duchenne', () => import('./maladies/genes')],
+  ['epithelium glandes', () => import('./bases/epithelium')],
+  ['trois-muscles', () => import('./bases/muscles')],
+  ['conjonctif conjonctifs', () => import('./bases/conjonctif')],
+  ['neurone formes-neurones glie myeline', () => import('./bases/nerveux')],
+  ['cerveau-coupe', () => import('./bases/cerveau')],
+  ['os-long osteon', () => import('./bases/os')],
+  ['paroi-oesophage paroi-estomac paroi-intestin paroi-vessie paroi-trachee paroi-coeur vaisseaux-coupe nerf-coupe foie-lobule ganglion', () => import('./bases/organes')],
+  ['directions plans', () => import('./bases/corps')],
+  ['homeostasie milieu-interieur acide-base', () => import('./bases/equilibre')],
+  ['oeil-coupe retine oreille-coupe cochlee-coupe langue-coupe', () => import('./bases/sens')],
 ]
 const memo = new Map<string, Processus>()
 /** Animation d'un identifiant, avec son nom et sa catégorie. */

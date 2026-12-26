@@ -56,7 +56,7 @@ export const FILMS = [
 0.5 | Les cellules mobiles | Macrophages, mastocytes et globules blancs circulent et défendent le tissu.
 0.72 | Nourrir | L’oxygène et les nutriments sortent des vaisseaux et traversent le gel jusqu’aux cellules.
 0.84 | Résister et revenir | On tire : le collagène se tend et bloque, l’élastine s’allonge puis revient.` }),
-  film({ id: 'conjonctifs', duree: 42, sources: ['conjonctif', 'cartilage', 'osAnatomie', 'sangBase'], micro: six, vue: vue(0, 0.004, 1.0, 0.06, 1.46), large: 1.62, cams: { 1: zoom(0), 2: zoom(1), 3: zoom(2), 4: zoom(3), 5: zoom(4), 6: zoom(5) }, etapes: `0 | Une grande famille | Le même principe partout : des cellules dans une matrice. C’est la matrice qui change.
+  film({ id: 'conjonctifs', duree: 42, sources: ['conjonctif', 'cartilage', 'osAnatomie', 'plasma'], micro: six, vue: vue(0, 0.004, 1.0, 0.06, 1.46), large: 1.62, cams: { 1: zoom(0), 2: zoom(1), 3: zoom(2), 4: zoom(3), 5: zoom(4), 6: zoom(5) }, etapes: `0 | Une grande famille | Le même principe partout : des cellules dans une matrice. C’est la matrice qui change.
 0.14 | Lâche | Peu de fibres, beaucoup de gel. Il remplit, emballe et nourrit les organes.
 0.28 | Dense | Des fibres de collagène serrées dans le même sens. Il fait les tendons et les ligaments.
 0.42 | Graisse | Des cellules gonflées par une goutte de graisse. Réserve, isolant et coussin.
